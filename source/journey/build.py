@@ -11,7 +11,9 @@ from card_parts import catalog,css,renderer,out,dest,mvp,packed_source,portable
 from scenes import library
 
 HERE = Path(__file__).resolve().parent
-TITLE = 'Search APIs and datasets · Common Indices'
+PRODUCT = 'Common Indices'
+VERSION = 'v2 Alpha'
+TITLE = f'{PRODUCT} · {VERSION}'
 PROMPT = 'Search by topic, place or provider'
 
 def swap(source, old, new):
@@ -22,6 +24,7 @@ def markup(shell, services, datasets):
     intro = (HERE/'home.html').read_text().replace('@@API_COUNT@@',f'{services:,}').replace('@@DATA_COUNT@@',f'{datasets:,}')
     shell = swap(shell, '<h1>Find the right <em>API.</em></h1>', intro)
     shell = swap(shell, 'Find the right API · Common Indices', TITLE)
+    shell = swap(shell, '<h2 id="infoTitle">Common Indices</h2>', f'<h2 id="infoTitle">{TITLE}</h2>')
     shell = swap(shell, 'Search by name, topic, or what you want to build', PROMPT)
     start = '<button id="go" class="icon" type="submit" aria-label="Search">'
     shell = swap(shell, 'aria-label="Search APIs"', 'aria-label="Search APIs and datasets" aria-describedby="homeIntro"')
@@ -133,7 +136,8 @@ print(len(routes),'listings,',sum(map(len,routes.values())),'preset requests')
 shell=(web/'shell.html').read_text().replace('@@CSS@@',(web/'detail.css').read_text()).replace('@@STATS@@',js(statistics))
 shell=shell.replace('</head>','<link rel="stylesheet" href="/preview.css">\n</head>')
 shell=shell.replace('<script>','<script src="/preview.js"></script><script>')
-app=(web/'app.js').read_text().replace('renderDetail(r, sources);','mountView(r, sources);').replace("document.title = r.service + ' · Common Indices';","document.title = pageName(r) + ' · Common Indices';")
+app=(web/'app.js').read_text().replace('renderDetail(r, sources);','mountView(r, sources);')
+app=swap(app, 'document.title = r.service +', 'document.title = pageName(r) +')
 # Replace the two listing templates, leave dataset loading and Rust pagination intact.
 app=app[:app.index('function headItem(i) {')] + """function headItem(i) {
   return resultCard(head[i],i,cardLive && Boolean(plans[head[i][0]]?.length));
@@ -156,7 +160,7 @@ assert 'mountView(r, sources)' in app
 detail=(web/'detail.js').read_text()
 detail=detail.replace("action('open:s:' + i, head[i][1])","action('open:s:' + i, recordName(head[i]))")
 input_js=behavior((web/'input.js').read_text())
-app=app.replace('Find the right API · Common Indices',TITLE).replace('and 2,787 earlier community listings','2,787 community listings and four additional satellite services and feeds')
+app=app.replace('and 2,787 earlier community listings','2,787 community listings and four additional satellite services and feeds')
 input_js=input_js.replace("  'satellite',","  'satellite', 'satellite imagery', 'NDVI Patna', 'Sentinel-2', 'INSAT rainfall', 'wildfires',")
 shell=markup(shell,len(head),statistics['datasets'])
 index=(web/'index.js').read_text().replace('n: head[i][1],',"n: head[i][0]==='water-004' ? physName : recordName(head[i]),")
@@ -171,8 +175,8 @@ dest.mkdir(exist_ok=True,parents=True)
 library(dest/'artwork')
 db,report=build_labels(packed,dest,choices)
 report['tester']=coverage
-report['product']='Common Indices'
-report['version']='v1 Alpha'
+report['product']=PRODUCT
+report['version']=VERSION
 assert len(db['api'])==len(head)
 assert len(db['topics'])*4<=256
 import hashlib

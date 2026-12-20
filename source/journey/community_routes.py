@@ -44,7 +44,7 @@ def example(n, name, target, *fields, evidence=None, fmt='json'):
     key = ('community-' + str(n), name)
     if key in _EXAMPLES:
         raise ValueError('Duplicate example for ' + name)
-    headers = {'User-Agent': 'CommonIndices/1.0 (public API directory, interactive preview)'}
+    headers = {'User-Agent': 'CommonIndices/2.0 (public API directory, interactive preview)'}
     if fmt == 'json':
         headers['Accept'] = 'application/json'
     _EXAMPLES[key] = dict(url='https://' + target, format=fmt,

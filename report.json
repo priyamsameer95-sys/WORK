@@ -279,7 +279,7 @@
     }
   },
   "product": "Common Indices",
-  "version": "v1 Alpha",
+  "version": "v2 Alpha",
   "satellite": {
     "source": "source/journey/satellite-links.json",
     "source_sha256": "39f57adc540da09bab228d3fbccfff862315ec11ea895dcf09badf38b4f172a7",

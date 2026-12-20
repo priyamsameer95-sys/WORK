@@ -459,7 +459,7 @@ function downloadGuide(r) {
         ).join('\n'),
       r.limits,
       r.licence,
-      'Common Indices · ' +
+      productTitle + ' · ' +
         (r.verified || r.snapshot || 'December 2026') +
         '\nDo not resell this guide. Provider terms govern access and reuse.',
     ];

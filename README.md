@@ -1,18 +1,16 @@
-# Common Indices · v1 Alpha
+# Common Indices · v2 Alpha
 
 Find public APIs and datasets by topic, place or provider. Search 4,656 API listings and 210,042 datasets, inspect the documentation and try supported requests from your browser.
 
-> **Project status** — With v1 Alpha, we’re about 10% of the way to what we want to build.
+> **Project status** — We’re working on v2 Alpha. The first alpha covered about 10% of what we want to build.
 
 [Search](http://localhost:8766/) · [Satellite results](http://localhost:8766/#q=satellite) · [Card library](http://localhost:8766/?library=cards) · [Artwork](http://localhost:8766/?library=art)
 
 ## Run the application
 
-Use Python 3.9 or newer and the system curl at `/usr/bin/curl`. Run these commands from a terminal.
+Use Python 3.9 or newer and the system curl at `/usr/bin/curl`. From the folder containing `serve.py`, run the local preview.
 
 ```sh
-git clone https://github.com/priyamsameer95-sys/WORK.git
-cd WORK
 python3 -B serve.py
 ```
 

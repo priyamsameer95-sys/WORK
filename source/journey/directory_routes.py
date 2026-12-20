@@ -322,9 +322,9 @@ def _headers(i):
     if i in (338, 339, 350):
         return {"Accept": "application/json", "x-v": "5" if i == 338 else "1"}
     if i in (161, 162, 163):
-        return {"Digitraffic-User": "CommonIndices/1.0"}
+        return {"Digitraffic-User": "CommonIndices/2.0"}
     if i == 170:
-        return {"User-Agent": "CommonIndices/1.0"}
+        return {"User-Agent": "CommonIndices/2.0"}
     if i in (363, 364):
         return {"PageSize": "3", "PageNumber": "1"}
     if i in (156, 193, 353):

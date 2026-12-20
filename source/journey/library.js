@@ -4,7 +4,7 @@ function showLibrary(home, localServer) {
   root.id='library';
   document.body.className='library-mode';
   document.body.replaceChildren(root);
-  document.title='Card library · Common Indices';
+  document.title='Card library · '+document.title;
   const c=n=>n.toLocaleString('en-US');
   const rows=Object.entries(cardIndex.api).map(([id,record],i)=>{
     const m=modelForApi([id],i,localServer);

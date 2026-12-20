@@ -1,3 +1,4 @@
+const productTitle = document.title;
 const detail = el('detail');
 let routeVersion = 0,
   lastQuery = '',
@@ -70,7 +71,7 @@ function reset(focus = false, record = true) {
   lastQuery = '';
   results.innerHTML = '';
   detail.innerHTML = '';
-  document.title = 'Find the right API · Common Indices';
+  document.title = productTitle;
   window.scrollTo(0, 0);
   if (focus) q.focus();
 }
@@ -260,7 +261,7 @@ function search(raw, strict = false, chosen = undefined, restore = false) {
   results.hidden = false;
   detail.hidden = true;
   active = term;
-  document.title = term + ' · Common Indices';
+  document.title = term + ' · ' + productTitle;
   if (restore && lastQuery === term + '#' + strict && el('counts')) {
     if (!dataIds) loadDatasetResults(v);
     el(history.state?.focused)?.focus({ preventScroll: true });
@@ -330,7 +331,7 @@ async function openPage(kind, id, restore = false) {
     if (v !== routeVersion) return;
     renderDetail(r, sources);
     detail.focus({ preventScroll: true });
-    document.title = r.service + ' · Common Indices';
+    document.title = r.service + ' · ' + productTitle;
   } catch (e) {
     detail.innerHTML =
       action('back', '← Back to results') +

@@ -3,8 +3,13 @@ import re,subprocess,xml.etree.ElementTree as ET
 page=(dest/'index.html').read_text()
 assert page.count('role="search"')==1 and page.count('role="combobox"')==1
 assert 'Find public APIs and datasets' in page and 'Common <em>Indices' in page
-assert 'Common Indices · v1 Alpha' in page
-assert 'Common Indices' in page and 'Common Indices' in (dest/'Library.html').read_text()
+report=json.loads((dest/'report.json').read_text())
+title=report['product']+' · '+report['version']
+assert title=='Common Indices · v2 Alpha'
+for file in (dest/'index.html',dest/'Library.html',mvp):
+    with file.open(encoding='utf-8') as f:
+        assert '<title>'+title+'</title>' in f.read(2048),file
+assert '<h2 id="infoTitle">'+title+'</h2>' in page
 assert 'common-indices-' in page
 s=page.split('<script>')[-1].split('</script>')[0]
 controller=(dest/'preview.js').read_text()

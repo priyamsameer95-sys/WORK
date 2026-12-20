@@ -4,4 +4,4 @@ version = 4
 
 [[package]]
 name = "common-indices"
-version = "1.0.0-alpha"
+version = "2.0.0-alpha"
