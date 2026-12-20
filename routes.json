@@ -1,0 +1,4149 @@
+{
+  "api-0001": [
+    "https://api.mospi.gov.in/api/nss-79/getNSS79Records?indicator_code=1&limit=1"
+  ],
+  "api-0002": [
+    "https://api.mospi.gov.in/api/nss-77/getNss77Records?indicator_code=16&limit=1"
+  ],
+  "api-0003": [
+    "https://api.mospi.gov.in/api/aishe/getAisheRecords?indicator_code=4&limit=1"
+  ],
+  "api-0004": [
+    "https://api.mospi.gov.in/api/asi/getASIData?classification_year=2008&limit=1"
+  ],
+  "api-0005": [
+    "https://api.mospi.gov.in/api/asuse/getAsuseRecords?limit=1"
+  ],
+  "api-0006": [
+    "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&limit=10&page=1"
+  ],
+  "api-0007": [
+    "https://api.mospi.gov.in/api/cpialrl/getCpialrlRecords?indicator_code=1&limit=1"
+  ],
+  "api-0008": [
+    "https://api.mospi.gov.in/api/nss-72t/getNss72TourismRecords?indicator_code=1&limit=1"
+  ],
+  "api-0009": [
+    "https://api.mospi.gov.in/api/env/getEnvStatsRecords?indicator_code=2&limit=1"
+  ],
+  "api-0010": [
+    "https://api.mospi.gov.in/api/gender/getGenderRecords?indicator_code=1&limit=1"
+  ],
+  "api-0011": [
+    "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=1&limit=1"
+  ],
+  "api-0012": [
+    "https://api.mospi.gov.in/api/nss-76/getNss76Records?indicator_code=14&limit=1"
+  ],
+  "api-0013": [
+    "https://api.mospi.gov.in/api/iip/getIIPData?frequency=Monthly&limit=10&page=1"
+  ],
+  "api-0014": [
+    "https://api.mospi.gov.in/api/isp/getISPRecords?limit=1"
+  ],
+  "api-0015": [
+    "https://api.mospi.gov.in/api/nss-78/getNss78Records?indicator_code=2&limit=1"
+  ],
+  "api-0016": [
+    "https://api.mospi.gov.in/api/nas/getNASData?indicator_code=1&limit=1"
+  ],
+  "api-0017": [
+    "https://api.mospi.gov.in/api/nfhs/getNfhsRecords?indicator_code=1&limit=1"
+  ],
+  "api-0018": [
+    "https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&limit=1"
+  ],
+  "api-0019": [
+    "https://api.mospi.gov.in/api/mnre/getDataByEnergy?limit=1"
+  ],
+  "api-0020": [
+    "https://api.mospi.gov.in/api/rbi/getRbiRecords?sub_indicator_code=1&limit=1"
+  ],
+  "api-0021": [
+    "https://api.mospi.gov.in/api/sppi/get-records?sppi_code=1&limit=1"
+  ],
+  "api-0022": [
+    "https://api.mospi.gov.in/api/nss-74/getNss74Records?indicator_code=1&limit=1"
+  ],
+  "api-0023": [
+    "https://api.mospi.gov.in/api/irrigation/getIrrigationData?limit=1"
+  ],
+  "api-0024": [
+    "https://api.mospi.gov.in/api/nss-75/getNss75Records?indicator_code=43&limit=1"
+  ],
+  "api-0025": [
+    "https://api.mospi.gov.in/api/nss-71/getNss71Records?survey_code=1&indicator_code=1&limit=1"
+  ],
+  "api-0026": [
+    "https://api.mospi.gov.in/api/nss-80/getNss80Records?survey_code=1&indicator_code=1&limit=1"
+  ],
+  "api-0027": [
+    "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=4&limit=1"
+  ],
+  "api-0028": [
+    "https://api.mospi.gov.in/api/udise/getUdiseRecords?indicator_code=1&limit=1"
+  ],
+  "api-0029": [
+    "https://api.mospi.gov.in/api/nss-73/getNss73Records?indicator_code=1&limit=20"
+  ],
+  "api-0030": [
+    "https://api.mospi.gov.in/api/wpi/getWpiRecords?limit=1"
+  ],
+  "api-0031": [
+    "https://api.data.gov.in/lists?format=json&filters%5Bactive%5D=1&filters%5Btitle%5D=rainfall&limit=3"
+  ],
+  "api-0086": [
+    "https://gisco-services.ec.europa.eu/distribution/v2/themes.json"
+  ],
+  "api-0087": [
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=EN&time=2019"
+  ],
+  "api-0089": [
+    "https://data.europa.eu/api/hub/search/search?filter=dataset&limit=2&q=water"
+  ],
+  "api-0090": [
+    "https://geo.api.gouv.fr/communes?codePostal=75001&fields=nom,code,population"
+  ],
+  "api-0091": [
+    "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?limit=3"
+  ],
+  "api-0092": [
+    "https://api.nbp.pl/api/exchangerates/tables/a/last/5/"
+  ],
+  "api-0093": [
+    "https://public-api.prozorro.gov.ua/api/2.5/tenders?limit=1"
+  ],
+  "api-0094": [
+    "https://data.police.uk/api/crimes-street/all-crime?date=2024-01&lat=52.629729&lng=-1.131592"
+  ],
+  "api-0095": [
+    "https://environment.data.gov.uk/flood-monitoring/id/stations?_limit=3"
+  ],
+  "api-0136": [
+    "https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-1-grd&bbox=85.09,25.57,85.19,25.65&datetime=2025-10-01T00:00:00Z/2025-10-31T23:59:59Z&limit=1",
+    "https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox=85.09,25.57,85.19,25.65&datetime=2025-10-01T00:00:00Z/2025-10-31T23:59:59Z&limit=1&filter=eo%3Acloud_cover%20%3C%2010&filter-lang=cql2-text"
+  ],
+  "api-0337": [
+    "https://data.api.abs.gov.au/rest/dataflow?detail=allstubs"
+  ],
+  "api-0340": [
+    "https://myhospitalsapi.aihw.gov.au/api/v1/measures"
+  ],
+  "api-0341": [
+    "https://api.beachwatch.nsw.gov.au/public/sites/geojson?site_name=Bondi%20Beach"
+  ],
+  "api-0342": [
+    "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/brisbane-parking-stations/records"
+  ],
+  "api-0343": [
+    "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/on-street-parking-bay-sensors/records"
+  ],
+  "api-0348": [
+    "https://ows.dea.ga.gov.au/?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=ga_ls_fc_pc_cyear_3&query_layers=ga_ls_fc_pc_cyear_3&crs=EPSG:4326&bbox=-35.26,149.14,-35.25,149.15&width=101&height=101&i=50&j=50&time=2024-01-01&info_format=application/json&styles=&format=image/png"
+  ],
+  "api-0406": [
+    "https://api.gbif.org/v1/occurrence/search?country=IN&limit=1"
+  ],
+  "api-0407": [
+    "https://ghoapi.azureedge.net/api/WHOSIS_000001?$top=2"
+  ],
+  "api-0408": [
+    "https://api.worldbank.org/v2/country/IND;AUS;FRA/indicator/SP.POP.TOTL?format=json&date=2023"
+  ],
+  "api-0409": [
+    "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=77.21&latitude=28.61&start=20250101&end=20250103&format=JSON"
+  ],
+  "api-0410": [
+    "https://unstats.un.org/SDGAPI/v1/sdg/Indicator/Data?indicator=1.1.1&pageSize=2"
+  ],
+  "water-001": [
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=862305d4-0384-4af2-9dca-122e6db0a1c2&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=862305d4-0384-4af2-9dca-122e6db0a1c2&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=862305d4-0384-4af2-9dca-122e6db0a1c2&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=862305d4-0384-4af2-9dca-122e6db0a1c2&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=f9d6022f-934e-4835-a0ff-8abd30d20ed9&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=f9d6022f-934e-4835-a0ff-8abd30d20ed9&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=f9d6022f-934e-4835-a0ff-8abd30d20ed9&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=f9d6022f-934e-4835-a0ff-8abd30d20ed9&limit=10"
+  ],
+  "water-002": [
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=48ee490f-d9b8-4a0c-9c4b-979c80c6ca23&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=48ee490f-d9b8-4a0c-9c4b-979c80c6ca23&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=48ee490f-d9b8-4a0c-9c4b-979c80c6ca23&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=48ee490f-d9b8-4a0c-9c4b-979c80c6ca23&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=65e7d4d2-61f1-473b-b069-a39bac7420bd&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=65e7d4d2-61f1-473b-b069-a39bac7420bd&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=65e7d4d2-61f1-473b-b069-a39bac7420bd&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=65e7d4d2-61f1-473b-b069-a39bac7420bd&limit=10"
+  ],
+  "water-003": [
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=eb327ddc-bb2d-41e6-859a-95cf81a742cd&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=eb327ddc-bb2d-41e6-859a-95cf81a742cd&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=eb327ddc-bb2d-41e6-859a-95cf81a742cd&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=eb327ddc-bb2d-41e6-859a-95cf81a742cd&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=a85f9294-d1a3-4f98-aed2-94a9d1cea32b&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=a85f9294-d1a3-4f98-aed2-94a9d1cea32b&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=a85f9294-d1a3-4f98-aed2-94a9d1cea32b&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=a85f9294-d1a3-4f98-aed2-94a9d1cea32b&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=7b9cc751-839d-412d-b0e8-44b98c1b43aa&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=7b9cc751-839d-412d-b0e8-44b98c1b43aa&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=7b9cc751-839d-412d-b0e8-44b98c1b43aa&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=7b9cc751-839d-412d-b0e8-44b98c1b43aa&limit=10"
+  ],
+  "water-004": [
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=1&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=5&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=10&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=03b7503d-fe91-497a-8900-65e5011a6221&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=03b7503d-fe91-497a-8900-65e5011a6221&limit=1&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=03b7503d-fe91-497a-8900-65e5011a6221&limit=5&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=03b7503d-fe91-497a-8900-65e5011a6221&limit=10&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=36e1d5d2-d470-43e1-b0b6-56756ca9d919&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=36e1d5d2-d470-43e1-b0b6-56756ca9d919&limit=1&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=36e1d5d2-d470-43e1-b0b6-56756ca9d919&limit=5&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=36e1d5d2-d470-43e1-b0b6-56756ca9d919&limit=10&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=56613607-144b-4898-9ab6-54b68965762c&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=56613607-144b-4898-9ab6-54b68965762c&limit=1&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=56613607-144b-4898-9ab6-54b68965762c&limit=5&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=56613607-144b-4898-9ab6-54b68965762c&limit=10&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=d4c305be-14e8-4b2c-bf7f-94b7becd2de7&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=d4c305be-14e8-4b2c-bf7f-94b7becd2de7&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=d4c305be-14e8-4b2c-bf7f-94b7becd2de7&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=d4c305be-14e8-4b2c-bf7f-94b7becd2de7&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=b844fa57-9319-4d75-bfca-45fd15c9dbd9&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=b844fa57-9319-4d75-bfca-45fd15c9dbd9&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=b844fa57-9319-4d75-bfca-45fd15c9dbd9&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=b844fa57-9319-4d75-bfca-45fd15c9dbd9&limit=10"
+  ],
+  "water-005": [
+    "https://api.waterdata.usgs.gov/ogcapi/v1/collections/field-measurements/items?f=json&parameter_code=72019&limit=1"
+  ],
+  "water-006": [
+    "https://hubeau.eaufrance.fr/api/v1/niveaux_nappes/chroniques?size=1"
+  ],
+  "water-007": [
+    "https://hubeau.eaufrance.fr/api/v1/qualite_nappes/analyses?size=1"
+  ],
+  "community-0": [
+    "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6",
+    "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=12",
+    "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=24",
+    "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6",
+    "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=12",
+    "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=24",
+    "https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6",
+    "https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=12",
+    "https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=24"
+  ],
+  "community-1": [
+    "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2022",
+    "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2021",
+    "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2020",
+    "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&date=2022",
+    "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&date=2021",
+    "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&date=2020",
+    "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL?format=json&date=2022",
+    "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL?format=json&date=2021",
+    "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL?format=json&date=2020"
+  ],
+  "community-7": [
+    "https://jsonplaceholder.typicode.com/posts/1",
+    "https://jsonplaceholder.typicode.com/posts/2",
+    "https://jsonplaceholder.typicode.com/posts/3"
+  ],
+  "sat-ornl": [
+    "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=25.6&longitude=85.1&startDate=A2024065&endDate=A2024161&kmAboveBelow=0&kmLeftRight=0",
+    "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=25.6&longitude=85.1&startDate=A2024001&endDate=A2024032&kmAboveBelow=0&kmLeftRight=0",
+    "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=48.5&longitude=2.5&startDate=A2024129&endDate=A2024225&kmAboveBelow=0&kmLeftRight=0",
+    "https://modis.ornl.gov/rst/api/v1/MOD16A2GF/subset?latitude=25.95&longitude=85.3&startDate=A2024065&endDate=A2024073&kmAboveBelow=0&kmLeftRight=0"
+  ],
+  "sat-earth-search": [
+    "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-c1-l2a&bbox=85.09,25.59,85.11,25.61&datetime=2024-03-27T00:00:00Z/2024-03-27T23:59:59Z&limit=5"
+  ],
+  "sat-dea-water": [
+    "https://geoserver.dea.ga.gov.au/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=DigitalEarthAustraliaWaterbodies_v3&outputFormat=application/json&maxFeatures=1&bbox=149.09,-35.31,149.11,-35.30,EPSG:4326&propertyName=uid,area_m2,dt_wetobs,wet_sa_m2,timeseries"
+  ],
+  "api-0032": [
+    "https://sachet.ndma.gov.in/CapFeed"
+  ],
+  "api-0069": [
+    "https://api.catalogue.iudx.org.in/iudx/cat/v1/search?q=water&limit=1&offset=0"
+  ],
+  "api-0088": [
+    "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2025-01-02&endPeriod=2025-01-06&format=csvdata"
+  ],
+  "api-0097": [
+    "https://dataset.api.hub.geosphere.at/v1/datasets"
+  ],
+  "api-0098": [
+    "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Parlament"
+  ],
+  "api-0099": [
+    "https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147&activateTrafficInfo=stoerungkurz&activateTrafficInfo=stoerunglang&activateTrafficInfo=aufzugsinfo"
+  ],
+  "api-0101": [
+    "https://cbar.az/currencies/18.12.2026.xml"
+  ],
+  "api-0103": [
+    "https://api.nbrb.by/exrates/rates?periodicity=0"
+  ],
+  "api-0104": [
+    "https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/ruwe-gegevens-van-stiptheid-d-1/records?limit=3"
+  ],
+  "api-0105": [
+    "https://bestat.statbel.fgov.be/bestat/api/views/c42c9c16-9330-437b-9608-13781b795ec1/result/JSON"
+  ],
+  "api-0106": [
+    "https://open.ejn.gov.ba/AdministrativeUnits?$top=1"
+  ],
+  "api-0107": [
+    "https://www.nsi.bg/ddb2.1/download_data.php?agency=ESTAT&dataflow=NA_MAIN_T0101_A&dsdagency=ESTAT&dsdid=NA_MAIN&dsdversion=1.7&l=en&version=1.0"
+  ],
+  "api-0109": [
+    "https://data.gov.hr/ckan/en/api/3/action/datastore_search?resource_id=a949d7d2-c975-4b96-b9bd-dc8e8c36d607&limit=5"
+  ],
+  "api-0110": [
+    "https://data.gov.hr/ckan/api/3/action/package_list?limit=3&offset=0"
+  ],
+  "api-0111": [
+    "https://api.hnb.hr/tecajn-eur/v3?datum-primjene=2025-01-02&valuta=USD"
+  ],
+  "api-0113": [
+    "https://data.gov.cy/api/action/datastore/search.json?resource_id=6b58f9a8-0a10-41b6-a0ad-a8389f3ce2f1&limit=5"
+  ],
+  "api-0114": [
+    "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/00006947"
+  ],
+  "api-0115": [
+    "https://data.csu.gov.cz/api/dotaz/v1/data/vybery/CRUHVD1T2?format=CSV"
+  ],
+  "api-0116": [
+    "https://opendataapi.dmi.dk/v2/climateData/collections/stationValue/items?limit=5"
+  ],
+  "api-0117": [
+    "https://api.energidataservice.dk/dataset/CO2Emis?start=2022-01-01T00:00&end=2022-01-01T01:00&limit=4&offset=0"
+  ],
+  "api-0118": [
+    "https://opendataapi.dmi.dk/v2/lightningdata/collections/observation/items?limit=5"
+  ],
+  "api-0119": [
+    "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items?limit=5"
+  ],
+  "api-0120": [
+    "https://opendataapi.dmi.dk/v2/oceanObs/collections/observation/items?limit=5"
+  ],
+  "api-0121": [
+    "https://api.statbank.dk/v1/tables?lang=en&format=JSON"
+  ],
+  "api-0122": [
+    "https://webgate.ec.europa.eu/ecfin/redisstat/api/dissemination/sdmx/2.1/dataflow/ECFIN/all/latest?detail=allstubs"
+  ],
+  "api-0123": [
+    "https://api.tech.ec.europa.eu/agrifood/api/pigmeat/prices?memberStateCodes=SI&pigClasses=S&beginDate=22/01/2020&endDate=09/02/2020"
+  ],
+  "api-0124": [
+    "https://api.csv.dataspace.copernicus.eu/odata/v1/Csvs?$top=3"
+  ],
+  "api-0125": [
+    "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss"
+  ],
+  "api-0126": [
+    "https://publications.europa.eu/webapi/rdf/sparql?query=ASK%20%7B%3Fs%20%3Fp%20%3Fo%7D"
+  ],
+  "api-0127": [
+    "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/all"
+  ],
+  "api-0128": [
+    "https://ec.europa.eu/esco/api/search?text=engineer&language=en&limit=2"
+  ],
+  "api-0132": [
+    "https://data.europarl.europa.eu/api/v2/meps/show-current?format=application%2Fld%2Bjson&limit=3"
+  ],
+  "api-0133": [
+    "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45&lon=8&peakpower=1&loss=14&outputformat=json"
+  ],
+  "api-0135": [
+    "https://ec.europa.eu/eurostat/api/dissemination/sdmx/3.0/data/dataflow/ESTAT/DEMO_GIND/1.0?format=tsv&compress=false&c[FREQ]=A&c[INDIC_DE]=NATT,POPTRT&c[GEO]=FR,FX&c[TIME_PERIOD]=ge:2012+le:2021"
+  ],
+  "api-0137": [
+    "https://publications.europa.eu/webapi/rdf/sparql?query=ASK%20%7B%3Fs%20%3Fp%20%3Fo%7D"
+  ],
+  "api-0140": [
+    "https://ariregister.rik.ee/est/api/autocomplete?q=nimi"
+  ],
+  "api-0142": [
+    "https://andmed.stat.ee/api/v1/en/stat?query=price"
+  ],
+  "api-0145": [
+    "https://marine.discomap.eea.europa.eu/arcgis/rest/services/BathingWater/BathingWater_Dyna_WM_2025/MapServer/3/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=1&f=json"
+  ],
+  "api-0146": [
+    "https://ows.emodnet-bathymetry.eu/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0"
+  ],
+  "api-0147": [
+    "https://geo.vliz.be/geoserver/Dataportal/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0"
+  ],
+  "api-0149": [
+    "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0"
+  ],
+  "api-0150": [
+    "https://sextant.ifremer.fr/services/wfs/emodnet_chemistry2?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0"
+  ],
+  "api-0151": [
+    "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_open/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0"
+  ],
+  "api-0152": [
+    "https://drive.emodnet-geology.eu/geoserver/gtk/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0"
+  ],
+  "api-0153": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=p53&format=json&pageSize=3"
+  ],
+  "api-0154": [
+    "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ&fromdate=2021-10-11&todate=2023-10-11&alertlevel=red"
+  ],
+  "api-0155": [
+    "https://transparency.entsog.eu/api/v1/operationaldatas?limit=3&offset=0"
+  ],
+  "api-0156": [
+    "https://data.ecmwf.int/ecpds/home/opendata/"
+  ],
+  "api-0157": [
+    "https://noise.discomap.eea.europa.eu/arcgis/rest/services/Noise/NoiseGrid_Dyna_LAEA/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=1&f=json"
+  ],
+  "api-0158": [
+    "https://data.europa.eu/sparql?query=ASK%20%7B%3Fs%20%3Fp%20%3Fo%7D"
+  ],
+  "api-0159": [
+    "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9&page=1"
+  ],
+  "api-0160": [
+    "https://avoindata.prh.fi/opendata-xbrl-api/v3/financials?businessId=0112038-9&page=1"
+  ],
+  "api-0161": [
+    "https://meri.digitraffic.fi/api/port-call/v1/ports"
+  ],
+  "api-0162": [
+    "https://rata.digitraffic.fi/api/v1/passenger-information/active"
+  ],
+  "api-0163": [
+    "https://tie.digitraffic.fi/api/traffic-message/v1/locations"
+  ],
+  "api-0164": [
+    "https://opendata.fmi.fi/wfs?service=WFS&request=GetCapabilities&version=2.0.0"
+  ],
+  "api-0165": [
+    "https://avoindata.prh.fi/opendata-registerednotices-api/v3/0112038-9"
+  ],
+  "api-0166": [
+    "https://pxdata.stat.fi/pxweb/api/v1/en/StatFin/?query=population"
+  ],
+  "api-0167": [
+    "https://api.insee.fr/series/BDM/V1/dataflow"
+  ],
+  "api-0168": [
+    "https://hubeau.eaufrance.fr/api/v1/qualite_eau_potable/resultats_dis?code_commune=45234&code_parametre=1340&size=2"
+  ],
+  "api-0169": [
+    "https://data.geopf.fr/geocodage/search?q=Paris&limit=3"
+  ],
+  "api-0170": [
+    "https://recherche-entreprises.api.gouv.fr/search?q=La%20Poste&per_page=2&page=1"
+  ],
+  "api-0171": [
+    "https://tabular-api.data.gouv.fr/api/resources/1c5075ec-7ce1-49cb-ab89-94f507812daf/data/?page_size=3"
+  ],
+  "api-0172": [
+    "https://www.data.gouv.fr/api/1/dataservices/?page_size=1"
+  ],
+  "api-0173": [
+    "https://transport.data.gouv.fr/api/autocomplete?q=Paris"
+  ],
+  "api-0175": [
+    "https://luftdaten.umweltbundesamt.de/api/air-data/v4/components/json?lang=en"
+  ],
+  "api-0176": [
+    "https://ckan.govdata.de/api/3/action/dcat_catalog_search?q=kindergarten&format=rdf"
+  ],
+  "api-0177": [
+    "https://pegelonline.wsv.de/webservices/rest-api/v2/stations.json?waters=RHEIN"
+  ],
+  "api-0178": [
+    "https://api.statistiken.bundesbank.de/rest/data/BBEX3/D.USD.EUR.BB.AC.000?startPeriod=2025-01-02&endPeriod=2025-01-06"
+  ],
+  "api-0179": [
+    "https://data.apdkritis.gov.gr/api/action/datastore/search.json?resource_id=afdbdb7a-0d19-46e3-a2c8-84b4437156f4&limit=5"
+  ],
+  "api-0183": [
+    "https://data.ksh.hu/datasets.json"
+  ],
+  "api-0184": [
+    "https://datex.vegagerdin.is/situationpublication3_1/RoadConditionService/pullsnapshotdata"
+  ],
+  "api-0185": [
+    "https://api.vedur.is/quakes/events"
+  ],
+  "api-0186": [
+    "https://gagnaveita.vegagerdin.is/api/vefmyndavelar2014_1"
+  ],
+  "api-0187": [
+    "https://px.hagstofa.is/pxis/api/v1/is/Ibuar/fjolsk/Aettleidingar/MAN07501.px"
+  ],
+  "api-0188": [
+    "https://api.oireachtas.ie/v1/debates?limit=2"
+  ],
+  "api-0189": [
+    "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CPA02/JSON-stat/2.0/en"
+  ],
+  "api-0190": [
+    "https://data.gov.ie/api/3/action/package_list?limit=3&offset=0"
+  ],
+  "api-0191": [
+    "https://emidius.mi.ingv.it/fdsnws/event/1/query?minmag=5.6&maxmag=5.9"
+  ],
+  "api-0192": [
+    "https://wms.cartografia.agenziaentrate.gov.it/inspire/wms/ows01.php?SERVICE=WMS&REQUEST=GetCapabilities"
+  ],
+  "api-0193": [
+    "https://tassidicambio.bancaditalia.it/terzevalute-wf-web/rest/v1.0/currencies"
+  ],
+  "api-0194": [
+    "https://dati.camera.it/sparql?query=SELECT%20%2A%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D%20LIMIT%201"
+  ],
+  "api-0195": [
+    "https://esploradati.istat.it/SDMXWS/rest/dataflow"
+  ],
+  "api-0196": [
+    "https://dati.senato.it/sparql?query=SELECT%20%2A%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D%20LIMIT%201"
+  ],
+  "api-0197": [
+    "https://nationalbank.kz/rss/get_rates.cfm?fdate=23.02.2009"
+  ],
+  "api-0199": [
+    "https://data.gov.lv/dati/eng/api/action/datastore_search?resource_id=e27dde8d-f9ac-49ab-98ea-8ae0040cc208&limit=2"
+  ],
+  "api-0200": [
+    "https://api.stat.gov.lv/api/v2/tables?pageSize=2"
+  ],
+  "api-0201": [
+    "https://etab.llv.li/PXWeb/api/v1/en/eTab/"
+  ],
+  "api-0202": [
+    "https://www.lb.lt/webservices/FxRates/FxRates.asmx/getFxRates?tp=EU&dt=2025-01-02"
+  ],
+  "api-0203": [
+    "https://api.meteo.lt/v1/stations/vilniaus-ams/observations/latest"
+  ],
+  "api-0204": [
+    "https://apiv4.geoportail.lu/geocode/search?queryString=54,%20avenue%20Gaston%20Diderich,1420%20%20Luxembourg"
+  ],
+  "api-0205": [
+    "https://lustat.statec.lu/rest/dataflow/LU1/all/all"
+  ],
+  "api-0206": [
+    "https://data.public.lu/api/1/datasets/?page_size=1"
+  ],
+  "api-0207": [
+    "https://public.mtender.gov.md/tenders/"
+  ],
+  "api-0208": [
+    "https://bnm.md/en/official_exchange_rates?get_xml=1&date=08.12.2026"
+  ],
+  "api-0209": [
+    "https://statbank.statistica.md/PxWeb/api/v1/en"
+  ],
+  "api-0210": [
+    "https://data.gov.me/api/3/action/package_list?limit=3&offset=0"
+  ],
+  "api-0211": [
+    "https://api.data.amsterdam.nl/v1/wfs/bag?SERVICE=WFS&REQUEST=GetCapabilities"
+  ],
+  "api-0212": [
+    "https://api.pdok.nl/bzk/locatieserver/search/v3_1/suggest?q=Utrecht"
+  ],
+  "api-0213": [
+    "https://opendata.cbs.nl/ODataCatalog/Tables?$top=3&$format=json"
+  ],
+  "api-0214": [
+    "https://data.gov.mk/api/3/action/datastore_search?resource_id=dbc30b67-82bc-41e0-b13f-aca4be7f9311&limit=5"
+  ],
+  "api-0215": [
+    "https://makstat.stat.gov.mk/PXWeb/api/v1/en"
+  ],
+  "api-0216": [
+    "https://data.brreg.no/enhetsregisteret/api/enheter?size=3&page=0"
+  ],
+  "api-0220": [
+    "https://data.norges-bank.no/api/data/EXR/B.USD.NOK.SP?format=csv&startPeriod=2023-05-15&endPeriod=2024-05-15&locale=no"
+  ],
+  "api-0221": [
+    "https://data.ssb.no/api/pxwebapi/v2/tables?lang=en&pageNumber=1&pageSize=3"
+  ],
+  "api-0223": [
+    "https://api.gios.gov.pl/pjp-api/v1/rest/station/findAll?page=0&size=3"
+  ],
+  "api-0224": [
+    "https://bdl.stat.gov.pl/api/v1/data/by-variable/3643?format=xml&year=2000&year=2010"
+  ],
+  "api-0226": [
+    "https://bpstat.bportugal.pt/data/v1/domains/29/datasets/23e0cdd56bddb4ad3016a9c3ad63a539?lang=PT&series_ids=12531971"
+  ],
+  "api-0227": [
+    "https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json"
+  ],
+  "api-0228": [
+    "https://transparencia.sns.gov.pt/api/explore/v2.1/catalog/datasets/atendimentos-em-urgencia-triagem-manchester/records?limit=2"
+  ],
+  "api-0229": [
+    "https://arquivo.pt/textsearch?q=Lisboa&maxItems=3"
+  ],
+  "api-0230": [
+    "https://dados.gov.pt/api/1/datasets/?page_size=1"
+  ],
+  "api-0240": [
+    "https://data.gov.rs/api/1/datasets/?page_size=1"
+  ],
+  "api-0241": [
+    "https://www.registeruz.sk/cruz-public/api/uctovna-jednotka?id=336953"
+  ],
+  "api-0242": [
+    "https://api.bsi.si/inflation?type=SI&date=2024"
+  ],
+  "api-0243": [
+    "https://pxweb.stat.si/SiStatData/api/v1/en/Data/1625901S.px"
+  ],
+  "api-0244": [
+    "https://www.boe.es/datosabiertos/api/boe/sumario/20250102"
+  ],
+  "api-0245": [
+    "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/01"
+  ],
+  "api-0246": [
+    "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/50902?nult=5"
+  ],
+  "api-0247": [
+    "https://datos.gob.es/apidata/catalog/dataset?_page=0&_pageSize=3"
+  ],
+  "api-0248": [
+    "https://apidatos.ree.es/es/datos/balance/balance-electrico?start_date=2019-01-01T00:00&end_date=2019-01-31T23:59&time_trunc=day"
+  ],
+  "api-0249": [
+    "https://app.bde.es/bierest/resources/srdatosapp/favoritas?idioma=es&series=D_1NBAF472"
+  ],
+  "api-0250": [
+    "https://opendata-download-hydroobs.smhi.se/api/version/latest/parameter/4.json"
+  ],
+  "api-0251": [
+    "https://opendata-download-metobs.smhi.se/api/version/latest/parameter/4.json"
+  ],
+  "api-0252": [
+    "https://data.riksdagen.se/dokumentlista/?doktyp=prop&nr=93&rm=2024%2F25&utformat=json"
+  ],
+  "api-0253": [
+    "https://api.riksbank.se/swea/v1/Observations/Latest/seknokpmi"
+  ],
+  "api-0254": [
+    "https://api.riksbank.se/swestr/v1/latest/SWESTR"
+  ],
+  "api-0255": [
+    "https://statistikdatabasen.scb.se/api/v2/tables?lang=en&pageNumber=1&pageSize=3"
+  ],
+  "api-0256": [
+    "https://ld.admin.ch/query?query=SELECT%20%2A%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D%20LIMIT%201"
+  ],
+  "api-0258": [
+    "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Bern&limit=2"
+  ],
+  "api-0259": [
+    "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-smn"
+  ],
+  "api-0260": [
+    "https://www.pxweb.bfs.admin.ch/api/v1/en/px-x-0102020000_401/px-x-0102020000_401.px"
+  ],
+  "api-0261": [
+    "https://openapi.izmir.bel.tr/api/iztek/duragayaklasanotobusler/21050"
+  ],
+  "api-0262": [
+    "https://openapi.izmir.bel.tr/api/metro/sefersaatleri"
+  ],
+  "api-0263": [
+    "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20250102&end=20250106&valcode=usd&sort=exchangedate&order=desc&json"
+  ],
+  "api-0264": [
+    "https://bank.gov.ua/NBUStatService/v1/statdirectory?json"
+  ],
+  "api-0265": [
+    "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/dataflow?detail=full"
+  ],
+  "api-0266": [
+    "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=2"
+  ],
+  "api-0267": [
+    "https://members-api.parliament.uk/api/Location/Constituency/Search?take=3&skip=0"
+  ],
+  "api-0268": [
+    "https://api.beta.ons.gov.uk/v1/datasets?limit=2"
+  ],
+  "api-0269": [
+    "https://digi.vatlib.it/iiif/MSS_Vat.gr.38/manifest.json"
+  ],
+  "api-0324": [
+    "https://api.tfl.gov.uk/Line/Mode/tube/Status"
+  ],
+  "api-0325": [
+    "https://opendata.brussels.be/api/explore/v2.1/catalog/datasets/bruxelles_parkings_publics/records/?lang=en&limit=10&offset=0"
+  ],
+  "api-0338": [
+    "https://digital-api.westpac.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "api-0339": [
+    "https://api.cdr.gov.au/cdr-register/v1/all/data-holders/brands/summary"
+  ],
+  "api-0344": [
+    "https://geo.abs.gov.au/arcgis/rest/services/ASGS2026/SA2/MapServer?f=pjson"
+  ],
+  "api-0345": [
+    "https://api.tenders.gov.au/ocds/findById/CN4295215"
+  ],
+  "api-0346": [
+    "https://services.ga.gov.au/gis/rest/services/Composite_Gazetteer_of_Australia/MapServer?f=pjson"
+  ],
+  "api-0347": [
+    "https://explorer.dea.ga.gov.au/stac/"
+  ],
+  "api-0349": [
+    "https://earthquakes.ga.gov.au/geoserver/earthquakes/wfs?service=WFS&request=GetCapabilities"
+  ],
+  "api-0350": [
+    "https://cdr.energymadeeasy.gov.au/agl/cds-au/v1/energy/plans?page-size=3&page=1"
+  ],
+  "api-0351": [
+    "https://api.prod.legislation.gov.au/v1/departments"
+  ],
+  "api-0352": [
+    "https://dataportal.arc.gov.au/RGS/API/grants?page%5Bnumber%5D=1&page%5Bsize%5D=20"
+  ],
+  "api-0353": [
+    "https://linkeddata.pid.geoscience.gov.au/collections?f=json"
+  ],
+  "api-0355": [
+    "https://www.bom.gov.au/waterdata/services?service=SOS&version=2.0&request=GetCapabilities"
+  ],
+  "api-0356": [
+    "https://data.gov.au/data/api/3/action/package_search?rows=1&q=water&start=0"
+  ],
+  "api-0357": [
+    "https://data4.actmapi.act.gov.au/arcgis/rest/services/ACT_IMAGERY_MGA2020?f=pjson"
+  ],
+  "api-0358": [
+    "https://data.esa.act.gov.au/feeds/esa-cap-incidents.xml"
+  ],
+  "api-0359": [
+    "https://www.rfs.nsw.gov.au/feeds/majorIncidents.json"
+  ],
+  "api-0360": [
+    "https://data.cityofsydney.nsw.gov.au/api/search/v1/collections"
+  ],
+  "api-0361": [
+    "https://data.nsw.gov.au/data/api/3/action/package_search?rows=1&q=water&start=0"
+  ],
+  "api-0362": [
+    "https://data.airquality.nsw.gov.au/api/Data/get_SiteDetails"
+  ],
+  "api-0363": [
+    "https://api.apps1.nsw.gov.au/eplanning/data/v0/OnlineCDC"
+  ],
+  "api-0364": [
+    "https://api.apps1.nsw.gov.au/eplanning/data/v0/OnlineDA"
+  ],
+  "api-0365": [
+    "https://nrmaps.nt.gov.au/wms?REQUEST=GetCapabilities&SERVICE=WMS"
+  ],
+  "api-0366": [
+    "https://data.nt.gov.au/api/3/action/package_search?q=water&rows=5&start=0"
+  ],
+  "api-0367": [
+    "https://apps.des.qld.gov.au/air-quality/xml/feed.php?category=1&region=ALL"
+  ],
+  "api-0368": [
+    "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert_capau.xml"
+  ],
+  "api-0369": [
+    "https://www.data.qld.gov.au/api/3/action/package_search?rows=1&q=water&start=0"
+  ],
+  "api-0371": [
+    "https://water-monitoring.information.qld.gov.au/cgi/webservice.exe?%7B%22function%22%3A%22get_latest_ts_values%22%2C%22version%22%3A%222%22%2C%22params%22%3A%7B%22site_list%22%3A%22130105B%22%2C%22datasource%22%3A%22AT%22%2C%22trace_list%22%3A%5B%7B%22varfrom%22%3A%2210.00%22%2C%22varto%22%3A%2210.00%22%7D%5D%7D%7D"
+  ],
+  "api-0372": [
+    "https://wildnet-pub.science-data.qld.gov.au/api/v1/sightings?taxon_name=Phascolarctos%20cinereus&page_size=2"
+  ],
+  "api-0373": [
+    "https://data.sa.gov.au/data/api/3/action/package_search?rows=1&q=water&start=0"
+  ],
+  "api-0374": [
+    "https://data.eso.sa.gov.au/feeds/prod/cap-au.xml"
+  ],
+  "api-0375": [
+    "https://gtfs.adelaidemetro.com.au/v1/realtime/vehicle_positions/debug"
+  ],
+  "api-0376": [
+    "https://maps.sa.gov.au/arcgis/rest/services/BaseMaps?f=pjson"
+  ],
+  "api-0377": [
+    "https://maps.sa.gov.au/arcgis/rest/services/DPTIExtTransport/TrafficSAOpenData2/MapServer?f=pjson"
+  ],
+  "api-0378": [
+    "https://www.fire.tas.gov.au/Show?pageId=colBushfireSummariesRss"
+  ],
+  "api-0379": [
+    "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/OpenDataWFS/MapServer?f=pjson"
+  ],
+  "api-0380": [
+    "https://data.stategrowth.tas.gov.au/ags/rest/services?f=pjson"
+  ],
+  "api-0381": [
+    "https://discover.data.vic.gov.au/api/3/action/package_search?rows=1&q=water&start=0"
+  ],
+  "api-0383": [
+    "https://catalogue.data.wa.gov.au/api/3/action/package_show?id=shipwrecks"
+  ],
+  "api-0384": [
+    "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer?f=pjson"
+  ],
+  "api-0411": [
+    "https://sdmx.oecd.org/public/rest/dataflow/all/all/latest?detail=allstubs"
+  ],
+  "api-0412": [
+    "https://sdmx.ilo.org/rest/dataflow"
+  ],
+  "api-0413": [
+    "https://api.imf.org/external/sdmx/2.1/dataflow"
+  ],
+  "fr-5ab4d414a57dcfab": [
+    "https://api.insee.fr/melodi/catalog/ids"
+  ],
+  "fr-b2eb6353ae4df04a": [
+    "https://rnb-api.beta.gouv.fr/api/alpha/ogc/collections/buildings/items?insee_code=75056&limit=3"
+  ],
+  "fr-c90e39f94dcc0228": [
+    "https://data.sicoval.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-4b3a3631f8aaedbc": [
+    "https://data.capatlantique.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-3b6e4b205bad95a2": [
+    "https://opendata.cc-coeurdefrance.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-ba28d2b123e151a7": [
+    "https://opendata.aude.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-ac75c688707fcdb8": [
+    "https://data.centrevaldeloire.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-1018d43d8e6229c8": [
+    "https://data.evrycourcouronnes.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-4355b31652341cc3": [
+    "https://gpseo.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-4a418a76c9a798e7": [
+    "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-b84e91acef0fbe42": [
+    "https://www.data.grandchambord.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-02856214eca5edce": [
+    "https://data.agglo-montargoise.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-a355ec076def7eb6": [
+    "https://data.regionreunion.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-14c310500852f3d6": [
+    "https://data.gers.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-b011097339d57c76": [
+    "https://opendata.plus.transformation.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-3d985ffcfdfcf3fa": [
+    "https://data.lamayenne.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-267ada2412042cf6": [
+    "https://open.urssaf.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-b4183b2b138db6a3": [
+    "https://data.centrevaldeloire.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-e465f2441fcb9169": [
+    "https://data.normandie.education.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-21299b8f8a73fe1c": [
+    "https://saint-louis-agglo.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-2bbc3626a94b3203": [
+    "https://mapsref.brgm.fr/wxs/georisques/di_glp_2013?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-3f82ff19f054d992": [
+    "https://georisques.gouv.fr/services/di_mtq_2020?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-f8f14f4d2028de47": [
+    "https://georisques.gouv.fr/services/di_fxx_2020?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-e70b06c241bae316": [
+    "https://georisques.gouv.fr/services/di_guy_2020?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-bc33af19f9a562d4": [
+    "https://mapsref.brgm.fr/wxs/georisques/di_mtq_2013?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-588c83745a5269c9": [
+    "https://georisques.gouv.fr/services/di_reu_2020?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-d08c6bfca5ec516e": [
+    "https://georisques.gouv.fr/services/di_glp_2020?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-334184b11530eb21": [
+    "https://georisques.gouv.fr/services/di_myt_2020?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-e14a2db7f918ae2b": [
+    "https://mapsref.brgm.fr/wxs/georisques/di_fxx_2013?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-636eb694b12f053d": [
+    "https://mapsref.brgm.fr/wxs/georisques/seveso?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-89b286bb6233179d": [
+    "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-4aea867069287c43": [
+    "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-524d87db3757615f": [
+    "https://www.opendata56.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-0dfdfd457f678559": [
+    "https://data.cannes.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-8c104348e84124ae": [
+    "https://data.meudon.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-2ea44801bae36fd6": [
+    "https://datavaccin-covid.ameli.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-2f8fb655fab5e1cd": [
+    "https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-28227163479f77e0": [
+    "https://anglet-opendatapaysbasque.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-fa715420cbdf9b8a": [
+    "https://opendata.caissedesdepots.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-3c66e7d8dfd3cbf9": [
+    "https://data.ameli.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-561c0730e1b3d324": [
+    "https://data.seineouest.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-b04996309dd3989d": [
+    "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-a1b45487e06d190f": [
+    "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-13806b7419ac578a": [
+    "https://data.mulhouse-alsace.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-61f2e1ef92a4177e": [
+    "https://zabal-agriculture.opendata-paysbasque.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-53aa6f03955904be": [
+    "https://data.laregion.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-68df895205f1d1a6": [
+    "https://boulognebillancourt-seineouest.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-a174f49428fd5808": [
+    "https://opendata.doubs.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-23e3ed844ebda466": [
+    "https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-58124dce7dbb283b": [
+    "https://sevres-seineouest.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-9f9239d7050139d5": [
+    "https://data.chateauroux-metropole.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-72786cb06e4942e5": [
+    "https://enseignement-agricole.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-ab4ba3bed655081b": [
+    "https://chaville-seineouest.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-0f46754e4cffd128": [
+    "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-dbfdf63cf69d1c21": [
+    "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-9551ae22cfa80a59": [
+    "https://vanves-seineouest.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-d818dbf6b27465b1": [
+    "https://data.metropole-dijon.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-88f85be0bb2430fe": [
+    "https://opendata.ha-py.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-c292133c5a3e5ce5": [
+    "https://opendata.clermontmetropole.eu/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-92daef57a5902149": [
+    "https://data.idelis.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-4b329d8a6225556c": [
+    "https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-0a7376dcd542a4dc": [
+    "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-6f1ab88e91258552": [
+    "https://data.metropole-rouen-normandie.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-e2b2f3caeffd8ed6": [
+    "https://data.unedic.org/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-1673afdbe031bd9b": [
+    "https://data.bourgesplus.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-e87e96489110247b": [
+    "https://data.maine-et-loire.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-dd561768a2e3f8e5": [
+    "https://porto-vecchio.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-0d0270daed1805ef": [
+    "https://data.bretagne.bzh/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-966b1d5f520455ad": [
+    "https://data.ampmetropole.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-53138c6e1225bd6e": [
+    "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-0ecf37cd4d0d750e": [
+    "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-3f0120682d2eeaba": [
+    "https://opendata.afd.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-4bff01d99cf23cdc": [
+    "https://data.ratp.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-0c777ac0f2deea1e": [
+    "https://data.angers.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-8719ff6d08f5d258": [
+    "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-7d5a215ed39af494": [
+    "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-272dd332ad64ade7": [
+    "https://data.issy.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-c64cb10e3cd94e44": [
+    "https://opendata.grdf.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-d7dcad49f1570bb6": [
+    "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-342e7f7d2bd980a0": [
+    "https://data.loire-atlantique.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-28de63098151b558": [
+    "https://data.haute-garonne.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-dde52a3687ca527b": [
+    "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-7f007e2bf3d8e7cd": [
+    "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-92a180d27df8fa75": [
+    "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-7efccba5d62d9844": [
+    "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-e7106e9afd9db2fe": [
+    "https://data.villedavray.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-dae1eb7c6a608e18": [
+    "https://data.grandparissud.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-bdc3614fd2f9ec55": [
+    "https://data.caf.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-b357e9ec1b420a04": [
+    "https://data.dares.travail-emploi.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-8153a26a1b70ab36": [
+    "https://data.saintnazaireagglo.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-61e0f6864bb19e06": [
+    "https://opendata.datainfogreffe.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-4dddaaa884fcb860": [
+    "https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=3&offset=0"
+  ],
+  "fr-c5aa7cb78fec9294": [
+    "https://apicarto.ign.fr/api/nature/rnc?_limit=3&_start=0"
+  ],
+  "fr-1a78a7ddf6d23470": [
+    "https://gallica.bnf.fr/iiif/ark:/12148/btv1b90017179/f15/info.json"
+  ],
+  "fr-603d0517c69f172c": [
+    "https://www.info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-f212951a3bfcf267": [
+    "https://france-chaleur-urbaine.beta.gouv.fr/api/v1/eligibility?lat=48.85&lon=2.35"
+  ],
+  "fr-453185d529bdae78": [
+    "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?limit=3&offset=0"
+  ],
+  "fr-f34719b59c1df25e": [
+    "https://journal-officiel-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/jo_associations/records?limit=3&offset=0"
+  ],
+  "fr-507f521c11fc3aaf": [
+    "https://api.fr.openfisca.org/latest/entities"
+  ],
+  "fr-a8e70aec8d68a249": [
+    "https://apicarto.ign.fr/api/cadastre/commune?code_dep=75&_limit=1&_start=0"
+  ],
+  "fr-ac1ce7e32ede55ef": [
+    "https://opendata.plus.transformation.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-6c44e5e0d2a0c843": [
+    "https://www.sudoc.fr/services/isbn2ppn/9782070360024?format=text%2Fjson"
+  ],
+  "fr-c3d9828c4d3ab54e": [
+    "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?limit=3&offset=0"
+  ],
+  "fr-4a58b9c65ce39772": [
+    "https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/data-es/records?limit=3&offset=0"
+  ],
+  "fr-0f67dacc7ef7fb19": [
+    "https://gallica.bnf.fr/services/OAIRecord?ark=bpt6k5738219s"
+  ],
+  "fr-6d0059315317c579": [
+    "https://apicarto.ign.fr/api/gpu/municipality?insee=75056"
+  ],
+  "fr-0bef77b6c36e44cf": [
+    "https://data.geopf.fr/geocodage/search?q=Paris&limit=3"
+  ],
+  "fr-a54c9d5333baf1a0": [
+    "https://api-aln.datahub.din.developpement-durable.gouv.fr/ref_aln/communes?page=1&per_page=3"
+  ],
+  "fr-919c01a4405dee83": [
+    "https://www.idref.fr/027182800.xml"
+  ],
+  "fr-ac49cd816a7e3056": [
+    "https://opendata.plus.transformation.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-10fbbd9c552b1846": [
+    "https://recherche-entreprises.api.gouv.fr/search?q=mairie&page=1&per_page=3"
+  ],
+  "fr-1702177564e8a744": [
+    "https://opendata.agencebio.org/api/gouv/operateurs/?q=ferme&nb=3&debut=0"
+  ],
+  "fr-f724c27148823079": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/base-carboner/lines?size=3&page=1"
+  ],
+  "fr-5dbff8606f79716a": [
+    "https://api.vigieau.gouv.fr/api/zones?lon=3.16265&lat=43.37829&zoneType=SUP"
+  ],
+  "fr-3e15801aa32ac4cf": [
+    "https://data.loire-atlantique.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-a4258af9d3c6e4a7": [
+    "https://apicarto.ign.fr/api/codes-postaux/communes/75001"
+  ],
+  "fr-06a744e43dd1803f": [
+    "https://plateforme.adresse.data.gouv.fr/api-fantoir/communes/54084"
+  ],
+  "fr-38cac546f1725210": [
+    "https://journal-officiel-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/balo/records?limit=3&offset=0"
+  ],
+  "fr-35e9fba07f8594b9": [
+    "https://geo.api.gouv.fr/communes?codePostal=75001"
+  ],
+  "fr-ee64a6434d41a140": [
+    "https://opendata.plus.transformation.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-79d32ac1c93ccd1f": [
+    "https://theses.fr/api/v1/theses/recherche/?q=eau&debut=0&nombre=3"
+  ],
+  "fr-ef9c927a46aae576": [
+    "https://theses.fr/api/v1/export/xml/2023EHES0014"
+  ],
+  "fr-413b670637d3ae85": [
+    "https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration-locale-competence-geographique/records?limit=3&offset=0"
+  ],
+  "fr-e30ecf6bb062c4b2": [
+    "https://api-sudocuh.datahub.din.developpement-durable.gouv.fr/ref_aln/communes?page=1&per_page=3"
+  ],
+  "fr-eb21efc3e534a490": [
+    "https://eclaire-api.sante.gouv.fr/api/statistics"
+  ],
+  "fr-c6ab7b9bbc6d347a": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/les-aides-financieres-de-l'ademe/lines?size=3&page=1"
+  ],
+  "fr-4632ad6957a2e6aa": [
+    "https://open.urssaf.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-e0596962ca8403dd": [
+    "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records?limit=3&offset=0"
+  ],
+  "fr-f401c834183f8180": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/dpe-france/lines?size=3&page=1"
+  ],
+  "fr-1d98d584b4d479e4": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/liste-des-entreprises-rge-2/lines?size=3&page=1"
+  ],
+  "fr-57b89df3f4125392": [
+    "https://www.data.gouv.fr/api/1/datasets/?q=climat&page=1&page_size=3"
+  ],
+  "fr-5bbc2e3e95311ba2": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/lines?size=3&page=1"
+  ],
+  "fr-d5fac284c70cf389": [
+    "https://georisques.gouv.fr/api/v1/gaspar/catnat?code_insee=30007&page_size=3"
+  ],
+  "fr-139547171701b485": [
+    "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records?limit=3&offset=0"
+  ],
+  "fr-a65d2dfefa277e4f": [
+    "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-c8225c524ee2587e": [
+    "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-controle-technique/records?limit=3&offset=0"
+  ],
+  "fr-e85915e8b4a4cee5": [
+    "https://calendrier.api.gouv.fr/jours-feries/metropole/2026.json"
+  ],
+  "fr-dc311d89ae6cdd75": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/dpe-tertiaire/lines?size=3&page=1"
+  ],
+  "fr-b6b2b7ae3c0cd72b": [
+    "https://tabular-api.data.gouv.fr/api/resources/1c5075ec-7ce1-49cb-ab89-94f507812daf/data/?page=1&page_size=3"
+  ],
+  "fr-eaac71994553075d": [
+    "https://mapsref.brgm.fr/wxs/georisques/di_reu_2013?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-b11c15f9247a9102": [
+    "https://api.gbfs.ecovelo.mobi/choletbus/gbfs.json"
+  ],
+  "fr-78f3b6d896d44f27": [
+    "https://data.cc-autourdechenonceaux.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-e3571237d9dcd7a1": [
+    "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-6c2b693c42a478aa": [
+    "https://twisto-caen.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-2a672b047388da4b": [
+    "https://data.fleurysurorne.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-f53ec6b25167a1fa": [
+    "https://data.sarthe.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-4914911795a18a1a": [
+    "https://data.geopf.fr/wmts?service=WMTS&request=GetCapabilities&version=1.0.0"
+  ],
+  "fr-4b609b0909b3bf8e": [
+    "https://data.geopf.fr/tms/1.0.0/PLAN.OSM/metadata.json"
+  ],
+  "fr-ba40e385254af712": [
+    "https://data.geopf.fr/wms-r?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-1adef7474e5ba404": [
+    "https://data.geopf.fr/wms-v/ows?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-63280a3126eaa9bc": [
+    "https://data.geopf.fr/wfs/ows?service=WFS&request=GetCapabilities&version=2.0.0"
+  ],
+  "fr-b80d6ecb4d4e89d1": [
+    "https://data.geopf.fr/geocodage/completion/?text=Paris&maximumResponses=3"
+  ],
+  "fr-5c4e2a2f97f9803c": [
+    "https://data.geopf.fr/geocodage/search?q=Paris&limit=3"
+  ],
+  "fr-c6d31b19a58c9132": [
+    "https://data.geopf.fr/csw?service=CSW&request=GetCapabilities&version=2.0.2"
+  ],
+  "fr-6b569bab92310b32": [
+    "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=1.48&lat=43.54&resource=ign_rge_alti_wld"
+  ],
+  "fr-3f3557079862073b": [
+    "https://data.geopf.fr/navigation/itineraire?resource=bdtopo-osrm&start=2.337306,48.849319&end=2.367776,48.852891&profile=car&optimization=fastest&getSteps=false"
+  ],
+  "fr-a79613ed96405a9a": [
+    "https://data.geopf.fr/navigation/isochrone?resource=bdtopo-valhalla&point=2.416679,48.86116&direction=departure&costType=distance&costValue=500&profile=pedestrian&distanceUnit=meter"
+  ],
+  "fr-ebc8b837296bbb34": [
+    "https://data.geopf.fr/recherche/api/indexes?page=1&size=3"
+  ],
+  "fr-dc84900c19715cec": [
+    "https://apicarto.ign.fr/api/limites-administratives/commune?lon=2.35&lat=48.85&_limit=1"
+  ],
+  "fr-f522cddc7e124e5b": [
+    "https://www.geocatalogue.fr/geonetwork/7246a501-deb9-4f23-87b3-6fbd6d7ee5ce/fre/csw?service=CSW&request=GetCapabilities&version=2.0.2"
+  ],
+  "fr-a06fcf3c253abefe": [
+    "https://geolittoral-data.cerema.fr/server/services/flux_ogc/Geolittoral_WMS/MapServer/WMSServer?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-f946b2fc21fea084": [
+    "https://api.bdnb.io/v1/bdnb/donnees/adresse?limit=3&offset=0"
+  ],
+  "fr-9feac2cecbcfe562": [
+    "https://services.data.shom.fr/INSPIRE/wms/r?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-b24f238dfa2880db": [
+    "https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-20bc1a255857980a": [
+    "https://data.agglo-carene.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-04147d8e97fe51d7": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/donnees-essentielles-commande-publique-pes-epci/lines?size=3&page=1"
+  ],
+  "fr-85f72ba5f3c5c251": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pcaet-(v2)-demarches-partie-2/lines?size=3&page=1"
+  ],
+  "fr-05778c4246bba090": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-ouvertur/lines?size=3&page=1"
+  ],
+  "fr-695feb12bfcb3ba0": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pcaet-(v2)-demarches-partie-4/lines?size=3&page=1"
+  ],
+  "fr-f5944d7c38382f7e": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pcaet-(v2)-demarches-partie-3/lines?size=3&page=1"
+  ],
+  "fr-9ed4e5150c48d901": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pcaet-demarches-partie-1-entete/lines?size=3&page=1"
+  ],
+  "fr-93c71c9e466ff289": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pcaet-(v2)-demarches-partie-1-entete/lines?size=3&page=1"
+  ],
+  "fr-826adacb97585863": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pcaet-demarches-partie-2/lines?size=3&page=1"
+  ],
+  "fr-c470f34d202e7d47": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pcaet-demarches-partie-4/lines?size=3&page=1"
+  ],
+  "fr-eb381a9d10822c32": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pcaet-demarches-partie-3/lines?size=3&page=1"
+  ],
+  "fr-8da910bc587bd79a": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/projets-de-recherche-ademe-vue-detaillee-depuis-2021/lines?size=3&page=1"
+  ],
+  "fr-da7d323671add50c": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/projets-de-recherche-ademe-vue-detaillee-2014-2020/lines?size=3&page=1"
+  ],
+  "fr-1f7ea0737806a7ac": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/projets-de-recherche-ademe-vue-agregee-depuis-2021/lines?size=3&page=1"
+  ],
+  "fr-3f333b20d7d44284": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/projets-de-recherche-ademe-vue-agregee-2014-2020/lines?size=3&page=1"
+  ],
+  "fr-ab0703331d04f133": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-bilan-matrices-par-departement/lines?size=3&page=1"
+  ],
+  "fr-558e363b49f48b0f": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/rep-producteurs-idu/lines?size=3&page=1"
+  ],
+  "fr-ec2a1d10286dc2f3": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/les-aides-financieres-de-l'ademe/lines?size=3&page=1"
+  ],
+  "fr-f13f13529a465666": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/oeb-reseaux-chaleur-installations-bretagne/lines?size=3&page=1"
+  ],
+  "fr-15ef94d8c5506d08": [
+    "https://plateforme-bal.adresse.data.gouv.fr/api-signalement/sources"
+  ],
+  "fr-fbaeaa22ea232577": [
+    "https://plateforme-bal.adresse.data.gouv.fr/api-depot/communes/75056/current-revision?ancienneCommuneAllowed=false"
+  ],
+  "fr-e96b96b86199127d": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/lines?size=3&page=1"
+  ],
+  "fr-a23d8c05aa2d4551": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-poincont/lines?size=3&page=1"
+  ],
+  "fr-0c70998a8b19f073": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-handicap/lines?size=3&page=1"
+  ],
+  "fr-4223210c21589e99": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/base-adresse-locale-saint-brieuc-armor-agglomeration/lines?size=3&page=1"
+  ],
+  "fr-6e541515d9ea7f62": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-tonnage-dma-par-type-de-dechet/lines?size=3&page=1"
+  ],
+  "fr-d8e13da28a0e0f3a": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/nombre-places-stationnement-velo-epci/lines?size=3&page=1"
+  ],
+  "fr-ad5ee36ff1335613": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-annuaire-des-decheteries-dma/lines?size=3&page=1"
+  ],
+  "fr-4e36f64035a5661e": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-indicateurs-chiffres-cles-dma-hors-gravats-2009-2017/lines?size=3&page=1"
+  ],
+  "fr-d51dcd8e7d2dcb73": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-nomenclature-acteurs/lines?size=3&page=1"
+  ],
+  "fr-433baac60120ff63": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-nomenclature-regroupement-dechet/lines?size=3&page=1"
+  ],
+  "fr-229b27482b6a3aec": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-indicateurs-chiffres-cles-dma-avec-gravats-2009-2017/lines?size=3&page=1"
+  ],
+  "fr-d1e4a69d8bf907dd": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-voisins-le-bx-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-f9f22110912966a2": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-villepreux-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-c5926ccd611bc9c4": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/limites-des-zones-dactivites-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-533116ddac96a81d": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/plan-de-corps-de-rue-simplifie-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-e4e8523210d94ae6": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/modules-des-aires-de-jeux-et-parcours-sportifs-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-63e99d9b82d6dafd": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/bilan-ges/lines?size=3&page=1"
+  ],
+  "fr-afa8ccf9596536ed": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/nichoirs-a-mesanges-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-5d7016e5989249d1": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/parcours-sportifs-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-3be0b66decad2ebe": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/bornes-de-recharges-irve-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-afc7c12c102a17cc": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/aires-de-fitness-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-feff48b79531183e": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/sols-des-aires-de-jeux-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-1ca85193e4cad828": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/aire-de-jeux-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-3d59827ddd82c027": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/bornes-dapport-volontaire-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-9ff0b9db906bf856": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/points-dapport-volontaire-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-d4fd8fe1e7b70031": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/points-darrets-de-bus-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-3fe247413eb2db38": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/secteur-de-collecte-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-ec4af7bda8187ef5": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/cadastre-batiments-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-1c1865d6a98a3a8d": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/cadastre-communes-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-b50b18952b53c2ab": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/filaire-de-voies-nommees-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-ca7fdd103ba6a68a": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/biens-dutilite-publique-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-599f3e2b13c51c90": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/filaire_de_voies_ca_saint_quentin_en_yvelines/lines?size=3&page=1"
+  ],
+  "fr-00e6c8c6910bd7d8": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/prises-de-vues-obliques-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-fb8eb3eeb746b028": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/lignes-de-bus-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-46749540d7c50783": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-les-clayes-sous-bois-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-af7c93bf172c7e01": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-coignieres-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-cd6182f057c7b10f": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/offre-de-transport-du-reseau-vitalis-shapes/lines?size=3&page=1"
+  ],
+  "fr-423cdd3853da05e2": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-elancourt-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-c865dd369b121ee6": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/filaire-cyclable-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-98739af1caa4aed6": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-guyancourt-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-8a164da6195643ab": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-la-verriere-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-a06c6d0d640c97c6": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/mobilier-urbain-mobilites-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-11169e71cc423a69": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-maurepas-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-4547c663822ed26e": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/capteurs-jc-decaux-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-804d76ade5af0800": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-montigny-le-bx-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-292869395b284bb0": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-plaisir-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-27c0ff92e2ed4d5d": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/stations-trotinettes-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-d6c3e7f13bd66770": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/longue-vie-aux-objets-acteurs-de-leconomie-circulaire/lines?size=3&page=1"
+  ],
+  "fr-6be5358f5acc4c54": [
+    "https://opendata.sqy.fr/data-fair/api/v1/datasets/courbes-de-niveaux-trappes-ca-saint-quentin-en-yvelines/lines?size=3&page=1"
+  ],
+  "fr-26bec2518341ac80": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/deliberations-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-09d1cde46c2734fa": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/deliberations-communes/lines?size=3&page=1"
+  ],
+  "fr-9a58118a85d564d8": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/espace-public-pictavie-signalements-depuis-2014/lines?size=3&page=1"
+  ],
+  "fr-191c56f2bba8866d": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/referentiel-distributeurs-denergie/lines?size=3&page=1"
+  ],
+  "fr-bc56ca0f6160a63c": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-boiterue/lines?size=3&page=1"
+  ],
+  "fr-4963ef94329713f4": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/tarifs-postaux-particuliers-2026/lines?size=3&page=1"
+  ],
+  "fr-48a92a7c8f8aaa58": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-poincont2/lines?size=3&page=1"
+  ],
+  "fr-6f82c7a9209ea18e": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-commnouv/lines?size=3&page=1"
+  ],
+  "fr-3d345e802a5eb2f1": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/liste-des-bureaux-philateliques/lines?size=3&page=1"
+  ],
+  "fr-042c530f73311ef3": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/points-de-contact-la-poste-mobile/lines?size=3&page=1"
+  ],
+  "fr-6fc95ab3810cfcf1": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/ademe-car-labelling/lines?size=3&page=1"
+  ],
+  "fr-2ca84b4cbb82000c": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/infrastructures-reseau-gaz/lines?size=3&page=1"
+  ],
+  "fr-241381a352c27f4a": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/consommation-agregee-demi-horaire-des-points-de-soutirage-inferieurs-a-36kva-par-region-virtuel/lines?size=3&page=1"
+  ],
+  "fr-535a4ae4960e0a8c": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/production-demi-horaire-agregee-par-region/lines?size=3&page=1"
+  ],
+  "fr-b1bcd359ea2a236e": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/consommation-agregee-demi-horaire-des-points-de-soutirage-superieurs-a-36kva-par/lines?size=3&page=1"
+  ],
+  "fr-242375a6b649c118": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/subventions-indirectes-attribuees-aux-associations-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-06262a4e4c1e9078": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/ville-de-poitiers-citoyennete-subventions-directes-attribuees-aux-associations/lines?size=3&page=1"
+  ],
+  "fr-1dd49f7e504669cf": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/ou-louer-une-salle-3/lines?size=3&page=1"
+  ],
+  "fr-f1ae5254cfc9cf66": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/subventions-directes-attribuees-aux-associations-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-e77266664851c2e7": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/ville-de-poitiers-citoyennete-subventions-indirectes-attribuees-aux-associations/lines?size=3&page=1"
+  ],
+  "fr-76f6019ea933c493": [
+    "https://data.seinesaintdenis.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-b228f8cdc0d145ff": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/base-adresse-locale-epci/lines?size=3&page=1"
+  ],
+  "fr-4301578f96117477": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/schema-velo-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-648994fc41e1f020": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/itineraires-de-randonnee-inscrits-au-pdipr-du-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-9b165860a6968bf3": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/maires-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-de6039dc184b75af": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/annuaire-decheteries-dma-epci/lines?size=3&page=1"
+  ],
+  "fr-961ec5642f128de8": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/registre-conseillers-communautaires-epci/lines?size=3&page=1"
+  ],
+  "fr-45bb1b91a9629691": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/registre-elus-communaux-epci/lines?size=3&page=1"
+  ],
+  "fr-4da4c53645663866": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/decoupages-administratifs-communaute-urbaine-gp-40-communes-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-69d1e538474e2e98": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/decoupages-administratifs-limites-communales-grand-poitiers-grand-poitiers-donne/lines?size=3&page=1"
+  ],
+  "fr-2630f95654dff6db": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/suivi-encheres-go/lines?size=3&page=1"
+  ],
+  "fr-8f4a96caf13c85ba": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/historique-des-mises-a-jours-des-jdd-de-l-agence-ore/lines?size=3&page=1"
+  ],
+  "fr-6ab49995d654c880": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/ips-ecoles-a-partir-2022-epci/lines?size=3&page=1"
+  ],
+  "fr-99a1e436d0b5847e": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/oeb-zonage-preservation-patrimoine-naturel-terrestre-territoires-bretagne/lines?size=3&page=1"
+  ],
+  "fr-aff8c336abef7be9": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/oeb-zonage-preservation-forte-patrimoine-naturel-terrestre-territoires-bretagne/lines?size=3&page=1"
+  ],
+  "fr-d38ca8e6a6483c38": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/oeb-zonage-preservation-forte-patrimoine-naturel-aquatique-territoires-bretagne/lines?size=3&page=1"
+  ],
+  "fr-d402c52b3ceeb23f": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/oeb-milieu-naturel-preserve-territoires-bretagne/lines?size=3&page=1"
+  ],
+  "fr-7f9387d692483d29": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/oeb-znieff-terrestres-preserve-territoires-bretagne/lines?size=3&page=1"
+  ],
+  "fr-90c56f9064e72d7a": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/oeb-zones-humides-non-alterees-territoires-bretagne/lines?size=3&page=1"
+  ],
+  "fr-15a8daf926a40dfb": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/oeb-reservoirs-regionaux-biodiversite-territoires-bretagne/lines?size=3&page=1"
+  ],
+  "fr-d140b9cab8b89438": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/reseau-souterrain-basse-tension-bt/lines?size=3&page=1"
+  ],
+  "fr-39bbbbbb903c4de8": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/reseau-aerien-basse-tension-bt/lines?size=3&page=1"
+  ],
+  "fr-670eb7330ad75fd7": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/reseau-souterrain-moyenne-tension-hta/lines?size=3&page=1"
+  ],
+  "fr-c90c02bb42822bec": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/postes-de-distribution-publique-postes-htabt/lines?size=3&page=1"
+  ],
+  "fr-e082051089ee49a9": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/reseau-aerien-moyenne-tension-hta/lines?size=3&page=1"
+  ],
+  "fr-cf5b8b565ab0dfff": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/indicateurs-dhydrologie-future-tracc-par-territoire-en-bretagne-par-degre-de-rechauffement/lines?size=3&page=1"
+  ],
+  "fr-ee0aa5da59055190": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/tarifs-postaux-entreprises-et-collectivites-2026/lines?size=3&page=1"
+  ],
+  "fr-0c98ba93625b97e8": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cssd/lines?size=3&page=1"
+  ],
+  "fr-2edbc07029bef4a2": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/declaration-agec-2024-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-fc6416b8c662005c": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/declaration-agec-2025-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-47bc659cf401e1d6": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/aldo-flux-total-et-surfaces-converties/lines?size=3&page=1"
+  ],
+  "fr-ebe7c0007c5085fd": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/consommation-annuelle-d-electricite-et-gaz-par-iris/lines?size=3&page=1"
+  ],
+  "fr-898dca0aabcf2417": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/consommation-annuelle-d-electricite-et-gaz-par-departement/lines?size=3&page=1"
+  ],
+  "fr-8dcf3e1c9b9c2358": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/consommation-annuelle-d-electricite-et-gaz-par-epci/lines?size=3&page=1"
+  ],
+  "fr-0cfa77e8f7bc0c0b": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/consommation-annuelle-d-electricite-et-gaz-par-commune/lines?size=3&page=1"
+  ],
+  "fr-234c7516f635d58c": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/consommation-annuelle-d-electricite-et-gaz-par-region/lines?size=3&page=1"
+  ],
+  "fr-4590717025bb8f65": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/lines?size=3&page=1"
+  ],
+  "fr-1603c9a452232f52": [
+    "https://data.laposte.fr/data-fair/api/v1/datasets/jdd-rapport-integre-2025/lines?size=3&page=1"
+  ],
+  "fr-13c12cf714b039a7": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/referentiel-geographique-equipements-dinteret-public-grand-poitiers-donnees-de-r/lines?size=3&page=1"
+  ],
+  "fr-0c2128a62698983c": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/donnees-climatiques-prospectives-france-4c/lines?size=3&page=1"
+  ],
+  "fr-4064f9e27a33be21": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/rep-adherents-eo-fin-annee/lines?size=3&page=1"
+  ],
+  "fr-75488c719bd8fc55": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/donnees-climatiques-prospectives-france-27c/lines?size=3&page=1"
+  ],
+  "fr-e6ccd6725f90f4ac": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/elecdom-courbes-horaire/lines?size=3&page=1"
+  ],
+  "fr-1e2f56bf452c45af": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/elecdom-courbes-horaires-detail-appareils/lines?size=3&page=1"
+  ],
+  "fr-b33e36d7024092dc": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/consommation-tertiaire-vecteur-energetique/lines?size=3&page=1"
+  ],
+  "fr-b3f6b8ad18f57f1f": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/arboclimat-base-de-donnees-de-simulation-simple/lines?size=3&page=1"
+  ],
+  "fr-6016ef6113231952": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/elecdom-courbes-de-charge-journalieres-horaires/lines?size=3&page=1"
+  ],
+  "fr-99def07f02b5f4bd": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/ecs/lines?size=3&page=1"
+  ],
+  "fr-6b2e1db7d8fc44bb": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pnb_france-entiere/lines?size=3&page=1"
+  ],
+  "fr-4bc0bd8129eca107": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/rep-vhu-trr-et-trv-des-broyeurs-en-2018/lines?size=3&page=1"
+  ],
+  "fr-985728f4a1bc17a4": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/table-des-matieres-ademe-representations-sociales-du-changement-climatique-2018-tc-employeurs/lines?size=3&page=1"
+  ],
+  "fr-4cf3fd51fa6054fd": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/consommation-tertiaire-commune/lines?size=3&page=1"
+  ],
+  "fr-c9219d0b5df5b4df": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/theses-financees-par-l'ademe-de-2005-a-2020/lines?size=3&page=1"
+  ],
+  "fr-1a14ceb39462a579": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-indicateurs-chiffres-cles-decheterie-hors-gravats-2009-2017/lines?size=3&page=1"
+  ],
+  "fr-c8db6a64df9e6067": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/base-carboner/lines?size=3&page=1"
+  ],
+  "fr-239b49a20ce074e9": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/epc-4-depenses-conso/lines?size=3&page=1"
+  ],
+  "fr-16786373d89b5345": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/lines?size=3&page=1"
+  ],
+  "fr-270e3bb70485641d": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/synthese-projet-e-tracing/lines?size=3&page=1"
+  ],
+  "fr-ec1b84d43cb7242f": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/base-des-demarches-des-territoires-en-auvergne-rhone-alpes-juillet-2023/lines?size=3&page=1"
+  ],
+  "fr-4d4386deeb41f720": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/dpe-france/lines?size=3&page=1"
+  ],
+  "fr-c8db3ec5b62da734": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/tremi-2017-resultats-bruts/lines?size=3&page=1"
+  ],
+  "fr-8078ea8f6cd408eb": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/que-faire-de-mes-dechets-produits/lines?size=3&page=1"
+  ],
+  "fr-8d0e8991934d3cb1": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/epc-8-ponderation/lines?size=3&page=1"
+  ],
+  "fr-3d77f345cc88c547": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/ecolabel-europeen-produits-certifies-en-france/lines?size=3&page=1"
+  ],
+  "fr-dd7769bd3fb4a04c": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/pac-campagne-de-mesure-100-pacs/lines?size=3&page=1"
+  ],
+  "fr-150bc169ed3d8ca1": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/rep-vhu-performances-cumulees-en-2018/lines?size=3&page=1"
+  ],
+  "fr-c773f2acb86deda9": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/rep-vhu-tonnages-collectes-broyeurs-en-2018/lines?size=3&page=1"
+  ],
+  "fr-f418a6831fbbce64": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/rep-vhu-tonnages-collectes-cvhu-en-2018/lines?size=3&page=1"
+  ],
+  "fr-d3b76f8dbdb9be66": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-detail-par-etape/lines?size=3&page=1"
+  ],
+  "fr-036a56a900499864": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/ecolabel-hebergement-touristique/lines?size=3&page=1"
+  ],
+  "fr-9e477ed9dfbeb715": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/arboclimat-choix-des-essences/lines?size=3&page=1"
+  ],
+  "fr-eceb91540b4b260f": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/consommation-tertiaire-activite/lines?size=3&page=1"
+  ],
+  "fr-cf48e2fa5cb59d42": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/greatersinoe-(r)-annuaire-2017-des-decheteries-de-dechets-menagers-et-assimiles-(dma)/lines?size=3&page=1"
+  ],
+  "fr-74e2456488942744": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/donnees-climatiques-prospectives-france-27c-vague-de-chaleur/lines?size=3&page=1"
+  ],
+  "fr-8e75e562f8ace93a": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/historique-rge/lines?size=3&page=1"
+  ],
+  "fr-a7f1ba9def198a25": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/isolation/lines?size=3&page=1"
+  ],
+  "fr-c0bfa8ca8530241a": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-repartition-des-tonnages-de-dma-collectes-par-type-de-collecte/lines?size=3&page=1"
+  ],
+  "fr-8b2a12857842a1dc": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/ventilation/lines?size=3&page=1"
+  ],
+  "fr-cf705e3748a2cfaf": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-annuaire-isdnd-2016-ok/lines?size=3&page=1"
+  ],
+  "fr-9f202ed05e080d0b": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/donnees-climatiques-prospectives-france-2c-vague-de-chaleur/lines?size=3&page=1"
+  ],
+  "fr-ca4c5c001bbd8afc": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/aldo-flux-annuels-lies-a-laccroissement-net-de-la-biomasse-en-forets/lines?size=3&page=1"
+  ],
+  "fr-e0744907fcd3256c": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/epc-6-carburant-vehicule-eclairage/lines?size=3&page=1"
+  ],
+  "fr-b6ebbe9221f59f41": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/elecdom-conso-annuelles/lines?size=3&page=1"
+  ],
+  "fr-a9e6272ac220b65c": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/epc-3-divers/lines?size=3&page=1"
+  ],
+  "fr-a31cfc9952161752": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/epc-2-energie/lines?size=3&page=1"
+  ],
+  "fr-5e6d48c5657d96b1": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-indicateurs-chiffres-cles-decheterie-avec-gravats-2009-2017/lines?size=3&page=1"
+  ],
+  "fr-51225dd792afe9da": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/arboclimat-base-de-donnees-stockage-carbone/lines?size=3&page=1"
+  ],
+  "fr-4d7195336b01838b": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/base-des-demarches-des-territoires-en-auvergne-rhone-alpes-juillet-2022-2/lines?size=3&page=1"
+  ],
+  "fr-66e88c9cc18cf6ee": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/epc-5-batiments/lines?size=3&page=1"
+  ],
+  "fr-feba0f478482f8f4": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/donnees-climatiques-prospectives-france-4c-vague-de-chaleur/lines?size=3&page=1"
+  ],
+  "fr-3781e7f03ba7047c": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/epc-7-enr-coge/lines?size=3&page=1"
+  ],
+  "fr-7bd0fb82071b4013": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/base-donnees-reseaux-chaleur-centre-val-loire-csv/lines?size=3&page=1"
+  ],
+  "fr-906ad42ed7a27ca0": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/liste-des-entreprises-rge-v1/lines?size=3&page=1"
+  ],
+  "fr-c1975b1c9fa219ce": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/base-des-demarches-des-territoires-en-auvergne-rhone-alpes-v4-janvier-2025/lines?size=3&page=1"
+  ],
+  "fr-83f6899b69daf0ba": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/performances-collecte-oma-par-type-dechet-par-dept/lines?size=3&page=1"
+  ],
+  "fr-3be0d9f0a64cf147": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-destination-des-oma-collectes-par-type-de-traitement/lines?size=3&page=1"
+  ],
+  "fr-8ef4fb7356b51a80": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/donnees-climatiques-prospectives-france-2c/lines?size=3&page=1"
+  ],
+  "fr-b92903089ab75779": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/rep-vhu-trr-et-trv-des-cvhu-en-2018/lines?size=3&page=1"
+  ],
+  "fr-0acf07fa743db822": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-destination-des-dechets-collectes-en-decheterie-par-type-de-traitement/lines?size=3&page=1"
+  ],
+  "fr-dace05e466a1c285": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/chauffage/lines?size=3&page=1"
+  ],
+  "fr-3a84fd1bb7e55043": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/etude-facteurs-d'emissions-des-differents-modes-de-transport-routier/lines?size=3&page=1"
+  ],
+  "fr-469caff92064f267": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/avec-adaptation-du-vegetal-au-climat-de-demain/lines?size=3&page=1"
+  ],
+  "fr-331023276531161d": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/photovoltaique/lines?size=3&page=1"
+  ],
+  "fr-cc3a1727543beb42": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/igt-pouvoir-de-rechauffement-global/lines?size=3&page=1"
+  ],
+  "fr-71ff34053bd355c5": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/2020-03-02-ademe-ifc-base-cout/lines?size=3&page=1"
+  ],
+  "fr-307b5c9dc79a1328": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-detail-par-ingredient/lines?size=3&page=1"
+  ],
+  "fr-66343f93289284bf": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-indicateurs-chiffres-cles-odma-2009-2017/lines?size=3&page=1"
+  ],
+  "fr-0ede62187c918cea": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/dpe-tertiaire/lines?size=3&page=1"
+  ],
+  "fr-386b05190acda6c1": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-annuaire-uiom-2016/lines?size=3&page=1"
+  ],
+  "fr-1c60e2fbdffbc99a": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/dpe02neuf/lines?size=3&page=1"
+  ],
+  "fr-2a31aa6f7895389a": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-destination-des-dma-collectes-par-type-de-traitement/lines?size=3&page=1"
+  ],
+  "fr-bb5e7ba000ac95ef": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/ecolabel-service-nettoyage/lines?size=3&page=1"
+  ],
+  "fr-28a1ac35ce7fa7e1": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/menuiseries/lines?size=3&page=1"
+  ],
+  "fr-0af60ab24f258b17": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/epc-1-description/lines?size=3&page=1"
+  ],
+  "fr-21a4e2e02f83b1c5": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/dpe01tertiaire/lines?size=3&page=1"
+  ],
+  "fr-f5038b364db9917e": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/praxibat/lines?size=3&page=1"
+  ],
+  "fr-2a9ab92770207713": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/tonnage-decheterie-par-type-dechet-par-dept/lines?size=3&page=1"
+  ],
+  "fr-d7d67fcf6fdbfc8a": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/elecdom-donnees-de-consommation-annuelle/lines?size=3&page=1"
+  ],
+  "fr-bf3b32254a8aab6f": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/budget-epci/lines?size=3&page=1"
+  ],
+  "fr-3705acc8d4d27054": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-registre-des-entrees/lines?size=3&page=1"
+  ],
+  "fr-8b837e2bdae280fd": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/20260109-frad-022-registre-des-entrees-2025/lines?size=3&page=1"
+  ],
+  "fr-bd1611421168340a": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/prix-des-carburants-par-station-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-6b0e9edacb570203": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/2025-405-bca-etat-collection-par-section-support-codestat-doc/lines?size=3&page=1"
+  ],
+  "fr-d1b4d7b4559c68af": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/2025-403-bca-reservation-de-documents-par-niveau-categorie-de-pret/lines?size=3&page=1"
+  ],
+  "fr-c4cd7656288a58b7": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/immeubles-proteges-au-titre-des-monuments-historiques-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-c255f3f8ca2b9ba1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/2025-402-bca-correspondance-numero-bibliotheque/lines?size=3&page=1"
+  ],
+  "fr-ff25fcbe70a7f2a0": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementales-des-cotes-darmor-statistiques-de-lactivite-nombre-de-prets-et-de-reservations-de-documents/lines?size=3&page=1"
+  ],
+  "fr-68233a5cc2873dd9": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementales-des-cotes-darmor-statistiques-de-lactivite-nombre-dexemplaires-et-de-notices/lines?size=3&page=1"
+  ],
+  "fr-4960208feb227966": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/accessibilite-des-etablissements-recevant-du-public-erp-pour-les-personnes-en-situation-de-handicap-dans-la-ville-de-plaintel/lines?size=3&page=1"
+  ],
+  "fr-1810eaea9b346f3a": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/carte-pmi/lines?size=3&page=1"
+  ],
+  "fr-c8249bafeb35aa23": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/naissances-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-95c6a5e15feb29eb": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/20250303-frad-022-registre-des-entrees-2024/lines?size=3&page=1"
+  ],
+  "fr-7f39fed3410cac1b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-dans-les-cotes-darmor-siren-siret/lines?size=3&page=1"
+  ],
+  "fr-a3418546354e4efd": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/demandes-de-valeurs-foncieres-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-e20cb17e6f818d20": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/etablissements-pour-personnes-agees-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-18288215bb79e13b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ok-406-bca-acquisitionspar-section-support-codestat/lines?size=3&page=1"
+  ],
+  "fr-ced3e2754bc47e75": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ok-407-bca-documents-supprimes-par-support-codepilon/lines?size=3&page=1"
+  ],
+  "fr-22d17a5145048996": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ok-410-bca-etat-collection-par-section-support-codestat-notice/lines?size=3&page=1"
+  ],
+  "fr-adcaad8d658615e2": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ok-404-bca-prets-par-section-support-codestat/lines?size=3&page=1"
+  ],
+  "fr-738b91e56d982d24": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ok-402-bca-pret-par-commune/lines?size=3&page=1"
+  ],
+  "fr-d4362450a8d3ea9c": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ok-401-bca-reservation-de-documents-par-section-support-codestat/lines?size=3&page=1"
+  ],
+  "fr-5e668a2d89fb9f1e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/etablissements-et-services-medico-sociaux-pour-enfants-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-26267774cfc71a8d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/repertoire-nationale-des-associations-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-8f2b247a7f5cb233": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/construire-le-numerique-en-cotes-darmor-appel-a-projets-numeriques-edition-2024/lines?size=3&page=1"
+  ],
+  "fr-a4cdc2192e07bfaa": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cd22-habitat-inclusif/lines?size=3&page=1"
+  ],
+  "fr-0b40b312ce8fa9d1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cd22-amenagements-cyclables/lines?size=3&page=1"
+  ],
+  "fr-31d375efd9f40e79": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cd22-sir-section-route-agglomeration-epsg2154/lines?size=3&page=1"
+  ],
+  "fr-033c2f4cd95263a0": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cd22-sir-routes-par-gestionnaire-routes-par-atd-espg2154/lines?size=3&page=1"
+  ],
+  "fr-48ca279b66839348": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/20240213-frad-022-registre-des-entrees-2023/lines?size=3&page=1"
+  ],
+  "fr-3181b0a39591992d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/secteurs-complets/lines?size=3&page=1"
+  ],
+  "fr-6eac2e7c6d94c0f9": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/colleges/lines?size=3&page=1"
+  ],
+  "fr-4a1a12694eb6c5cf": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/velo/lines?size=3&page=1"
+  ],
+  "fr-97901ac88ec0b2f1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/contrats-de-territoire-par-epci-2023/lines?size=3&page=1"
+  ],
+  "fr-5767005e623ff80d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/contrats-de-territoire-par-communes-2025/lines?size=3&page=1"
+  ],
+  "fr-c9db2b6955c8ec5b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/itineraires-de-randonnee-pedestre/lines?size=3&page=1"
+  ],
+  "fr-fbb971ff94c398a4": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/communes-ayant-un-trait-de-cote-face-au-littoral/lines?size=3&page=1"
+  ],
+  "fr-ec1ff78a9f3ab000": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/duree-analysee-pour-levolution-du-trait-de-cote/lines?size=3&page=1"
+  ],
+  "fr-9d85fdb440243792": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/nature-du-trait-de-cote/lines?size=3&page=1"
+  ],
+  "fr-fd346a603b53f87f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/traits-de-cote-naturels-recents/lines?size=3&page=1"
+  ],
+  "fr-e1ffd4969f761774": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bassins-versants/lines?size=3&page=1"
+  ],
+  "fr-d4865211568cf23b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/plan-dassemblage-des-dalles-2020kms/lines?size=3&page=1"
+  ],
+  "fr-a95401000c97b693": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/traits-de-cote-naturels-anciens/lines?size=3&page=1"
+  ],
+  "fr-869eb168b4ac3985": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/objets-geologique-lineaires-structuraux/lines?size=3&page=1"
+  ],
+  "fr-ba308160b642d33d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/qualite-de-lair-temperature-et-hygrometrie-releve-horaire/lines?size=3&page=1"
+  ],
+  "fr-4ef95ac4b009acab": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/puissance-moyenne-de-la-houle/lines?size=3&page=1"
+  ],
+  "fr-c5e27134a549a61e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/vitesse-du-courant-en-mortes-eaux/lines?size=3&page=1"
+  ],
+  "fr-4bbb2421c2bce4d2": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/vitesse-du-courant-en-vives-eaux/lines?size=3&page=1"
+  ],
+  "fr-440f500dc4f6b0e9": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/vitesse-moyenne-du-vent/lines?size=3&page=1"
+  ],
+  "fr-e58acba6d66b4e73": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/distributeurs-denergie-par-commune/lines?size=3&page=1"
+  ],
+  "fr-f78c487c75ed4583": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/qualite-de-lair-temperature-et-hygrometrie-releve-journalier/lines?size=3&page=1"
+  ],
+  "fr-f64da24d369ff1f3": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/sentier-du-littoral/lines?size=3&page=1"
+  ],
+  "fr-a1fae28068bacbd0": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/catalogue-numeritheque/lines?size=3&page=1"
+  ],
+  "fr-9c52d0365d99a646": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/construire-le-numerique-en-cotes-darmor-appel-a-projets-numeriques-edition-2023/lines?size=3&page=1"
+  ],
+  "fr-1045b0783b8f1069": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/elus-cantons-des-cotes-darmor-2021/lines?size=3&page=1"
+  ],
+  "fr-83a662d29fc36c68": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-sur-le-reseau-departemental-costarmoricain-de-2019/lines?size=3&page=1"
+  ],
+  "fr-bd50347623f03ea0": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-sur-le-reseau-departemental-costarmoricain-de-2021/lines?size=3&page=1"
+  ],
+  "fr-299b2cd6c262b6a5": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/construire-le-numerique-en-cotes-darmor-appel-a-projets-numeriques-edition-2022/lines?size=3&page=1"
+  ],
+  "fr-dc0d0c13f038a0c4": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-sur-le-reseau-departemental-costarmoricain-de-2020/lines?size=3&page=1"
+  ],
+  "fr-1d796ce8ad4d8c8c": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-sur-le-reseau-departemental-costarmoricain-de-2022/lines?size=3&page=1"
+  ],
+  "fr-b332774f0e26dfb5": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cd22donnees-essentielles-des-marches-publics/lines?size=3&page=1"
+  ],
+  "fr-91e689274786e3dc": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cd22arreteschantiers/lines?size=3&page=1"
+  ],
+  "fr-b4fb64fde448e19d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/20230126-frad-022-registre-des-entrees-2022/lines?size=3&page=1"
+  ],
+  "fr-6ecaaecdc7025413": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/conseillers-departementaux-des-cotes-darmor-historique/lines?size=3&page=1"
+  ],
+  "fr-1f8e03d9e9bc990e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/zones-de-competence-des-agences-technique-pour-la-gestion-des-routes-departementales-2016-archive/lines?size=3&page=1"
+  ],
+  "fr-1b736e19697d0b60": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/routes-departementales-des-cotes-darmor-2016/lines?size=3&page=1"
+  ],
+  "fr-f139a84c509ebee8": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/referentiel-routier-des-points-reperes-dans-les-cotes-darmor-2015-2016/lines?size=3&page=1"
+  ],
+  "fr-d582f887cebc1e82": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/description-des-types-de-routes-departementales-2-2-voies-bidirectionnelles-giratoires/lines?size=3&page=1"
+  ],
+  "fr-01b858d7a32d2407": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/localisation-des-centres-dexploitation-routiere-des-cotes-darmor-2016-archive/lines?size=3&page=1"
+  ],
+  "fr-5df9ab5cfb825ef6": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/zones-de-competence-des-antennes-routieres-departementales-2016-archive/lines?size=3&page=1"
+  ],
+  "fr-345457fa8e268675": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-bilan-du-circuit-des-navettes-2018/lines?size=3&page=1"
+  ],
+  "fr-4e24f2e0daf3dee7": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-frequentation-du-service-educatif/lines?size=3&page=1"
+  ],
+  "fr-516fbe5f7b0e8c6b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/publications-par-la-roche-jagu/lines?size=3&page=1"
+  ],
+  "fr-03735318d853dceb": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/stations-de-vtt-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-1d638a289bd19f39": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/zones-de-competence-des-antennes-routieres-departementales/lines?size=3&page=1"
+  ],
+  "fr-a1fecd9049ef7906": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-sur-le-reseau-departemental-costarmoricain-de-2010-a-2015/lines?size=3&page=1"
+  ],
+  "fr-c96de0580e580032": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/tarifs-des-ports-departementaux-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-c4ecdd95424228f5": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/subventions-versees-par-le-conseil-departemental-des-cotes-darmor-aux-associations-de-2002-a-2015/lines?size=3&page=1"
+  ],
+  "fr-d7a844a64fe167cc": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/subventions-versees-par-le-conseil-departemental-des-cotes-darmor-aux-associations-depuis-2016-decret/lines?size=3&page=1"
+  ],
+  "fr-9616830269c88013": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/sites-des-espaces-naturels-sensibles-ens-du-conseil-departemental-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-26cce707f5cc4093": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/sites-daccueil-du-departement-des-cotes-darmor-maisons-du-departement/lines?size=3&page=1"
+  ],
+  "fr-c5c57838c53ae22d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/services-des-aides-a-domicile-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-7515fd128471f06c": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/sectorisation-des-colleges-publics-des-cotes-darmor-jusquen-2020-archive/lines?size=3&page=1"
+  ],
+  "fr-943cf32065a14004": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/sectorisation-des-colleges-publics-des-cotes-darmor-a-partir-de-2020/lines?size=3&page=1"
+  ],
+  "fr-05acff874c5d8e76": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/sectorisation-des-colleges-publics-des-cotes-darmor-a-partir-de-2020-bassin-briochin/lines?size=3&page=1"
+  ],
+  "fr-6e241f3b0eef9b39": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/resultats-des-elections-professionnelles-au-conseil-departemental-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-13f0f48ec4edda97": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/registre-des-entrees-des-archives-departementales-des-cotes-darmor-2021/lines?size=3&page=1"
+  ],
+  "fr-a895d982b84b82e1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/referentiel-routier-des-points-reperes-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-bd225466c5a7bccd": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/programmation-culturelle-de-la-roche-jagu/lines?size=3&page=1"
+  ],
+  "fr-63e4768e934b84d6": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/presidents-des-epci-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-203a0428f7192a1d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ports-departementaux-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-1f3c85675e4f2b9f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/points-darrets-des-lignes-departementales-de-transport-scolaire-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-cec51cad6eb1afee": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/plans-terriers-du-duche-de-penthievre-1785-1789/lines?size=3&page=1"
+  ],
+  "fr-624f7b307dd05577": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/participation-du-conseil-departemental-des-cotes-darmor-au-trajet-domicile-travail-du-personnel/lines?size=3&page=1"
+  ],
+  "fr-de3aad836ac87453": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/participation-aux-elections-professionnelles-au-conseil-departemental-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-1542aa1905d32c0c": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/parkings-des-espaces-naturels-sensibles-ens-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-d19798845d8be631": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/offre-de-mediation-numerique-dans-le-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-a7425495c117ba41": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/nombre-deleves-transportes-sur-les-lignes-regulieres-dans-les-cotes-darmor-par-annee-scolaire/lines?size=3&page=1"
+  ],
+  "fr-1b6140c757176b85": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/nombre-de-places-agrees-par-type-daccueil-familial-et-par-commune-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-afd75b6cb436f246": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/nombre-de-familles-daccueil-par-ville-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-1a48f5d71d8265e1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/nombre-de-clubs-et-de-licencies-par-comites-sportifs-departementaux-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-42abd291644179b8": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/nombre-dassistants-maternels-par-commune-dans-les-cotes-darmor-a-partir-2017/lines?size=3&page=1"
+  ],
+  "fr-61ed6bd73e51aad6": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/nombre-dassistants-maternels-par-commune-dans-les-cotes-darmor-2014/lines?size=3&page=1"
+  ],
+  "fr-2b283d76537ec45f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/nature-des-couches-de-roulement-realises-sur-le-reseau-routier-costarmoricain/lines?size=3&page=1"
+  ],
+  "fr-a34e8bc211088371": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/montants-verses-par-commune-au-titre-de-laide-compensatrice-tierce-personne-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-82427765f7190195": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/montants-verses-au-titre-de-lapa-en-dotation-globale-par-etablissement-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-db5a381fc5edc885": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/localisation-des-chambres-de-raccordement-electrique-des-equipements-situes-sur-route-departementale/lines?size=3&page=1"
+  ],
+  "fr-ed8a23874296154f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/localisation-des-centres-dexploitation-routiere-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-f5957ce35ca39b1d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/limites-des-maisons-du-departement-mdd-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-d91459315ac5ffb2": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/limites-des-communes-du-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-3f796b6f3147f6c1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/limites-des-communautes-de-communes-epci-des-cotes-darmor-avant-janvier-2017/lines?size=3&page=1"
+  ],
+  "fr-a644a52ca8502f30": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/limites-des-communautes-de-communes-epci-des-cotes-darmor-apres-janvier-2017/lines?size=3&page=1"
+  ],
+  "fr-0c9c90ac89dd0760": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/limites-des-cantons-dans-le-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-bbe7964f93137da9": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/journees-departementales-du-sport-feminin-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-41eb0de9006930e3": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/inventaire-des-equipements-sur-les-voies-vertes-costarmoricaines-du-schema-velo/lines?size=3&page=1"
+  ],
+  "fr-206eb735f46e9e0d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/inventaire-des-equipements-pour-randonneurs-sur-le-canal-de-nantes-a-brest/lines?size=3&page=1"
+  ],
+  "fr-7f2d55d289855aa0": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/initiatives-recensees-face-au-covid19-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-95dcf7172e9f60fb": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/frequentation-pietonne-du-site-du-chateau-du-guildo/lines?size=3&page=1"
+  ],
+  "fr-cf7d988ac928e7a9": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/frequentation-pietonne-du-site-de-labbaye-de-bon-repos/lines?size=3&page=1"
+  ],
+  "fr-b8623054ede92c64": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/frequentation-mensuelle-de-la-station-de-vtt-cotes-de-goelo/lines?size=3&page=1"
+  ],
+  "fr-3ea814bfcd8c629e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/frequentation-horaire-de-la-station-de-vtt-cotes-de-goelo/lines?size=3&page=1"
+  ],
+  "fr-286bdec592baf48d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/frequentation-hebdomadaire-de-la-station-de-vtt-cotes-de-goelo/lines?size=3&page=1"
+  ],
+  "fr-d0ee18e6b94fc340": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/frequentation-du-domaine-de-la-roche-jagu/lines?size=3&page=1"
+  ],
+  "fr-e47296777b1b5721": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/fibre-optique-infrastructure-generale-artere-de-la-montee-en-debit-dans-le-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-86ddc5dc23ac391f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/fibre-optique-cablage-optique-de-la-montee-en-debit-dans-le-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-7d652587f6bdf5e1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/etablissements-scolaires-desservis-par-les-transports-scolaires-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-e9657930c7353244": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/expositions-de-la-roche-jagu/lines?size=3&page=1"
+  ],
+  "fr-9ccf1586a757e12d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/etablissements-accueillant-des-personnes-handicapees-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-1b325769bbabe661": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/etablissements-accueillant-des-enfants-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-57cddb7797522904": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/equipements-sportifs-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-6245996169e02d23": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/enquete-sur-les-bibliotheques-municipales-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-0269610cbd91787c": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/effectifs-des-colleges-des-cotes-darmor-ulis/lines?size=3&page=1"
+  ],
+  "fr-ea2054c2c320548d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/effectifs-des-colleges-des-cotes-darmor-segpa/lines?size=3&page=1"
+  ],
+  "fr-c48b151264795758": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/effectifs-des-colleges-des-cotes-darmor-formation-generale/lines?size=3&page=1"
+  ],
+  "fr-bd854bbdd6d223c4": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ecluses-du-canal-dille-et-rance-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-e610f3b9e57620ff": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/ecluses-du-canal-de-nantes-a-brest-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-628d7a1dbd1d1466": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/description-des-types-de-routes-departementales-2-2-voies-bidirectionnelles-giratoires-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-cca5b078c7d1c3c6": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/description-des-types-daccotements-sur-les-axes-departementaux-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-231fdb8927cc43e1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/contrats-departementaux-de-territoire-2016-2021/lines?size=3&page=1"
+  ],
+  "fr-aeecedc9663d336e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/contrats-departementaux-de-territoire-2010-2015/lines?size=3&page=1"
+  ],
+  "fr-f8c6ab65756e9a5f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/construire-le-numerique-en-cotes-darmor-appel-a-projets-numeriques-edition-2020/lines?size=3&page=1"
+  ],
+  "fr-89af842f0a57888f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/construire-le-numerique-en-cotes-darmor-appel-a-projets-numeriques-edition-2019/lines?size=3&page=1"
+  ],
+  "fr-cf502d18b9dd4c9e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/conseillers-departementaux-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-c24885fb5f8b57d2": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/comptes-administratifs-du-conseil-departemental-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-89f82d9c9e1585f0": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/classification-du-reseau-routier-departemental-reseau-lir-lid-dic-dib-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-40eb37f84f0af199": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/chemins-ruraux-inscrits-au-pdipr-du-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-33571e878587215e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/camelias-du-domaine-de-la-roche-jagu/lines?size=3&page=1"
+  ],
+  "fr-6a8454134a6f1c9b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cales-de-mise-a-leau-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-c875da7aec81c959": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/cadastre-ancien-sur-le-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-25329d597257fcdf": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/budget-du-departement-des-cotes-darmor-depuis-2021-scdl/lines?size=3&page=1"
+  ],
+  "fr-b39f24c308dcb85b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheques-departementales-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-5f7445cef3596ab5": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-ressource-numerique-formation-en-ligne-connexion-par-cours/lines?size=3&page=1"
+  ],
+  "fr-7b6740c97847e2c9": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-ressource-numerique-formation-en-ligne-connexion-par-catalogue/lines?size=3&page=1"
+  ],
+  "fr-aba08a8e15037bd2": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-ressource-numerique-formation-en-ligne-connexion-par-jour/lines?size=3&page=1"
+  ],
+  "fr-613746e1b1ae58fc": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-reservation-de-documents-pour-les-adultes/lines?size=3&page=1"
+  ],
+  "fr-accd034b4e7b1660": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-reservation-de-documents-pour-la-jeunesse/lines?size=3&page=1"
+  ],
+  "fr-ecbf3badb39f445d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-reservation-de-documents-par-niveau-de-bibliotheque/lines?size=3&page=1"
+  ],
+  "fr-9c4d5518050fe24f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-pret-par-type-de-documents/lines?size=3&page=1"
+  ],
+  "fr-477b354811fc174d": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-pret-des-documents-par-commune/lines?size=3&page=1"
+  ],
+  "fr-abd371614627e0ff": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-pret-de-livres-jeunesse-par-genre/lines?size=3&page=1"
+  ],
+  "fr-a4009476751e67c4": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-pret-de-livres-adulte-par-genre/lines?size=3&page=1"
+  ],
+  "fr-7af74479167552d4": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-etude-comparative-des-collections-et-emprunts-pour-les-bibliotheques-du-22-29-et-35/lines?size=3&page=1"
+  ],
+  "fr-503ae6f17c81e380": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-etat-de-la-collection-des-livres-notices/lines?size=3&page=1"
+  ],
+  "fr-ffbac5c2bde18aeb": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-etat-de-la-collection-des-livres-numeriques-ebook/lines?size=3&page=1"
+  ],
+  "fr-c5105683f03b44e5": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-etat-de-la-collection-des-livres-exemplaires/lines?size=3&page=1"
+  ],
+  "fr-f567f0587ae42533": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-creation-des-exemplaires-par-type-de-documents/lines?size=3&page=1"
+  ],
+  "fr-37c5389d5e9ab795": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-etat-de-la-collection-des-dvd-notices/lines?size=3&page=1"
+  ],
+  "fr-a4b542c9074db694": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-etat-de-la-collection-des-dvd-exemplaires/lines?size=3&page=1"
+  ],
+  "fr-74f6fefeb4726b48": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-documents-factures-aux-bibliotheques/lines?size=3&page=1"
+  ],
+  "fr-b2cef929e9de0a34": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-documents-desaffectes/lines?size=3&page=1"
+  ],
+  "fr-1f0197abf82d9144": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-creation-des-notices-par-type-de-documents/lines?size=3&page=1"
+  ],
+  "fr-2406c3e180b22a52": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-collections-par-type-de-documents-notices/lines?size=3&page=1"
+  ],
+  "fr-1f27e6756190cab9": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-collections-par-type-de-documents-exemplaires/lines?size=3&page=1"
+  ],
+  "fr-0705f39a6b165b16": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-circuit-des-navettes/lines?size=3&page=1"
+  ],
+  "fr-0acdf27aee0d7849": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-bilan-du-circuit-des-navettes-2016/lines?size=3&page=1"
+  ],
+  "fr-5d019c985c7d148a": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-acquisition-livres-jeunesse-par-genre/lines?size=3&page=1"
+  ],
+  "fr-036fe276997f3d1a": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/bibliotheque-departementale-des-cotes-darmor-acquisition-livres-adulte-par-genre/lines?size=3&page=1"
+  ],
+  "fr-e609f42ed0fc7570": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/associations-et-structures-sportives-accueillant-les-personnes-en-situation-de-handicap-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-cfca61826662d539": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-inventaire-de-la-collection-des-registres-paroissiaux-accessible-en-ligne/lines?size=3&page=1"
+  ],
+  "fr-4dc85af0ae5fec52": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-inventaire-de-la-collection-des-registres-detat-civil-accessible-en-ligne/lines?size=3&page=1"
+  ],
+  "fr-82c90d50ebb99b53": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-inventaire-de-la-collection-des-rapports-et-deliberations-du-conseil-general-accessible-en-ligne/lines?size=3&page=1"
+  ],
+  "fr-4af36be999ab9f45": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-inventaire-de-la-collection-des-listes-nominatives-du-recensement-de-population-accessible-en-ligne/lines?size=3&page=1"
+  ],
+  "fr-7b73fb021c854f09": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-inventaire-de-la-collection-de-presse-ancienne-accessible-en-ligne/lines?size=3&page=1"
+  ],
+  "fr-0394721d72ae2ef6": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-frequentation-par-les-etablissements-scolaires/lines?size=3&page=1"
+  ],
+  "fr-984493b0f648f691": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-expositions/lines?size=3&page=1"
+  ],
+  "fr-d0d065f17beaccd0": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-evolution-des-services-rendus-au-public/lines?size=3&page=1"
+  ],
+  "fr-ce1e513b862ecb10": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-bilan-des-entrees-de-documents/lines?size=3&page=1"
+  ],
+  "fr-ae0f8f55b1405725": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/antennes-du-conseil-departemental-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-50144542f9d33131": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/aires-de-covoiturages-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-eb9df8e7fcbe6b55": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/routes-departementales-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-7df11a508652a761": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/colleges-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-19276d2a1d0f6fc7": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/marches-publics-du-conseil-departemental-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-e2b201e3b19c06ef": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/liste-des-etablissements-denseignement-superieur-et-centres-de-formation-dans-les-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-952db712f62b1d15": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-inventaire-des-collections-de-photographies-accessibles-en-ligne/lines?size=3&page=1"
+  ],
+  "fr-0aeb0566d6b0487b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-inventaire-de-la-collection-daffiches-anciennes-accessible-en-ligne/lines?size=3&page=1"
+  ],
+  "fr-979efab6ad0a5979": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-departementales-des-cotes-darmor-inventaire-de-la-collection-de-cartes-postales-accessible-en-ligne/lines?size=3&page=1"
+  ],
+  "fr-91f808019fb8a0c3": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/fibre-optique-noeuds-de-la-montee-en-debit-dans-le-departement-des-cotes-darmor/lines?size=3&page=1"
+  ],
+  "fr-149773e03f47a4cc": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/subventions-verses-par-plerin-aux-associations-en-2015/lines?size=3&page=1"
+  ],
+  "fr-94ce036f8c728b6b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/inventaire-petit-patrimoine-plerin-points-eaux/lines?size=3&page=1"
+  ],
+  "fr-96e837062bbc93de": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/etablissement-recevant-du-public-a-plerin/lines?size=3&page=1"
+  ],
+  "fr-c5e55200d2a5bbc7": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/effectifs-des-ecoles-primaires-de-la-ville-de-plerin/lines?size=3&page=1"
+  ],
+  "fr-50b42dc93a71859e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/biens-communaux-plerin/lines?size=3&page=1"
+  ],
+  "fr-8129b8f148e7eac7": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/associations-plerinaises/lines?size=3&page=1"
+  ],
+  "fr-ea2d99cab9d9cea6": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/espaces-dactivites-de-lannion-tregor-communaute/lines?size=3&page=1"
+  ],
+  "fr-42c3351959eacfae": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/points-de-location-velektro-saison-estivale-2017-de-lannion-tregor-communaute/lines?size=3&page=1"
+  ],
+  "fr-e5706e8ae5432585": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/point-dinteret-sur-le-territoire-lannion-tregor-communaute/lines?size=3&page=1"
+  ],
+  "fr-1e7b48032619291b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/plu-territoire-lannion-tregor-communaute/lines?size=3&page=1"
+  ],
+  "fr-9e2a09951ee1c56b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/itineraires-de-randonnee-de-lannion-tregor-communaute/lines?size=3&page=1"
+  ],
+  "fr-6fd6189ee12cac7f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/arrets-de-bus-sur-le-territoire-de-lannion-tregor-communaute/lines?size=3&page=1"
+  ],
+  "fr-cead2aa697685135": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/20260706-cd22-di2m-vgpvgptraficcomptpt-2025-epsg2154/lines?size=3&page=1"
+  ],
+  "fr-71625f6ae1270d08": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-par-section-sur-le-reseau-departemental-costarmoricain-de-2025/lines?size=3&page=1"
+  ],
+  "fr-4488f6e0208a186f": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/zones-bleues-de-la-ville-de-saint-brieuc/lines?size=3&page=1"
+  ],
+  "fr-38b02d170ea35fb7": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/places-pmr-de-la-ville-de-saint-brieuc/lines?size=3&page=1"
+  ],
+  "fr-2895653c971f94ce": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-point-de-comptage-sur-le-reseau-departemental-costarmoricain-de-2024/lines?size=3&page=1"
+  ],
+  "fr-12a797d9032789d2": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-par-section-sur-le-reseau-departemental-costarmoricain-de-2024/lines?size=3&page=1"
+  ],
+  "fr-58248f24c5125c3c": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-point-de-comptage-sur-le-reseau-departemental-costarmoricain-de-2023/lines?size=3&page=1"
+  ],
+  "fr-f9dea8edc1c82996": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/trafic-routier-par-section-sur-le-reseau-departemental-costarmoricain-de-2023/lines?size=3&page=1"
+  ],
+  "fr-312e16d2dbc5cbc1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/parcs-a-velos-de-la-ville-de-saint-brieuc/lines?size=3&page=1"
+  ],
+  "fr-2b994ab1d8828c2b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/musee-dart-et-dhistoire-de-saint-brieuc-historique-des-expositions/lines?size=3&page=1"
+  ],
+  "fr-6e113b4a6e8acc61": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/musee-dart-et-dhistoire-de-saint-brieuc-fonds-peinture/lines?size=3&page=1"
+  ],
+  "fr-80908035a19809a1": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/musee-dart-et-dhistoire-de-saint-brieuc-fonds-george-de-kerever/lines?size=3&page=1"
+  ],
+  "fr-49e540035e394971": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/musee-dart-et-dhistoire-de-saint-brieuc-fonds-faudacq/lines?size=3&page=1"
+  ],
+  "fr-916f18fc9e698a8b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/musee-dart-et-dhistoire-de-saint-brieuc-export-complet-sans-image/lines?size=3&page=1"
+  ],
+  "fr-db92da6334aa9be4": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/carrefours-de-la-ville-de-saint-brieuc/lines?size=3&page=1"
+  ],
+  "fr-2cb0e6aaeac08438": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/points-darrets-des-transports-en-commun-de-saint-brieuc-agglomeration/lines?size=3&page=1"
+  ],
+  "fr-0b3fe5c1e7658044": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/lignes-de-transports-en-commun-de-saint-brieuc-agglomeration/lines?size=3&page=1"
+  ],
+  "fr-c8f33e16b800d701": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/archives-numerisation-matricule/lines?size=3&page=1"
+  ],
+  "fr-e98792b730addd9b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/musee-d'art-et-d'histoire-de-saint-brieuc-fonds-bailly/lines?size=3&page=1"
+  ],
+  "fr-4fda456270233396": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/budget-principal-du-conseil-departemental-des-cotes-d'armor/lines?size=3&page=1"
+  ],
+  "fr-235a0dc702ee58c5": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/communes-du-departement-des-cotes-d'armor/lines?size=3&page=1"
+  ],
+  "fr-611ad8d060242982": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/zones-de-preemption-des-espaces-naturels-sensibles-ens-des-cotes-d'armor/lines?size=3&page=1"
+  ],
+  "fr-1e80a610d023a152": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/arbres-remarquables-des-cotes-d'armor/lines?size=3&page=1"
+  ],
+  "fr-faa5e34d44dc1c75": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/aides-du-conseil-departemental-des-cotes-d'armor-aux-comites-sportifs-departementaux/lines?size=3&page=1"
+  ],
+  "fr-e1d453cff7812c18": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/hebergements-touristiques-de-la-commune-de-plaintel/lines?size=3&page=1"
+  ],
+  "fr-49fb9ded68e642b9": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/artisans-commercants-entreprises-et-services-sur-la-commune-de-plaintel/lines?size=3&page=1"
+  ],
+  "fr-90fd4360ffafc772": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/equipements-techniques-electriques-sur-route-departementale-des-cotes-darmor-pmv-camera-stations-de-comptage/lines?size=3&page=1"
+  ],
+  "fr-378db338f94e0d5b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/classification-du-reseau-routier-departemental-reseau-a-b-des-cotes-darmor-archive/lines?size=3&page=1"
+  ],
+  "fr-22c7b809fa226c63": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/marches-locaux-epci/lines?size=3&page=1"
+  ],
+  "fr-eec74289a6fe032d": [
+    "https://data.ademe.fr/data-fair/api/v1/datasets/rep-vhu-liste-des-societes-inscrites-a-syderep/lines?size=3&page=1"
+  ],
+  "fr-dfa127ac158c6f30": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/espaces-verts-jeux-ville-poitiers/lines?size=3&page=1"
+  ],
+  "fr-100a4f82d77f5804": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/budget-realise-et-exercice-en-cours-ccas-de-poitiers/lines?size=3&page=1"
+  ],
+  "fr-f1283c8c9d79ad54": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-sites-de-vote-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-53f41f9c311de546": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-trame-noire-poll-lumineuse-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-0c3370664753e263": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/espace-public-etat-des-lieux-des-trottoirs-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-c40397c5fdbf3ac6": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/concentrations-horaires-de-polluants-dans-lair-ambiant-issues-du-reseau-permanen/lines?size=3&page=1"
+  ],
+  "fr-bb9cd763b168efd2": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/qualite-urbaine-localisation-des-batiments-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-d1fd0dee323a1f64": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/urbanisme-pprn-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-aca0bb68ad5afa8c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/qualite-urbaine-localisation-des-sites-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-01dee26c88a3ab92": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-trame-noire-ext-commune-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-1aa6459b6bdd3b03": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/urbanisme-psmv-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-85c56c65c60a7bc8": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-reconnaissance-des-enfants-a-poitiers-depuis-2014/lines?size=3&page=1"
+  ],
+  "fr-bad7f9cc0267fb0c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/amenagements-cyclables-standard-scdl-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-c9ec0a0cfde478d4": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/espaces-verts-cimetieres-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-4926ab426658c1de": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-prenoms-les-plus-usuels-pour-les-enfants-nes-a-poitiers-2/lines?size=3&page=1"
+  ],
+  "fr-1fd6839f954b86c3": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-elections-europeennes-poitiers-2019-resultats/lines?size=3&page=1"
+  ],
+  "fr-d13133b1360dab4d": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/cimetieres-cremations-inhumations-achat-de-concessions/lines?size=3&page=1"
+  ],
+  "fr-297cdad44e05e8d5": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-quartiers-politiques-poitiers-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-e9c3c1e920f313aa": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-liste-des-marches-publics-pour-ville-de-poitiers/lines?size=3&page=1"
+  ],
+  "fr-513c5de15153b6a7": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-elections-departementales-poitiers-2021-2eme-tour-resultats/lines?size=3&page=1"
+  ],
+  "fr-8468088bd1637ec0": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/urbanisme-zac-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-082a739d23b2f74e": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-poitiers-elections/lines?size=3&page=1"
+  ],
+  "fr-0738a016767e19de": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/demographie-recensement-de-la-population-series-historiques-naissances-deces/lines?size=3&page=1"
+  ],
+  "fr-6e8549edc63a3292": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/demographie-recensement-de-la-population-series-historiques/lines?size=3&page=1"
+  ],
+  "fr-cc44e411215ed157": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-decoupage-sites-bureaux-vote/lines?size=3&page=1"
+  ],
+  "fr-002588b5c33886fb": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-distributeurs-toutounets-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-db61e5df57d4cb06": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-inventaire-des-habitats-naturels-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-3ed10ffff04fa9ab": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/eirel-1er-tour-legislative/lines?size=3&page=1"
+  ],
+  "fr-021d163a176b3ac1": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/consommation-annuelle-delectricite-et-gaz-par-commune-et-par-secteur-dactivite/lines?size=3&page=1"
+  ],
+  "fr-9cd6da2b975dc04d": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/animations-info-energie/lines?size=3&page=1"
+  ],
+  "fr-21a1b3a921ae4a72": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/lignes-aeriennes-moyenne-tension-hta/lines?size=3&page=1"
+  ],
+  "fr-b2ceb108dacd1825": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/budget-realise-et-exercice-en-cours-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-fbb1a7b4f3f3da49": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/liste-des-marches-publics-depuis-2018/lines?size=3&page=1"
+  ],
+  "fr-89e2b40b33d2f203": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/eirel-2eme-tour-legislative/lines?size=3&page=1"
+  ],
+  "fr-c7e2e05c68537ef9": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-tramebleue-corridors-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-2948d1657f23e32e": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/alimconfiance/lines?size=3&page=1"
+  ],
+  "fr-b27db2eb9d9afc03": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-trame-bleue-reservoirs-ecologiques-l-grand-poitiers-donnees/lines?size=3&page=1"
+  ],
+  "fr-35fa5229c95b03bd": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/registre-francais-des-emissions-polluantes-emissions/lines?size=3&page=1"
+  ],
+  "fr-392aa049f23e5734": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-trame-verte-corridors-ecologiques-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-df6521aea7b797ba": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/repertoire-national-des-associations-vienne/lines?size=3&page=1"
+  ],
+  "fr-af8e21ce3f1a53b4": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-manifestations-publiques-poitiers/lines?size=3&page=1"
+  ],
+  "fr-5ab07d079f2febf2": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/culture-frequentation-de-la-mediatheque/lines?size=3&page=1"
+  ],
+  "fr-7f0cf2600b633c33": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/production-electrique-annuelle-par-filiere-a-la-maille-iris/lines?size=3&page=1"
+  ],
+  "fr-d771687752f2313b": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/demande-de-valeurs-foncieres-geolocalisee/lines?size=3&page=1"
+  ],
+  "fr-8940f7583af3c3d5": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/sde-emissions-ges-consommation/lines?size=3&page=1"
+  ],
+  "fr-a7a1862fb7be0a8c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-2eme-tour-legislatives-1ere-circonscription-poitiers-2017-resultats/lines?size=3&page=1"
+  ],
+  "fr-3e0fccec01cdfbbc": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/sde-production-enr/lines?size=3&page=1"
+  ],
+  "fr-18a3b6ba0383563e": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/installations-de-production-de-la-filiere-eolien-par-commune/lines?size=3&page=1"
+  ],
+  "fr-eec2460447ac7797": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-tramebleue-reservoir-s-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-59efc8dbe6a2d931": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/registre-francais-des-emissions-polluantes-production-dechets/lines?size=3&page=1"
+  ],
+  "fr-6a29f2072c597f56": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/lieux-de-mediation-numerique-a-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-dd074234ddd577ed": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/consommation-annuelle-delectricite-et-gaz-par-iris-et-par-secteur-dactivite/lines?size=3&page=1"
+  ],
+  "fr-23b9507899ec468a": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/referentiel-geographique-cadastre-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-97ea7bb547c725b7": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/referentiel-geographique-raster-orthophotographie-2013-75cm-grand-poitiers-donne/lines?size=3&page=1"
+  ],
+  "fr-14c182177a2427d0": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/referentiel-geographique-leves-topographiques-grand-poitiers-donnees-de-referenc/lines?size=3&page=1"
+  ],
+  "fr-bbf5c3a4f7494b26": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/demographie-naissances-domiciliees-poitiers/lines?size=3&page=1"
+  ],
+  "fr-ef4646d90359738c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-trame-verte-reservoirs-ecologiques-grand-poitiers-donnees/lines?size=3&page=1"
+  ],
+  "fr-3951033b19d51962": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-poitiers-resultats-electoraux-a-partir-de-2015/lines?size=3&page=1"
+  ],
+  "fr-b4b7662ed20aaad1": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-1er-tour-elections-2eme-circonscription-poitiers-2017-resultats/lines?size=3&page=1"
+  ],
+  "fr-7463b962ba0ae8ad": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-trame-verte-corridors-ecologiques-pasj-grand-poitiers-donnees-meti/lines?size=3&page=1"
+  ],
+  "fr-3424ace32ccc6582": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-1er-tour-elections-regionales-poitiers-2021-resultats-datavisualisat/lines?size=3&page=1"
+  ],
+  "fr-253813d227a9514f": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/sde-conso-energie-finale/lines?size=3&page=1"
+  ],
+  "fr-a6a11b56eca6d09d": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-2eme-tour-legislatives-2eme-circonscription-poitiers-2017-resultats/lines?size=3&page=1"
+  ],
+  "fr-fce8aea68144fdb2": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/parc-de-logements-des-bailleurs-sociaux-gpcu/lines?size=3&page=1"
+  ],
+  "fr-f4b6bc873c758f79": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/resultats-election-fichier-eirel-definitif/lines?size=3&page=1"
+  ],
+  "fr-42713a93c6f2e92b": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-inventaire-des-points-deau-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-e320226b1765c651": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/decoupages-administratifs-cantons-grand-poitiers-grand-poitiers-donnees-de-refer/lines?size=3&page=1"
+  ],
+  "fr-04330882089f02c5": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/60-ans-et-plus-indicateurs-au-niveau-de-la-commune/lines?size=3&page=1"
+  ],
+  "fr-6b324ac759d7315f": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/lignes-souterraines-moyenne-tension-hta/lines?size=3&page=1"
+  ],
+  "fr-12203c87e10f0b7d": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/consommation-annuelle-delectricite-et-gaz-par-commune-et-par-code-naf/lines?size=3&page=1"
+  ],
+  "fr-864efdf756b05264": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/frequentation-du-centre-ville-de-poitiers/lines?size=3&page=1"
+  ],
+  "fr-82cb9dc9f8afb46b": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/donnees-vaccination-par-tranche-d-age-type-de-vaccin-et-departement-region/lines?size=3&page=1"
+  ],
+  "fr-04d1b574a81495eb": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/sde-consommation-energie-primaire/lines?size=3&page=1"
+  ],
+  "fr-b1b9a7f3e1fa03a4": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/postes-htabt/lines?size=3&page=1"
+  ],
+  "fr-344ea7465168d838": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/decoupages-administratifs-aire-urbaine-grand-poitiers-grand-poitiers-donnees-de/lines?size=3&page=1"
+  ],
+  "fr-c051f50374179cd1": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/referentiel-geographique-orthophotographie-mnt-vecteur-grand-poitiers-donnees-de/lines?size=3&page=1"
+  ],
+  "fr-911c1ebb135fbf12": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/dotation-globale-de-fonctionnement-des-communes/lines?size=3&page=1"
+  ],
+  "fr-3854b3b12d19579c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/urbanisme-demandes-de-logements-sociaux/lines?size=3&page=1"
+  ],
+  "fr-ae8b9824bb46ed1c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/distributeurs-de-gaz-et-delectricite-par-commune/lines?size=3&page=1"
+  ],
+  "fr-74ddf153b5e8ab24": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/registre-francais-des-emissions-polluantes-prelevements/lines?size=3&page=1"
+  ],
+  "fr-98c4a203ad8a1110": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/resultats-legislatives-2022-t1-vienne/lines?size=3&page=1"
+  ],
+  "fr-1fbadf6406aecd6a": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-experimentation-pont-neuf-eval-qualitative-phase1/lines?size=3&page=1"
+  ],
+  "fr-893fe13370540433": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/referentiel-geographique-adresses-ban-gpcu-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-d62b262a019dc452": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/lignes-aeriennes-basse-tension-bt/lines?size=3&page=1"
+  ],
+  "fr-765977485eca31f0": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/socialsante-distribution-des-revenus-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-8c2125c0780c36cb": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/energie-reseau-de-chauffage-urbain-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-2b7684269aa63e7b": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/vigicrues-hauteurs-et-debits-des-cours-deau/lines?size=3&page=1"
+  ],
+  "fr-7165974d332a4db2": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/decoupages-administratifs-anciens-cantons-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-e8a4144d122f65ba": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-elections-regionales-poitiers-2021-1er-tour-resultats/lines?size=3&page=1"
+  ],
+  "fr-4e6ed8306cfacb8a": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/nombre-de-deces-declares-a-poitiers-depuis-2014-2/lines?size=3&page=1"
+  ],
+  "fr-0493f860dc14cc6e": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/decoupages-administratifs-cantons-poitiers-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-9dadd3e0dbe1e681": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/demographie-recensement-de-la-population-population-par-iris/lines?size=3&page=1"
+  ],
+  "fr-07822d96a9dcee5e": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/plan-angela-2/lines?size=3&page=1"
+  ],
+  "fr-b456b8f1ec807f89": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-trame-noire-eclairage-grand-poitiers-donnees-metiers/lines?size=3&page=1"
+  ],
+  "fr-7d7a25afca37c09d": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/decoupages-administratifs-quartiers-poitiers-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-5e30ad6a9b7a4150": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/economie-nombre-detablissements-par-secteur-dactivite/lines?size=3&page=1"
+  ],
+  "fr-b6dfd4a4ba599b5b": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-elections-departementales-poitiers-2021-1er-tour-resultats/lines?size=3&page=1"
+  ],
+  "fr-8c8cefff6e4bb65f": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/urbanisme-situation-des-communes-vis-a-vis-de-larticle-55-de-la-loi-sru-grand-po/lines?size=3&page=1"
+  ],
+  "fr-fdc1c2592f7b08a7": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-election-presidentielle-t1-communes-de-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-b6daa2853299e85d": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-bureaux-de-vote-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-187dcb9d4cd2df7c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-1er-tour-presidentielle-poitiers-2017-resultats/lines?size=3&page=1"
+  ],
+  "fr-469210e149425006": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/arbresgp/lines?size=3&page=1"
+  ],
+  "fr-f4585f781cb9601c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-elections-municipales-poitiers-2020-2eme-tour-resultats/lines?size=3&page=1"
+  ],
+  "fr-59d0b2163e02825c": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/economie-effectifs-salaries-par-secteur-dactivite/lines?size=3&page=1"
+  ],
+  "fr-4589c6e69bc11e4b": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-liste-des-marches-publics-pour-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-be22691baa7fcf20": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-nombre-de-naissances-sur-poitiers-2/lines?size=3&page=1"
+  ],
+  "fr-877a1e42e6f20327": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/installations-de-production-de-la-filiere-solaire-par-commune/lines?size=3&page=1"
+  ],
+  "fr-46d9a742f0201c98": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/demographie-recensement-de-la-population-population-legales-gp40/lines?size=3&page=1"
+  ],
+  "fr-0c0962428894bbbb": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/culture-boites-livres-ville-poitiers/lines?size=3&page=1"
+  ],
+  "fr-d9e865d3e53b76bf": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-2eme-tour-presidentielle-poitiers-2017-resultats/lines?size=3&page=1"
+  ],
+  "fr-19aff138dd68cb03": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/environnement-classement-sonore-des-infrastructures-de-transports-terrestres-gra/lines?size=3&page=1"
+  ],
+  "fr-4d071a1ff3f93a74": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/mariages-a-poitiers/lines?size=3&page=1"
+  ],
+  "fr-a085f328b9918d00": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-elections-municipales-poitiers-2020-resultats/lines?size=3&page=1"
+  ],
+  "fr-12991faa5b9b6ec8": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/urbanisme-attributions-de-logements-sociaux/lines?size=3&page=1"
+  ],
+  "fr-dbf5855bc1885173": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/socialsante-revenus-et-pauvrete-monetaire-des-menages/lines?size=3&page=1"
+  ],
+  "fr-ed8f6983d1fef612": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-elections-regionales-poitiers-2021-2eme-tour-resultats/lines?size=3&page=1"
+  ],
+  "fr-4c3777c1a35c7228": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/citoyennete-decoupage-bureaux-de-vote-grand-poitiers-donnees-de-reference/lines?size=3&page=1"
+  ],
+  "fr-43e1c78af5d81625": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/resultats-election-fichier-eirel-definitif-deuxieme-tours/lines?size=3&page=1"
+  ],
+  "fr-79f4a60207303a04": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/prenoms-des-enfants-nes-a-poitiers-avec-la-ville-de-residence-de-la-mere/lines?size=3&page=1"
+  ],
+  "fr-78be0c7727441cde": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-biologique-globale-des-cours-deau-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-680650a8e414bdab": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-de-lindice-biologique-diatomees-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-891fd0434cdd8c89": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-de-lindice-biologique-poisson-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-c384a47741b76ef8": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-de-lindice-biologique-macrophyte-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-19a9c53c65066515": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-de-lindice-biologique-macro-invertebre-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-758a5e87b3370b41": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-de-lindice-biologique-invertebres-multimetrique-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-1704a3990559c471": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/eutrophisation-des-eaux-superficielles-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-086328e40aee9b4b": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/la-restauration-des-milieux-aquatiques-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-e1fe4cd927f90045": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-du-phosphore-total-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-ac7fefbeae085e5c": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-des-orthophosphates-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-a47d94674fcc0b20": [
+    "https://data-essentiel.atih.sante.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-f3ab302d1c6f06b9": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-des-nitrates-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-48e1172d1debca99": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-des-nitrites-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-9b355eee28305285": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-de-lammonium-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-1ccb811f80da0cd5": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/vente-de-produits-et-de-substances-phytosanitaires-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-0caf9a50e4fdc3fe": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/qualite-des-cours-deau-vis-a-vis-des-pesticides-en-bretagne-synthese-interannuelle/lines?size=3&page=1"
+  ],
+  "fr-8edab60d5796236a": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/synthese-de-letat-des-masses-deau-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-d571c264ac9b2e44": [
+    "https://twisto-caen.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-a9361144efb55366": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/giggic-20/lines?size=3&page=1"
+  ],
+  "fr-9918484360a945b7": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/mobilites-stationnement-des-parkings-en-temps-reel/lines?size=3&page=1"
+  ],
+  "fr-f979bd356f05fc8a": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/secteursdecollecte-6/lines?size=3&page=1"
+  ],
+  "fr-df2ccbdd3d33391e": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/zonesdecirculationvillepoitiers/lines?size=3&page=1"
+  ],
+  "fr-a5ed9e5797a85929": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/parcrelais-45/lines?size=3&page=1"
+  ],
+  "fr-1ae667e48b064b1e": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/itinerairesmalins-24/lines?size=3&page=1"
+  ],
+  "fr-fdf6c236f6992691": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/horodateurs-54/lines?size=3&page=1"
+  ],
+  "fr-1aec70d30d276979": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/bornesescamotables-46/lines?size=3&page=1"
+  ],
+  "fr-c1113af7bffc389d": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/subventions-attribuees-epci/lines?size=3&page=1"
+  ],
+  "fr-9402e9a4bd3194fe": [
+    "https://data.corsica/data-fair/api/v1/datasets/aires_covoiturage_bon_format_wgs84_110119/lines?size=3&page=1"
+  ],
+  "fr-ef81e4c814f94243": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/energie-points-lumineux-geres-par-grand-poitiers/lines?size=3&page=1"
+  ],
+  "fr-91c1cca4b576f860": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/consommation-de-bois-energie-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-5dd9db716194d460": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/chaufferies-bois-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-bbc6a731f3547667": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/production-denergie-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-0e0b314b96f8910c": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/energie-installation-production-bretagne/lines?size=3&page=1"
+  ],
+  "fr-38d33e8412343125": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/lieux-covoiturage-epci/lines?size=3&page=1"
+  ],
+  "fr-3a91a39e6a7814df": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/le-suivi-des-niveaux-des-nappes-deau-souterraine-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-67f8e638dcb7b2ed": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/dae-defibrillateurs-epci/lines?size=3&page=1"
+  ],
+  "fr-6f75efd89e76da23": [
+    "https://services.sandre.eaufrance.fr/geo/odp?service=WMS&request=GetCapabilities&version=1.3.0"
+  ],
+  "fr-48f71455c9e96c39": [
+    "https://services.sandre.eaufrance.fr/geo/odp?service=WFS&request=GetCapabilities&version=2.0.0"
+  ],
+  "fr-b6a4b6702c25eba5": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/parkings-relais-avenir-plaines-villes-saint-brieuc-armor-agglomeration/lines?size=3&page=1"
+  ],
+  "fr-a7a6faa3125c124d": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/prelevements-deau-brute-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-3e28cf1e16003fbe": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/collectivites-exercant-la-competence-collecte-etou-traitement-de-dechets-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-c2d4aafcad0f275e": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/voitures-par-commune-par-energie/lines?size=3&page=1"
+  ],
+  "fr-f5ab09ade8875a43": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/bilan-energetique-breton-indicateurs/lines?size=3&page=1"
+  ],
+  "fr-d17715f2f56a8cde": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/bilan-des-consommations-finales-denergie-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-bac55922b0e1571f": [
+    "https://data.grandpoitiers.fr/data-fair/api/v1/datasets/filairevoie-7/lines?size=3&page=1"
+  ],
+  "fr-127d66a433fec866": [
+    "https://portail-api-data.montpellier.fr/ngsi-ld/v1/entities?type=BikeHireDockingStation&limit=3"
+  ],
+  "fr-547bb98dd1778635": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/peuplements-piscicoles-dans-les-cours-deau-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-1d1d7202ec84aa71": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/200069409-zone-urba-update/lines?size=3&page=1"
+  ],
+  "fr-d5905c425cda2078": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/200069409-doc-urba-com-update/lines?size=3&page=1"
+  ],
+  "fr-ba40215f949f67f4": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/200069409-doc-urba-update/lines?size=3&page=1"
+  ],
+  "fr-cd95049e445fd04e": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/200069409-info-surf-update/lines?size=3&page=1"
+  ],
+  "fr-c713af0c76a401b6": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/200069409-prescription-pct-update/lines?size=3&page=1"
+  ],
+  "fr-6a8e5fe1dc0ac3d0": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/200069409-prescription-lin-update/lines?size=3&page=1"
+  ],
+  "fr-0a468278d2995b5b": [
+    "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/200069409-prescription-surf-update/lines?size=3&page=1"
+  ],
+  "fr-0ddadafca1388711": [
+    "https://data.bretagne-environnement.fr/data-fair/api/v1/datasets/acteurs-de-leconomie-sociale-et-solidaire-dedies-au-reemploi-en-bretagne/lines?size=3&page=1"
+  ],
+  "fr-9027b0fb80a107b4": [
+    "https://opendata.agenceore.fr/data-fair/api/v1/datasets/plage-pdl-grd/lines?size=3&page=1"
+  ],
+  "fr-6cab1c80feecf920": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/repertoire-national-associations-epci/lines?size=3&page=1"
+  ],
+  "fr-05a60c7fb0384a63": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/prix-des-carburants-par-station-epci/lines?size=3&page=1"
+  ],
+  "fr-f06b14d11ac0bed9": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/deliberations/lines?size=3&page=1"
+  ],
+  "fr-efebb62bc2a792fb": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/annuaire-sante-de-la-cnam-epci/lines?size=3&page=1"
+  ],
+  "fr-f5d6b8141efdcc6b": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/demandes-de-valeurs-foncieres-geolocalisees/lines?size=3&page=1"
+  ],
+  "fr-336e08e3353410f3": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/accessibilite-erp-epci/lines?size=3&page=1"
+  ],
+  "fr-f653058869ae8661": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/resultats-controles-officiels-sanitaires-alimconfiance-epci/lines?size=3&page=1"
+  ],
+  "fr-e9bed187ba3d80f5": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/liste-etablissements-domaine-sanitaire-social-epci/lines?size=3&page=1"
+  ],
+  "fr-4c78b9bdf0daff16": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/naissances-2014-2022-epci/lines?size=3&page=1"
+  ],
+  "fr-3fe6fb8c70a8a5bd": [
+    "https://opendata.agglo-saintes.fr/data-fair/api/v1/datasets/fichier-consolide-des-bases-irve-epci/lines?size=3&page=1"
+  ],
+  "cdr-327f1356c8e14fa2": [
+    "https://public.cdr.alex.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-698f45077db87a29": [
+    "https://pub.cdr-sme.amp.com.au/api/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b3d1571700353e93": [
+    "https://public.cdr.mystate.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-2b46108fdb25d080": [
+    "https://api.paypal.com/v1/identity/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-7effc09fd850c18b": [
+    "https://public.cdr.thriday.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-70e89bdb1f5b3719": [
+    "https://public.ob.business.hsbc.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-11c3ca39b821f97f": [
+    "https://au-cdr-public.revolut.com/public/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-a2d00f9c3238a7c2": [
+    "https://public.cdr.greater.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-e52a1a003c1efa6b": [
+    "https://public.cdr.arabbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-dc2f59788a5d4775": [
+    "https://secure.nicu.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b31697c5d9c094c3": [
+    "https://api.cds.mebank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-1b1eb73e2057f3a2": [
+    "https://od1.open-banking.business.greatsouthernbank.com.au/api/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-feafbae7d8cfba40": [
+    "https://public.cdr.prd.policebank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-2558fba0cc4e0e42": [
+    "https://public.cdr.prd.borderbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-7349d2ca04117078": [
+    "https://digital-api.westpac.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-f1b88b5f2aded310": [
+    "https://openbank.api.nab.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-76cc10c8be8c22c4": [
+    "https://api.anz/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-5c14740eaf0a2565": [
+    "https://api.commbank.com.au/public/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-3f1be0a7c27e794e": [
+    "https://public-data.cdr.regaustbank.io/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-4f885d29612b33aa": [
+    "https://id.ob.ing.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-585f93960087f1c0": [
+    "https://api.cdr-api.amp.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-490c2cbfb5c15440": [
+    "https://netbank.communityfirst.com.au/cf-OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-499626e6cb9f38f4": [
+    "https://openbanking.api.rabobank.com.au/public/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-ed4c8508af206a5b": [
+    "https://open-api.bankwest.com.au/bwpublic/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b5e970320cb161e3": [
+    "https://internetbanking.firstoption.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b9738e8f60fae452": [
+    "https://public.cdr.api.beyondbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-122fdf521b784824": [
+    "https://openbanking.cairnsbank.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-144e51d3c5576bc6": [
+    "https://ob.tmbl.com.au/tmbank/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-1534d51edc46a746": [
+    "https://online.geelongbank.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-14be6846b51fdaf4": [
+    "https://openbank.openbanking.imb.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-e042f8c1f246bdaa": [
+    "https://id-ob.suncorpbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-3c9ca63930044234": [
+    "https://cdr.sccu.com.au/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-e59789dc77be381a": [
+    "https://openbank.api.banksyd.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-a3ff4e7d38b08888": [
+    "https://public.open.australianmilitarybank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b143ced622de06c5": [
+    "https://public.open.rslmoney.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-cd139beff2336f95": [
+    "https://public.cdr.bankfirst.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-6286de8fa58b41e9": [
+    "https://api.up.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-e0e7af638f4c5b80": [
+    "https://public.cdr-api.bhccu.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b246fea2787f5d95": [
+    "https://api.cdr.bendigobank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-d7bb1f3c16aa79d8": [
+    "https://product.defencebank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-50c5d1fa4dd0dc1b": [
+    "https://public.cdr-api.summerland.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-9de7e2021f559927": [
+    "https://public.cdr-api.dnister.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b799eb0b9309ad0c": [
+    "https://public.cdr-api.queenslandcountry.bank/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-1106015b25da9d55": [
+    "https://secure.centralmurray.bank/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-aa5e762a87bedea3": [
+    "https://public.cdr-api.pnbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-f65645803323bb9d": [
+    "https://public.cdr-api.bcu.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-e9ea194d14bd691a": [
+    "https://openbanking.api.creditunionsa.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-422f82a37678657c": [
+    "https://public.cdr-api.gatewaybank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-0eb8d39f010ef5d9": [
+    "https://public.cdr.qudosbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-7c70cc6de248d964": [
+    "https://public.cdr-api.fscu.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-5d6fbb15fbd524b4": [
+    "https://od1.cdr.digital.move.bank/api/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-1015deb5ca6635fe": [
+    "https://digital-api.stgeorge.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-c10d29398820fef0": [
+    "https://digital-api.banksa.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-20a82b47e89fb6e4": [
+    "https://digital-api.bankofmelbourne.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-1bff11a3636ae312": [
+    "https://api.auswidebank.com.au/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-55474bfc53dc2b65": [
+    "https://ob.tmbl.com.au/unibank/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-2ac1ba592592c5ed": [
+    "https://ob.tmbl.com.au/fmbank/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-ea06af0dec2b2d7b": [
+    "https://ob.tmbl.com.au/hpbank/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-1f5640cb81a4bfec": [
+    "https://public.cdr.bankaust.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-8577510c83893ddf": [
+    "https://public.ob.hsbc.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-ab725038a9908463": [
+    "https://public.cdr.tyro.com/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-ba5c077577f24804": [
+    "https://public.open.judo.bank/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-c86830e60dbf08ef": [
+    "https://api.macquariebank.io/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b4ff3da7449305e7": [
+    "https://api.openbanking.secure.coles.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-8d99e74d2853fcb4": [
+    "https://api.openbanking.cards.koganmoney.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-56f9b2ad4e58baae": [
+    "https://api.openbanking.qantasmoney.com/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-f054441a01da5379": [
+    "https://aussie.openportal.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-67483af98de5c0be": [
+    "https://public.cdr-api.86400.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-d8753c5a971c295a": [
+    "https://secure.gmcu.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-146534d9a25a34c6": [
+    "https://internetbanking.lcu.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-05729468dc24c0a4": [
+    "https://public.cdr-api.coastline.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-266a90c521c572dc": [
+    "https://ibank.unity.bank/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-e79dab7881d6d615": [
+    "https://public.cdr.onlinebanking.capricornian.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-3d9600681a68ae7b": [
+    "https://ib.bankvic.com.au/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-17682c0b63f34cec": [
+    "https://online.swsbank.com.au/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-9b520483b09bf832": [
+    "https://api-openbanking.secure.mycard.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-d2ea6b54ee6d64f5": [
+    "https://api.policecu.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-ecb25ff84c4aaa8c": [
+    "https://online.orangecu.com.au/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-0e35622c08a42b39": [
+    "https://onlinebanking.themaccu.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-ee5b0f47adca3895": [
+    "https://online.woolworthsteambank.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-6e1408e8762d74c1": [
+    "https://public.openbanking.peoplefirstbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-ca597a44afbed810": [
+    "https://ebranch.easystreet.com.au/es-OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-8a992e22b15638da": [
+    "https://openbanking.themutual.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-ae967f5d64b3ba97": [
+    "https://api.open-banking.greatsouthernbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-d3b438491c8d36a2": [
+    "https://banking.qbank.com.au/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-df6bfdb3d90b9b26": [
+    "https://onlinebanking.horizonbank.com.au/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-c0d6be387709df46": [
+    "https://onlinebanking.wawcu.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-e6931c58c033e046": [
+    "https://ibankob.humebank.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-5b4738560b82fc77": [
+    "https://ibanking.ddbank.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-29cc9ccbc0da1157": [
+    "https://cdr.commbiz.api.commbank.com.au/cbzpublic/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-4464545bb90d66a7": [
+    "https://api.bankofus.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-913022bc39ef0cab": [
+    "https://banking.transportmutual.com.au/OpenBanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-5ae135ac22f67854": [
+    "https://ob.tmbl.com.au/ambank/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-f667a164faab7ab7": [
+    "https://api.cds.boq.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-b25467ac13940271": [
+    "https://api.cds.boqspecialist.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-96daea455ff4c5a1": [
+    "https://api.cds.ddhgraham.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-a16d5134155b6278": [
+    "https://api.cds.virginmoney.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-777cf160baff2985": [
+    "https://api-gateway.bankofchina.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-803709df2c3a5818": [
+    "https://cdr.apix.anz/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-3eb1a16ef719eb50": [
+    "https://public.api.cdr.unloan.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-d951a5b086419cd7": [
+    "https://ib.cwcu.com.au/openbanking/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-567f52e415e22a9a": [
+    "https://api.cdr.heartlandbank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-1bd4d19cbae4896e": [
+    "https://openbank.newcastlepermanent.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-7354a83cbd3bbf2d": [
+    "https://public.cdr.bnk.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-255e217fe87e28ca": [
+    "https://api.aussie.app.bendigobank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-d3c4227f390958d6": [
+    "https://api.afg.app.bendigobank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-e3c96c49112971f2": [
+    "https://api.connective.app.bendigobank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-c144abe53c8a4498": [
+    "https://api.nrma.app.bendigobank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-9ff9b77d90dcf2dc": [
+    "https://api.qantas.app.bendigobank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-65ac88fc6094c17e": [
+    "https://api.tiimely.app.bendigobank.com.au/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-0c4fe90422dc67b9": [
+    "https://od1.cdr.banking.tyro.com/api/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-1353f10d33916e45": [
+    "https://od1.open-banking.myob.greatsouthernbank.com.au/api/cds-au/v1/banking/products?page-size=3"
+  ],
+  "cdr-0da94d630fa87b86": [
+    "https://services.liberty.com.au/api/data-holder-public/cds-au/v1/banking/products?page-size=3"
+  ],
+  "community-3": [
+    "https://openlibrary.org/search.json?title=water&limit=5&fields=key,title,author_name,first_publish_year"
+  ],
+  "community-8": [
+    "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson"
+  ],
+  "community-10": [
+    "https://api.postcodes.io/postcodes/BR87RE"
+  ],
+  "community-11": [
+    "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=5"
+  ],
+  "community-12": [
+    "https://api.gbif.org/v1/occurrence/search?country=IN&limit=3"
+  ],
+  "community-13": [
+    "https://api.crossref.org/works?query=water&rows=5"
+  ],
+  "community-17": [
+    "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535"
+  ],
+  "community-21": [
+    "https://catfact.ninja/facts?limit=3"
+  ],
+  "community-24": [
+    "https://dog-api.kinduff.com/api/facts?number=3"
+  ],
+  "community-26": [
+    "https://dog.ceo/api/breeds/image/random/3"
+  ],
+  "community-32": [
+    "https://meowfacts.herokuapp.com/?count=2"
+  ],
+  "community-37": [
+    "https://random.dog/woof.json"
+  ],
+  "community-38": [
+    "https://random-d.uk/api/v2/random"
+  ],
+  "community-39": [
+    "https://randomfox.ca/floof/"
+  ],
+  "community-41": [
+    "https://shibe.online/api/shibes?count=3&urls=true&httpsUrls=true"
+  ],
+  "community-54": [
+    "https://api.jikan.moe/v4/anime?q=space&sfw=true&limit=3"
+  ],
+  "community-63": [
+    "https://ghibliapi.vercel.app/films?limit=3"
+  ],
+  "community-87": [
+    "https://api.artic.edu/api/v1/artworks/search?q=water&limit=5"
+  ],
+  "community-96": [
+    "https://emojihub.yurace.pro/api/random"
+  ],
+  "community-104": [
+    "https://api.iconify.design/search?query=weather&limit=32"
+  ],
+  "community-119": [
+    "https://www.thecolorapi.com/id?hex=006B59"
+  ],
+  "community-164": [
+    "https://bible-api.com/john%203:16?translation=web"
+  ],
+  "community-174": [
+    "https://gutendex.com/books/?search=water"
+  ],
+  "community-179": [
+    "https://poetrydb.org/linecount/10/title,author"
+  ],
+  "community-181": [
+    "https://api.alquran.cloud/v1/surah/1"
+  ],
+  "community-183": [
+    "https://quranenc.com/api/v1/translation/sura/english_saheeh/1"
+  ],
+  "community-194": [
+    "https://wizard-world-api.herokuapp.com/Houses"
+  ],
+  "community-195": [
+    "https://wolnelektury.pl/api/books/lalka/"
+  ],
+  "community-277": [
+    "https://www.hebcal.com/converter?cfg=json&date=2024-04-15&g2h=1"
+  ],
+  "community-287": [
+    "https://date.nager.at/api/v3/PublicHolidays/2026/GB"
+  ],
+  "community-295": [
+    "https://the-calendar.net/api/holidays/us-federal/2026.json"
+  ],
+  "community-297": [
+    "https://www.gov.uk/bank-holidays.json"
+  ],
+  "community-458": [
+    "https://cbu.uz/en/arkhiv-kursov-valyut/json/USD/"
+  ],
+  "community-460": [
+    "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json"
+  ],
+  "community-464": [
+    "https://www.cnb.cz/cs/financni_trhy/devizovy_trh/kurzy_devizoveho_trhu/denni_kurz.xml"
+  ],
+  "community-467": [
+    "https://economia.awesomeapi.com.br/json/last/USD-BRL"
+  ],
+  "community-470": [
+    "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR"
+  ],
+  "community-475": [
+    "https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json"
+  ],
+  "community-479": [
+    "https://api.quotelinks.com/v1/fx/latest?base=USD"
+  ],
+  "community-523": [
+    "https://api.apis.guru/v2/providers.json"
+  ],
+  "community-535": [
+    "https://bored-api.appbrewery.com/random"
+  ],
+  "community-540": [
+    "https://api.cdnjs.com/libraries?search=react&limit=3"
+  ],
+  "community-552": [
+    "https://index.commoncrawl.org/collinfo.json"
+  ],
+  "community-565": [
+    "https://status.digitalocean.com/api/v2/status.json"
+  ],
+  "community-573": [
+    "https://api.duckduckgo.com/?q=astronomy&format=json&no_html=1&no_redirect=1"
+  ],
+  "community-574": [
+    "https://endoflife.date/api/python.json"
+  ],
+  "community-604": [
+    "https://formulae.brew.sh/api/formula/wget.json"
+  ],
+  "community-611": [
+    "https://httpbin.org/json"
+  ],
+  "community-612": [
+    "https://hipsum.co/api/?type=hipster-centric&paras=2"
+  ],
+  "community-630": [
+    "https://data.jsdelivr.com/v1/package/npm/react"
+  ],
+  "community-661": [
+    "https://registry.npmjs.org/react/latest"
+  ],
+  "community-662": [
+    "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/index.json"
+  ],
+  "community-666": [
+    "https://open-vsx.org/api/-/search?query=rust&size=3"
+  ],
+  "community-674": [
+    "https://packagist.org/search.json?q=cache&page=1"
+  ],
+  "community-706": [
+    "https://rubygems.org/api/v1/gems/rails.json"
+  ],
+  "community-783": [
+    "https://api.dictionaryapi.dev/api/v2/entries/en/water"
+  ],
+  "community-795": [
+    "https://en.wiktionary.org/w/api.php?action=query&prop=info&inprop=url&titles=Water&format=json"
+  ],
+  "community-944": [
+    "https://v2.jokeapi.dev/joke/Programming?safe-mode&amount=2"
+  ],
+  "community-950": [
+    "https://api.potterdb.com/v1/books"
+  ],
+  "community-951": [
+    "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en"
+  ],
+  "community-963": [
+    "https://api.energidataservice.dk/dataset/CO2Emis?start=2022-01-01T00:00&end=2022-01-01T01:00&limit=4"
+  ],
+  "community-977": [
+    "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45&lon=8&peakpower=1&loss=14&outputformat=json"
+  ],
+  "community-988": [
+    "https://api.carbonintensity.org.uk/intensity/date/2024-08-01"
+  ],
+  "community-1063": [
+    "https://api.mfapi.in/mf/search?q=liquid"
+  ],
+  "community-1096": [
+    "https://ifsc.razorpay.com/YESB0DNB002"
+  ],
+  "community-1150": [
+    "https://foodish-api.com/api/"
+  ],
+  "community-1151": [
+    "https://www.fruityvice.com/api/fruit/apple"
+  ],
+  "community-1153": [
+    "https://indiarestros.com/api/v1/dishes?q=masala+dosa&city=bengaluru&max_price=120"
+  ],
+  "community-1158": [
+    "https://api.openbrewerydb.org/v1/breweries?by_city=san_diego&per_page=3"
+  ],
+  "community-1159": [
+    "https://world.openfoodfacts.org/api/v2/product/3017620422003.json?fields=product_name,brands,quantity"
+  ],
+  "community-1181": [
+    "https://www.amiiboapi.com/api/amiibo/?name=mario"
+  ],
+  "community-1194": [
+    "https://www.cheapshark.com/api/1.0/games?title=portal&limit=3"
+  ],
+  "community-1195": [
+    "https://api.chess.com/pub/puzzle"
+  ],
+  "community-1205": [
+    "https://digimon-api.vercel.app/api/digimon/name/agumon"
+  ],
+  "community-1207": [
+    "https://api.disneyapi.dev/character?pageSize=5&page=1"
+  ],
+  "community-1210": [
+    "https://www.dnd5eapi.co/api/2014/classes/wizard"
+  ],
+  "community-1218": [
+    "https://www.freetogame.com/api/game?id=452"
+  ],
+  "community-1221": [
+    "https://www.gamerpower.com/api/giveaways?platform=steam"
+  ],
+  "community-1239": [
+    "https://v2.jokeapi.dev/joke/Programming?safe-mode&amount=2"
+  ],
+  "community-1259": [
+    "https://opentdb.com/api.php?amount=5&difficulty=easy"
+  ],
+  "community-1263": [
+    "https://pokeapi.co/api/v2/pokemon/pikachu"
+  ],
+  "community-1265": [
+    "https://api.pokemontcg.io/v2/cards?pageSize=3&page=1"
+  ],
+  "community-1275": [
+    "https://rickandmortyapi.com/api/character/1"
+  ],
+  "community-1281": [
+    "https://api.scryfall.com/cards/named?fuzzy=lightning%20bolt"
+  ],
+  "community-1308": [
+    "https://xkcd.com/614/info.0.json"
+  ],
+  "community-1309": [
+    "https://db.ygoprodeck.com/api/v7/cardinfo.php?num=5&offset=0"
+  ],
+  "community-1317": [
+    "https://data.geopf.fr/geocodage/search?q=Paris&limit=5"
+  ],
+  "community-1335": [
+    "https://geo.api.gouv.fr/communes?codePostal=75001&fields=nom,code,population"
+  ],
+  "community-1358": [
+    "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+  ],
+  "community-1397": [
+    "https://api.opentopodata.org/v1/srtm90m?locations=27.17,78.04"
+  ],
+  "community-1430": [
+    "https://viacep.com.br/ws/01001000/json/"
+  ],
+  "community-1436": [
+    "https://api.zippopotam.us/us/90210"
+  ],
+  "community-1445": [
+    "https://www.boe.es/datosabiertos/api/boe/sumario/20250102"
+  ],
+  "community-1446": [
+    "https://brasilapi.com.br/api/feriados/v1/2026"
+  ],
+  "community-1449": [
+    "https://dadosabertos.camara.leg.br/api/v2/partidos?itens=5"
+  ],
+  "community-1450": [
+    "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0"
+  ],
+  "community-1455": [
+    "https://ckan.multimediagdansk.pl/api/3/action/package_search?q=transport&rows=3"
+  ],
+  "community-1460": [
+    "https://api.us.socrata.com/api/catalog/v1?domains=data.cityofnewyork.us&q=water&limit=5"
+  ],
+  "community-1462": [
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_search?q=water&rows=3"
+  ],
+  "community-1464": [
+    "https://api.us.socrata.com/api/catalog/v1?domains=data.colorado.gov&q=water&limit=5"
+  ],
+  "community-1469": [
+    "https://api.datausa.io/tesseract/data.jsonrecords?cube=acs_yg_total_population_5&drilldowns=State,Year&measures=Population&include=Year:2023&limit=5,0"
+  ],
+  "community-1487": [
+    "https://www.federalregister.gov/api/v1/documents.json?per_page=5&page=1"
+  ],
+  "community-1495": [
+    "https://india-gi-tags-api.vercel.app/v1/gi?state=Maharashtra&goods=Handicraft&limit=5"
+  ],
+  "community-1496": [
+    "https://india-lgd-index-api.vercel.app/v1/districts?state=18"
+  ],
+  "community-1497": [
+    "https://mandi-api.vercel.app/v1/prices?state=Maharashtra&commodity=Onion"
+  ],
+  "community-1498": [
+    "https://msp-benchmarks-api.vercel.app/v1/msp/crops/wheat"
+  ],
+  "community-1502": [
+    "https://data.ibb.gov.tr/api/3/action/package_search?q=su&rows=3"
+  ],
+  "community-1511": [
+    "https://api.us.socrata.com/api/catalog/v1?domains=www.data.act.gov.au&q=water&limit=5"
+  ],
+  "community-1512": [
+    "https://datos.gob.ar/api/3/action/package_search?q=agua&rows=3"
+  ],
+  "community-1513": [
+    "https://data.gov.au/data/api/3/action/package_search?q=water&rows=3"
+  ],
+  "community-1516": [
+    "https://open.canada.ca/data/api/3/action/package_search?q=water&rows=3"
+  ],
+  "community-1522": [
+    "https://www.avoindata.fi/data/api/3/action/package_search?q=vesi&rows=3"
+  ],
+  "community-1528": [
+    "https://data.gov.ie/api/3/action/package_search?q=water&rows=3"
+  ],
+  "community-1541": [
+    "https://dados.gov.pt/api/1/datasets/?q=agua&page_size=5"
+  ],
+  "community-1542": [
+    "https://www.data.qld.gov.au/api/3/action/package_search?q=water&rows=3"
+  ],
+  "community-1543": [
+    "https://data.gov.ro/api/3/action/package_search?q=apa&rows=3"
+  ],
+  "community-1548": [
+    "https://data.sa.gov.au/data/api/3/action/package_search?q=water&rows=3"
+  ],
+  "community-1549": [
+    "https://datos.gob.es/apidata/catalog/dataset.json?_pageSize=3"
+  ],
+  "community-1551": [
+    "https://opendata.swiss/api/3/action/package_search?q=wasser&rows=3"
+  ],
+  "community-1554": [
+    "https://data.gov.uk/api/action/package_search?q=water&rows=3"
+  ],
+  "community-1557": [
+    "https://catalogue.data.wa.gov.au/api/3/action/package_search?q=water&rows=3"
+  ],
+  "community-1583": [
+    "https://api.usaspending.gov/api/v2/references/toptier_agencies/"
+  ],
+  "community-1594": [
+    "https://api.covidtracking.com/v2/us/current.json"
+  ],
+  "community-1605": [
+    "https://data.covid19.go.id/public/api/prov.json"
+  ],
+  "community-1631": [
+    "https://www.opendata.nhs.scot/api/3/action/package_search?q=hospital&rows=3"
+  ],
+  "community-1784": [
+    "https://itunes.apple.com/search?term=jazz&media=music&limit=5"
+  ],
+  "community-1836": [
+    "https://api.spaceflightnewsapi.net/v4/articles/?limit=4&search=moon"
+  ],
+  "community-1848": [
+    "https://archive.org/metadata/opensource/metadata"
+  ],
+  "community-1866": [
+    "https://consumersun.com/data/recalls.json"
+  ],
+  "community-1877": [
+    "https://data.geopf.fr/geocodage/search?q=Paris&limit=5"
+  ],
+  "community-1903": [
+    "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2022&limit=5"
+  ],
+  "community-1908": [
+    "https://open.africa/api/3/action/package_search?q=water&rows=3"
+  ],
+  "community-1955": [
+    "https://en.wikipedia.org/w/api.php?action=query&prop=info&inprop=url&titles=Water&format=json"
+  ],
+  "community-1959": [
+    "https://api.datamuse.com/words?ml=water&max=5"
+  ],
+  "community-1974": [
+    "https://api.adviceslip.com/advice/2"
+  ],
+  "community-1983": [
+    "https://icanhazdadjoke.com/search?term=water&limit=3"
+  ],
+  "community-2001": [
+    "https://zenquotes.io/api/today"
+  ],
+  "community-2036": [
+    "https://picsum.photos/v2/list?page=1&limit=5"
+  ],
+  "community-2067": [
+    "https://export.arxiv.org/api/query?search_query=all:astronomy&max_results=3"
+  ],
+  "community-2076": [
+    "https://api.datacite.org/dois?query=astronomy&page%5Bsize%5D=3"
+  ],
+  "community-2078": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=water&format=json&pageSize=5"
+  ],
+  "community-2080": [
+    "https://api.inaturalist.org/v1/taxa?q=oak&per_page=5"
+  ],
+  "community-2081": [
+    "https://inspirehep.net/api/literature?q=astronomy&size=3"
+  ],
+  "community-2082": [
+    "https://api.isevenapi.xyz/api/iseven/42/"
+  ],
+  "community-2083": [
+    "https://isro.vercel.app/api/spacecrafts"
+  ],
+  "community-2086": [
+    "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=3"
+  ],
+  "community-2104": [
+    "https://api.openalex.org/works?search=water&per_page=3&select=id,title,publication_year"
+  ],
+  "community-2111": [
+    "https://api.semanticscholar.org/graph/v1/paper/search?query=astronomy&limit=3"
+  ],
+  "community-2114": [
+    "https://api.spacexdata.com/v4/launches/latest"
+  ],
+  "community-2117": [
+    "https://api.sunrise-sunset.org/json?lat=28.6&lng=77.2&date=2025-06-01"
+  ],
+  "community-2120": [
+    "https://tle.ivanstanojevic.me/api/tle/25544"
+  ],
+  "community-2123": [
+    "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=4&limit=5"
+  ],
+  "community-2124": [
+    "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items?f=json&limit=5"
+  ],
+  "community-2271": [
+    "https://hacker-news.firebaseio.com/v0/topstories.json"
+  ],
+  "community-2336": [
+    "https://api.citybik.es/v2/networks?fields=id,name,location"
+  ],
+  "community-2371": [
+    "https://api.openf1.org/v1/sessions?year=2024"
+  ],
+  "community-2373": [
+    "https://api.openligadb.de/getmatchdata/bl1/2024/1"
+  ],
+  "community-2395": [
+    "https://api.squiggle.com.au/?q=teams&year=2024"
+  ],
+  "community-2409": [
+    "https://baconipsum.com/api/?type=meat-and-filler&paras=2"
+  ],
+  "community-2412": [
+    "https://dummyjson.com/products/search?q=phone&limit=5"
+  ],
+  "community-2413": [
+    "https://random-words-api.vercel.app/word"
+  ],
+  "community-2415": [
+    "https://fakerapi.it/api/v2/books?_quantity=3"
+  ],
+  "community-2416": [
+    "https://fakestoreapi.com/products?limit=5&sort=asc"
+  ],
+  "community-2420": [
+    "https://itsthisforthat.com/api.php?json"
+  ],
+  "community-2423": [
+    "https://loripsum.net/api/2/short/plaintext"
+  ],
+  "community-2432": [
+    "https://randomuser.me/api/?results=2&inc=nat,gender&seed=example"
+  ],
+  "community-2433": [
+    "https://api.restful-api.dev/objects/1"
+  ],
+  "community-2443": [
+    "https://www.uuidtools.com/api/generate/v4/count/3"
+  ],
+  "community-2446": [
+    "https://yesno.wtf/api"
+  ],
+  "community-2473": [
+    "https://api.postalpincode.in/pincode/110001"
+  ],
+  "community-2474": [
+    "https://api.postmon.com.br/v1/cep/01001000"
+  ],
+  "community-2517": [
+    "https://ev-charging-stations-api.vercel.app/v1/stations/near?lat=12.9716&lng=77.5946&vehicle=car&current=dc&min_power_kw=50&limit=1"
+  ],
+  "community-2531": [
+    "https://www.refugerestrooms.org/api/v1/restrooms.json?per_page=5&page=1"
+  ],
+  "community-2550": [
+    "https://v6.vbb.transport.rest/locations?query=Berlin&results=4"
+  ],
+  "community-2572": [
+    "https://transport.opendata.ch/v1/locations?query=Zurich"
+  ],
+  "community-2580": [
+    "https://v6.db.transport.rest/locations?query=Bonn&results=4"
+  ],
+  "community-2587": [
+    "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/gbfs.json"
+  ],
+  "community-2621": [
+    "https://www.fueleconomy.gov/ws/rest/vehicle/menu/make?year=2024"
+  ],
+  "community-2627": [
+    "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/toyota?format=json"
+  ],
+  "community-2637": [
+    "https://cars.limoja.ai/api/search?q=BMW&limit=1"
+  ],
+  "community-2639": [
+    "https://anapioficeandfire.com/api/books?pageSize=5&page=1"
+  ],
+  "community-2641": [
+    "https://bobsburgers-api.herokuapp.com/characters/1"
+  ],
+  "community-2652": [
+    "https://galaxymovies.app/api/streaming-changes?provider=netflix"
+  ],
+  "community-2680": [
+    "https://swapi.dev/api/planets/1/"
+  ],
+  "community-2681": [
+    "https://www.swapi.tech/api/planets/1"
+  ],
+  "community-2695": [
+    "https://api.tvmaze.com/search/shows?q=earth"
+  ],
+  "community-2707": [
+    "https://www.7timer.info/bin/api.pl?lon=77.2&lat=28.6&product=civil&output=json"
+  ],
+  "community-2712": [
+    "https://aviationweather.gov/api/data/metar?ids=KJFK&format=json"
+  ],
+  "community-2720": [
+    "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=flw&lang=en"
+  ],
+  "community-2721": [
+    "https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json"
+  ],
+  "community-2729": [
+    "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=77.21&latitude=28.61&start=20240601&end=20240603&format=JSON"
+  ],
+  "community-2731": [
+    "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&station=9414290&datum=MLLW&time_zone=gmt&units=metric&format=json"
+  ],
+  "community-2734": [
+    "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=28.6&longitude=77.2&hourly=temperature_2m&models=icon_seamless&forecast_days=1"
+  ],
+  "community-2741": [
+    "https://api.rainviewer.com/public/weather-maps.json"
+  ],
+  "community-2746": [
+    "https://api.weather.gov/gridpoints/TOP/32,81/forecast"
+  ],
+  "community-2754": [
+    "https://wttr.in/Delhi?format=j1"
+  ],
+  "sat-firms": [
+    "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis/csv/MODIS_C6_1_South_Asia_24h.csv",
+    "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis/csv/MODIS_C6_1_Europe_24h.csv",
+    "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis/csv/MODIS_C6_1_Australia_NewZealand_24h.csv"
+  ]
+}

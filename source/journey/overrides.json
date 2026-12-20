@@ -1,0 +1,2212 @@
+{
+  "api-0001": {
+    "title": "AYUSH and Comprehensive Annual Modular Survey (NSS 79)"
+  },
+  "api-0002": {
+    "title": "Agricultural households (NSS 77)"
+  },
+  "api-0003": {
+    "title": "All India Survey on Higher Education"
+  },
+  "api-0004": {
+    "topic": "industry",
+    "title": "Annual Survey of Industries"
+  },
+  "api-0012": {
+    "topic": "housing"
+  },
+  "api-0025": {
+    "topic": "education"
+  },
+  "api-0034": {
+    "title": "AGMARKNET daily mandi prices",
+    "summary": "Daily minimum, maximum and modal commodity prices by market.",
+    "variant": 1
+  },
+  "api-0057": {
+    "topic": "air"
+  },
+  "api-0068": {
+    "topic": "hazards"
+  },
+  "api-0094": {
+    "topic": "law"
+  },
+  "api-0095": {
+    "topic": "hazards"
+  },
+  "api-0116": {
+    "topic": "climate"
+  },
+  "api-0120": {
+    "topic": "oceans"
+  },
+  "api-0178": {
+    "topic": "finance"
+  },
+  "api-0185": {
+    "topic": "hazards"
+  },
+  "api-0191": {
+    "topic": "hazards"
+  },
+  "api-0193": {
+    "topic": "finance"
+  },
+  "api-0222": {
+    "topic": "space"
+  },
+  "api-0223": {
+    "topic": "air"
+  },
+  "api-0250": {
+    "topic": "water"
+  },
+  "api-0267": {
+    "topic": "government"
+  },
+  "api-0306": {
+    "topic": "hazards"
+  },
+  "api-0349": {
+    "topic": "hazards"
+  },
+  "api-0389": {
+    "topic": "law"
+  },
+  "api-0390": {
+    "topic": "space"
+  },
+  "community-0": {
+    "topic": "weather",
+    "title": "Open-Meteo",
+    "summary": "Hourly forecasts for temperature, rainfall and wind worldwide.",
+    "variant": 1
+  },
+  "community-1": {
+    "topic": "statistics",
+    "title": "World Bank Indicators",
+    "summary": "Compare population, education and economic indicators across countries.",
+    "variant": 3
+  },
+  "community-1030": {
+    "topic": "economy"
+  },
+  "community-1031": {
+    "topic": "economy"
+  },
+  "community-1036": {
+    "topic": "crypto"
+  },
+  "community-1046": {
+    "topic": "economy"
+  },
+  "community-1052": {
+    "topic": "economy"
+  },
+  "community-1062": {
+    "region": "India"
+  },
+  "community-1063": {
+    "region": "India"
+  },
+  "community-11": {
+    "topic": "hazards"
+  },
+  "community-1136": {
+    "topic": "finance"
+  },
+  "community-1196": {
+    "topic": "lifestyle"
+  },
+  "community-12": {
+    "topic": "environment"
+  },
+  "community-1203": {
+    "title": "Deck of Cards",
+    "summary": "Playing card API listed in the community games directory."
+  },
+  "community-1219": {
+    "topic": "lifestyle"
+  },
+  "community-1220": {
+    "topic": "books"
+  },
+  "community-1223": {
+    "topic": "lifestyle"
+  },
+  "community-1233": {
+    "topic": "lifestyle"
+  },
+  "community-1239": {
+    "topic": "lifestyle"
+  },
+  "community-1240": {
+    "topic": "lifestyle"
+  },
+  "community-1275": {
+    "topic": "film"
+  },
+  "community-1297": {
+    "topic": "lifestyle"
+  },
+  "community-13": {
+    "topic": "science"
+  },
+  "community-1305": {
+    "topic": "film"
+  },
+  "community-1349": {
+    "topic": "housing"
+  },
+  "community-14": {
+    "topic": "data"
+  },
+  "community-1402": {
+    "topic": "housing"
+  },
+  "community-1413": {
+    "topic": "hazards"
+  },
+  "community-1420": {
+    "region": "India"
+  },
+  "community-1433": {
+    "region": "India"
+  },
+  "community-1439": {
+    "topic": "law"
+  },
+  "community-1440": {
+    "topic": "business"
+  },
+  "community-1442": {
+    "topic": "finance"
+  },
+  "community-1443": {
+    "topic": "law"
+  },
+  "community-1445": {
+    "topic": "law"
+  },
+  "community-1447": {
+    "topic": "finance",
+    "title": "Brazil Central Bank Open Data",
+    "summary": "Browse the Brazilian central bank’s public data catalog."
+  },
+  "community-1448": {
+    "topic": "business"
+  },
+  "community-1453": {
+    "topic": "population"
+  },
+  "community-1463": {
+    "topic": "code"
+  },
+  "community-1465": {
+    "topic": "jobs"
+  },
+  "community-1467": {
+    "topic": "finance"
+  },
+  "community-1468": {
+    "topic": "law"
+  },
+  "community-1475": {
+    "topic": "education"
+  },
+  "community-1476": {
+    "topic": "law",
+    "region": "India"
+  },
+  "community-1481": {
+    "topic": "environment"
+  },
+  "community-1482": {
+    "topic": "finance"
+  },
+  "community-1484": {
+    "topic": "law"
+  },
+  "community-1492": {
+    "topic": "law"
+  },
+  "community-1495": {
+    "topic": "law",
+    "region": "India"
+  },
+  "community-1496": {
+    "topic": "geography",
+    "region": "India"
+  },
+  "community-1497": {
+    "region": "India"
+  },
+  "community-1498": {
+    "topic": "farming",
+    "region": "India"
+  },
+  "community-1499": {
+    "topic": "geography",
+    "region": "India"
+  },
+  "community-1500": {
+    "topic": "statistics"
+  },
+  "community-1501": {
+    "topic": "law"
+  },
+  "community-1505": {
+    "topic": "law"
+  },
+  "community-1507": {
+    "topic": "environment"
+  },
+  "community-1509": {
+    "topic": "law"
+  },
+  "community-1526": {
+    "region": "India"
+  },
+  "community-1558": {
+    "topic": "business"
+  },
+  "community-1559": {
+    "topic": "business"
+  },
+  "community-1561": {
+    "topic": "housing"
+  },
+  "community-1565": {
+    "topic": "law"
+  },
+  "community-1566": {
+    "topic": "business"
+  },
+  "community-1567": {
+    "topic": "business"
+  },
+  "community-1568": {
+    "topic": "law"
+  },
+  "community-1569": {
+    "topic": "housing"
+  },
+  "community-1571": {
+    "topic": "law"
+  },
+  "community-1575": {
+    "region": "India"
+  },
+  "community-1576": {
+    "topic": "education"
+  },
+  "community-1577": {
+    "topic": "law"
+  },
+  "community-1579": {
+    "topic": "business"
+  },
+  "community-1580": {
+    "topic": "law"
+  },
+  "community-1599": {
+    "region": "India"
+  },
+  "community-16": {
+    "topic": "hazards"
+  },
+  "community-1610": {
+    "topic": "food"
+  },
+  "community-1615": {
+    "topic": "food"
+  },
+  "community-1617": {
+    "topic": "population"
+  },
+  "community-1622": {
+    "topic": "lifestyle"
+  },
+  "community-1636": {
+    "topic": "health"
+  },
+  "community-17": {
+    "topic": "culture"
+  },
+  "community-1823": {
+    "topic": "health"
+  },
+  "community-1840": {
+    "topic": "culture"
+  },
+  "community-1841": {
+    "topic": "lifestyle"
+  },
+  "community-1844": {
+    "topic": "housing"
+  },
+  "community-1845": {
+    "topic": "statistics"
+  },
+  "community-1847": {
+    "topic": "housing"
+  },
+  "community-1850": {
+    "topic": "business"
+  },
+  "community-1852": {
+    "topic": "communications"
+  },
+  "community-1853": {
+    "topic": "housing"
+  },
+  "community-1855": {
+    "topic": "culture"
+  },
+  "community-1857": {
+    "topic": "energy"
+  },
+  "community-1859": {
+    "topic": "communications"
+  },
+  "community-1860": {
+    "topic": "geography"
+  },
+  "community-1861": {
+    "topic": "hazards"
+  },
+  "community-1862": {
+    "topic": "housing"
+  },
+  "community-1867": {
+    "topic": "business"
+  },
+  "community-1869": {
+    "topic": "industry"
+  },
+  "community-1870": {
+    "topic": "security"
+  },
+  "community-1872": {
+    "topic": "energy"
+  },
+  "community-1875": {
+    "topic": "hazards"
+  },
+  "community-1876": {
+    "topic": "code"
+  },
+  "community-1877": {
+    "topic": "geography"
+  },
+  "community-1878": {
+    "topic": "statistics"
+  },
+  "community-1881": {
+    "topic": "housing"
+  },
+  "community-1882": {
+    "topic": "housing"
+  },
+  "community-1884": {
+    "topic": "ai"
+  },
+  "community-1885": {
+    "topic": "population"
+  },
+  "community-1887": {
+    "topic": "housing"
+  },
+  "community-1888": {
+    "topic": "housing"
+  },
+  "community-1889": {
+    "topic": "housing"
+  },
+  "community-1890": {
+    "topic": "code"
+  },
+  "community-1894": {
+    "topic": "education"
+  },
+  "community-1896": {
+    "topic": "housing"
+  },
+  "community-1897": {
+    "topic": "code"
+  },
+  "community-1898": {
+    "topic": "statistics"
+  },
+  "community-1899": {
+    "topic": "commerce"
+  },
+  "community-1902": {
+    "topic": "finance"
+  },
+  "community-1904": {
+    "topic": "travel"
+  },
+  "community-1909": {
+    "topic": "business"
+  },
+  "community-1910": {
+    "topic": "law"
+  },
+  "community-1911": {
+    "topic": "economy"
+  },
+  "community-1912": {
+    "topic": "economy"
+  },
+  "community-1913": {
+    "topic": "jobs"
+  },
+  "community-1915": {
+    "topic": "news"
+  },
+  "community-1916": {
+    "topic": "energy"
+  },
+  "community-1918": {
+    "topic": "housing"
+  },
+  "community-1919": {
+    "topic": "communications"
+  },
+  "community-1921": {
+    "topic": "housing"
+  },
+  "community-1922": {
+    "topic": "energy"
+  },
+  "community-1923": {
+    "topic": "travel"
+  },
+  "community-1924": {
+    "topic": "business"
+  },
+  "community-1928": {
+    "topic": "culture"
+  },
+  "community-1930": {
+    "topic": "code"
+  },
+  "community-1931": {
+    "topic": "economy"
+  },
+  "community-1932": {
+    "topic": "statistics"
+  },
+  "community-1933": {
+    "topic": "law"
+  },
+  "community-1935": {
+    "topic": "population"
+  },
+  "community-1936": {
+    "topic": "housing"
+  },
+  "community-1937": {
+    "topic": "ai"
+  },
+  "community-1939": {
+    "topic": "farming"
+  },
+  "community-1945": {
+    "topic": "commerce"
+  },
+  "community-1947": {
+    "topic": "communications"
+  },
+  "community-1948": {
+    "topic": "housing"
+  },
+  "community-1949": {
+    "topic": "communications"
+  },
+  "community-1950": {
+    "topic": "ai"
+  },
+  "community-1951": {
+    "topic": "business"
+  },
+  "community-1952": {
+    "topic": "travel"
+  },
+  "community-1953": {
+    "topic": "communications"
+  },
+  "community-1956": {
+    "topic": "business"
+  },
+  "community-1960": {
+    "title": "Drupal.org",
+    "summary": "API documentation for the Drupal.org developer community."
+  },
+  "community-1964": {
+    "topic": "code"
+  },
+  "community-1978": {
+    "topic": "communications"
+  },
+  "community-1987": {
+    "topic": "communications"
+  },
+  "community-1998": {
+    "topic": "education"
+  },
+  "community-2": {
+    "title": "IMD district rainfall",
+    "summary": "Compare recorded rainfall with seasonal norms across Indian districts.",
+    "variant": 2
+  },
+  "community-2066": {
+    "topic": "space"
+  },
+  "community-2068": {
+    "topic": "space"
+  },
+  "community-2070": {
+    "topic": "space"
+  },
+  "community-2074": {
+    "topic": "space"
+  },
+  "community-2075": {
+    "topic": "space"
+  },
+  "community-2080": {
+    "topic": "animals"
+  },
+  "community-2083": {
+    "topic": "space"
+  },
+  "community-2086": {
+    "topic": "space"
+  },
+  "community-2099": {
+    "topic": "oceans"
+  },
+  "community-2102": {
+    "topic": "space"
+  },
+  "community-2105": {
+    "topic": "space"
+  },
+  "community-2106": {
+    "topic": "space"
+  },
+  "community-2107": {
+    "topic": "air"
+  },
+  "community-2110": {
+    "topic": "space"
+  },
+  "community-2116": {
+    "topic": "space"
+  },
+  "community-2120": {
+    "topic": "space"
+  },
+  "community-2125": {
+    "topic": "code"
+  },
+  "community-2126": {
+    "topic": "oceans"
+  },
+  "community-2199": {
+    "topic": "law"
+  },
+  "community-2271": {
+    "topic": "news"
+  },
+  "community-229": {
+    "topic": "law"
+  },
+  "community-232": {
+    "topic": "communications"
+  },
+  "community-2325": {
+    "topic": "health"
+  },
+  "community-233": {
+    "topic": "law"
+  },
+  "community-2336": {
+    "topic": "transport"
+  },
+  "community-2356": {
+    "topic": "transport"
+  },
+  "community-2469": {
+    "topic": "transport"
+  },
+  "community-2470": {
+    "topic": "transport"
+  },
+  "community-2471": {
+    "topic": "transport"
+  },
+  "community-2472": {
+    "topic": "lifestyle"
+  },
+  "community-2475": {
+    "topic": "transport"
+  },
+  "community-2476": {
+    "topic": "transport"
+  },
+  "community-2477": {
+    "topic": "transport"
+  },
+  "community-2479": {
+    "topic": "productivity"
+  },
+  "community-248": {
+    "topic": "finance"
+  },
+  "community-2480": {
+    "topic": "transport"
+  },
+  "community-2481": {
+    "topic": "travel"
+  },
+  "community-2483": {
+    "topic": "travel"
+  },
+  "community-2484": {
+    "topic": "travel"
+  },
+  "community-2488": {
+    "topic": "travel"
+  },
+  "community-2489": {
+    "topic": "travel"
+  },
+  "community-2493": {
+    "topic": "travel"
+  },
+  "community-250": {
+    "topic": "government"
+  },
+  "community-2500": {
+    "topic": "travel"
+  },
+  "community-2504": {
+    "topic": "travel"
+  },
+  "community-2506": {
+    "topic": "travel"
+  },
+  "community-2507": {
+    "topic": "travel"
+  },
+  "community-2509": {
+    "topic": "travel"
+  },
+  "community-251": {
+    "topic": "government"
+  },
+  "community-2515": {
+    "topic": "data"
+  },
+  "community-2517": {
+    "region": "India"
+  },
+  "community-2518": {
+    "topic": "travel"
+  },
+  "community-252": {
+    "topic": "government"
+  },
+  "community-2526": {
+    "topic": "travel"
+  },
+  "community-2527": {
+    "topic": "energy"
+  },
+  "community-2528": {
+    "topic": "energy"
+  },
+  "community-253": {
+    "topic": "government"
+  },
+  "community-2531": {
+    "topic": "population"
+  },
+  "community-2533": {
+    "topic": "travel"
+  },
+  "community-2535": {
+    "topic": "travel"
+  },
+  "community-254": {
+    "topic": "government"
+  },
+  "community-2541": {
+    "topic": "energy"
+  },
+  "community-2543": {
+    "topic": "travel"
+  },
+  "community-2583": {
+    "topic": "travel"
+  },
+  "community-2584": {
+    "topic": "travel"
+  },
+  "community-2586": {
+    "topic": "travel"
+  },
+  "community-2590": {
+    "topic": "travel"
+  },
+  "community-260": {
+    "topic": "government"
+  },
+  "community-262": {
+    "topic": "industry"
+  },
+  "community-2624": {
+    "topic": "transport"
+  },
+  "community-2711": {
+    "topic": "air"
+  },
+  "community-2729": {
+    "topic": "weather"
+  },
+  "community-2731": {
+    "topic": "oceans"
+  },
+  "community-2758": {
+    "topic": "water"
+  },
+  "community-2764": {
+    "topic": "finance"
+  },
+  "community-2766": {
+    "topic": "culture"
+  },
+  "community-280": {
+    "region": "India"
+  },
+  "community-3": {
+    "topic": "books"
+  },
+  "community-319": {
+    "topic": "productivity"
+  },
+  "community-320": {
+    "topic": "code"
+  },
+  "community-4": {
+    "title": "Air quality in India",
+    "summary": "Look up PM2.5, ozone and other pollutants at monitoring stations.",
+    "variant": 1
+  },
+  "community-491": {
+    "topic": "geography"
+  },
+  "community-495": {
+    "topic": "geography"
+  },
+  "community-497": {
+    "topic": "geography"
+  },
+  "community-498": {
+    "topic": "geography"
+  },
+  "community-499": {
+    "topic": "geography"
+  },
+  "community-501": {
+    "topic": "geography"
+  },
+  "community-502": {
+    "topic": "geography"
+  },
+  "community-503": {
+    "topic": "geography"
+  },
+  "community-513": {
+    "topic": "population"
+  },
+  "community-583": {
+    "topic": "population"
+  },
+  "community-6": {
+    "topic": "commerce",
+    "title": "ONDC Retail",
+    "summary": "See how buyer and seller apps exchange searches and retail catalogs on ONDC.",
+    "variant": 2
+  },
+  "community-624": {
+    "topic": "geography"
+  },
+  "community-63": {
+    "topic": "film"
+  },
+  "community-655": {
+    "topic": "population"
+  },
+  "community-657": {
+    "topic": "population"
+  },
+  "community-7": {
+    "title": "JSONPlaceholder",
+    "summary": "Test a front end with sample posts, comments and users.",
+    "variant": 1
+  },
+  "community-768": {
+    "topic": "population"
+  },
+  "community-775": {
+    "topic": "geography"
+  },
+  "community-8": {
+    "topic": "hazards"
+  },
+  "community-934": {
+    "topic": "lifestyle"
+  },
+  "community-935": {
+    "topic": "travel"
+  },
+  "community-936": {
+    "topic": "lifestyle"
+  },
+  "community-937": {
+    "topic": "lifestyle"
+  },
+  "community-938": {
+    "topic": "lifestyle"
+  },
+  "community-939": {
+    "topic": "lifestyle"
+  },
+  "community-940": {
+    "topic": "lifestyle"
+  },
+  "community-941": {
+    "topic": "lifestyle"
+  },
+  "community-943": {
+    "topic": "culture"
+  },
+  "community-944": {
+    "topic": "lifestyle"
+  },
+  "community-945": {
+    "topic": "culture"
+  },
+  "community-946": {
+    "topic": "culture"
+  },
+  "community-947": {
+    "topic": "culture"
+  },
+  "community-948": {
+    "topic": "culture"
+  },
+  "community-949": {
+    "topic": "culture"
+  },
+  "community-951": {
+    "topic": "lifestyle"
+  },
+  "community-953": {
+    "topic": "lifestyle"
+  },
+  "community-954": {
+    "topic": "lifestyle"
+  },
+  "community-955": {
+    "topic": "lifestyle"
+  },
+  "community-958": {
+    "topic": "energy"
+  },
+  "community-961": {
+    "topic": "climate"
+  },
+  "community-963": {
+    "topic": "energy"
+  },
+  "community-964": {
+    "topic": "energy"
+  },
+  "community-965": {
+    "topic": "energy"
+  },
+  "community-966": {
+    "topic": "energy"
+  },
+  "community-967": {
+    "topic": "energy"
+  },
+  "community-968": {
+    "topic": "air"
+  },
+  "community-969": {
+    "topic": "hazards"
+  },
+  "community-970": {
+    "topic": "air"
+  },
+  "community-971": {
+    "topic": "climate"
+  },
+  "community-972": {
+    "topic": "energy"
+  },
+  "community-976": {
+    "topic": "air"
+  },
+  "community-977": {
+    "topic": "energy"
+  },
+  "community-978": {
+    "topic": "energy"
+  },
+  "community-979": {
+    "topic": "energy"
+  },
+  "community-980": {
+    "topic": "air"
+  },
+  "community-982": {
+    "topic": "energy"
+  },
+  "community-983": {
+    "topic": "energy"
+  },
+  "community-984": {
+    "topic": "energy"
+  },
+  "community-986": {
+    "topic": "climate"
+  },
+  "community-987": {
+    "topic": "energy"
+  },
+  "community-989": {
+    "topic": "energy"
+  },
+  "community-993": {
+    "topic": "music"
+  },
+  "community-995": {
+    "topic": "culture"
+  },
+  "fr-042c530f73311ef3": {
+    "topic": "geography"
+  },
+  "fr-04330882089f02c5": {
+    "topic": "population"
+  },
+  "fr-05a60c7fb0384a63": {
+    "topic": "energy"
+  },
+  "fr-086328e40aee9b4b": {
+    "topic": "water"
+  },
+  "fr-0c5d34a2462805a6": {
+    "topic": "finance"
+  },
+  "fr-0e0b314b96f8910c": {
+    "topic": "energy"
+  },
+  "fr-10fbbd9c552b1846": {
+    "topic": "business"
+  },
+  "fr-11169e71cc423a69": {
+    "topic": "geography"
+  },
+  "fr-15a8daf926a40dfb": {
+    "topic": "environment"
+  },
+  "fr-176de7ca2836bb72": {
+    "topic": "weather"
+  },
+  "fr-186fc9fb2fefa786": {
+    "topic": "books"
+  },
+  "fr-18a3b6ba0383563e": {
+    "topic": "energy"
+  },
+  "fr-1a14ceb39462a579": {
+    "topic": "environment"
+  },
+  "fr-1adef7474e5ba404": {
+    "topic": "geography"
+  },
+  "fr-1b325769bbabe661": {
+    "topic": "population"
+  },
+  "fr-1b6140c757176b85": {
+    "topic": "population"
+  },
+  "fr-1e7b48032619291b": {
+    "topic": "housing"
+  },
+  "fr-21a1b3a921ae4a72": {
+    "topic": "energy"
+  },
+  "fr-22c7b809fa226c63": {
+    "topic": "commerce"
+  },
+  "fr-231fdb8927cc43e1": {
+    "topic": "government"
+  },
+  "fr-241381a352c27f4a": {
+    "topic": "energy"
+  },
+  "fr-27c0ff92e2ed4d5d": {
+    "topic": "transport"
+  },
+  "fr-292869395b284bb0": {
+    "topic": "geography"
+  },
+  "fr-2948d1657f23e32e": {
+    "topic": "food"
+  },
+  "fr-297cdad44e05e8d5": {
+    "topic": "geography"
+  },
+  "fr-2b283d76537ec45f": {
+    "title": "Revêtements routiers des Côtes-d’Armor",
+    "summary": "Types of surface used on the departmental road network."
+  },
+  "fr-2bbc3626a94b3203": {
+    "topic": "hazards"
+  },
+  "fr-2bfee4c32c18e411": {
+    "topic": "statistics"
+  },
+  "fr-312e16d2dbc5cbc1": {
+    "topic": "transport",
+    "title": "Parcs à vélos de Saint-Brieuc",
+    "summary": "Bicycle parking locations in Saint-Brieuc."
+  },
+  "fr-334184b11530eb21": {
+    "topic": "hazards"
+  },
+  "fr-33571e878587215e": {
+    "topic": "environment"
+  },
+  "fr-38d33e8412343125": {
+    "topic": "transport"
+  },
+  "fr-3d59827ddd82c027": {
+    "topic": "environment"
+  },
+  "fr-3d77f345cc88c547": {
+    "topic": "environment"
+  },
+  "fr-3f82ff19f054d992": {
+    "topic": "hazards"
+  },
+  "fr-3fe247413eb2db38": {
+    "topic": "environment"
+  },
+  "fr-423cdd3853da05e2": {
+    "topic": "geography"
+  },
+  "fr-42abd291644179b8": {
+    "topic": "population"
+  },
+  "fr-42c3351959eacfae": {
+    "topic": "transport"
+  },
+  "fr-435e927d96045eb1": {
+    "topic": "weather"
+  },
+  "fr-4488f6e0208a186f": {
+    "topic": "transport",
+    "title": "Zones bleues de Saint-Brieuc",
+    "summary": "Local data on time-limited parking zones."
+  },
+  "fr-4547c663822ed26e": {
+    "topic": "weather"
+  },
+  "fr-46749540d7c50783": {
+    "topic": "geography"
+  },
+  "fr-47bc659cf401e1d6": {
+    "topic": "environment"
+  },
+  "fr-48f71455c9e96c39": {
+    "topic": "water"
+  },
+  "fr-4914911795a18a1a": {
+    "topic": "geography"
+  },
+  "fr-4926ab426658c1de": {
+    "topic": "population"
+  },
+  "fr-4960208feb227966": {
+    "topic": "population"
+  },
+  "fr-4963ef94329713f4": {
+    "topic": "communications"
+  },
+  "fr-4b609b0909b3bf8e": {
+    "topic": "geography"
+  },
+  "fr-4bbb2421c2bce4d2": {
+    "topic": "oceans"
+  },
+  "fr-4c78b9bdf0daff16": {
+    "topic": "population"
+  },
+  "fr-4e6ed8306cfacb8a": {
+    "topic": "population"
+  },
+  "fr-4ef95ac4b009acab": {
+    "topic": "oceans"
+  },
+  "fr-4fc7ad4d99ece152": {
+    "topic": "housing"
+  },
+  "fr-50144542f9d33131": {
+    "topic": "transport"
+  },
+  "fr-516068497a3d60da": {
+    "topic": "industry"
+  },
+  "fr-516fbe5f7b0e8c6b": {
+    "topic": "books"
+  },
+  "fr-535a4ae4960e0a8c": {
+    "topic": "energy"
+  },
+  "fr-5767005e623ff80d": {
+    "topic": "government"
+  },
+  "fr-588c83745a5269c9": {
+    "topic": "hazards"
+  },
+  "fr-59efc8dbe6a2d931": {
+    "topic": "environment"
+  },
+  "fr-5dbff8606f79716a": {
+    "topic": "water"
+  },
+  "fr-5dd9db716194d460": {
+    "topic": "energy"
+  },
+  "fr-5e668a2d89fb9f1e": {
+    "topic": "health"
+  },
+  "fr-5e6d48c5657d96b1": {
+    "topic": "environment"
+  },
+  "fr-6016ef6113231952": {
+    "topic": "energy"
+  },
+  "fr-61ed6bd73e51aad6": {
+    "topic": "population"
+  },
+  "fr-636eb694b12f053d": {
+    "topic": "hazards"
+  },
+  "fr-63e4768e934b84d6": {
+    "topic": "government"
+  },
+  "fr-63e995ca67ccfd26": {
+    "topic": "weather"
+  },
+  "fr-63e99d9b82d6dafd": {
+    "topic": "climate"
+  },
+  "fr-67f8e638dcb7b2ed": {
+    "topic": "health"
+  },
+  "fr-695feb12bfcb3ba0": {
+    "topic": "climate"
+  },
+  "fr-6a0da099672e44da": {
+    "topic": "water"
+  },
+  "fr-6ac68527103b3a87": {
+    "topic": "government"
+  },
+  "fr-6b324ac759d7315f": {
+    "topic": "energy"
+  },
+  "fr-6be5358f5acc4c54": {
+    "topic": "geography"
+  },
+  "fr-6cab1c80feecf920": {
+    "topic": "government"
+  },
+  "fr-6f75efd89e76da23": {
+    "topic": "water"
+  },
+  "fr-74ddf153b5e8ab24": {
+    "topic": "environment"
+  },
+  "fr-765977485eca31f0": {
+    "topic": "economy"
+  },
+  "fr-79f4a60207303a04": {
+    "topic": "population"
+  },
+  "fr-7a1af29920c35a1c": {
+    "topic": "weather"
+  },
+  "fr-7bd0fb82071b4013": {
+    "topic": "energy"
+  },
+  "fr-7d652587f6bdf5e1": {
+    "topic": "education"
+  },
+  "fr-7d7a25afca37c09d": {
+    "topic": "geography"
+  },
+  "fr-7f9387d692483d29": {
+    "topic": "environment"
+  },
+  "fr-804d76ade5af0800": {
+    "topic": "geography"
+  },
+  "fr-82427765f7190195": {
+    "topic": "population"
+  },
+  "fr-826adacb97585863": {
+    "topic": "climate"
+  },
+  "fr-85c56c65c60a7bc8": {
+    "topic": "population"
+  },
+  "fr-85f72ba5f3c5c251": {
+    "topic": "climate"
+  },
+  "fr-877a1e42e6f20327": {
+    "topic": "energy"
+  },
+  "fr-8a164da6195643ab": {
+    "topic": "geography"
+  },
+  "fr-8e75e562f8ace93a": {
+    "topic": "business"
+  },
+  "fr-8f4a96caf13c85ba": {
+    "topic": "data"
+  },
+  "fr-90c56f9064e72d7a": {
+    "topic": "environment"
+  },
+  "fr-911c1ebb135fbf12": {
+    "topic": "finance"
+  },
+  "fr-93c71c9e466ff289": {
+    "topic": "climate"
+  },
+  "fr-9402e9a4bd3194fe": {
+    "topic": "transport"
+  },
+  "fr-95dcf7172e9f60fb": {
+    "topic": "culture"
+  },
+  "fr-9616830269c88013": {
+    "topic": "environment"
+  },
+  "fr-97901ac88ec0b2f1": {
+    "topic": "government"
+  },
+  "fr-98739af1caa4aed6": {
+    "topic": "geography"
+  },
+  "fr-99a1e436d0b5847e": {
+    "topic": "environment"
+  },
+  "fr-9a58118a85d564d8": {
+    "topic": "government"
+  },
+  "fr-9ccf1586a757e12d": {
+    "topic": "population"
+  },
+  "fr-9e477ed9dfbeb715": {
+    "topic": "environment"
+  },
+  "fr-9ed4e5150c48d901": {
+    "topic": "climate"
+  },
+  "fr-9ff0b9db906bf856": {
+    "topic": "environment"
+  },
+  "fr-a06fcf3c253abefe": {
+    "topic": "oceans",
+    "title": "Géolittoral WMS",
+    "summary": "Map layers from the French ministry’s marine and coastal portal."
+  },
+  "fr-a34e8bc211088371": {
+    "topic": "population"
+  },
+  "fr-a7a6faa3125c124d": {
+    "topic": "water"
+  },
+  "fr-a95401000c97b693": {
+    "topic": "oceans"
+  },
+  "fr-ab0703331d04f133": {
+    "topic": "environment"
+  },
+  "fr-aeecedc9663d336e": {
+    "topic": "government"
+  },
+  "fr-af7c93bf172c7e01": {
+    "topic": "geography"
+  },
+  "fr-afa8ccf9596536ed": {
+    "topic": "animals"
+  },
+  "fr-aff8c336abef7be9": {
+    "topic": "environment"
+  },
+  "fr-b1bcd359ea2a236e": {
+    "topic": "energy"
+  },
+  "fr-b2eb6353ae4df04a": {
+    "topic": "housing"
+  },
+  "fr-b33e36d7024092dc": {
+    "topic": "energy"
+  },
+  "fr-b3f6b8ad18f57f1f": {
+    "topic": "climate"
+  },
+  "fr-b50b18952b53c2ab": {
+    "topic": "geography"
+  },
+  "fr-ba40215f949f67f4": {
+    "topic": "housing"
+  },
+  "fr-ba40e385254af712": {
+    "topic": "geography"
+  },
+  "fr-bbc6a731f3547667": {
+    "topic": "energy"
+  },
+  "fr-bc33af19f9a562d4": {
+    "topic": "hazards"
+  },
+  "fr-bd1611421168340a": {
+    "topic": "energy"
+  },
+  "fr-bd854bbdd6d223c4": {
+    "topic": "water"
+  },
+  "fr-be22691baa7fcf20": {
+    "topic": "population"
+  },
+  "fr-c40397c5fdbf3ac6": {
+    "topic": "air"
+  },
+  "fr-c470f34d202e7d47": {
+    "topic": "climate"
+  },
+  "fr-c5926ccd611bc9c4": {
+    "topic": "geography"
+  },
+  "fr-c5c57838c53ae22d": {
+    "topic": "population"
+  },
+  "fr-c5e27134a549a61e": {
+    "topic": "oceans"
+  },
+  "fr-c72beb317f5b161e": {
+    "topic": "population"
+  },
+  "fr-c9db2b6955c8ec5b": {
+    "topic": "geography"
+  },
+  "fr-ca7fdd103ba6a68a": {
+    "topic": "housing"
+  },
+  "fr-cec51cad6eb1afee": {
+    "topic": "culture"
+  },
+  "fr-d08c6bfca5ec516e": {
+    "topic": "hazards"
+  },
+  "fr-d0ee18e6b94fc340": {
+    "topic": "culture"
+  },
+  "fr-d13133b1360dab4d": {
+    "topic": "population"
+  },
+  "fr-d1e4a69d8bf907dd": {
+    "topic": "geography"
+  },
+  "fr-d38ca8e6a6483c38": {
+    "topic": "environment"
+  },
+  "fr-d402c52b3ceeb23f": {
+    "topic": "environment"
+  },
+  "fr-d62b262a019dc452": {
+    "topic": "energy"
+  },
+  "fr-db5a381fc5edc885": {
+    "title": "Raccordements électriques routiers",
+    "summary": "Location of electrical junction boxes along departmental roads."
+  },
+  "fr-db92da6334aa9be4": {
+    "topic": "transport",
+    "title": "Carrefours de Saint-Brieuc",
+    "summary": "Street intersections recorded by the city."
+  },
+  "fr-dbf5855bc1885173": {
+    "topic": "population"
+  },
+  "fr-dd7769bd3fb4a04c": {
+    "topic": "energy"
+  },
+  "fr-de6039dc184b75af": {
+    "topic": "environment"
+  },
+  "fr-df6521aea7b797ba": {
+    "topic": "government"
+  },
+  "fr-e14a2db7f918ae2b": {
+    "topic": "hazards"
+  },
+  "fr-e1d453cff7812c18": {
+    "title": "Hébergements touristiques à Plaintel",
+    "summary": "Visitor accommodation in the municipality of Plaintel."
+  },
+  "fr-e1ffd4969f761774": {
+    "topic": "water"
+  },
+  "fr-e20cb17e6f818d20": {
+    "topic": "population"
+  },
+  "fr-e2b201e3b19c06ef": {
+    "topic": "education"
+  },
+  "fr-e609f42ed0fc7570": {
+    "topic": "sports"
+  },
+  "fr-e610f3b9e57620ff": {
+    "topic": "water"
+  },
+  "fr-e70b06c241bae316": {
+    "topic": "hazards"
+  },
+  "fr-e85915e8b4a4cee5": {
+    "topic": "productivity"
+  },
+  "fr-e9bed187ba3d80f5": {
+    "topic": "health"
+  },
+  "fr-ea40ccc8013163de": {
+    "topic": "water"
+  },
+  "fr-eaac71994553075d": {
+    "topic": "hazards"
+  },
+  "fr-eb381a9d10822c32": {
+    "topic": "climate"
+  },
+  "fr-ebc8b837296bbb34": {
+    "topic": "geography"
+  },
+  "fr-ec1ff78a9f3ab000": {
+    "topic": "oceans"
+  },
+  "fr-eec74289a6fe032d": {
+    "topic": "environment"
+  },
+  "fr-ef9c927a46aae576": {
+    "topic": "books"
+  },
+  "fr-f212951a3bfcf267": {
+    "topic": "energy"
+  },
+  "fr-f5944d7c38382f7e": {
+    "topic": "climate"
+  },
+  "fr-f653058869ae8661": {
+    "topic": "food"
+  },
+  "fr-f8f14f4d2028de47": {
+    "topic": "hazards"
+  },
+  "fr-f946b2fc21fea084": {
+    "topic": "housing"
+  },
+  "fr-f979bd356f05fc8a": {
+    "topic": "environment"
+  },
+  "fr-f9f22110912966a2": {
+    "topic": "geography"
+  },
+  "fr-fb70dbee906171d7": {
+    "topic": "statistics"
+  },
+  "fr-fbaeaa22ea232577": {
+    "topic": "geography"
+  },
+  "fr-fd346a603b53f87f": {
+    "topic": "oceans"
+  },
+  "hub-027dfbea88b91569": {
+    "topic": "finance"
+  },
+  "hub-074af2bf8e848549": {
+    "topic": "oceans"
+  },
+  "hub-0e959959b0ea8efd": {
+    "topic": "finance"
+  },
+  "hub-10db96d3a1d70e55": {
+    "topic": "communications"
+  },
+  "hub-166cfb0e8bff35f9": {
+    "topic": "energy"
+  },
+  "hub-1a28457775f0f9f1": {
+    "topic": "housing"
+  },
+  "hub-1b52f3a2e1514873": {
+    "topic": "security"
+  },
+  "hub-22e549fc03b4d576": {
+    "topic": "business"
+  },
+  "hub-276446ba01e3aa38": {
+    "topic": "economy"
+  },
+  "hub-2a01ce59441d0476": {
+    "topic": "communications"
+  },
+  "hub-2a7f88d7b207bb29": {
+    "topic": "health"
+  },
+  "hub-2ad797c767431fda": {
+    "topic": "geography"
+  },
+  "hub-2b50392bd111eb93": {
+    "topic": "economy"
+  },
+  "hub-2f33612b18aa8b5e": {
+    "topic": "security"
+  },
+  "hub-3285cce2307129c7": {
+    "topic": "food"
+  },
+  "hub-331ad87f49e66b33": {
+    "topic": "energy"
+  },
+  "hub-33951586364159d3": {
+    "topic": "energy"
+  },
+  "hub-34adf325447d53a3": {
+    "topic": "health"
+  },
+  "hub-34e47776662606ed": {
+    "topic": "science"
+  },
+  "hub-36dacb8a050621b3": {
+    "topic": "finance"
+  },
+  "hub-472db79b2d9e36f4": {
+    "topic": "population"
+  },
+  "hub-49eaab7e75d92ddf": {
+    "topic": "transport"
+  },
+  "hub-49fc1e7c74b74d09": {
+    "topic": "geography"
+  },
+  "hub-4ea140588150773c": {
+    "topic": "population"
+  },
+  "hub-4fe47baaa01a7d88": {
+    "topic": "health"
+  },
+  "hub-511619d7e6ae29f8": {
+    "topic": "music"
+  },
+  "hub-53d026dc7f499174": {
+    "topic": "finance"
+  },
+  "hub-589f2376ee2c18af": {
+    "topic": "commerce"
+  },
+  "hub-58c35f0cffaa2510": {
+    "topic": "education"
+  },
+  "hub-5f53356e4688ab87": {
+    "topic": "health"
+  },
+  "hub-683a62ce15fbabb1": {
+    "topic": "transport"
+  },
+  "hub-6990dfb5f64b8a1e": {
+    "topic": "education"
+  },
+  "hub-70d148cd5d3f0f74": {
+    "topic": "health"
+  },
+  "hub-714f4ca16983fd3c": {
+    "topic": "environment"
+  },
+  "hub-72e89bd6cd603a49": {
+    "topic": "industry"
+  },
+  "hub-7a64cdee813a43a6": {
+    "topic": "oceans"
+  },
+  "hub-83e1afedfca86f15": {
+    "topic": "law"
+  },
+  "hub-849fb3d286b87c91": {
+    "topic": "science"
+  },
+  "hub-8545f46d0c3a6cb0": {
+    "topic": "finance"
+  },
+  "hub-8d1e1fe5ae5cb2b1": {
+    "topic": "education"
+  },
+  "hub-9079c6cf001dd168": {
+    "topic": "jobs"
+  },
+  "hub-95be2cb908bb45c2": {
+    "topic": "health"
+  },
+  "hub-96d5e902a2df981d": {
+    "topic": "health"
+  },
+  "hub-a278ff5c27c8a10c": {
+    "topic": "law"
+  },
+  "hub-aa84fe730885fe3e": {
+    "topic": "science"
+  },
+  "hub-ab7902bcbd91137e": {
+    "topic": "industry"
+  },
+  "hub-adca5146416ee419": {
+    "topic": "business"
+  },
+  "hub-b2c66dfd45dd07f5": {
+    "topic": "law"
+  },
+  "hub-b77349bf1fa9b26d": {
+    "topic": "environment"
+  },
+  "hub-c336937bd93a7f59": {
+    "topic": "economy"
+  },
+  "hub-c42a8053e9500191": {
+    "topic": "finance"
+  },
+  "hub-c54569c887268204": {
+    "topic": "geography"
+  },
+  "hub-c8e744b8ae9f4641": {
+    "topic": "geography"
+  },
+  "hub-cad43a28b7542e0c": {
+    "topic": "travel"
+  },
+  "hub-d45150c8a869e899": {
+    "topic": "jobs"
+  },
+  "hub-d531f007fbc87ecd": {
+    "topic": "climate"
+  },
+  "hub-d84fe7e07bedb227": {
+    "topic": "security"
+  },
+  "hub-dddbb0e94b49c1e3": {
+    "topic": "finance"
+  },
+  "hub-df1933bb0f821ea0": {
+    "topic": "geography"
+  },
+  "hub-df23d9884b100c8a": {
+    "topic": "science"
+  },
+  "hub-e48d06c783583eed": {
+    "topic": "law"
+  },
+  "hub-e6b76c696047af57": {
+    "topic": "finance"
+  },
+  "hub-e929d4a77e4f15f3": {
+    "topic": "science"
+  },
+  "hub-ead8380cbb604aa6": {
+    "topic": "farming"
+  },
+  "hub-f0363f9c357af8be": {
+    "topic": "health"
+  },
+  "hub-f69f09415e7534c7": {
+    "topic": "security"
+  },
+  "hub-f74a696cb9d7308d": {
+    "topic": "communications"
+  },
+  "uk-0049ddd8a1a1123d": {
+    "topic": "data"
+  },
+  "uk-01c0903ce4d136cb": {
+    "topic": "health"
+  },
+  "uk-028add5ded324634": {
+    "topic": "health"
+  },
+  "uk-0622df20b7fe7cfa": {
+    "topic": "geography"
+  },
+  "uk-062ee0d5f731eab4": {
+    "topic": "health"
+  },
+  "uk-072e9d30e4070883": {
+    "topic": "health"
+  },
+  "uk-082c52d3c1caaf29": {
+    "topic": "health"
+  },
+  "uk-0927c11e1af62e84": {
+    "topic": "data"
+  },
+  "uk-096bc6a4a26e26c9": {
+    "topic": "oceans"
+  },
+  "uk-0afe78b67cd55097": {
+    "topic": "health"
+  },
+  "uk-10572713152d5b66": {
+    "topic": "health"
+  },
+  "uk-11cb8957f12e3350": {
+    "topic": "health"
+  },
+  "uk-15b0f34c829ee919": {
+    "topic": "health"
+  },
+  "uk-1ca0c393ea6a9b5d": {
+    "topic": "health"
+  },
+  "uk-1ccfada49e668c96": {
+    "topic": "geography"
+  },
+  "uk-1e11461f3da9fb9b": {
+    "topic": "finance"
+  },
+  "uk-216c3f0e68ea1e0a": {
+    "topic": "finance"
+  },
+  "uk-2341546ebe8b06f3": {
+    "topic": "housing"
+  },
+  "uk-242a2d4f7dc777bf": {
+    "topic": "health"
+  },
+  "uk-25052d5c8295c5fa": {
+    "topic": "housing"
+  },
+  "uk-2779a1de844922cf": {
+    "topic": "government"
+  },
+  "uk-2cc11e584900341c": {
+    "topic": "health"
+  },
+  "uk-2d40728ddbf36cd9": {
+    "topic": "health"
+  },
+  "uk-2daddf5662f5de13": {
+    "topic": "health"
+  },
+  "uk-2edfe44bcd20785e": {
+    "topic": "education"
+  },
+  "uk-32d0f238653b4c4c": {
+    "topic": "transport"
+  },
+  "uk-350f0e65e767d969": {
+    "topic": "oceans"
+  },
+  "uk-353e242424bc455d": {
+    "topic": "transport"
+  },
+  "uk-37417d05efd51b5e": {
+    "topic": "finance"
+  },
+  "uk-392cd9e84f77a37a": {
+    "topic": "water"
+  },
+  "uk-3c9a9e3d50e4469c": {
+    "topic": "health"
+  },
+  "uk-3d7061245cf9b96b": {
+    "topic": "housing"
+  },
+  "uk-3e18b6fc053be27a": {
+    "topic": "education"
+  },
+  "uk-3f2e24f2d9af992c": {
+    "topic": "housing"
+  },
+  "uk-43054afca9450cc8": {
+    "topic": "communications"
+  },
+  "uk-43c9609b54c48ed8": {
+    "topic": "geography"
+  },
+  "uk-48819bacc0a827fa": {
+    "topic": "health"
+  },
+  "uk-4ae99aeeb7c91f3e": {
+    "topic": "health"
+  },
+  "uk-4b1ec2304936b628": {
+    "topic": "housing"
+  },
+  "uk-4bb99ae9c004e45f": {
+    "topic": "geography"
+  },
+  "uk-4c037ce37bc5840f": {
+    "topic": "oceans"
+  },
+  "uk-4e99b3941b2f150c": {
+    "topic": "health"
+  },
+  "uk-50ecc94d4247f908": {
+    "topic": "health"
+  },
+  "uk-51123534bc32ed4e": {
+    "topic": "economy"
+  },
+  "uk-541ff1f98a1ebcb9": {
+    "topic": "finance"
+  },
+  "uk-5b19a1cc40cfda61": {
+    "topic": "communications"
+  },
+  "uk-5b650875057e1f50": {
+    "topic": "security"
+  },
+  "uk-5c23f22efc8505aa": {
+    "topic": "health"
+  },
+  "uk-5e719a10e1d722d9": {
+    "topic": "communications"
+  },
+  "uk-60fc83e112a28c61": {
+    "topic": "health"
+  },
+  "uk-61d6c2e4c5349f50": {
+    "topic": "health"
+  },
+  "uk-620f25c3d5f787e9": {
+    "topic": "geography"
+  },
+  "uk-624b67bb3559aee2": {
+    "topic": "finance"
+  },
+  "uk-64042f8790558c4e": {
+    "topic": "health"
+  },
+  "uk-65ca702f9d86097e": {
+    "topic": "health"
+  },
+  "uk-6b64c7edbe238dab": {
+    "topic": "government"
+  },
+  "uk-70e09d5972ef78f8": {
+    "topic": "code"
+  },
+  "uk-70f96cb877be3e1c": {
+    "topic": "health"
+  },
+  "uk-7666f898fdf6d472": {
+    "topic": "health"
+  },
+  "uk-77bf68b15f96ca6a": {
+    "topic": "oceans"
+  },
+  "uk-7e1d93b3b0bd9121": {
+    "topic": "health"
+  },
+  "uk-7ed179e37ec55826": {
+    "topic": "water"
+  },
+  "uk-80c334f7e90a853f": {
+    "topic": "health"
+  },
+  "uk-810483d73a940d7c": {
+    "topic": "culture"
+  },
+  "uk-83f5282b12013b5e": {
+    "topic": "finance"
+  },
+  "uk-8567365f7fe78c6a": {
+    "topic": "health"
+  },
+  "uk-880e11d3d00f94b9": {
+    "topic": "geography"
+  },
+  "uk-8a3941b93762b942": {
+    "topic": "finance"
+  },
+  "uk-8d3f50f41460d674": {
+    "topic": "health"
+  },
+  "uk-8e183104b7da8541": {
+    "topic": "health"
+  },
+  "uk-921724f2c68cc406": {
+    "topic": "geography"
+  },
+  "uk-9267c52e075bc825": {
+    "topic": "transport"
+  },
+  "uk-926a332497b0e361": {
+    "topic": "statistics"
+  },
+  "uk-946467f7339bf285": {
+    "topic": "communications"
+  },
+  "uk-992400c6b9d812c7": {
+    "topic": "health"
+  },
+  "uk-9b9b8d4267443f2e": {
+    "topic": "education"
+  },
+  "uk-9df2a9ca3d95d0ae": {
+    "topic": "housing"
+  },
+  "uk-a2d1a19b3ba913ba": {
+    "topic": "finance"
+  },
+  "uk-a30034e16a2d9576": {
+    "topic": "data"
+  },
+  "uk-a48d5d0fbd422c29": {
+    "topic": "geography"
+  },
+  "uk-a7a9b9b6ee15d703": {
+    "topic": "productivity"
+  },
+  "uk-a9c863da04f8dfdc": {
+    "topic": "housing"
+  },
+  "uk-aaa376d1ea5a4e6c": {
+    "topic": "finance"
+  },
+  "uk-aae72398c7e97721": {
+    "topic": "housing"
+  },
+  "uk-ac2f90165414c971": {
+    "topic": "economy"
+  },
+  "uk-ac6f6fa8b37336b5": {
+    "topic": "health"
+  },
+  "uk-acd0202f3b10f0af": {
+    "topic": "health"
+  },
+  "uk-ad3db405aef05004": {
+    "topic": "housing"
+  },
+  "uk-b151c57da76568d9": {
+    "topic": "health"
+  },
+  "uk-b17b09a0af64385f": {
+    "topic": "health"
+  },
+  "uk-b322a98f8d6bcc87": {
+    "topic": "population"
+  },
+  "uk-b6fda49b82dd51be": {
+    "topic": "geography"
+  },
+  "uk-ba47edd88b2c734e": {
+    "topic": "finance"
+  },
+  "uk-bcc9c653ea0addc8": {
+    "topic": "finance"
+  },
+  "uk-bd828e58f6a6efc6": {
+    "topic": "population"
+  },
+  "uk-be51a3997790ed00": {
+    "topic": "health"
+  },
+  "uk-bf4449c223f60f4b": {
+    "topic": "economy"
+  },
+  "uk-c0dd550f3a6be341": {
+    "topic": "housing"
+  },
+  "uk-c0e487b8c052bff2": {
+    "topic": "housing"
+  },
+  "uk-c1c0d18dfa829e16": {
+    "topic": "housing"
+  },
+  "uk-c4ab93dafdb7e9ce": {
+    "topic": "health"
+  },
+  "uk-c7bf4b142a382bd6": {
+    "topic": "health"
+  },
+  "uk-ccaba6a159ea7fac": {
+    "topic": "health"
+  },
+  "uk-cedd5340c6c86306": {
+    "topic": "health"
+  },
+  "uk-cfda0ddbb5137b7e": {
+    "topic": "security"
+  },
+  "uk-d5ea2259c3ca8adf": {
+    "topic": "health"
+  },
+  "uk-d612e74fba91c76e": {
+    "topic": "environment"
+  },
+  "uk-d707246fd45b553c": {
+    "topic": "jobs"
+  },
+  "uk-d7f04c35ac040f10": {
+    "topic": "health"
+  },
+  "uk-e0392fb0801cb42b": {
+    "topic": "health"
+  },
+  "uk-e25d7a0f8bf9d74f": {
+    "topic": "code"
+  },
+  "uk-e344126d458e24bf": {
+    "topic": "transport"
+  },
+  "uk-e40868dca3cc4207": {
+    "topic": "housing"
+  },
+  "uk-e57d066043e81a21": {
+    "topic": "health"
+  },
+  "uk-e67d8b6835518105": {
+    "topic": "economy"
+  },
+  "uk-e8f0e349692bfed9": {
+    "topic": "finance"
+  },
+  "uk-ea935899cdf63e47": {
+    "topic": "health"
+  },
+  "uk-f1fe97338830de69": {
+    "topic": "finance"
+  },
+  "uk-f398f998dbd81ffe": {
+    "topic": "health"
+  },
+  "uk-fa30927d35547525": {
+    "topic": "health"
+  },
+  "uk-fb560334b8a36279": {
+    "topic": "culture"
+  },
+  "uk-fe057108acedd1a8": {
+    "topic": "health"
+  },
+  "uk-feb04366071fe5c9": {
+    "topic": "geography"
+  },
+  "water-001": {
+    "title": "Quarterly groundwater levels",
+    "summary": "Depth to water in metres, recorded at monitoring wells.",
+    "variant": 3
+  },
+  "water-002": {
+    "title": "Groundwater telemetry",
+    "summary": "Time-stamped readings from automated groundwater stations.",
+    "variant": 4
+  },
+  "water-003": {
+    "title": "Groundwater chemistry",
+    "summary": "Check pH, nitrate, fluoride and arsenic readings by station.",
+    "variant": 2
+  },
+  "water-004": {
+    "title": "Groundwater temperature and turbidity",
+    "summary": "Annual readings by monitoring station and district.",
+    "variant": 1
+  },
+  "water-005": {
+    "title": "Depth to groundwater",
+    "summary": "Field measurements in feet below land surface at USGS stations.",
+    "variant": 3
+  },
+  "water-006": {
+    "title": "Groundwater level history",
+    "summary": "Track water levels and depths in the French ADES network.",
+    "variant": 2
+  },
+  "water-007": {
+    "title": "Groundwater quality tests",
+    "summary": "Laboratory results for individual substances in groundwater.",
+    "variant": 4
+  },
+  "sat-ornl": {
+    "topic": "satellite",
+    "variant": 2
+  },
+  "sat-firms": {
+    "topic": "satellite",
+    "variant": 4
+  },
+  "sat-earth-search": {
+    "topic": "satellite",
+    "variant": 1
+  },
+  "sat-dea-water": {
+    "topic": "satellite",
+    "variant": 3
+  },
+  "api-0071": {
+    "topic": "satellite",
+    "variant": 4,
+    "title": "INSAT satellite files for rainfall, cloud and temperature"
+  },
+  "api-0136": {
+    "topic": "satellite",
+    "variant": 1,
+    "title": "Sentinel radar and optical scene search",
+    "region": "Global"
+  },
+  "api-0348": {
+    "topic": "satellite",
+    "variant": 3,
+    "title": "Landsat vegetation cover and map layers in Australia"
+  },
+  "api-0285": {
+    "topic": "satellite",
+    "variant": 2,
+    "region": "Global"
+  },
+  "api-0347": {
+    "topic": "satellite",
+    "variant": 1
+  },
+  "api-0284": {
+    "topic": "satellite",
+    "variant": 3
+  },
+  "api-0301": {
+    "topic": "satellite",
+    "variant": 1
+  }
+}

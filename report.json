@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "apis": 4656,
+  "datasets": 210042,
+  "live": 1357,
+  "presets": 1433,
+  "label_sources": {
+    "source": 2962,
+    "editorial": 685,
+    "tag": 47,
+    "title": 707,
+    "publisher": 8,
+    "description": 93,
+    "collection": 154
+  },
+  "dataset_label_hash": "07ffbc86ede5584ae409a74db7408317a4e67c55efd027361bd4132ca2ce9d32",
+  "topics": {
+    "water": {
+      "label": "Water",
+      "apis": 50,
+      "datasets": 8577
+    },
+    "weather": {
+      "label": "Weather",
+      "apis": 89,
+      "datasets": 153
+    },
+    "climate": {
+      "label": "Climate",
+      "apis": 37,
+      "datasets": 344
+    },
+    "environment": {
+      "label": "Environment",
+      "apis": 97,
+      "datasets": 2096
+    },
+    "air": {
+      "label": "Air quality",
+      "apis": 24,
+      "datasets": 853
+    },
+    "animals": {
+      "label": "Animals",
+      "apis": 28,
+      "datasets": 168
+    },
+    "farming": {
+      "label": "Agriculture",
+      "apis": 16,
+      "datasets": 2333
+    },
+    "energy": {
+      "label": "Energy",
+      "apis": 116,
+      "datasets": 2057
+    },
+    "oceans": {
+      "label": "Oceans",
+      "apis": 34,
+      "datasets": 56
+    },
+    "space": {
+      "label": "Space",
+      "apis": 22,
+      "datasets": 5
+    },
+    "hazards": {
+      "label": "Disasters & alerts",
+      "apis": 39,
+      "datasets": 659
+    },
+    "geography": {
+      "label": "Maps & places",
+      "apis": 281,
+      "datasets": 2186
+    },
+    "transport": {
+      "label": "Transport",
+      "apis": 240,
+      "datasets": 3303
+    },
+    "travel": {
+      "label": "Travel",
+      "apis": 36,
+      "datasets": 1271
+    },
+    "government": {
+      "label": "Government",
+      "apis": 235,
+      "datasets": 3551
+    },
+    "law": {
+      "label": "Law",
+      "apis": 55,
+      "datasets": 4555
+    },
+    "housing": {
+      "label": "Housing & land",
+      "apis": 83,
+      "datasets": 1159
+    },
+    "business": {
+      "label": "Business",
+      "apis": 117,
+      "datasets": 939
+    },
+    "finance": {
+      "label": "Finance",
+      "apis": 362,
+      "datasets": 13571
+    },
+    "economy": {
+      "label": "Economy",
+      "apis": 34,
+      "datasets": 3907
+    },
+    "jobs": {
+      "label": "Jobs",
+      "apis": 72,
+      "datasets": 4137
+    },
+    "population": {
+      "label": "People & society",
+      "apis": 61,
+      "datasets": 39303
+    },
+    "health": {
+      "label": "Health",
+      "apis": 159,
+      "datasets": 76332
+    },
+    "education": {
+      "label": "Education",
+      "apis": 46,
+      "datasets": 20134
+    },
+    "science": {
+      "label": "Science",
+      "apis": 50,
+      "datasets": 1786
+    },
+    "commerce": {
+      "label": "Commerce",
+      "apis": 50,
+      "datasets": 657
+    },
+    "industry": {
+      "label": "Industry",
+      "apis": 10,
+      "datasets": 1515
+    },
+    "food": {
+      "label": "Food & drink",
+      "apis": 51,
+      "datasets": 565
+    },
+    "code": {
+      "label": "Developer tools",
+      "apis": 382,
+      "datasets": 14
+    },
+    "security": {
+      "label": "Security",
+      "apis": 117,
+      "datasets": 143
+    },
+    "ai": {
+      "label": "AI & language",
+      "apis": 100,
+      "datasets": 4
+    },
+    "communications": {
+      "label": "Communication",
+      "apis": 161,
+      "datasets": 413
+    },
+    "culture": {
+      "label": "Arts & culture",
+      "apis": 96,
+      "datasets": 159
+    },
+    "games": {
+      "label": "Games & comics",
+      "apis": 143,
+      "datasets": 6
+    },
+    "sports": {
+      "label": "Sports & fitness",
+      "apis": 93,
+      "datasets": 106
+    },
+    "music": {
+      "label": "Music",
+      "apis": 44,
+      "datasets": 1
+    },
+    "film": {
+      "label": "Film & video",
+      "apis": 74,
+      "datasets": 26
+    },
+    "books": {
+      "label": "Books & words",
+      "apis": 115,
+      "datasets": 19
+    },
+    "news": {
+      "label": "News",
+      "apis": 28,
+      "datasets": 29
+    },
+    "photos": {
+      "label": "Photography",
+      "apis": 49,
+      "datasets": 29
+    },
+    "productivity": {
+      "label": "Productivity",
+      "apis": 143,
+      "datasets": 29
+    },
+    "crypto": {
+      "label": "Crypto & blockchain",
+      "apis": 147,
+      "datasets": 0
+    },
+    "data": {
+      "label": "Data catalogs",
+      "apis": 358,
+      "datasets": 80
+    },
+    "statistics": {
+      "label": "Statistics",
+      "apis": 52,
+      "datasets": 12794
+    },
+    "lifestyle": {
+      "label": "Lifestyle",
+      "apis": 47,
+      "datasets": 0
+    },
+    "satellite": {
+      "label": "Satellite data",
+      "apis": 13,
+      "datasets": 18
+    }
+  },
+  "tester": {
+    "modes": {
+      "Editable": 1231,
+      "Fixed GET": 126,
+      "Provider": 2138,
+      "Browser only": 1161
+    },
+    "formats": {
+      "json": 1283,
+      "xml": 66,
+      "csv": 4,
+      "text": 4
+    },
+    "inputs": 1230,
+    "by_access": {
+      "No key": {
+        "Editable": 351,
+        "Fixed GET": 96,
+        "Provider": 50,
+        "Browser only": 1141
+      },
+      "No key, header": {
+        "Editable": 113
+      },
+      "open": {
+        "Fixed GET": 30,
+        "Editable": 767,
+        "Provider": 33,
+        "Browser only": 20
+      }
+    }
+  },
+  "product": "Common Indices",
+  "version": "v1 Alpha",
+  "satellite": {
+    "source": "source/journey/satellite-links.json",
+    "source_sha256": "39f57adc540da09bab228d3fbccfff862315ec11ea895dcf09badf38b4f172a7",
+    "unique_links": 31,
+    "services": [
+      "sat-ornl",
+      "sat-firms",
+      "sat-earth-search",
+      "sat-dea-water",
+      "api-0071",
+      "api-0136",
+      "api-0285",
+      "api-0348"
+    ],
+    "datasets": [
+      "sat-ndvi",
+      "sat-et",
+      "sat-lst",
+      "sat-land",
+      "sat-carbon",
+      "sat-south-asia",
+      "sat-europe",
+      "sat-anz",
+      "sat-s2",
+      "sat-worldcover",
+      "sat-water",
+      "sat-history",
+      "sat-fractions",
+      "sat-sentinel-1-grd",
+      "sat-sentinel-2-l2a",
+      "sat-3simg_l2b_hem",
+      "sat-3simg_l2b_cmk",
+      "sat-3simg_l2b_lst"
+    ]
+  },
+  "asset_count": 184,
+  "edits": 714,
+  "rust_snapshot_sha256": "be852d8cc8673cc1541e33a19d339182bfa0f50f5f85bcc25f0a22809376ea4a",
+  "artwork": {
+    "ai-1": "d9bb02bccce452f74040759d1189ddbf11b794133d61ea7084364bab040f766c",
+    "ai-2": "20927737f8a74a45fb7485bbafb4190a5afe66b107a794bdc5312aba52e246b7",
+    "ai-3": "9ab8a5480a970036da2f4371baf6c5afb2ea2d44437890782bfd9ac7f4c621ab",
+    "ai-4": "9ff352263a3326132e9a7647de9cce900be2b30e55298fac5ef860e702b392f6",
+    "air-1": "3168963d4c3a8d04c6cbefc4c35ab6431877e18870b808caff11e27dfa2cd5e9",
+    "air-2": "bd0e54032271c9eb68bb09d382a68d510ecd6555c9b91b7e32a99d40236a6e29",
+    "air-3": "550c00dabdb56fb08c4a2315b7305507adec314478912875596bc72cfd92cdb5",
+    "air-4": "89f0112f04e255846319f3647e9e452d9b1740691fe7b80e87d937a2e5c3fee3",
+    "animals-1": "a96c7888cc142b4a4d275accb062317b7c7f53acae47a8c0314828cebbf1d574",
+    "animals-2": "c13e7f9cfae34c22954e10b113e0b443062800bac7930f8fa2b5fb5f4d4eb2cb",
+    "animals-3": "a5f7e91a848e681e619e1a75ceaec98bedad276ebcd71860efbcf43cae8f04f0",
+    "animals-4": "4d03c52e1d797e291da80135a7558c40c1c7320268b27b04dba3c4d71ccf232f",
+    "books-1": "22f629de80c176a46f52e2a9b3ac4570a1149d70a4245e585ca48e5c329b0afc",
+    "books-2": "849dd346cfb8fb30a0092c2039ba8b3df2557ed1103ec630bac3a76abecd62b6",
+    "books-3": "c35f6c400110358b86ec3996c076b5761d9e0dc4170730c50ef3fd1fb3c2497a",
+    "books-4": "7b0e5982e63ae463beed9a59f8fc89b5b5348816442d8fc3d349dd8d09f95cba",
+    "business-1": "ef36d558879b25dbbece75f3e77fa7b66d57b53ff9007c777c58de99d41a13dd",
+    "business-2": "60753ae7adc84c61e5d5bf25422a76df13ea9225251c233672538af8d6958eb5",
+    "business-3": "532eede6501a25859154f92150ef1a6edc48d854dc69428ae41e2754791dc4f8",
+    "business-4": "b9be94a0221c23eef9fd361bd5130e8824a4d55929279c312717ee428af9a168",
+    "climate-1": "f022d28518273339c750862db97d2e597eda784fe00321bcc691593ee3e69306",
+    "climate-2": "3fa69246b3d7a704721276802b82d3d751ba97d95a4ff74f95527dfa00fd9a6d",
+    "climate-3": "f90247e208ba8b9c9c03dffd3de7648b6d72797f58751df599cb6657700acd87",
+    "climate-4": "9f0dd6dc43fd488f4b059c1b995e20e07d96fffe7c9589db4e25355ab8393fd7",
+    "code-1": "8bddbb4c25fedf67c5fbcda476064d8c04123b669d8c60e95f8c53e74ce7fb51",
+    "code-2": "ceeb403c52b6945fa7158c67f67b53b52262e159e51aa1f53e5bd8e34db8d1db",
+    "code-3": "6d35fb1aa2966900aa269e3895b5e67296cd6e7fa400b2c8d7dfd32b37db0e19",
+    "code-4": "145816a23298eaadbb0a7cc5872ca4fa09b676d225c247b58aea2015e7fd380e",
+    "commerce-1": "af2cfe726bd9056f3a1704a9a179bb33c3d5ee0080fe396829d5f35493509020",
+    "commerce-2": "ba2916f1517b695673bd4d01ae43b6267cf5abee53509d1d0a9732cc843e3756",
+    "commerce-3": "ac36092b3c70ec6beba9032dcae385370cd1a0ac72d9714a405e5415e85a61a7",
+    "commerce-4": "476591c4053c1694d0f6c4732b612f3a810c669192566889aea3949e1d9c866c",
+    "communications-1": "9243c16ec52a1a5eaa2f1114cf1b5fd93a01f57f7e6e049cb9f8b57a47cfce73",
+    "communications-2": "8561bc94ed0330d193d89195359d5ffe65180e08adf6b4e6c10d307c70949fb6",
+    "communications-3": "c07e55ea7ed6f9bfb92330b0556b45976548931cb20064cec5b10af115503182",
+    "communications-4": "5a8994a3bc60c7b5a0ff38328cde158d00f4b5925154b237124399d0de7cb818",
+    "crypto-1": "b50d958c9c33ffb40b097c54e7cf6aa6f0c5ea8ac742c9c9fc00931e5886b1a0",
+    "crypto-2": "0ad1f949903531ef5a0ebb272107751a20c02bc8776ef0cb4c395c305c81c38b",
+    "crypto-3": "e138088a7e9b15033c8ba18f1b3c51d9d54ae027f15dae33238098f4e1f50f0b",
+    "crypto-4": "b94b090d4170f631624657310f0bcc3b305275300cc2bd2418a603f6498de564",
+    "culture-1": "570f2dace6a62572dccb6866f1674167c2ebd9e1d64c6da66d3e504edf24bb72",
+    "culture-2": "5b6d286ea7a08330f8ec72527083a4b0d1c56b2dd8652310ad75cc950843b0e1",
+    "culture-3": "c570b1633c3a916f059315e93107a4efef2a94ab5494e495f07d0542af75eec0",
+    "culture-4": "75c47523f1731500bc52f2138ba95865e8fbbd83134f7cf153bcba5991339e6c",
+    "data-1": "ee6e7455579d1195cb180a550e9774f8416bd21e0fc346dd4dcfa1db1fe862e3",
+    "data-2": "55d2691c373c2f58a02705c120cff89d3820136f6fcd9d413bce11de862fb526",
+    "data-3": "0477deef769b92d345e52aec2b11de78d5ab01237623abda9f64eac98c228e17",
+    "data-4": "bd1ba89a729f63b613e8f73282fdeba55dda0067b2fc4e7d7f62a1eb4b2dcec0",
+    "economy-1": "8cc22ca43ff517c83ccb773db0e62e819e4a6e92e3cba2da712ea2f0e77a0e62",
+    "economy-2": "7b6e9895af69cdf774cd5545f2043769385e76d40757b0478f79f38e99cbf84e",
+    "economy-3": "0bf3c754c9cb1a94b5b21e56221b94406e570623cf431e1c713a40f591db81e7",
+    "economy-4": "a44eea2099cde2f022cf8077a4f89760804528b60491845913b4460448ee0299",
+    "education-1": "7b5953716b0982373bac7c9885ca9e3c65990e65a4a69c2baa9e3a79f04c589b",
+    "education-2": "787c4f32e19bcd1c721953aaed64939c69c43b7c3b3f86d2f3f3dbaef39ac9a1",
+    "education-3": "723d46c21805704059050a1c30814c5274879f2c8622d977bbf93deeeb80997e",
+    "education-4": "c244e4f92bb1dbce7f265fdb1b72e0b81f775c384a93338ebc29920b48c0226e",
+    "energy-1": "a5b0144cb75060b2220e9ea3f2e1007e70124c4c21abc697b1692793ad738777",
+    "energy-2": "9141337e54778a32fe84b06643379b58244cb0c0ee16d01858574fa85b9375e9",
+    "energy-3": "2fa78e00835cafed4cd44c853fe71280bde620a327c7c2cae0353a3e1a246c54",
+    "energy-4": "54b2dfb531f0cbc5040d76b84b244d676f302b41b11fc5e7b2b23878b0c7e13a",
+    "environment-1": "3d648bea654e747ba58aeef733aff82779216356f81aa75805d05c8f5bb75d2f",
+    "environment-2": "3540352b3c366678afd1f164f9a135d08844fef192a28affd6146e3ed9c1bd3b",
+    "environment-3": "68a8f78ba13a0b7cfcc77d48d17ffc51faabcd7e23aa0714563fcba2b511185a",
+    "environment-4": "eef658f38cdac6c9a744ee633e2ee5c39f8a23e1dcd47176e798a3e0e410ec13",
+    "farming-1": "2401b2528c6c0b5a15732868590bfd32928958966e613af275a6d44243cdcd0a",
+    "farming-2": "1f8d921aa3e93a6b31f50a628cc526feeb8542b0a65cda2f8d3fd4eb1bb4b494",
+    "farming-3": "f188009b3f615dea86751f884f5e82b76dfd4f5c370277e64e1e84b8b5b8d126",
+    "farming-4": "46a39cd6c417a15e84494f9a554f601c69863aa86a8dfad7cb10034edadc1da3",
+    "film-1": "f642c471ba6dd3e8cbad69e3adf8dcd8a14296a4ac28920ef876befd91fc9d36",
+    "film-2": "e973ef8172d1d2aee0c95894578f3d42646123cdca6b2247c9d3aa34610d60cd",
+    "film-3": "65fba0fcde26351a073ee0eb4777efa73d0cc71e34881b2318f4870eb110886f",
+    "film-4": "5499a6d19e9829e3c7bb8e46c00fde1d3434679dc62d45607967a37df92974dc",
+    "finance-1": "1513925d3620eac7575e90bea2153641b46039e5b72c1ff08414b9ce51cd6e12",
+    "finance-2": "58e896180a4e229341c493397b089d21fc1b0a4791e2418bf33747b7f27e92b7",
+    "finance-3": "be8af9bf90ef19e3700035ae1f97a313c4e9df5b56a7ea1fcb433a112296af6f",
+    "finance-4": "7721419c84a5ad21920c653f844908a86af00019d8d022ddb5261746e9b697cc",
+    "food-1": "e3d87a3717019a6669f82838495b05965fd5d71ada1398498ef77ed8dfbc564f",
+    "food-2": "6ab31a36533c366299a2e1fe0d933e85f78890cb5429fe74fa18449c6a23efbb",
+    "food-3": "c168628a7e1f390a5378e74180771b4e59beadaaec962baffb98b4b665052bc1",
+    "food-4": "9ee85e482182e005c4d853620343ce7ddab2fc629eb1baf106025a085ef0f22b",
+    "games-1": "459146c9f89594c5fe372f94557b21c676c2e56ff4b6c4675df9ae76ce7bdc9d",
+    "games-2": "fe5e7499b0822fee01bb90077f89ec24841d991b2cab7224648692972322a98f",
+    "games-3": "bdb8783f91faa7c7a6e6ccb6231044017df829a32022f48ad3c680485242220c",
+    "games-4": "d9f316474cdcfa796e7d2d7296e8756aabfaba7a632efbc6131489ff985244cd",
+    "geography-1": "f2505009a7319e1abb81b5898aaafebea9628aa52e0ef8195b6418dc39756e5c",
+    "geography-2": "fd986af4cb291a2e3a3d0a284147d3a99798154e9b33f0da3e4f5bf39ab6b8b5",
+    "geography-3": "841f79d1f50a8747b4deffb2d7f873d6d14b349f519f28d774bd4c3ed47af07d",
+    "geography-4": "df10e23a8e4e688af13973f4e04fd4811cf0fbca751f4568a14d5ba769e83287",
+    "government-1": "391ffe4323f8d9f130c8b45f22e24d25c582a85ad5dea4168120de3a02bf35c5",
+    "government-2": "ddfcd76b6e89661c54b0e52bf7d29e6bd7d17fec9eacff4a861c30d1f6f4bea5",
+    "government-3": "eab195f08c815ea25fb6ac5847636b51f75223281f3bce91fdab556ea3b0f72a",
+    "government-4": "0af7050cf0b0a1a0445a5473842acb70cfcb8554b9ca44703bd6dc38aaf65044",
+    "hazards-1": "408b65f9caaae33247757cad605ee0499e9d8242c8c024f7c367d87b780325cc",
+    "hazards-2": "7f7d5bd03d58653da3f926bb52029d4e05ee1dd8b86d0003990e3906c7fc4bbd",
+    "hazards-3": "9ef8217ddd3276c9e8162af801ff78a8dd320798d64b57bd673faf1d3d732370",
+    "hazards-4": "1b63d626a21f7ba624364949657bdc9b640f6cf64798a6ef5537f264f9d7f17f",
+    "health-1": "8ba26bb1ada82bf741dad7d8313dedbb8fc155942454ff793a1ec5e54f79d957",
+    "health-2": "ff4dedca040022a9ff24f609de4a146fcad44ef17c48063d7f1dcb6f60a42d37",
+    "health-3": "b0f0fc325f7370662c5396cfd8c9d506ec803b206351e61878133cb05456c578",
+    "health-4": "ab9183653bf83a661b909af577b65095b28672e534d087322abd7e1a8440566d",
+    "housing-1": "e41767909e059b1151ce2a511b3758244ac9bdc7718c04aad23820a71e406103",
+    "housing-2": "f7e10068dbfd1491d5cebc5e1c61ffdfccad9674cb541deac18d5c0fe973dfd6",
+    "housing-3": "873ab6e16b46a379a7edbc0ed26221844ac553f4814c16e473be4597dc35ccc7",
+    "housing-4": "32717b1a0312170325ed12a323a52326b0efdea56204ae913b108a73e143fb4b",
+    "industry-1": "daeb8654f6ee367d723e4d677bbc5b57790dcae5acc3084377c2b05cffff0203",
+    "industry-2": "aa35b028d78387e74d6d0f90a0b4d98c6da396e97b01e9d7aa275516cf40b1b7",
+    "industry-3": "8edfe1f95e7ac14bd04e6ec75532d23dc5bd45a1cc7138167da182e4fc896266",
+    "industry-4": "977d1e4993a8c52884bec95a8c411784ec6486df73d48e8d8b6d2284f773b26f",
+    "jobs-1": "46d1cbe453400fa16018c44c7bbe74434ffb7382ab435973c6d6a878c5879fd8",
+    "jobs-2": "e52c838a8dca79ca1e7e73c682b6d21bb9c48da02bbc3258c88c8392a8bf66cb",
+    "jobs-3": "fadba3700066e02a9685ff3075c24a300b1ea09dae2d187e9416bac926066780",
+    "jobs-4": "3113a051265a2c396d068a7e60e6b653fcebfd3675b72cc3d2089ae03db36f55",
+    "law-1": "480157580d612ec336046fdfcba6c00a03d515dcd52680d3f158d2c1c0fe25cd",
+    "law-2": "d845a8fb084380e49e76fef563eba39eb3955699ce4b497bd872fc7bdbec865b",
+    "law-3": "d2a456ae9d2e9a203a0ef86db58dc808dbe6419719b608a4377ccc509ffb4d2a",
+    "law-4": "5c1f1d1fcdcadda378992b53a085086292cd2a403b8c9700a906f2a38c2fc79d",
+    "lifestyle-1": "96d6cf8da3a0978b52fb2484631bcc8b6fb62fcb247faab5abc0f8616dde73e7",
+    "lifestyle-2": "e9f5c368713090aa46d045b91b9eea08ca1a04e4300b613f6a59fba614591d19",
+    "lifestyle-3": "01274597bcf57b9632a990ec46143060b05af75a3b6a2dd728ee1cee552857d0",
+    "lifestyle-4": "64590929b11271ffde2b637e5a84ffd3e1f78cb8f6a79295c7e3cacef3e830c1",
+    "music-1": "03459b6a3cadae1ac3b205637d148f83f02b167ff40489409ada30ce60120239",
+    "music-2": "b2a7e97a311ce2122abd83745908183785cbc664d6cab76afcc515089a565bc8",
+    "music-3": "ac136869465a2516b3d6d2c30af29455134ab158118fdf5a05587320fbe8c733",
+    "music-4": "7a19d5b2d85c0611e2d20c485c922935ae66cbb527ea4d41919ae3099bbd16fe",
+    "news-1": "50d2210f903d33c6ef462add4b103430f17fe707ff5f6b9607ca30c231559f59",
+    "news-2": "db4b24987e86bc2052978895e55777d02297cc28ad1b1c2cd83c7ee8fea5445f",
+    "news-3": "74a3a12453749914ddbcb3cf5d3e63c980649e08736075164bc00b94b48fe89a",
+    "news-4": "e9069856d21f810292fcd4efc0ceb69d25134fddef9dacb929d2bd7314e671a3",
+    "oceans-1": "f89b4ce7275c79e569f23e38dd4b8dabc388ba94588af4e9c9baf96c8ca168e9",
+    "oceans-2": "6a753b859a05b1c932eba8a27c8b2a3b5cf445019599efdd1f934651dedae2e3",
+    "oceans-3": "fc31c633f3ee673139ec06e6fb197a834b1769e9838999d18b4955eb15c70b6b",
+    "oceans-4": "cffa1be67f5d42ededf2b46685511ec34e9e4d2d4db038a3a774c947ac838ff3",
+    "photos-1": "4bd22ec227ac32c54b361025f29872b258446e39c5a9987a656d63db0a85bf19",
+    "photos-2": "f563373bddf85a2760a039fbed244604df070c98f43420295a097390553d4a09",
+    "photos-3": "31fd60a5aaae952216f8feda6809f76a70968dad1f311be6d82ef1b0ba2bf653",
+    "photos-4": "6788c36052e6ac586cc32b063dd3ee874402a9fec313c882fe208babc4fab098",
+    "population-1": "5687c8f0d5716c09c461159c63a31cf56fa2937c88aa817e01095d0c7bc75da6",
+    "population-2": "e58ceeb8b6366c8a4dbc0fe4c42bee062a6de38584cfeac3614032518ab19be0",
+    "population-3": "5bf2ee7004b2d14de848f33c7e8fc7ee38602fb5a4c0e33db2ab3fe4ad1356c6",
+    "population-4": "115326fae645f49917b58b5e5fdf80dd29719fe5ee551d6d45494b59cc3882ee",
+    "productivity-1": "bb2698123148af8067af6ea418881111566c2f0f2bffc329ec6ef1dc0b12a180",
+    "productivity-2": "6e428fe707822e3a75ae01acd184bd0ca2c6d36c65b9b521439ac27035b8abf2",
+    "productivity-3": "7f4e8ba48c247c47bae95fd2f168dce100470644c8f50458ebcf3974b1b0412c",
+    "productivity-4": "a245cd71c50bc183e31ecba496d32120a0487c8480fa125869a040b3b2bd9dc3",
+    "satellite-1": "9f9c1b8ef8d1ed8c2ff3396df8e1d7c11e441a6e1cc3152b5c112d290718e701",
+    "satellite-2": "5c13b165a3418d407cd85ccb8992ab1a5d591c81f359368955b9f0da935624a0",
+    "satellite-3": "4ea2dd40e74adfdae6d89fdbecc05faedfa9d445fd77a8dd7ae65fc52f472639",
+    "satellite-4": "f592f855d102ca2a8039ec449a8056add4c891acb35db8f5e894a998a9b37ba6",
+    "science-1": "0e87e4074ee9c790e75fa23139369306b879d4dd8adba86b63883b92ec10e9ae",
+    "science-2": "9ea3b6dd4662cf4c75516c0bbfda751f6a2a893c452935f15b92a4ae8104c2dc",
+    "science-3": "8d0e8df0fca368e53d22727e93a2885d8df2eacb29ffa54ebb662acbfa0717b2",
+    "science-4": "f05be35e69b499cbf34e2083d338808f623568d85f94b3b09d5f6c579674ce22",
+    "security-1": "bdd0eac7345cbe38a5697099b3c3dcf9bfaa8c9b19a274cc9713903f59bd1ec2",
+    "security-2": "29f21b4f8ac8be398f9f666488fafa121e69dd683ce20831e6a73d0b9081dbaa",
+    "security-3": "6b616c58c44beab4d433f098fbdf7cbdf003804659742fce41e4464098ec40fa",
+    "security-4": "943d89d41b0b16b62985b0ae5cf42d30b8e98e0646605df9d85373afcc4f5b98",
+    "space-1": "0128f468ca63e62e8918fa48bb61e57ddc904e85b40eb987a6ae9faaf41605a0",
+    "space-2": "5dbbb935056017afad635dfe98dc6531614961184da5245430b3af0d20198969",
+    "space-3": "51898d6cd0a91fc633dd296d4cf2e7334a491de137d1d773a472a6cb5feb82d4",
+    "space-4": "0bf8af139717e4bcaf57152ecf79bd085b2180706e5c4bd26f98a0018bb7f26d",
+    "sports-1": "73a7d8db54a0813ea7cb8b67e0fd5ca136b6cfd545cdf364ffb04194cba8d33b",
+    "sports-2": "87e05579d236cc9f1625f49fb45f9d643d12aec7b5cb4d009f98add2c76bc982",
+    "sports-3": "32636219248df6a679bd71c154a758f40b948f8cbaeccabeead24db43bcfee08",
+    "sports-4": "abb89fda9f480e68aec8ae0bc31af877f748d4e3e4e5186a5d7bc8fb1a407523",
+    "statistics-1": "e53cb7a9a59b0627bb11001a2eb8b9ef1e72aee69eeda4a449232d1bef47164a",
+    "statistics-2": "c891f1af0299a8750733b835c8b73f723962316a368d97e7788e53374d1e9ff0",
+    "statistics-3": "7e2bd3dcee61720ca554849c27da03c65b72d187fccc4db3b2c3dd410b80bd4d",
+    "statistics-4": "7999f58c597c054731c5426e82ea684fe3b828ac224af51363282ce32c75499e",
+    "transport-1": "9823793222f93a119f3df42c1692c335a830c866ef3c45211fbdb12c6203cdf2",
+    "transport-2": "219bb46e47f5137c9fc8ba302bcae5470404240cdf6e54dd341c002ffac7ddc8",
+    "transport-3": "b8748a2f9f5336bd57622622f5efeeb3c2fdbbefa98b7c11622610db52f68515",
+    "transport-4": "19bcdcc5591d4a961f7b49245f0b89fb299642cc4201fa9481dd88a425a967d1",
+    "travel-1": "7d221dbd4bf99d318b0e448d1d923ae423e5993ef5ad712dc955c88f9fb416db",
+    "travel-2": "27b29341c90dc40ee0c2b49616f1eaa98e42e1f48c62000860c59df156d57407",
+    "travel-3": "cc6e2b77fd4191e963c3f4f10024ecd2e34d212e292506498e5ca6d211ce33c0",
+    "travel-4": "790b73c66022612ecdd36ca49931f30b6f7e5e61800aa5cca405a86b8ec57c4b",
+    "water-1": "d002a700a99404a1bd55ca69ca31775e45afde32f5d988ce3c98a365fc98a064",
+    "water-2": "266457ce438c22004d8ebff93fbba1deedda6a2b7c02d3501711b2d76826d1ab",
+    "water-3": "bb97d46f964a09603fb255e11c1f76cad3dc3b0f4c81f31f159c531684214827",
+    "water-4": "f985874eb630b2278be386dbfde2cb9f2804386e48ac08f1ce40846c618dac2f",
+    "weather-1": "e3f08fff03ec9d772758b638654c123d2b9b5923a138952c74f98afb07f29461",
+    "weather-2": "ef5f908ebb0caedff595dd82a0b7325c29a5234d3bfb36714d3e6bf740888251",
+    "weather-3": "543be28113b0357a213e71c7d0d821d2f1b4f1c1c03ec117917d2cd31aa95920",
+    "weather-4": "864ac0c6b774e2a2f5229e0549180242963dd9576967943e9d6fb9eda0c354c6"
+  },
+  "dataset_scope": "One byte for each dataset in the source snapshot, ordered by dataset ID.",
+  "reference_ids": [
+    "water-004",
+    "api-0034",
+    "community-0",
+    "community-6",
+    "community-7"
+  ]
+}

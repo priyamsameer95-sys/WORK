@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 144" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop stop-color="#FFFFFF"/><stop offset=".36" stop-color="#FFE8D6"/><stop offset=".62" stop-color="#FCF8DE"/>
+    </linearGradient>
+    <linearGradient id="river" x2=".45" y2="1">
+      <stop stop-color="#DEF7ED"/><stop offset="1" stop-color="#69A8BC"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="white"/><stop offset=".42" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <g id="poplar">
+      <path d="M0 0v-12" stroke="#245D51" stroke-width="1.5"/>
+      <path d="M-1-4Q-6-5-4-20Q-2-33 0-34Q3-31 4-16Q6-5-1-4Z" fill="currentColor"/>
+      <path d="M0-4Q6-5 4-16L1-29Q2-11 0-4" fill="#003D42" opacity=".22"/>
+    </g>
+    <g id="shrub" fill="currentColor">
+      <path d="M-13 0Q-14-5-10-5Q-9-11-2-9Q2-15 7-7Q13-7 13 0Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h256v144H0z"/>
+  <circle cx="125" cy="46" r="14" fill="#FFB968"/>
+  <g fill="white" opacity=".89">
+    <path d="M154 28c0-2 8-2 11-2 1-5 8-8 15-6 7-9 21-5 24 2 12-1 18 2 20 6Z"/>
+    <path d="M53 45c3-3 10-3 16-4 5-8 14-9 20-3 3-1 9-1 12 2 4 1 13 1 14 5Z"/>
+    <path d="M148 54q9-4 18-2 8-7 15-2 9-1 12 4Z"/>
+  </g>
+  <g stroke="#33675F" stroke-linecap="round" stroke-width="1.4">
+    <path d="M106 23q4 0 6 4 2-5 7-6M88 32q3-1 5 2 1-3 4-4M119 33q2-1 4 2 1-3 4-4"/>
+  </g>
+  <path fill="#C4DECA" d="M0 86Q39 43 81 62T137 67Q188 41 218 58T260 58V107H0Z"/>
+  <path fill="#87AEB1" d="M0 76Q33 48 62 56Q102 61 140 77Q166 57 187 67Q220 45 256 42V101H0Z"/>
+  <path fill="#5EAA97" d="M0 83Q48 44 113 71T201 69Q222 54 256 56V110H0Z"/>
+  <path fill="#516988" d="M95 85Q146 79 183 75Q229 57 256 63V100Z"/>
+  <path fill="#9CC779" d="M0 82Q57 60 116 80L183 95H0Z"/>
+  <path fill="#DAE599" d="M0 98Q93 74 150 80Q212 75 256 80V144H0Z"/>
+  <path fill="url(#river)" d="M0 144V105Q29 100 112 94Q164 91 151 88Q147 86 119 84Q88 81 151 79L171 79Q96 82 162 85C198 87 187 94 143 99Q88 104 154 110Q238 116 256 139V144Z"/>
+  <path fill="#80BA78" d="M0 79Q71 75 145 90Q83 88 0 108Z"/>
+  <path fill="#3F9979" d="M0 76Q72 72 116 88Q31 84 0 100Z"/>
+  <path fill="#92C561" d="M117 105Q174 92 205 89Q248 83 256 82V144H242Q223 116 117 105Z"/>
+  <path fill="#408F69" d="M126 105Q223 94 256 78V144H239Q208 113 126 105"/>
+  <path fill="#243D5C" d="M153 108Q202 108 256 86V144H232Q211 116 153 108"/>
+  <g stroke="#F9FFF3" stroke-width="1.1" stroke-linecap="round">
+    <path d="M131 80h13m-5 9h21m19-1h3m-53 7h18m-57 11h12m23 11h29m3 0h5m18 10h11M85 127h45m7 0h9m6 11h24m19-4h14m-52-23h11M86 100h37"/>
+    <path d="M198 86h33M49 88h41M98 91h35M192 91l64-13" opacity=".75"/>
+  </g>
+  <rect x="174" y="60" width="34" height="24" rx="0" fill="#FFEAC6"/><rect x="194" y="60" width="14" height="24" rx="0" fill="#C99562"/><path fill="#243D5C" d="M167 61L184 43H199L213 61Z"/><path fill="#F0605C" d="M182 43H200L215 60H197Z"/><rect x="180" y="67" width="8" height="17" rx="0" fill="#243D5C"/><rect x="198" y="66" width="6" height="7" rx="0" fill="#243D5C"/><path stroke="#243D5C" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M203 46V30M199 33h8"/><path stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M181 57h6M183 54h2"/><use href="#poplar" transform="translate(221 87) scale(.94)" color="#126B60"/>
+  <use href="#poplar" transform="translate(229 87) scale(1.42)" color="#0A5A51"/>
+  <use href="#poplar" transform="translate(239 85) scale(1.2)" color="#34815F"/>
+  <use href="#poplar" transform="translate(71 84) scale(.93)" color="#3A9B75"/>
+  <use href="#poplar" transform="translate(79 85) scale(.7)" color="#448C60"/>
+  <use href="#shrub" transform="translate(188 86) scale(.6)" color="#438A5E"/>
+  <use href="#shrub" transform="translate(213 86) scale(.72)" color="#31785A"/>
+  <use href="#shrub" transform="translate(245 85) scale(1.4)" color="#0A5B51"/>
+  <use href="#shrub" transform="translate(87 86) scale(.67)" color="#2D8664"/>
+  <path d="M0 108Q63 107 152 144H0Z" fill="#3E9D77"/>
+  <use href="#shrub" transform="translate(35 129) scale(2.8)" color="#126855"/>
+  <use href="#shrub" transform="translate(68 135) scale(1.8)" color="#13765B"/>
+  <use href="#shrub" transform="translate(96 141) scale(1.36)" color="#0F675A"/>
+  <path d="M0 108Q38 110 136 144H0Z" fill="#09574B"/>
+  <use href="#shrub" transform="translate(259 130) scale(2.8)" color="#07594B"/>
+  <use href="#shrub" transform="translate(233 138) scale(1.8)" color="#074B44"/>
+  <path d="M217 144Q235 120 256 111V144Z" fill="#073F3D"/>
+  <g fill="#9BBE60">
+    <path d="m222 144-13-13q11 4 13 9-3-13-1-17 4 6 4 15l8-9-6 15Z"/>
+    <path d="M92 144Q86 128 76 124Q86 126 92 134Q89 126 92 119Q98 133 96 138L105 130 99 144Z"/>
+  </g>
+  <path fill="url(#edge)" d="M0 0h256v144H0z"/>
+</svg>

@@ -1,0 +1,271 @@
+{
+  "api-0001": [
+    "https://api.mospi.gov.in/api/nss-79/getNSS79Records?indicator_code=1&limit=1"
+  ],
+  "api-0002": [
+    "https://api.mospi.gov.in/api/nss-77/getNss77Records?indicator_code=16&limit=1"
+  ],
+  "api-0003": [
+    "https://api.mospi.gov.in/api/aishe/getAisheRecords?indicator_code=4&limit=1"
+  ],
+  "api-0004": [
+    "https://api.mospi.gov.in/api/asi/getASIData?classification_year=2008&limit=1"
+  ],
+  "api-0005": [
+    "https://api.mospi.gov.in/api/asuse/getAsuseRecords?limit=1"
+  ],
+  "api-0006": [
+    "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&limit=10&page=1"
+  ],
+  "api-0007": [
+    "https://api.mospi.gov.in/api/cpialrl/getCpialrlRecords?indicator_code=1&limit=1"
+  ],
+  "api-0008": [
+    "https://api.mospi.gov.in/api/nss-72t/getNss72TourismRecords?indicator_code=1&limit=1"
+  ],
+  "api-0009": [
+    "https://api.mospi.gov.in/api/env/getEnvStatsRecords?indicator_code=2&limit=1"
+  ],
+  "api-0010": [
+    "https://api.mospi.gov.in/api/gender/getGenderRecords?indicator_code=1&limit=1"
+  ],
+  "api-0011": [
+    "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=1&limit=1"
+  ],
+  "api-0012": [
+    "https://api.mospi.gov.in/api/nss-76/getNss76Records?indicator_code=14&limit=1"
+  ],
+  "api-0013": [
+    "https://api.mospi.gov.in/api/iip/getIIPData?frequency=Monthly&limit=10&page=1"
+  ],
+  "api-0014": [
+    "https://api.mospi.gov.in/api/isp/getISPRecords?limit=1"
+  ],
+  "api-0015": [
+    "https://api.mospi.gov.in/api/nss-78/getNss78Records?indicator_code=2&limit=1"
+  ],
+  "api-0016": [
+    "https://api.mospi.gov.in/api/nas/getNASData?indicator_code=1&limit=1"
+  ],
+  "api-0017": [
+    "https://api.mospi.gov.in/api/nfhs/getNfhsRecords?indicator_code=1&limit=1"
+  ],
+  "api-0018": [
+    "https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&limit=1"
+  ],
+  "api-0019": [
+    "https://api.mospi.gov.in/api/mnre/getDataByEnergy?limit=1"
+  ],
+  "api-0020": [
+    "https://api.mospi.gov.in/api/rbi/getRbiRecords?sub_indicator_code=1&limit=1"
+  ],
+  "api-0021": [
+    "https://api.mospi.gov.in/api/sppi/get-records?sppi_code=1&limit=1"
+  ],
+  "api-0022": [
+    "https://api.mospi.gov.in/api/nss-74/getNss74Records?indicator_code=1&limit=1"
+  ],
+  "api-0023": [
+    "https://api.mospi.gov.in/api/irrigation/getIrrigationData?limit=1"
+  ],
+  "api-0024": [
+    "https://api.mospi.gov.in/api/nss-75/getNss75Records?indicator_code=43&limit=1"
+  ],
+  "api-0025": [
+    "https://api.mospi.gov.in/api/nss-71/getNss71Records?survey_code=1&indicator_code=1&limit=1"
+  ],
+  "api-0026": [
+    "https://api.mospi.gov.in/api/nss-80/getNss80Records?survey_code=1&indicator_code=1&limit=1"
+  ],
+  "api-0027": [
+    "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=4&limit=1"
+  ],
+  "api-0028": [
+    "https://api.mospi.gov.in/api/udise/getUdiseRecords?indicator_code=1&limit=1"
+  ],
+  "api-0029": [
+    "https://api.mospi.gov.in/api/nss-73/getNss73Records?indicator_code=1&limit=20"
+  ],
+  "api-0030": [
+    "https://api.mospi.gov.in/api/wpi/getWpiRecords?limit=1"
+  ],
+  "api-0031": [
+    "https://api.data.gov.in/lists?format=json&filters%5Bactive%5D=1&filters%5Btitle%5D=rainfall&limit=3"
+  ],
+  "api-0086": [
+    "https://gisco-services.ec.europa.eu/distribution/v2/themes.json"
+  ],
+  "api-0087": [
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=EN&time=2019"
+  ],
+  "api-0089": [
+    "https://data.europa.eu/api/hub/search/search?filter=dataset&limit=2&q=water"
+  ],
+  "api-0090": [
+    "https://geo.api.gouv.fr/communes?codePostal=75001&fields=nom,code,population"
+  ],
+  "api-0091": [
+    "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?limit=3"
+  ],
+  "api-0092": [
+    "https://api.nbp.pl/api/exchangerates/tables/a/last/5/"
+  ],
+  "api-0093": [
+    "https://public-api.prozorro.gov.ua/api/2.5/tenders?limit=1"
+  ],
+  "api-0094": [
+    "https://data.police.uk/api/crimes-street/all-crime?date=2024-01&lat=52.629729&lng=-1.131592"
+  ],
+  "api-0095": [
+    "https://environment.data.gov.uk/flood-monitoring/id/stations?_limit=3"
+  ],
+  "api-0337": [
+    "https://data.api.abs.gov.au/rest/dataflow?detail=allstubs"
+  ],
+  "api-0340": [
+    "https://myhospitalsapi.aihw.gov.au/api/v1/measures"
+  ],
+  "api-0341": [
+    "https://api.beachwatch.nsw.gov.au/public/sites/geojson?site_name=Bondi%20Beach"
+  ],
+  "api-0342": [
+    "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/brisbane-parking-stations/records"
+  ],
+  "api-0343": [
+    "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/on-street-parking-bay-sensors/records"
+  ],
+  "api-0406": [
+    "https://api.gbif.org/v1/occurrence/search?country=IN&limit=1"
+  ],
+  "api-0407": [
+    "https://ghoapi.azureedge.net/api/WHOSIS_000001?$top=2"
+  ],
+  "api-0408": [
+    "https://api.worldbank.org/v2/country/IND;AUS;FRA/indicator/SP.POP.TOTL?format=json&date=2023"
+  ],
+  "api-0409": [
+    "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=77.21&latitude=28.61&start=20250101&end=20250103&format=JSON"
+  ],
+  "api-0410": [
+    "https://unstats.un.org/SDGAPI/v1/sdg/Indicator/Data?indicator=1.1.1&pageSize=2"
+  ],
+  "water-001": [
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=862305d4-0384-4af2-9dca-122e6db0a1c2&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=862305d4-0384-4af2-9dca-122e6db0a1c2&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=862305d4-0384-4af2-9dca-122e6db0a1c2&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=862305d4-0384-4af2-9dca-122e6db0a1c2&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=f9d6022f-934e-4835-a0ff-8abd30d20ed9&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=f9d6022f-934e-4835-a0ff-8abd30d20ed9&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=f9d6022f-934e-4835-a0ff-8abd30d20ed9&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=f9d6022f-934e-4835-a0ff-8abd30d20ed9&limit=10"
+  ],
+  "water-002": [
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=48ee490f-d9b8-4a0c-9c4b-979c80c6ca23&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=48ee490f-d9b8-4a0c-9c4b-979c80c6ca23&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=48ee490f-d9b8-4a0c-9c4b-979c80c6ca23&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=48ee490f-d9b8-4a0c-9c4b-979c80c6ca23&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=65e7d4d2-61f1-473b-b069-a39bac7420bd&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=65e7d4d2-61f1-473b-b069-a39bac7420bd&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=65e7d4d2-61f1-473b-b069-a39bac7420bd&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=65e7d4d2-61f1-473b-b069-a39bac7420bd&limit=10"
+  ],
+  "water-003": [
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=eb327ddc-bb2d-41e6-859a-95cf81a742cd&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=eb327ddc-bb2d-41e6-859a-95cf81a742cd&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=eb327ddc-bb2d-41e6-859a-95cf81a742cd&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=eb327ddc-bb2d-41e6-859a-95cf81a742cd&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=a85f9294-d1a3-4f98-aed2-94a9d1cea32b&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=a85f9294-d1a3-4f98-aed2-94a9d1cea32b&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=a85f9294-d1a3-4f98-aed2-94a9d1cea32b&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=a85f9294-d1a3-4f98-aed2-94a9d1cea32b&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=7b9cc751-839d-412d-b0e8-44b98c1b43aa&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=7b9cc751-839d-412d-b0e8-44b98c1b43aa&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=7b9cc751-839d-412d-b0e8-44b98c1b43aa&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=7b9cc751-839d-412d-b0e8-44b98c1b43aa&limit=10"
+  ],
+  "water-004": [
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=1&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=5&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=10&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=03b7503d-fe91-497a-8900-65e5011a6221&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=03b7503d-fe91-497a-8900-65e5011a6221&limit=1&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=03b7503d-fe91-497a-8900-65e5011a6221&limit=5&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=03b7503d-fe91-497a-8900-65e5011a6221&limit=10&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=36e1d5d2-d470-43e1-b0b6-56756ca9d919&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=36e1d5d2-d470-43e1-b0b6-56756ca9d919&limit=1&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=36e1d5d2-d470-43e1-b0b6-56756ca9d919&limit=5&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=36e1d5d2-d470-43e1-b0b6-56756ca9d919&limit=10&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=56613607-144b-4898-9ab6-54b68965762c&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=56613607-144b-4898-9ab6-54b68965762c&limit=1&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=56613607-144b-4898-9ab6-54b68965762c&limit=5&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=56613607-144b-4898-9ab6-54b68965762c&limit=10&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=d4c305be-14e8-4b2c-bf7f-94b7becd2de7&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=d4c305be-14e8-4b2c-bf7f-94b7becd2de7&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=d4c305be-14e8-4b2c-bf7f-94b7becd2de7&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=d4c305be-14e8-4b2c-bf7f-94b7becd2de7&limit=10",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=b844fa57-9319-4d75-bfca-45fd15c9dbd9&limit=3",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=b844fa57-9319-4d75-bfca-45fd15c9dbd9&limit=1",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=b844fa57-9319-4d75-bfca-45fd15c9dbd9&limit=5",
+    "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=b844fa57-9319-4d75-bfca-45fd15c9dbd9&limit=10"
+  ],
+  "water-005": [
+    "https://api.waterdata.usgs.gov/ogcapi/v1/collections/field-measurements/items?f=json&parameter_code=72019&limit=1"
+  ],
+  "water-006": [
+    "https://hubeau.eaufrance.fr/api/v1/niveaux_nappes/chroniques?size=1"
+  ],
+  "water-007": [
+    "https://hubeau.eaufrance.fr/api/v1/qualite_nappes/analyses?size=1"
+  ],
+  "community-0": [
+    "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6",
+    "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=12",
+    "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=24",
+    "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6",
+    "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=12",
+    "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=24",
+    "https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6",
+    "https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=12",
+    "https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=24"
+  ],
+  "community-1": [
+    "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2022",
+    "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2021",
+    "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2020",
+    "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&date=2022",
+    "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&date=2021",
+    "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&date=2020",
+    "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL?format=json&date=2022",
+    "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL?format=json&date=2021",
+    "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL?format=json&date=2020"
+  ],
+  "community-7": [
+    "https://jsonplaceholder.typicode.com/posts/1",
+    "https://jsonplaceholder.typicode.com/posts/2",
+    "https://jsonplaceholder.typicode.com/posts/3"
+  ],
+  "sat-ornl": [
+    "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=25.6&longitude=85.1&startDate=A2024065&endDate=A2024161&kmAboveBelow=0&kmLeftRight=0",
+    "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=25.6&longitude=85.1&startDate=A2024001&endDate=A2024032&kmAboveBelow=0&kmLeftRight=0",
+    "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=48.5&longitude=2.5&startDate=A2024129&endDate=A2024225&kmAboveBelow=0&kmLeftRight=0",
+    "https://modis.ornl.gov/rst/api/v1/MOD16A2GF/subset?latitude=25.95&longitude=85.3&startDate=A2024065&endDate=A2024073&kmAboveBelow=0&kmLeftRight=0"
+  ],
+  "sat-earth-search": [
+    "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-c1-l2a&bbox=85.09,25.59,85.11,25.61&datetime=2024-03-27T00:00:00Z/2024-03-27T23:59:59Z&limit=5"
+  ],
+  "sat-dea-water": [
+    "https://geoserver.dea.ga.gov.au/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=DigitalEarthAustraliaWaterbodies_v3&outputFormat=application/json&maxFeatures=1&bbox=149.09,-35.31,149.11,-35.30,EPSG:4326&propertyName=uid,area_m2,dt_wetobs,wet_sa_m2,timeseries"
+  ],
+  "api-0136": [
+    "https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-1-grd&bbox=85.09,25.57,85.19,25.65&datetime=2025-10-01T00:00:00Z/2025-10-31T23:59:59Z&limit=1",
+    "https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox=85.09,25.57,85.19,25.65&datetime=2025-10-01T00:00:00Z/2025-10-31T23:59:59Z&limit=1&filter=eo%3Acloud_cover%20%3C%2010&filter-lang=cql2-text"
+  ],
+  "api-0348": [
+    "https://ows.dea.ga.gov.au/?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=ga_ls_fc_pc_cyear_3&query_layers=ga_ls_fc_pc_cyear_3&crs=EPSG:4326&bbox=-35.26,149.14,-35.25,149.15&width=101&height=101&i=50&j=50&time=2024-01-01&info_format=application/json&styles=&format=image/png"
+  ]
+}

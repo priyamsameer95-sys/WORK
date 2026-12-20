@@ -1,0 +1,26 @@
+'use strict';
+// Exercise the same table transforms that the published browser uses.
+const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+const code = fs.readFileSync(path.join(__dirname,'readings.js'),'utf8');
+const table = require('node:vm').compileFunction(code+'\nreturn satelliteTable;', ['count'])(n=>n.toLocaleString('en-US'));
+const sample=n=>JSON.parse(fs.readFileSync(path.join(__dirname,'samples',n+'.json'),'utf8'));
+const ndvi=table('sat-ornl',sample(1));
+assert.equal(ndvi.rows.length,7);
+assert.equal(ndvi.rows[0].ndvi,'0.6141');
+assert.equal(ndvi.rows[2].ndvi,null);
+assert.equal(ndvi.rows[2].raw,5277);
+assert.equal(ndvi.rows[2].quality,'Marginal');
+assert.equal(table('sat-ornl', sample(2)).rows[0].ndvi,'0.8944');
+assert.equal(table('sat-ornl', sample(3)).rows[0].loss,'13.6');
+assert.ok(table('sat-ornl', sample(30)).rows.every(r=>r.ndvi===null));
+const subset=sample(1).subset.reverse();
+for(const b of subset)if(b.band==='250m_16_days_NDVI')b.data[0]=0;
+assert.equal(table('sat-ornl',{subset}).rows[0].ndvi,'0.0000');
+assert.equal(table('sat-earth-search',sample(9)).rows.length,2);
+assert.equal(table('api-0136',sample(19)).rows[0].cloud,null);
+assert.ok(table('api-0136',sample(20)).rows[0].cloud.endsWith('%'));
+assert.equal(table('sat-dea-water',sample(15)).rows[0].id,'r3dp1nxh8_v3');
+assert.equal(table('api-0348',sample(17)).rows[0].pv_pc_50,44);
+assert.ok(table('sat-ornl',{}).notice);
+assert.equal(table('community-0',{}),null);
+console.log('All nine satellite presets, missing values and zeroes passed.');
