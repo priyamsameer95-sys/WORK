@@ -6,6 +6,8 @@ The static [Terms of Use](terms-of-use.md) govern use of Common Indices. Source 
 
 ## Copy for catalog and request screens
 
+Use a small **Source & terms** link beside the source on each API and dataset detail page. The notice should link back to the site Terms. The [implementation plan](implementation-plan.md) sets out placement and release checks.
+
 Use only the rows supported by the rights decision for the visible listing. Bracketed values are supplied by the approved record or launch configuration.
 
 | Placement | Proposed wording |
