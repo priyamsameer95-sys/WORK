@@ -1,4 +1,33 @@
 {
-  "buildCommand": "mkdir -p dist && cp Common-Indices-MVP.html dist/index.html && cp preview.css preview.js dist/",
-  "outputDirectory": "dist"
+  "buildCommand": "python3 -B publish.py",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/v1/items",
+      "destination": "/metadata/index.json"
+    },
+    {
+      "source": "/api/v1/items/:id",
+      "destination": "/metadata/:id.json"
+    },
+    {
+      "source": "/items",
+      "destination": "/guide/index.html"
+    },
+    {
+      "source": "/items/:id",
+      "destination": "/guide/:id.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/records/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
 }
