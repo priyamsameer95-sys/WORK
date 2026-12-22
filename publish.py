@@ -46,6 +46,9 @@ def compile_site():
         yield asset, body
         prefix += '<script defer src="/' + asset + '"></script>\n'
     yield "index.html", (prefix+end).encode()
+    # Search Console checks this exact root URL on subsequent deployments.
+    verification = ROOT / "googleb8eb0fb552c3fe7f.html"
+    yield verification.name, verification
     for name in ("preview.css", "artwork.css", "datasets.js"):
         yield name, ROOT/name
     for font in (ROOT/"fonts").glob("*"):
