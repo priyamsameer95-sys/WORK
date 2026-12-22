@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "groundwater-levels-and-water-quality-in-india",
+    "title": "Which Indian groundwater records show water levels and which show water quality?",
+    "answer": "The Central Ground Water Board publishes quarterly water levels and annual temperature and turbidity readings separately. Both searches work without an API key. Choose the resource_id for the measurement and state you need.",
+    "options": [
+      {
+        "id": "water-001",
+        "when": "You want to track changes at one well across years.",
+        "how": "Select Rajasthan and search for Bikaner using q. Match station 6 PB and compare January readings. The saved records show 17.55 m in 2021 and 16.33 m in 2022. Check the measuring reference before calling that a rise or fall."
+      },
+      {
+        "id": "water-004",
+        "when": "You want to find wells with a recorded measure of cloudiness.",
+        "how": "Choose Maharashtra and inspect Turbidity (NTU). The saved sample shows zero at Deothana and a missing reading at Kasa. Keep those values distinct."
+      }
+    ],
+    "caution": "Use limit and offset to page through results. Check the source CSV for gaps before counting wells. Temperature and turbidity alone cannot establish drinking water safety."
+  },
+  {
+    "slug": "retail-food-prices-and-mandi-prices",
+    "title": "Should I use retail or mandi prices to compare food costs in India?",
+    "answer": "Use retail prices to estimate a household grocery bill. Use mandi prices to compare what a particular crop variety fetched at wholesale markets.",
+    "options": [
+      {
+        "id": "in-reclaim-cpi",
+        "when": "You want to compare the same grocery item across cities.",
+        "how": "Look up commodity and centre IDs in the metadata. Rice is commodity 1, measured per kilogram. Set date=2025-07-15 in the price map. Mumbai (383) reported ₹42 and Pune (443) reported ₹39. No key is required."
+      },
+      {
+        "id": "api-0034",
+        "when": "You want to compare wholesale markets in Maharashtra.",
+        "how": "Get a free provider key and retrieve the AGMARKNET records. Match commodity, variety, grade and arrival_date before comparing modal_price, the most common reported price. Use min_price and max_price for the range."
+      }
+    ],
+    "caution": "Check the wholesale unit before comparing figures. A missing retail price means the centre had no reading for that date."
+  },
+  {
+    "slug": "rain-forecast-or-satellite-cloud-mask",
+    "title": "Do I need a rain forecast or a satellite cloud mask?",
+    "answer": "For an outdoor event, look up expected precipitation by hour. For a satellite imagery study, find a cloud mask whose observation window matches your image.",
+    "options": [
+      {
+        "id": "community-0",
+        "when": "You need to pick a time for an event in Mumbai.",
+        "how": "Try latitude=19.08, longitude=72.88, hourly=precipitation, timezone=Asia/Kolkata and forecast_hours=6. Match each time to the precipitation value at the same position. Check the response unit and refresh the forecast before the event."
+      },
+      {
+        "id": "sat-3simg_l2b_cmk:3SIMG_L2B_CMK",
+        "when": "You need the INSAT-3DS file for a particular time.",
+        "how": "Use datasetId=3SIMG_L2B_CMK. Check the UTC interval in dcDate and save the file ID. The example file 19068330 covers 17:00 to 17:30 UTC on 20 December 2026."
+      }
+    ],
+    "caution": "The cloud mask index is public. Downloads require approved MOSDAC credentials. Open-Meteo’s free hosted service has request limits and is for noncommercial use."
+  },
+  {
+    "slug": "map-monitoring-stations-and-earthquake-events",
+    "title": "Which data can I use to teach students how to plot points on a map?",
+    "answer": "Start with monitoring stations to practice placing markers from named coordinates. Choose an earthquake feed to add time, magnitude and changing reports to the exercise.",
+    "options": [
+      {
+        "id": "in-public-india-air-quality",
+        "when": "Students need a small set of identifiable sites in India.",
+        "how": "Set state=Karnataka and limit=3. Use lat and lon for the marker and keep the city and station ID in its label. The saved Bagalkot example has latitude 16.172806 and longitude 75.659694."
+      },
+      {
+        "id": "community-8",
+        "when": "Students are ready to map recent events and build a timeline.",
+        "how": "Choose the USGS magnitude 2.5+ daily feed. Read geometry.coordinates in longitude, latitude, depth order. Label points with properties.mag and convert each event time from milliseconds to UTC."
+      }
+    ],
+    "caution": "A station marker says nothing about current pollution. Earthquake feeds cover rolling time windows and automatic reports can change. Retain event IDs to track revisions."
+  },
+  {
+    "slug": "compare-vegetation-and-groundwater-over-time",
+    "title": "How can I track changes in vegetation and groundwater over time?",
+    "answer": "Use a satellite pixel for vegetation greenness and a monitoring well for groundwater level. Build separate timelines because the satellite reports 16-day periods and the well records are quarterly.",
+    "options": [
+      {
+        "id": "sat-ndvi:MOD13Q1",
+        "when": "You want to compare greenness at the same coordinates.",
+        "how": "Try the Patna example at latitude 25.6 and longitude 85.1. Match each NDVI value to its date and pixel reliability flag. Keep flag 0 and divide by 10,000. The March 2024 samples give 0.6141 and 0.5380. Leave the marginal April reading blank."
+      },
+      {
+        "id": "water-001",
+        "when": "You want to compare a well across similar seasons.",
+        "how": "Search for one station, increase the row count and sort by measurement date. Compare the same quarter across years and mark missing quarters as gaps."
+      }
+    ],
+    "caution": "The Patna and Bikaner examples cover different locations. A 250 m pixel can span multiple fields. Greenness alone cannot establish crop yield."
+  }
+]

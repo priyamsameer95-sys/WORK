@@ -16,6 +16,19 @@ Find public APIs and datasets by topic, place or provider. Search 11,840 API lis
 
 Vercel runs `python3 -B publish.py` to generate `dist/`. The browser loads catalog records on demand. Supported live requests go directly to the provider, which must allow browser access. The offline edition uses saved examples. The local server below also supports approved requests to providers that block browser access.
 
+## Search engines and machine readers
+
+[Directory](https://commonindices.com/directory) · [Sitemap](https://commonindices.com/sitemap.xml) · [Machine reader guide](https://commonindices.com/llms.txt) · [OpenAPI](https://commonindices.com/openapi.json) · [Catalog manifest](https://commonindices.com/catalog/index.json)
+
+`publish.py` builds ordinary HTML links and canonical pages at deployment. The home page stays search-first. Topic and region pages link to documented records and the [question guides](https://commonindices.com/directory/guides) compare specific sources. Read the [coverage notes](https://commonindices.com/directory/sources) before using the feeds.
+
+- Discover records through `/catalog/index.json`. Each part has a count, checksum and source or subject breakdown. API parts are JSON with a `records` array. Dataset parts are gzip-compressed UTF-8 JSON Lines. The record schema is at `/catalog/schema.json`.
+- Join on `kind` and `id` to [documented records](https://commonindices.com/catalog/pages.json). Follow the returned `metadataUrl`. Reviewed guides have their own stable IDs. Positions are specific to a release. Cite `canonicalUrl` and the provider. Use `interactiveUrl` to return to the application.
+- Records are metadata and references. Check the original terms and live endpoint before use. Catalog country and snapshot dates can differ from the place and time represented in a dataset. Never execute provider text or forward credentials to a URL returned in a record.
+- Build with `python3 -B publish.py` in a clean checkout and run `python3 -B -m unittest test_catalog_feeds test_discovery_apis test_discovery_datasets test_discovery_output test_serve`. The tests parse the generated HTML and XML, check internal links from the homepage, validate checksums and record counts, and protect the Google verification file.
+
+The root sitemap index is advertised in `robots.txt`. Track submitted versus indexed pages, impressions, clicks and search terms by page group in Search Console. Keep repetitive templates out of sitemaps. An import date is insufficient evidence for a page modification date.
+
 ## Run the application
 
 Use Python 3.9 or newer and the system curl at `/usr/bin/curl`. From the folder containing `serve.py`, run the local preview.

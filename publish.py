@@ -1,11 +1,14 @@
-"""Static release for Vercel. Only the interactive client and reviewed records ship."""
+"""Static release for Vercel. Publish the interactive client, catalog metadata and public source guides."""
 import hashlib
 import json
-import re
+import base64
+import gzip
 import shutil
 from pathlib import Path
 
 import serve
+import discovery
+from discovery_pages import home
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
@@ -31,7 +34,7 @@ def compile_site():
     shell = shell.replace("@@PACK@@", json.dumps(packed, separators=(",", ":")).replace("<", "\\u003c"))
     shell = shell.replace('<html lang="en">', '<html lang="en" data-hosted>', 1)
     assert 'data-hosted' in shell
-    shell = shell.replace("</head>", '<meta name="description" content="Search public APIs and datasets by topic, place or provider. Compare access, explore examples and try requests.">\n</head>')
+    shell = home(shell)
     # Make the static HTML visible before the catalog scripts finish loading.
     prefix, code = shell.split('<script id="packed" type="application/json">', 1)
     data, remainder = code.split("</script>", 1)
@@ -50,20 +53,19 @@ def compile_site():
     verification = ROOT / "googleb8eb0fb552c3fe7f.html"
     yield verification.name, verification
     for name in ("preview.css", "artwork.css", "datasets.js"):
-        yield name, ROOT/name
+        if name == "preview.css":
+            yield name,(ROOT/name).read_bytes()+b"""
+.home-footer .directory-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+@media(max-width:420px){.home-footer nav{gap:12px;font-size:13px}}
+"""
+        else:
+            yield name, ROOT/name
     for font in (ROOT/"fonts").glob("*"):
         if font.suffix in (".woff2", ".txt"):
             yield "fonts/"+font.name, font
-    # Materialize read-only guide pages. No public relay, handlers, or arbitrary URLs.
     catalog = json.loads((ROOT/"pilot-catalog.v1.json").read_bytes())
-    for key, record in catalog["items"].items():
-        assert re.fullmatch(r"[A-Za-z0-9_:-]+",key)
-        yield "guide/"+key+".html",serve.pilot_html(record)
-        yield "metadata/"+key+".json",json.dumps(record,ensure_ascii=False).encode()
-    yield "metadata/index.json",json.dumps(catalog,ensure_ascii=False).encode()
-    directory = serve.guide_directory(catalog, "").decode()
-    directory = re.sub(r'<form role="search".*?</form>', '<a href="/">Search the full index</a>', directory, flags=re.S)
-    yield "guide/index.html", directory.encode()
+    attribution = gzip.decompress(base64.b64decode(packed["license"]))
+    yield from discovery.generate(catalog, attribution, serve)
 
 
 def write_site():

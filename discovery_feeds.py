@@ -1,0 +1,188 @@
+"""Build the public, read-only metadata feeds without bundling raw datasets."""
+import gzip
+import hashlib
+import itertools
+from collections import Counter
+from pathlib import Path
+
+from discovery_apis import indexable, iter_apis
+from discovery_datasets import choose_featured, iter_datasets
+from discovery_pages import DIRECTORY, SITE, SOURCES, as_json, stable_key
+
+ROOT = Path(__file__).resolve().parent
+CREDITS = [
+    {"name":"Dateno Data Portals Registry",
+     "source":"https://github.com/datenoio/dataportals-registry",
+     "license":"https://creativecommons.org/licenses/by/4.0/"},
+    {"name":"Google AI · Dataset Search metadata for datasets",
+     "source":"https://www.kaggle.com/datasets/googleai/dataset-search-metadata-for-datasets",
+     "license":"https://creativecommons.org/licenses/by/4.0/"},
+]
+NOTICE = ("Common Indices selects, normalizes and classifies catalog metadata. "
+          "Providers retain their own terms for APIs and underlying data. "
+          "Check source records for current access, permitted use and availability.")
+
+
+def describe(record, kind, reviewed, eligible):
+    record["kind"] = kind
+    view = "s" if kind == "api" else "d"
+    record["interactiveUrl"]=SITE+"/#view="+view+"&id="+str(record["position"])
+    guide = reviewed.get((kind,record["position"]))
+    if guide:
+        if record["interactiveUrl"]!=SITE+guide["interactiveUrl"]:
+            raise ValueError("Wrong interactive record for "+guide["title"])
+        record["path"]=guide["canonicalUrl"]
+        record["metadataPath"]=guide["metadataUrl"]
+        record["reviewed"]=True
+        record["title"]=guide["title"]
+        record["description"]=guide["outcome"].rstrip(".")+". "+guide["audience"]
+    elif eligible:
+        key = stable_key(record)
+        record["path"]=f"{DIRECTORY}/{kind}s/{key}"
+        record["metadataPath"]=f"/catalog/{kind}s/{key}.json"
+    if record.get("path"):
+        record["canonicalUrl"]=SITE+record["path"]
+        record["metadataUrl"]=SITE+record["metadataPath"]
+    return record
+
+
+def public(record):
+    return {k:v for k,v in record.items() if k not in
+            ("path","metadataPath","sharedDescription") and v!="" and v is not None}
+
+
+def digest(filename, data, count):
+    return {"url":SITE+"/"+filename,"count":count,"bytes":len(data),
+            "sha256":hashlib.sha256(data).hexdigest()}
+
+
+def dataset_records(parts, manifest, reviewed):
+    """Keep one uncompressed group in memory. Compressed parts are released on output."""
+    iterator = iter_datasets()
+    number=0
+    while True:
+        rows=list(itertools.islice(iterator, 2500))
+        if not rows:
+            break
+        number+=1
+        for r in rows:
+            describe(r,"dataset",reviewed,False)
+        name = f"catalog/data/{number:04d}.jsonl.gz"
+        payload=gzip.compress(b"".join(as_json(public(r))+b"\n" for r in rows),
+                              compresslevel=4,mtime=0)
+        manifest.append(dict(digest(name,payload,len(rows)),
+                             catalogs=dict(Counter(r["catalog_key"] for r in rows)),
+                             firstPosition=rows[0]["position"],lastPosition=rows[-1]["position"]))
+        parts.append((name,payload))
+        yield from rows
+
+
+def feeds(catalog, expected):
+    """Yield assets. Return the human-facing subset to the page generator."""
+    reviewed={(r["kind"],int(r["position"])):r for r in catalog["items"].values()}
+    api_rows=[describe(r,"api",reviewed,indexable(r)) for r in iter_apis()]
+    api_rows.sort(key=lambda r: (r["topic"].casefold(),r["id"]))
+    api_parts=[]
+    for start in range(0,len(api_rows),100):
+        group=api_rows[start:start+100]
+        name=f"catalog/services/{1+start//100:04d}.json"
+        data=as_json({"count":len(group),"attribution":SITE+SOURCES,
+                      "records":[public(r) for r in group]})
+        api_parts.append(dict(digest(name,data,len(group)),
+                              topics=dict(Counter(r["topic"] for r in group))))
+        yield name,data
+    dataset_parts=[]
+    parts=[]
+    selected=choose_featured(dataset_records(parts,dataset_parts,reviewed))
+    records=[r for r in api_rows if "path" in r]
+    for r in selected:
+        records.append(describe(r,"dataset",reviewed,True))
+    if len({r["path"] for r in records})!=len(records):
+        raise ValueError("Duplicate canonical path")
+    if {r["path"] for r in records if r.get("reviewed")} != {r["canonicalUrl"] for r in reviewed.values()}:
+        raise ValueError("Reviewed guide missing from discovery directory")
+    counts={"apis":len(api_rows),"datasets":sum(p["count"] for p in dataset_parts)}
+    for kind,count in counts.items():
+        if count!=expected[kind]:
+            raise ValueError("Published count does not match catalog for "+kind)
+    while parts:
+        yield parts.pop()
+    for r in records:
+        if not r.get("reviewed"):
+            yield r["metadataPath"].lstrip("/"),as_json(public(r))
+    directory=[{k:r[k] for k in ("id","kind","title","provider","topic","canonicalUrl","metadataUrl")
+                if r.get(k)} for r in records]
+    yield "catalog/pages.json",as_json({"count":len(directory),"records":directory})
+    manifest={
+        "version":"1.0","name":"Common Indices","url":SITE+"/","counts":counts,
+        "notice":NOTICE,"attribution":SITE+SOURCES,"adaptedFrom":CREDITS,
+        "directory":SITE+"/catalog/pages.json","reviewed":SITE+"/api/v1/items",
+        "schema":SITE+"/catalog/schema.json","documentation":SITE+"/llms.txt",
+        "openapi":SITE+"/openapi.json",
+        "apis":{"format":"JSON object with records array","parts":api_parts},
+        "datasets":{"format":"gzip-compressed UTF-8 JSON Lines","parts":dataset_parts},
+        "fieldNotes":{
+            "id":"Stable listing identifier within its kind. Use id, not position, to join releases.",
+            "source":"Provider record, documentation or metadata reference. Never assume a direct download.",
+            "country":"API scope or dataset catalog region. This does not define dataset observation coverage.",
+            "interactiveUrl":"Browser-only route for this release. Use canonicalUrl, where available, for citation.",
+            "date":"Catalog date, not the time of observation.",
+            "snapshot":"Reference capture date, not a service availability guarantee.",
+            "canonicalUrl":"HTML page for a documented selection. Consult directory to join datasets by id.",
+            "access":"Credential requirements are independent of licensing and pricing."
+        }}
+    yield "catalog/index.json",as_json(manifest)
+    yield "catalog/schema.json",as_json({
+        "$schema":"https://json-schema.org/draft/2020-12/schema",
+        "$id":SITE+"/catalog/schema.json","title":"Common Indices bulk catalog record",
+        "type":"object","required":["id","kind","title","position","interactiveUrl"],
+        "properties":{
+            **{k:{"type":"string","minLength":1} for k in
+               ("id","title","topic","catalog","identifier","catalog_key","access","provider",
+                "description","country","format","endpoint","method","license","snapshot","date",
+                "category","collection","frequency","language","modality","notes","size","tags","task",
+                "protocol","caveat","usage","metadataCredit","inputNotes","outputNotes")},
+            **{k:{"type":"string","format":"uri"} for k in
+               ("source","interactiveUrl","canonicalUrl","metadataUrl","specification","exampleUrl","provenance","metadataSource")},
+            **{k:{"type":"array","items":{"type":"string"}} for k in
+               ("parameters","outputs","tasks","specifications")},
+            "kind":{"enum":["api","dataset"]},"position":{"type":"integer","minimum":0},
+            "reviewed":{"type":"boolean"},
+            "parametersTruncated":{"type":"boolean"},
+            "outputsTruncated":{"type":"boolean"},
+            "previewControls":{"type":"array","description":"Editable preview controls, not the full provider contract.",
+                               "items":{"type":"object","properties":{"name":{"type":"string"},
+                                        "label":{"type":"string"},"type":{"type":"string"},"optional":{"type":"boolean"}}}}
+        }})
+    return records,manifest
+
+
+def openapi(records):
+    def example(kind):
+        return stable_key(next(r for r in records if r["kind"]==kind and not r.get("reviewed")))
+    paths={}
+    def add(path, operation, summary, example=None, compressed=False):
+        media="application/gzip" if compressed else "application/json"
+        schema={"type":"string","format":"binary"} if compressed else {"type":"object"}
+        entry={"operationId":operation, "summary":summary,
+               "responses":{"200":{"description":summary,"content":{media:{"schema":schema}}}}}
+        if example:
+            param="part" if "{part}" in path else "id"
+            entry["parameters"]=[{"name":param,"in":"path","required":True,
+                                  "schema":{"type":"string","pattern":"^[0-9]{4}$" if param=="part"
+                                            else "^[a-zA-Z0-9_:-]+$"},
+                                  "example":example}]
+            entry["responses"]["404"]={"description":"No such published record or part"}
+        paths[path]={"get":entry}
+    add("/catalog/index.json","getManifest","Read the full catalog counts, available parts, attribution and checksums")
+    add("/catalog/pages.json","getDirectory","List the records with standalone HTML and JSON detail URLs")
+    add("/catalog/schema.json","getSchema","Read the schema for a bulk record")
+    add("/catalog/services/{part}.json","getApiPart","Read one page of API metadata listed in the manifest","0001")
+    add("/catalog/data/{part}.jsonl.gz","getDatasetPart","Download one compressed group of dataset metadata rows","0001",True)
+    add("/catalog/apis/{id}.json","getApiMetadata","Read a documented API using metadataUrl in the directory",example("api"))
+    add("/catalog/datasets/{id}.json","getDatasetMetadata","Read a documented dataset using metadataUrl in the directory",example("dataset"))
+    add("/api/v1/items","getReviewedGuides","Read the reviewed guide catalog with examples and tasks")
+    add("/api/v1/items/{id}","getReviewedGuide","Read a reviewed guide using its stableId","water-001")
+    return as_json({"openapi":"3.1.0","info":{"title":"Common Indices catalog","version":"1.0.0",
+          "description":"Read-only metadata. Start with the manifest or directory and use the links returned. No provider requests are made by these endpoints."},
+          "servers":[{"url":SITE}], "paths":paths})

@@ -17,6 +17,18 @@
     {
       "source": "/items/:id",
       "destination": "/guide/:id.html"
+    },
+    {
+      "source": "/directory",
+      "destination": "/discovery/index.html"
+    },
+    {
+      "source": "/directory/:section",
+      "destination": "/discovery/:section.html"
+    },
+    {
+      "source": "/directory/:section/:id",
+      "destination": "/discovery/:section/:id.html"
     }
   ],
   "headers": [
@@ -26,6 +38,63 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/catalog/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/metadata/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/openapi.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/catalog/data/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/gzip"
         }
       ]
     }
