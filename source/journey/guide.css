@@ -1,0 +1,94 @@
+/* Keep one clear path from the result to a useful output. */
+.whyHit,.whyGuide{font-weight:500;color:var(--accent);font-size:13px;line-height:1.4}
+.whyHit{display:block;margin-top:8px}
+.whyGuide{display:flex;align-items:center;gap:6px;margin-top:12px}
+.whyGuide svg{width:15px;height:15px}
+.statsGuide .sgMeta{margin:0 0 10px}
+#detail .statsGuide header p{margin-top:10px;max-width:77ch}
+#detail .statsGuide h1{font-size:clamp(29px,3.5vw,39px);text-wrap:balance}
+#detail .statsGuide .sgMeta span{display:inline-flex}
+.sgMeta span+span:before{margin-right:10px}
+.sgEmbed h3{font-size:16px;letter-spacing:-.25px;grid-column:1/-1;margin-top:4px}
+#detail .sgEmbed p a{color:var(--accent);text-decoration:underline}
+.statsGuide .guideLinks{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--accent);font-weight:520}
+.sgRef .guideLinks{margin-bottom:12px}
+.sgRef details.proof{margin:0 0 20px}
+.taskCard{border-radius:0;background:white;overflow:hidden;min-width:0;border:1px solid var(--ci-hair);box-shadow:none}
+.taskGuide .sgWorkspace{margin-bottom:24px}
+.taskDot{height:14px;width:14px;border:1px solid var(--ci-mute);border-radius:0;flex:none;margin-top:4px}
+[aria-pressed=true]>.taskDot{background:var(--accent);border:3px solid white;box-shadow:none}
+.taskGuide .sgCases button{min-height:42px;width:100%}
+.pilotSample{margin:0;background:var(--subtle);border-bottom:1px solid var(--edge);padding:16px 22px 18px}
+.pilotSample .sgBar{gap:14px}
+.pilotSample figcaption{color:var(--copy);font-size:14px;line-height:1.5;margin-top:13px;text-wrap:pretty}
+.sampleValue{font:650 clamp(42px,6vw,64px)/1.03 var(--brand);letter-spacing:-.055em;margin:12px 0 7px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sampleValue span{font-size:.5em;font-weight:500;color:var(--quiet);letter-spacing:-.02em}
+.sampleTable{background:white;border:1px solid var(--ci-hair);overflow:auto;border-radius:0;margin-top:9px}
+#detail .sampleTable table{margin:0;table-layout:auto;width:100%;border-spacing:0;border-collapse:collapse;font-size:14px;text-align:left;line-height:1.4}
+#detail .sampleTable :is(td,th){border:0;padding:9px 13px;font-size:14px;word-break:normal;overflow-wrap:normal;max-width:none;font-variant-numeric:tabular-nums;vertical-align:top}
+#detail .sampleTable th{font-weight:560;color:var(--quiet);background:var(--ci-mist);font-size:13px}
+#detail .sampleTable td{border-top:1px solid var(--ci-hair);color:var(--ink)}
+#detail .sampleTable td:first-child{font-weight:520}
+.nextStep{padding:18px 22px 22px}
+.nextStep h3{font-size:18px;line-height:1.4;letter-spacing:-.4px}
+#detail .nextStep p{margin:6px 0 0;font-size:15px;color:var(--copy);text-wrap:pretty}
+.nextStep .sgStatus{font-size:14px;color:var(--ci-signal-patch)}
+.guideAction{margin-top:17px}
+.guideAction .run{display:inline-flex;min-height:43px;font-size:15px;gap:10px;color:var(--ci-paper);border-radius:0}
+.guideAction .run:hover{color:white;text-decoration:none}
+.guideAction .run svg{stroke:currentColor;fill:none}
+.guideAction [aria-expanded=true] svg{transform:rotate(180deg)}
+.taskControls .trial{margin:0 0 26px;scroll-margin-top:20px}
+.guideRequest{color:var(--quiet);font-size:14px;margin:12px 0}
+.guideRequest summary{display:flex;align-items:center;gap:6px;width:fit-content;cursor:pointer;font-weight:550}
+.guideRequest summary::-webkit-details-marker{display:none}
+.guideRequest[open] summary>svg{transform:rotate(180deg)}
+.refTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--ci-hair);padding:20px 0 10px}
+.guideRef .reference{margin-top:10px}
+.guideRef details>.part{overflow:auto}
+.guideRef .accessPath{margin:8px 0 15px}
+.guideRef .guideFold>.part>h2{display:none}
+.guideRef .guideFold>section>h2:first-child{display:none}
+.statsGuide .guideRef .smallLink{color:var(--accent)}
+@media(max-width:840px){
+  .taskGuide .sgCases>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .taskGuide .sgCases button{padding:10px;gap:7px;align-items:center;justify-content:flex-start}
+  .taskGuide .sgCases b{display:block;font-size:14px;line-height:1.35}
+  .taskGuide .taskDot{width:12px;height:12px;margin-top:0}
+}
+@media(max-width:600px){
+  .pilotSample,.nextStep{padding:14px}
+  #detail .sampleTable :is(td,th){padding:8px;font-size:13px}
+  .guideAction .run{width:100%}
+  .statsGuide .sgMeta{font-size:13px}
+  .taskGuide .sgCases button{padding:9px 6px}
+  .sgEmbed [role=group]{gap:12px}
+  .sgEmbed button{font-size:13px}
+  .taskControls .trial{padding:16px}
+  .taskControls .trialHead h2{font-size:19px}
+}
+@media(max-width:370px){
+  .taskGuide .sgCases button{padding:8px}
+  .taskGuide .taskDot{display:none}
+}
+.rc-card .whyHit{display:block;line-height:1.4;max-width:100%}
+.rc-card .rc-desc:has(+.whyHit){min-height:0}
+.filterPair{display:inline-flex;align-items:stretch;max-width:100%}
+.refine:has(#extraFilters[aria-expanded=false]) .extraFacet{display:none}
+#extraFilters[aria-expanded=true] svg{transform:rotate(180deg)}
+.filterPair .picked{padding-right:8px;border-radius:0;max-width:calc(100% - 34px)}
+.removeFilter{background:var(--ci-mist);border:1px solid var(--ci-hair);border-left:0;color:var(--accent2);width:34px;font-size:18px;border-radius:0}
+.removeFilter:hover{background:var(--ci-mist)}
+.centreFinder{display:block;margin:14px 0}
+.centreFinder input{display:block;border:1px solid var(--stroke);background:white;border-radius:0;color:var(--ink);font:inherit;padding:10px;width:100%;margin-top:6px}
+@media(max-width:600px){
+ .rc-card .whyHit{max-width:calc(100% - 96px)}
+ .statsGuide .sgMeta span:first-child{width:100%}
+ .statsGuide .sgMeta span:nth-child(2):before{display:none}
+}
+.pilotSample .formats{margin:8px 0;background:var(--ci-mist)}
+.exampleJson .codeBlock{background:var(--ci-paper);border:1px solid var(--stroke);border-radius:0;position:relative;overflow:hidden}
+.exampleJson .copyBtn{position:absolute;right:8px;top:8px}
+.exampleJson pre{padding:14px 16px;margin:0;max-height:240px;overflow:auto;font:13px/1.55 var(--ci-code);color:var(--ink);white-space:pre}
+.taskCard,.taskPreview,.pilotSample{min-width:0}
+@media(max-width:600px){.exampleJson pre{padding:12px;font-size:12px;max-height:194px}.exampleJson .copyBtn{position:static;float:right;margin:5px 6px 0 0}.exampleJson pre{clear:both}}

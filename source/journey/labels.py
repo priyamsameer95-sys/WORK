@@ -73,8 +73,13 @@ def access_conflict(sid):
 
 def build_labels(packed,out,routes):
     def read(k):return json.loads(gzip.decompress(base64.b64decode(packed[k])))
+    from geography import build_geography
+    geo=build_geography(packed)
+    regions=base64.b64decode(geo['api'])
     head=read('head'); cats=read('cats')
     overrides=json.loads((HERE/'overrides.json').read_text())
+    import readme_stats
+    overrides[readme_stats.ID]={k:readme_stats.GUIDE[k] for k in ('title','provider','summary')}
     seen=set()
     topics=list(TOPICS)
     entries={}; rows=[]; by_topic=Counter(); by_dataset=Counter()
@@ -97,9 +102,14 @@ def build_labels(packed,out,routes):
             provider=plain(r.get('publisher')) or cats.get(r.get('source_key'),{}).get('name') or 'Provider unspecified'
             by=patch.get('provider') or PUB.get(provider) or SOURCE_NAMES.get(provider) or provider.removeprefix('www.')
             region=patch.get('region') or plain(r.get('area'))
+            if not region and regions[n]:
+                codes=[regions[n], *geo['secondary']['api'].get(str(n),[])]
+                region=', '.join(geo['names'][i] for i in codes)
             live=sid in routes
             if live:
-                assert r['access'] in ('No key','No key, header','open') and r.get('method')!='POST' and routes[sid]
+                from post_reads import reviewed_post
+                assert r['access'] in ('No key','No key, header','open') and routes[sid]
+                assert r.get('method')!='POST' or all(reviewed_post(item) for item in routes[sid])
             access=ACCESS[r['access']]
             if r['review']=='Auth conflict' or (r['review'] in WARN and r['access']=='No key'):access='Check access'
             if access_conflict(sid):access='Check access'
@@ -120,6 +130,9 @@ def build_labels(packed,out,routes):
         w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader()
         for row in rows:w.writerow({k:safe(v) for k,v in row.items()})
     dataset_codes=bytearray()
+    # Adjacent records nearly always share an access label and delivery role.
+    # End-exclusive spans allow filtering without inflating each dataset block.
+    delivery=[]
     for group in range(sum(bool(re.fullmatch('d[0-9]+',k)) for k in packed)):
         records=read('d'+str(group))
         for row in records:
@@ -127,9 +140,14 @@ def build_labels(packed,out,routes):
             assert row[7] in ACCESS and row[2] and row[0] in cats
             variant=hashlib.blake2b((row[0]+'|'+str(row[1])).encode(),digest_size=1).digest()[0]%4
             dataset_codes.append(topics.index(topic)*4+variant)
+            labels=[ACCESS[row[7]],row[9]]
+            if delivery and delivery[-1][1:]==labels:
+                delivery[-1][0]+=1
+            else:
+                delivery.append([len(dataset_codes),*labels])
     assert len(dataset_codes)==sum(int(v['count']) for k,v in cats.items() if k not in ('fr','uk','hub','cdr'))
     digest=hashlib.sha256(dataset_codes).hexdigest()
-    data={'schema':1,'topics':TOPICS,'api':entries,'datasetAccess':ACCESS,'datasetCodes':base64.b64encode(dataset_codes).decode()}
+    data={'schema':1,'geo':geo,'delivery':delivery,'topics':TOPICS,'api':entries,'datasetAccess':ACCESS,'datasetCodes':base64.b64encode(dataset_codes).decode()}
     report={'schema':1,'apis':len(entries),'datasets':len(dataset_codes),'live':len(routes),'presets':sum(map(len,routes.values())),
         'label_sources':dict(counts),'dataset_label_hash':digest,'topics':{k:{'label':TOPICS[k][0],'apis':by_topic[k],'datasets':by_dataset[k]} for k in topics}}
     print('Classified',len(rows),'APIs and',len(dataset_codes),'datasets',counts)

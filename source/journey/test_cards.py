@@ -74,8 +74,8 @@ class CardRelease(unittest.TestCase):
         self.assertEqual(self.db["datasetAccess"], ACCESS)
         self.assertEqual(len({t[0] for t in self.topics.values()}), TOPICS)
         self.assertEqual(len(self.head), APIS)
-        self.assertEqual(self.report["apis"], APIS)
-        self.assertEqual(self.report["datasets"], DATASETS)
+        self.assertEqual(self.report["expansion"]["original"]["apis"], APIS)
+        self.assertEqual(self.report["expansion"]["original"]["datasets"], DATASETS)
         self.assertEqual(list(self.db["api"]), [row[0] for row in self.head])
         self.assertFalse(set(parse(read(here / 'overrides.json'))) - self.db["api"].keys())
 
@@ -87,7 +87,7 @@ class CardRelease(unittest.TestCase):
         self.assertEqual(self.assets, {f.stem for f in (dest / "artwork").glob("*.svg")})
         # Verify the bytes actually shipped in the CSS, regardless of layout changes.
         pattern = r'\.rc-([\w-]+)\s*\{\s*--scene:\s*url\(["\x27]?data:image/svg\+xml;base64,([a-zA-Z0-9+/=]+)'
-        embedded = re.findall(pattern, read(dest / "preview.css"))
+        embedded = re.findall(pattern, read(dest / "artwork.css"))
         self.assertEqual(len(embedded), ASSETS)
         self.assertEqual({k for k, _ in embedded}, self.assets)
         for asset, encoded in embedded:
@@ -156,7 +156,10 @@ class CardRelease(unittest.TestCase):
                     self.assertIn("json", r.get('format', '').lower(), sid)
                     self.assertFalse(r.get('headers'), sid)
                 self.assertIn(r['access'], ('No key','No key, header','open'))
-                self.assertNotEqual(r.get('method'),'POST')
+                if r.get('method')=='POST':
+                    from post_reads import POST_READS,reviewed_post
+                    self.assertIn(sid,POST_READS)
+                    self.assertTrue(all(reviewed_post(p) for p in plans[sid]))
                 self.assertTrue(plans[sid])
                 for n, url in enumerate(self.routes[sid]):
                     self.assertTrue(check_url(url), sid)

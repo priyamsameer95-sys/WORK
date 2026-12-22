@@ -1,0 +1,74 @@
+/* One dock, with filters before suggested searches and direct results. */
+#box.open{--dock-pad:20px;background:var(--ci-paper)}
+#box.open .bar{border-block-end:1px solid var(--ci-ink)}
+#quickFilters,#searchHelp{
+ display:flex;flex-wrap:wrap;align-items:center;
+ color:var(--ci-mute);font-size:14px;line-height:1.45;
+ padding-inline:var(--dock-pad);gap:0 8px
+}
+#quickFilters{padding-block:6px}
+#quickFilters>span{margin-inline-end:5px}
+#quickFilters[aria-label="Recent topics"]{justify-content:space-between}
+#quickFilters button{
+ display:inline-flex;align-items:center;min-width:44px;min-height:44px;
+ justify-content:center;color:var(--ci-ink);font-weight:500;
+ background:transparent;text-align:center
+}
+#quickFilters [data-tone]{padding:4px 10px;background:var(--ci-mist)}
+#quickFilters [data-tone=get]{background:var(--ci-tint-get);color:var(--ci-signal-get)}
+#quickFilters [data-tone=post]{background:var(--ci-tint-post);color:var(--ci-signal-post)}
+#quickFilters button:hover span,#quickFilters button:active span{
+ background:var(--ci-ink);color:var(--ci-paper)
+}
+#suggest [role=option]{
+ min-height:54px;line-height:1.42;padding:11px var(--dock-pad);
+ letter-spacing:0;gap:14px;justify-content:space-between;
+ overflow-wrap:anywhere
+}
+#suggest .phrase{white-space:normal;font-size:16px}
+#suggest .query kbd{
+ flex:none;visibility:hidden;border:1px solid var(--ci-mute);
+ padding:1px 7px;color:var(--ci-ink);background:var(--ci-paper)
+}
+#suggest [aria-selected=true] kbd{visibility:visible}
+#suggest [aria-selected=true] .phrase{font-weight:600}
+#suggest .matchHeading{
+ border-top:1px solid var(--ci-hair);padding:12px var(--dock-pad) 0;
+ font-size:14px;font-weight:500;color:var(--ci-mute)
+}
+#suggest .matchHeading+[role=option]{border-top:0;padding-top:6px}
+#suggest .matchCopy{min-width:0;display:grid;gap:2px}
+#suggest .matchCopy strong{font:600 16px/1.45 var(--ci-body);color:var(--ci-ink)}
+#suggest .matchCopy>span{
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+ overflow:hidden;color:var(--ci-mute);font-size:14px
+}
+#suggest .matchAccess{
+ flex:none;max-width:40%;padding:3px 8px;
+ font-size:13px;font-weight:500;text-align:start
+}
+#searchHelp{
+ gap:5px 18px;border-top:1px solid var(--ci-hair);padding-block:12px;
+ font-size:13px
+}
+#searchHelp span{white-space:nowrap}
+#searchHelp kbd{font-size:inherit;color:var(--ci-ink)}
+#quickFilters[hidden],#searchHelp[hidden]{display:none}
+@media(max-width:720px){
+ #box.open{--dock-pad:13px}
+ #quickFilters,#searchHelp{font-size:12px;gap:0 5px}
+ #quickFilters{padding-block:1px}
+ #quickFilters>span{margin-inline-end:1px}
+ #quickFilters [data-tone]{padding:5px 6px}
+ #suggest [role=option]{min-height:48px;gap:6px;padding-block:9px}
+ #suggest .service{align-items:start;flex-direction:column}
+ #suggest .matchAccess{font-size:12px;max-width:100%}
+ #suggest .matchCopy>span{font-size:13px}
+ #searchHelp{justify-content:space-between;padding-block:9px}
+}
+@media(max-width:450px){
+ #quickFilters>span:first-child{display:none}
+ #quickFilters[aria-label="Recent topics"]>span:first-child{display:block}
+ #searchHelp{display:none}
+}
+@media(max-height:550px){#searchHelp{display:none}}

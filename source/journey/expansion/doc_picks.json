@@ -1,0 +1,440 @@
+{
+  "community-1041": {
+    "checked": "2026-12-21",
+    "evidence": "https://financeclearly.com/tax-rates-api/",
+    "format": "json",
+    "url": "https://financeclearly.com/api/uk-tax-rates.json"
+  },
+  "community-1051": {
+    "checked": "2026-12-21",
+    "evidence": "https://goldprice.dev/docs",
+    "format": "json",
+    "url": "https://api.goldprice.dev/v1/prices?symbol=XAU-USD-SPOT"
+  },
+  "community-1083": {
+    "checked": "2026-12-21",
+    "evidence": "https://numbers.sg/developers/",
+    "format": "csv",
+    "url": "https://numbers.sg/api/v1/sora.csv?from=2026-01-01"
+  },
+  "community-1143": {
+    "checked": "2026-12-21",
+    "evidence": "https://dailyfoodrecalls.com/api/",
+    "format": "json",
+    "url": "https://dailyfoodrecalls.com/api/recalls-latest.json"
+  },
+  "community-1148": {
+    "checked": "2026-12-21",
+    "evidence": "https://fiberup.app/data/",
+    "format": "json",
+    "url": "https://fiberup.app/api/v1/foods/lentils.json"
+  },
+  "community-1162": {
+    "checked": "2026-12-21",
+    "evidence": "https://racion.app/developers",
+    "format": "json",
+    "url": "https://racion.app/api/recipes?q=chicken&country=DE&lang=en&limit=5"
+  },
+  "community-1165": {
+    "checked": "2026-12-21",
+    "evidence": "https://shelfdays.nuttakul-sv.workers.dev/",
+    "format": "json",
+    "url": "https://shelfdays.nuttakul-sv.workers.dev/v1/random?category=7"
+  },
+  "community-1184": {
+    "checked": "2026-12-21",
+    "evidence": "https://api.astroworldmc.com",
+    "format": "json",
+    "url": "https://api.astroworldmc.com/api/v1/mobs?search=creeper"
+  },
+  "community-1213": {
+    "checked": "2026-12-21",
+    "evidence": "https://ffxivcollect.com/",
+    "format": "json",
+    "url": "https://ffxivcollect.com/api/mounts/186"
+  },
+  "community-1223": {
+    "checked": "2026-12-21",
+    "evidence": "https://github.com/sameerkumar18/geek-joke-api",
+    "format": "json",
+    "url": "https://geek-jokes.sameerkumar.website/api?format=json"
+  },
+  "community-1235": {
+    "checked": "2026-12-21",
+    "evidence": "https://github.com/gadhagod/Hyrule-Compendium-API",
+    "format": "json",
+    "url": "https://api.hyrule-compendium.com/v3/compendium/entry/white-maned_lynel"
+  },
+  "community-1301": {
+    "checked": "2026-12-21",
+    "evidence": "https://valorant-api.com",
+    "format": "json",
+    "url": "https://valorant-api.com/v1/agents"
+  },
+  "community-1322": {
+    "checked": "2026-12-21",
+    "evidence": "https://bdapis.com/",
+    "format": "json",
+    "url": "https://bdapis.com/api/v1.2/divisions"
+  },
+  "community-1325": {
+    "checked": "2026-12-21",
+    "evidence": "https://www.getthedata.com/bng2latlong",
+    "format": "json",
+    "url": "https://api.getthedata.com/bng2latlong/529090/179645"
+  },
+  "community-1379": {
+    "checked": "2026-12-21",
+    "evidence": "https://japan-places.local-connect-design.trade/",
+    "format": "json",
+    "url": "https://japan-places.local-connect-design.trade/api/v1/poi/municipality?prefecture=tokyo"
+  },
+  "community-1383": {
+    "checked": "2026-12-21",
+    "evidence": "https://www.latlng.work/docs",
+    "format": "json",
+    "url": "https://api.latlng.work/api?q=Seattle,WA&country=US"
+  },
+  "community-1390": {
+    "checked": "2026-12-21",
+    "evidence": "https://github.com/IcaliaLabs/sepomex",
+    "format": "json",
+    "url": "https://sepomex.kurenn.dev/api/v1/zip_codes?zip_code=64000"
+  },
+  "community-1406": {
+    "checked": "2026-12-21",
+    "evidence": "https://pontofato.com/api/",
+    "format": "json",
+    "url": "https://pontofato.com/api/raio?cep=01310100&raio=800"
+  },
+  "community-1408": {
+    "checked": "2026-12-21",
+    "evidence": "https://postalcodecheck.com/postal-code-api",
+    "format": "json",
+    "url": "https://postalcodecheck.com/api/countries"
+  },
+  "community-1409": {
+    "checked": "2026-12-21",
+    "evidence": "https://postalcr.dev/en/api/",
+    "format": "json",
+    "url": "https://api.postalcr.dev/distritos/10203.json"
+  },
+  "community-1410": {
+    "checked": "2026-12-21",
+    "evidence": "https://postali.app/api",
+    "format": "json",
+    "url": "https://postali.app/api/v1/mx/cp/06700"
+  },
+  "community-1412": {
+    "checked": "2026-12-21",
+    "evidence": "https://postalcodes.info/api",
+    "format": "json",
+    "url": "https://postalcodes.info/api/v1/pois?cc=FR&cp=75001"
+  },
+  "community-1452": {
+    "checked": "2026-12-21",
+    "evidence": "https://canadaservicemap.ca/developers",
+    "format": "json",
+    "url": "https://canadaservicemap.ca/api/find?q=passport&near=Halifax"
+  },
+  "community-1479": {
+    "checked": "2026-12-21",
+    "evidence": "https://election.org/data/api",
+    "format": "json",
+    "url": "https://election.org/api/v1/representatives?address=90068"
+  },
+  "community-1489": {
+    "checked": "2026-12-21",
+    "evidence": "https://freetender.net/developers",
+    "format": "json",
+    "url": "https://freetender.net/feed.json?country=KE"
+  },
+  "community-1571": {
+    "checked": "2026-12-21",
+    "evidence": "https://righttodisconnect.jdries.nl/api/",
+    "format": "json",
+    "url": "https://righttodisconnect.jdries.nl/api/countries.json"
+  },
+  "community-1575": {
+    "checked": "2026-12-21",
+    "evidence": "https://api.spatialindia.com",
+    "format": "json",
+    "url": "https://api.spatialindia.com/v1/districts?q=bilaspur"
+  },
+  "community-1580": {
+    "checked": "2026-12-21",
+    "evidence": "https://uk-legal-changes.pages.dev/docs",
+    "format": "json",
+    "url": "https://uk-legal-changes.pages.dev/api/most-amended?limit=10"
+  },
+  "community-1584": {
+    "checked": "2026-12-21",
+    "evidence": "https://vergabeweiser.de/api",
+    "format": "json",
+    "url": "https://vergabeweiser.de/api/v1/tenders?was=Reinigung&wo=Rosenheim&km=50"
+  },
+  "community-1588": {
+    "checked": "2026-12-21",
+    "evidence": "https://yiminshuju.com/cite/",
+    "format": "json",
+    "url": "https://yiminshuju.com/paiqi.json"
+  },
+  "community-1673": {
+    "checked": "2026-12-21",
+    "evidence": "https://jobsbylevel.com/developers",
+    "format": "json",
+    "url": "https://jobsbylevel.com/api/v1/jobs?query=machine%20learning&ai_level_min=3&remote=1"
+  },
+  "community-171": {
+    "checked": "2026-12-21",
+    "evidence": "https://acenes-of-sparta.pages.dev/api/",
+    "format": "json",
+    "url": "https://acenes-of-sparta.pages.dev/api/v1/entries.json"
+  },
+  "community-172": {
+    "checked": "2026-12-21",
+    "evidence": "https://greenlitbooks.com/developers",
+    "format": "json",
+    "url": "https://greenlitbooks.com/api/v1/books?audience=operator"
+  },
+  "community-1797": {
+    "checked": "2026-12-21",
+    "evidence": "https://openguitarchords.com/data",
+    "format": "json",
+    "url": "https://openguitarchords.com/data/chords.json"
+  },
+  "community-1801": {
+    "checked": "2026-12-21",
+    "evidence": "https://api.radio-browser.info/",
+    "format": "json",
+    "url": "https://all.api.radio-browser.info/json/stations/search?name=jazz&order=clickcount&reverse=true&limit=2"
+  },
+  "community-1807": {
+    "checked": "2026-12-21",
+    "evidence": "https://staticradio.app/developers",
+    "format": "json",
+    "url": "https://staticradio.app/api/counts"
+  },
+  "community-185": {
+    "checked": "2026-12-21",
+    "evidence": "https://readark.app/developers/",
+    "format": "json",
+    "url": "https://readark.app/wp-json/readark/v1/books?orderby=bestseller&per_page=5"
+  },
+  "community-1894": {
+    "checked": "2026-12-21",
+    "evidence": "https://mapaoswiatowa.pl/dla-deweloperow",
+    "format": "json",
+    "url": "https://api.mapaoswiatowa.pl/api/locations/search?q=Czy%C5%BCowice"
+  },
+  "community-1899": {
+    "checked": "2026-12-21",
+    "evidence": "https://mostexpensivewatches.net/api",
+    "format": "json",
+    "url": "https://mostexpensivewatches.net/api/brands/rolex?limit=8"
+  },
+  "community-19": {
+    "checked": "2026-12-21",
+    "evidence": "https://breedhealthscore.com/developers/",
+    "format": "json",
+    "url": "https://breedhealthscore.com/api/breeds.json"
+  },
+  "community-1928": {
+    "checked": "2026-12-21",
+    "evidence": "https://slashyear.com/api",
+    "format": "json",
+    "url": "https://slashyear.com/api/date/september-7.json"
+  },
+  "community-193": {
+    "checked": "2026-12-21",
+    "evidence": "https://urantia.dev",
+    "format": "json",
+    "url": "https://api.urantia.dev/search?q=thought+adjuster"
+  },
+  "community-1931": {
+    "checked": "2026-12-21",
+    "evidence": "https://statisticsoftheworld.com/api-docs",
+    "format": "json",
+    "url": "https://statisticsoftheworld.com/api/v1/countries?limit=2"
+  },
+  "community-1932": {
+    "checked": "2026-12-21",
+    "evidence": "https://statorigin.org/docs/api",
+    "format": "json",
+    "url": "https://statorigin.org/api/v1/statistics?industry=electric-vehicles&limit=100"
+  },
+  "community-1989": {
+    "checked": "2026-12-21",
+    "evidence": "https://positivequotation.com/developers/public-domain-quotes-api",
+    "format": "json",
+    "url": "https://positivequotation.com/api/v1/quotes"
+  },
+  "community-1993": {
+    "checked": "2026-12-21",
+    "evidence": "https://quotesondesign.com/api/",
+    "format": "json",
+    "url": "https://quotesondesign.com/wp-json/wp/v2/posts/?orderby=rand"
+  },
+  "community-2074": {
+    "checked": "2026-12-21",
+    "evidence": "https://cosmodex.nuttakul-sv.workers.dev/",
+    "format": "json",
+    "url": "https://cosmodex.nuttakul-sv.workers.dev/v1/comets?limit=3"
+  },
+  "community-2118": {
+    "checked": "2026-12-21",
+    "evidence": "https://tallytopia.com/api-docs",
+    "format": "json",
+    "url": "https://tallytopia.com/api/v1/calculate/mortgage-payment?principal=300000&annualRate=7&years=30"
+  },
+  "community-2328": {
+    "checked": "2026-12-21",
+    "evidence": "https://ballranks.com/developers",
+    "format": "json",
+    "url": "https://ballranks.com/api/v1/rankings/season?sport=basketball"
+  },
+  "community-2406": {
+    "checked": "2026-12-21",
+    "evidence": "https://whenstherace.com/f1-schedule-json/",
+    "format": "json",
+    "url": "https://whenstherace.com/schedule.json"
+  },
+  "community-2502": {
+    "checked": "2026-12-21",
+    "evidence": "https://chargealong.io/docs/",
+    "format": "json",
+    "url": "https://api.chargealong.io/v1/search?q=sunshine"
+  },
+  "community-2527": {
+    "checked": "2026-12-21",
+    "evidence": "https://openvan.camp/docs",
+    "format": "json",
+    "url": "https://openvan.camp/api/plates?locale=en"
+  },
+  "community-2534": {
+    "checked": "2026-12-21",
+    "evidence": "https://rushhourplanner.com/openapi.json",
+    "format": "json",
+    "url": "https://rushhourplanner.com/api/forecast?from=New+York%2C+NY&to=Boston%2C+MA"
+  },
+  "community-2543": {
+    "checked": "2026-12-21",
+    "evidence": "https://tieredtravel.com/api-docs",
+    "format": "json",
+    "url": "https://tieredtravel.com/api/v1/walks"
+  },
+  "community-266": {
+    "checked": "2026-12-21",
+    "evidence": "https://amlichvietnam.vn/developers",
+    "format": "json",
+    "url": "https://amlichvietnam.vn/api/public/v1/lunar/convert?date=2026-02-17&direction=solar_to_lunar"
+  },
+  "community-2676": {
+    "checked": "2026-12-21",
+    "evidence": "https://starwarsgallery.netlify.app/swapi-image-api/",
+    "format": "json",
+    "url": "https://starwarsgallery.netlify.app/api/images.json"
+  },
+  "community-271": {
+    "checked": "2026-12-21",
+    "evidence": "https://countdownshq.com/developers",
+    "format": "json",
+    "url": "https://countdownshq.com/api/v1/holidays?limit=5"
+  },
+  "community-2749": {
+    "checked": "2026-12-21",
+    "evidence": "https://github.com/robertoduessmann/weather-api",
+    "format": "json",
+    "url": "https://goweather.xyz/v2/weather/Berlin"
+  },
+  "community-2752": {
+    "checked": "2026-12-21",
+    "evidence": "https://weathertotals.com/api",
+    "format": "csv",
+    "url": "https://weathertotals.com/api/v1/snow/season?format=csv"
+  },
+  "community-278": {
+    "checked": "2026-12-21",
+    "evidence": "https://holidayexplore.com/api-docs/",
+    "format": "json",
+    "url": "https://holidayexplore.com/api/v1/status?country=GB&date=2026-12-25"
+  },
+  "community-282": {
+    "checked": "2026-12-21",
+    "evidence": "https://kalenderblick.de/api/",
+    "format": "json",
+    "url": "https://kalenderblick.de/api/feiertage/at/alle.json"
+  },
+  "community-284": {
+    "checked": "2026-12-21",
+    "evidence": "https://marketsopen.today/datasets",
+    "format": "json",
+    "url": "https://marketsopen.today/api/v1/trading-days?markets=SSE,HKEX,NB,SB&start=2026-10-01&end=2026-10-31"
+  },
+  "community-294": {
+    "checked": "2026-12-21",
+    "evidence": "https://salahtable.com/prayer-times-api",
+    "format": "json",
+    "url": "https://salahtable.com/api/times/pakistan/karachi?method=karachi&school=hanafi"
+  },
+  "community-45": {
+    "checked": "2026-12-21",
+    "evidence": "https://anibg.com/developers/",
+    "format": "json",
+    "url": "https://anibg.com/api/v1/search?q=night+classroom"
+  },
+  "community-469": {
+    "checked": "2026-12-21",
+    "evidence": "https://exchangerate.dev/docs",
+    "format": "json",
+    "url": "https://api.exchangerate.dev/v1/latest/USD?symbols=EUR,GBP"
+  },
+  "community-478": {
+    "checked": "2026-12-21",
+    "evidence": "https://paralelo.bo/api",
+    "format": "json",
+    "url": "https://paralelo.bo/api/v1/rate"
+  },
+  "community-936": {
+    "checked": "2026-12-21",
+    "evidence": "https://api.chucknorris.io",
+    "format": "json",
+    "url": "https://api.chucknorris.io/jokes/random"
+  },
+  "community-938": {
+    "checked": "2026-12-21",
+    "evidence": "https://cosmyday.com/api-docs",
+    "format": "json",
+    "url": "https://api.cosmyday.com/search-location?q=New%20York"
+  },
+  "community-954": {
+    "checked": "2026-12-21",
+    "evidence": "https://yesnooracle.app/api",
+    "format": "json",
+    "url": "https://yesnooracle.app/api/oracle?tool=tarot"
+  },
+  "community-981": {
+    "checked": "2026-12-21",
+    "evidence": "https://soilpoint.dev/docs",
+    "format": "json",
+    "url": "https://soilpoint.dev/v1/soil?lat=42.024&lon=-93.648"
+  },
+  "community-984": {
+    "checked": "2026-12-21",
+    "evidence": "https://spotwave.eu/api-docs",
+    "format": "json",
+    "url": "https://spotwave.eu/api/history?country=NL"
+  },
+  "community-989": {
+    "checked": "2026-12-21",
+    "evidence": "https://api.wattfigure.com/",
+    "format": "json",
+    "url": "https://api.wattfigure.com/v1/charge?state=texas&vehicle=acura-zdx-awd"
+  },
+  "community-998": {
+    "checked": "2026-12-21",
+    "evidence": "https://thingstodoapi.com/docs/",
+    "format": "json",
+    "url": "https://api.thingstodoapi.com/v1/search?q=jazz+this+weekend+in+oakland"
+  }
+}

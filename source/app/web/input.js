@@ -2,6 +2,8 @@ const el = (id) => document.getElementById(id);
 const q = el('q'),
   form = el('searchForm'),
   panel = el('suggest'),
+  quickDock = el('quickFilters'),
+  searchHelp = el('searchHelp'),
   box = el('box'),
   results = el('results'),
   clear = el('clear');
@@ -102,8 +104,28 @@ const searchIdeas = [
   'all APIs',
 ];
 const prompts = Array.from(new Set(searchIdeas)).map((s) => [s, normalize(s)]);
+// Store the canonical label of a public topic only. Never persist arbitrary
+// input, including URLs, parameters, credentials or long natural-language text.
+const recentTopicKey = 'ci.recent-topics.v1';
+const catalogPrompts = new Map([...searchIdeas,
+  ...Array.from(document.querySelectorAll('.examples [data-query]'), b => b.dataset.query),
+].map(label => [label.toLowerCase(), label]));
+function recentTopics() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(recentTopicKey));
+    return Array.isArray(saved) ? saved.filter(x => typeof x === 'string' &&
+      catalogPrompts.get(x.toLowerCase()) === x).slice(0,3) : [];
+  } catch { return []; }
+}
+function rememberTopic(text) {
+  const label = catalogPrompts.get(text.trim().toLowerCase());
+  if (!label) return;
+  const topics = [label, ...recentTopics().filter(x => x !== label)].slice(0,3);
+  try { localStorage.setItem(recentTopicKey, JSON.stringify(topics)); } catch {}
+}
 let selected = -1,
   suggestions = [],
+  quickOptions = [],
   timer,
   announcer,
   ime = false,
@@ -116,40 +138,61 @@ function say(str) {
   announcer = setTimeout(() => (el('announce').textContent = str), 150);
 }
 function placeholder() {
-  q.placeholder =
-    innerWidth < 380
-      ? 'Search APIs'
-      : innerWidth < 640
-        ? 'Search by topic or API'
-        : 'Search by name, topic, or what you want to build';
+  q.placeholder = innerWidth < 380
+    ? document.body.classList.contains('start') ? 'What data do you need?' : 'Search the index'
+    : 'Search by name, topic, or what you want to build';
 }
 placeholder();
 function adjustHeight() {
   if (panel.hidden) return;
   const h = window.visualViewport?.height || innerHeight,
     top = window.visualViewport?.offsetTop || 0;
-  const space = h + top - panel.getBoundingClientRect().top - 12;
-  panel.style.maxHeight = Math.max(92, Math.min(space, 360)) + 'px';
+  const space = h + top - panel.getBoundingClientRect().top - (searchHelp.offsetHeight || 0) - 12;
+  panel.style.maxHeight = Math.max(46, Math.min(space, 360)) + 'px';
 }
 window.addEventListener('resize', () => {
   placeholder();
   adjustHeight();
 });
 window.visualViewport?.addEventListener('resize', adjustHeight);
+window.visualViewport?.addEventListener('scroll', adjustHeight);
+let suggestionRevision = 0;
 function closeList() {
+  suggestionRevision++;
   clearTimeout(timer);
   suggestions = [];
   selected = -1;
   panel.hidden = true;
   panel.innerHTML = '';
+  quickOptions = [];
+  quickDock.hidden = searchHelp.hidden = true;
+  quickDock.innerHTML = searchHelp.innerHTML = '';
   box.classList.remove('open');
   q.setAttribute('aria-expanded', 'false');
   q.removeAttribute('aria-activedescendant');
 }
 function addSuggestion(label, d, opts) {
   const s = normalize(label);
-  if (!s || s === normalize(q.value) || opts.some((v) => normalize(v.label) === s)) return;
+  if (!s || (!d && s === normalize(q.value)) || opts.some((v) => normalize(v.label) === s)) return;
   opts.push({ label, d });
+}
+// Only offer shortcuts that have matches in the current scope. A file format
+// or a missing key does not establish whether a provider charges for access.
+function filterShortcuts(group, rules, kind) {
+  if (!group) return [];
+  const actions = [];
+  function offer(key, value, label, tone = '') {
+    const index = facets.values[key].indexOf(value);
+    if (!scope[key] && group.totals[key][index])
+      actions.push({ label, tone, patch: { [key]: value } });
+  }
+  if (kind === 's' && !rules.length) offer('access', 'No API key', 'No key', 'get');
+  if (kind === 'd') offer('access', 'Open access', 'Open access', 'get');
+  if (kind === 's' && !scope.try && group.live)
+    actions.push({ label: 'Testable', tone: '', patch: { try: true } });
+  offer('type', 'CSV', 'CSV', 'post');
+  offer('type', 'JSON', 'JSON');
+  return actions;
 }
 function showSuggestions() {
   if (!ready) return;
@@ -174,8 +217,29 @@ function showSuggestions() {
     }
   }
   for (const s of recommended) addSuggestion(s.label, null, opts);
-  for (const d of hits.items) {
-    if (opts.length >= 5) break;
+  // Even a term without completions can still be searched across the catalog.
+  if (n && !opts.length) opts.push({label: typed, d: null, submit: true});
+  // Avoid offering API shortcuts outside the selected result set.
+  const showAPIs = typeof scope === 'undefined' || scope.tab !== 'datasets';
+  if (n.length >= 2 && typeof scope !== 'undefined' && typeof pilotGuides !== 'undefined' && !['apis','countries'].includes(scope.tab) && !scope.try) {
+    for (const g of Object.values(pilotGuides)) {
+      if (g.kind !== 'dataset' || opts.length >= 3 || !narrow('d', [g.position], scope).ids.length) continue;
+      const task = matchedTask('d:'+g.position, typed);
+      if (normalize(g.title).includes(n) || task)
+        addSuggestion(g.title, {i:g.position, kind:'d', host:g.provider}, opts);
+    }
+  }
+  // Filter before truncation so a valid result beyond the first group can surface.
+  const apiGroup = showAPIs && typeof scope !== 'undefined' && hits.ids
+    ? narrow('s', hits.ids, scope) : null;
+  const quick = filterShortcuts(apiGroup, hits.rules, 's');
+  const possible = !showAPIs ? [] : apiGroup && hasFilters()
+    ? Array.from(apiGroup.ids.slice(0,8), i => ({
+        i, n:recordName(head[i]), host:head[i][3]||head[i][2]
+      }))
+    : hits.items;
+  for (const d of possible) {
+    if (opts.length >= 4) break;
     if (
       (n.length < 2 || (!hits.tokens.length && !hits.rules.length)) &&
       !normalize(d.n).startsWith(n)
@@ -183,36 +247,85 @@ function showSuggestions() {
       continue;
     addSuggestion(d.n, d, opts);
   }
+  if (n.length>=3 && typeof scope !== 'undefined' && scope.tab==='datasets' && !hits.rules.length) {
+    const revision = suggestionRevision;
+    // Only search the full dataset index for an intentional, settled dataset query.
+    timer=setTimeout(async()=>{
+      const stale=()=>revision!==suggestionRevision || selected>=0 || locked || ime ||
+        document.activeElement!==q || q.value.trim()!==typed || scope.tab!=='datasets';
+      if(stale())return;
+      try{
+        const ids=await datasetLookup(lookup(typed));
+        if(stale())return;
+        const group=narrow('d',ids,scope);
+        const candidates=Array.from(group.ids.slice(0,4));
+        const records=await Promise.allSettled(candidates.map(i=>drec(i)));
+        if(stale())return;
+        const next=opts.slice();
+        records.forEach((result,index)=>{
+          if(result.status==='fulfilled' && next.length<4){
+            const row=result.value;
+            addSuggestion(row.service,{i:candidates[index],kind:'d',host:row.publisher||row.originName},next);
+          }
+        });
+        const datasetFilters=filterShortcuts(group,hits.rules,'d');
+        if(next.length>opts.length || datasetFilters.length)renderSuggestions(next,typed,n,datasetFilters);
+      }catch{ /* A suggestion failure must leave ordinary search available. */ }
+    },260);
+  }
+  renderSuggestions(opts,typed,n,quick);
+}
+function renderSuggestions(opts, typed, n, quick) {
+  const recent = n ? [] : recentTopics();
+  if (recent.length) {
+    opts = [...recent.map(label => ({label, recent:true})),
+      ...opts.filter(item => !recent.includes(item.label))].slice(0, 6);
+    quick = [{label: 'Clear recent', clear: true, tone: ''}];
+  }
   if (!opts.length) return;
   suggestions = opts;
-  const leading = (label) =>
-    normalize(label).startsWith(n)
-      ? esc(label.slice(0, typed.length)) + '<b>' + esc(label.slice(typed.length)) + '</b>'
-      : esc(label);
-  panel.innerHTML = opts
-    .map(
-      ({ label, d }, i) =>
-        '<div role="option" aria-selected="false" class="' +
-        (d ? 'service' : 'query') +
-        '" id="sug' +
-        i +
-        '" data-choice="' +
-        i +
-        '">' +
-        svg(d ? 'source' : 'search') +
-        '<span class="phrase">' +
-        leading(label) +
-        '</span>' +
-        (d ? '<span class="sourceHint">' + esc(d.host) + '</span>' : svg('up')) +
-        '</div>',
-    )
-    .join('');
-  panel.hidden = false;
+  quickOptions = quick;
+  quickDock.hidden = !quick.length;
+  quickDock.setAttribute('aria-label',recent.length ? 'Recent topics' : 'Quick filters');
+  quickDock.innerHTML = '<span aria-hidden="true">' + (recent.length ? 'Recent topics' : 'Filter') + '</span>' + quick.map((item, i) =>
+    '<button type="button" data-quick="' + i + '"><span data-tone="' + item.tone + '">' +
+    item.label + '</span></button>').join('');
+  const grouped = [[], [], []];
+  opts.forEach(({label, d, submit, recent}, i) => {
+    const attrs = 'role="option" aria-selected="false" id="sug'+i+'" data-choice="'+i+'"';
+    if (!d) {
+      const text = submit ? 'Search for “' + esc(label) + '”' :
+        n && normalize(label).startsWith(n)
+          ? esc(label.slice(0, typed.length)) + '<b>' + esc(label.slice(typed.length)) + '</b>'
+          : esc(label);
+      grouped[recent ? 2 : 0].push('<div class="query" '+attrs+'>'+
+        '<span class="phrase">'+text+'</span><kbd aria-hidden="true">Enter</kbd></div>');
+      return;
+    }
+    const dataset = d.kind === 'd';
+    const model = dataset ? null : modelForApi(head[d.i], d.i, false);
+    const detail = dataset ? d.host : model.summary;
+    const tag = dataset ? 'Dataset' : model.access;
+    const signal = dataset ? '' : accessSignal(tag);
+    grouped[1].push('<div class="service" '+attrs+'><span class="matchCopy">'+
+      '<strong>'+esc(label)+'</strong><span>'+esc(detail || (dataset ? 'Dataset' : d.host))+'</span></span>'+
+      '<span class="matchAccess" data-signal="'+signal+'">'+esc(tag)+'</span></div>');
+  });
+  panel.innerHTML = (recent.length ? '<div role="group" aria-label="Recent topics">'+grouped[2].join('')+'</div>' : '') +
+    (grouped[0].length ? '<div role="group" aria-label="Search suggestions">'+
+    (recent.length ? '<div aria-hidden="true" class="matchHeading">Try asking</div>' : '') +
+    grouped[0].join('')+'</div>' : '') + (grouped[1].length ?
+      '<div role="group" aria-label="Direct matches"><div aria-hidden="true" class="matchHeading">'+
+      (grouped[1].length === 1 ? 'Direct match' : 'Direct matches')+'</div>'+grouped[1].join('')+'</div>' : '');
+  searchHelp.innerHTML = '<span><kbd>↑↓</kbd> Navigate</span>' + (quick.length && !recent.length ? '<span><kbd>Tab</kbd> Filters</span>' : '') +
+    '<span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span>';
+  searchHelp.hidden = panel.hidden = false;
   box.classList.add('open');
   panel.scrollTop = 0;
   q.setAttribute('aria-expanded', 'true');
   adjustHeight();
-  say(opts.length + ' suggestions. Use the arrow keys to choose or press Enter to search.');
+  say(opts.length + (opts.length === 1 ? ' suggestion.' : ' suggestions.') +
+    ' Use the arrow keys to choose or press Enter to search.' + (quick.length && !recent.length ? ' Tab for filters.' : ''));
 }
 function choose(i) {
   const s = suggestions[i];
@@ -220,12 +333,15 @@ function choose(i) {
   if (s.d) {
     const term = q.value.trim();
     search(term, false);
-    openPage('s', s.d.i);
-  } else search(s.label);
+    openPage(s.d.kind || 's', s.d.i);
+  } else {
+    rememberTopic(s.label);
+    search(s.label);
+  }
 }
 function setOption(i) {
   selected = i;
-  [...panel.children].forEach((node, index) => node.setAttribute('aria-selected', index === i));
+  suggestions.forEach((_, index) => el('sug'+index).setAttribute('aria-selected', index === i));
   if (i >= 0) {
     q.setAttribute('aria-activedescendant', 'sug' + i);
     const opt = el('sug' + i);
@@ -238,12 +354,7 @@ function setOption(i) {
 function changed() {
   closeList();
   clear.hidden = !q.value;
-  if (!q.value.trim()) {
-    if (active || !detail.hidden) {
-      reset(true);
-    }
-    return;
-  }
+  if (!q.value.trim()) return;
   if (!ime) timer = setTimeout(showSuggestions, 65);
 }
 q.addEventListener('compositionstart', () => {
@@ -255,14 +366,28 @@ q.addEventListener('compositionend', () => {
   changed();
 });
 q.addEventListener('input', changed);
+q.addEventListener('click', () => {
+  if (panel.hidden && !ime) showSuggestions(true);
+});
 q.addEventListener('keydown', (e) => {
   if (e.isComposing || ime) return;
+  if (e.key === '/' && !q.value && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    showSuggestions(true);
+    return;
+  }
   if (e.key === 'Escape') {
     e.preventDefault();
     if (panel.hidden && active && active !== q.value) {
       q.value = active;
       clear.hidden = false;
     } else closeList();
+    return;
+  }
+  if (e.key === 'Tab' && !e.shiftKey && quickOptions.length) {
+    e.preventDefault();
+    setOption(-1);
+    quickDock.querySelector('button').focus();
     return;
   }
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
@@ -273,16 +398,44 @@ q.addEventListener('keydown', (e) => {
     else setOption(selected === -1 ? suggestions.length - 1 : selected - 1);
   } else if (e.key === 'Enter') {
     e.preventDefault();
+    if (selected < 0) rememberTopic(q.value);
     if (selected >= 0) choose(selected);
     else search(q.value);
   } else if (['Tab', 'ArrowLeft', 'ArrowRight', 'End', 'Home'].includes(e.key)) closeList();
 });
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (!ime) rememberTopic(q.value);
   if (!ime) search(q.value);
 });
-q.addEventListener('blur', () => {
-  if (!locked) closeList();
+q.addEventListener('blur', (e) => {
+  if (!locked && !quickDock.contains(e.relatedTarget)) closeList();
+});
+quickDock.addEventListener('mousedown', e => e.preventDefault());
+quickDock.addEventListener('focusout', (e) => {
+  if (!quickDock.hidden && e.relatedTarget !== q && !quickDock.contains(e.relatedTarget)) closeList();
+});
+quickDock.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    q.focus();
+    closeList();
+  } else if (e.key === 'Tab' && e.shiftKey && e.target === quickDock.querySelector('button')) {
+    e.preventDefault();
+    q.focus();
+  }
+});
+quickDock.addEventListener('click', (e) => {
+  const button = e.target.closest('[data-quick]');
+  const selectedFilter = button && quickOptions[button.dataset.quick];
+  if (selectedFilter?.clear) {
+    try { localStorage.removeItem(recentTopicKey); } catch {}
+    q.focus();
+    showSuggestions(true);
+  } else if (selectedFilter) {
+    rememberTopic(q.value);
+    search(q.value, false, {patch: selectedFilter.patch});
+  }
 });
 panel.addEventListener('mousedown', (e) => e.preventDefault());
 panel.addEventListener('pointerdown', () => {
@@ -312,8 +465,14 @@ document.addEventListener('keydown', (e) => {
       !e.altKey)
   ) {
     e.preventDefault();
-    q.focus();
-    q.select();
+    const field = el('cardQuery') || q;
+    field.focus();
+    field.select();
+    if (field === q) showSuggestions(true);
   }
 });
-clear.addEventListener('click', () => reset(true));
+clear.addEventListener('click', () => {
+  q.value = '';
+  changed();
+  q.focus();
+});

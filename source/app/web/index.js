@@ -15,7 +15,7 @@ function inflate(b) {
 async function engine(binary, source, mode) {
   const [module, buffer] = await Promise.all([
     WebAssembly.instantiate(bytes(binary), {}),
-    inflate(source),
+    typeof source==='string'?inflate(source):source,
   ]);
   const w = module.instance.exports;
   function write(b) {
@@ -35,11 +35,14 @@ async function engine(binary, source, mode) {
 const cache = new Map();
 async function unpack(key) {
   if (!cache.has(key)) {
-    if (!packed[key]) throw new Error('Missing local reference ' + key);
+    if (!packed[key] && !packed.files?.[key]) throw new Error('Missing local reference ' + key);
     if (cache.size >= 36) cache.delete(cache.keys().next().value);
     cache.set(
       key,
-      inflate(packed[key]).then((b) => JSON.parse(new TextDecoder().decode(b))),
+      (packed[key] ? inflate(packed[key]) : fetch(packed.files[key]).then(async response=>{
+        if(!response.ok)throw Error('Unable to load this record.');
+        return inflate(await response.text());
+      })).then((b) => JSON.parse(new TextDecoder().decode(b))).catch(error=>{cache.delete(key);throw error}),
     );
   }
   return cache.get(key);
@@ -99,6 +102,7 @@ function prepare(raw) {
     .replace(/\s+/g, ' ')
     .trim();
   const corrected = term
+    .replace(/\binda\b/g, 'india')
     .replace(/\b(?:watre|waterr|watr|waetr|wtaer)\b/g, 'water')
     .replace(/\b(?:wethaer|wheather|wether|weahter|wetaher|wather)\b/g, 'weather')
     .replace(/\brainfal\b/g, 'rainfall')
@@ -147,21 +151,26 @@ function failWorker() {
   for (const resolve of callbacks.values()) resolve([]);
   callbacks.clear();
 }
-function datasetLookup(pair) {
+let corePackFetch;
+async function coreLookup(pair) {
+  if (!packed.datasets && packed.files?.datasets){
+    try {
+      corePackFetch ||= fetch(packed.files.datasets).then(r=>{if(!r.ok)throw Error('Missing dataset index');return r.text()});
+      packed.datasets=await corePackFetch;
+    } catch { failWorker(); return []; }
+  }
   if (!datasetsOK) return Promise.resolve([]);
   if (!background) {
-    const script =
-      [bytes, inflate, engine].map(String).join('\n') +
-      '\nlet build;onmessage=async e=>{let x=e.data;if(x.binary){build=engine(x.binary,x.source,1);return}try{let exec=await build,ids=exec(x.q,x.f);postMessage({n:x.n,ids},[ids.buffer])}catch(e){postMessage({error:true})}}';
+    const script = datasetWorkerProgram(true);
     try {
       const url = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
       worker = new Worker(url);
       URL.revokeObjectURL(url);
       worker.onerror = failWorker;
       worker.onmessage = (e) => {
-        const { n, ids, error } = e.data;
+        const { n, result, error } = e.data;
         if (error) return failWorker();
-        callbacks.get(n)?.(ids);
+        callbacks.get(n)?.(result);
         callbacks.delete(n);
       };
       worker.postMessage({ binary: packed.engine, source: packed.datasets });
@@ -174,11 +183,12 @@ function datasetLookup(pair) {
   return new Promise((resolve) => {
     const n = ++serial;
     callbacks.set(n, resolve);
-    worker.postMessage({ n, q: pair.query, f: pair.flags });
+    worker.postMessage({ n, query: pair.query, flags: pair.flags });
   });
 }
-const srec = async (i) => (await unpack('s' + Math.floor(i / 32)))[i % 32];
+const srec = async (i) => typeof coreCounts!=='undefined'&&i>=coreCounts.apis?additionalService(i):(await unpack('s' + Math.floor(i / 32)))[i % 32];
 async function drec(i) {
+  if(typeof coreCounts!=='undefined'&&i>=coreCounts.datasets)return additionalDataset(i);
   const row = (await unpack('d' + Math.floor(i / 384)))[i % 384];
   if (!row) throw Error('Dataset unavailable');
   let [

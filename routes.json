@@ -277,6 +277,10 @@
   "api-0088": [
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2025-01-02&endPeriod=2025-01-06&format=csvdata"
   ],
+  "api-0096": [
+    "https://api.cba.am/exchangerates.asmx",
+    "https://api.cba.am/exchangerates.asmx"
+  ],
   "api-0097": [
     "https://dataset.api.hub.geosphere.at/v1/datasets"
   ],
@@ -373,6 +377,14 @@
   "api-0137": [
     "https://publications.europa.eu/webapi/rdf/sparql?query=ASK%20%7B%3Fs%20%3Fp%20%3Fo%7D"
   ],
+  "api-0138": [
+    "https://api.ted.europa.eu/v3/notices/search",
+    "https://api.ted.europa.eu/v3/notices/search"
+  ],
+  "api-0139": [
+    "https://ec.europa.eu/taxation_customs/tedb/ws/",
+    "https://ec.europa.eu/taxation_customs/tedb/ws/"
+  ],
   "api-0140": [
     "https://ariregister.rik.ee/est/api/autocomplete?q=nimi"
   ],
@@ -462,6 +474,10 @@
   ],
   "api-0173": [
     "https://transport.data.gouv.fr/api/autocomplete?q=Paris"
+  ],
+  "api-0174": [
+    "https://services.nbg.gov.ge/Rates/Service.asmx",
+    "https://services.nbg.gov.ge/Rates/Service.asmx"
   ],
   "api-0175": [
     "https://luftdaten.umweltbundesamt.de/api/air-data/v4/components/json?lang=en"
@@ -603,6 +619,10 @@
   ],
   "api-0230": [
     "https://dados.gov.pt/api/1/datasets/?page_size=1"
+  ],
+  "api-0236": [
+    "https://www.cbr.ru/DailyInfoWebServ/DailyInfo.asmx",
+    "https://www.cbr.ru/DailyInfoWebServ/DailyInfo.asmx"
   ],
   "api-0240": [
     "https://data.gov.rs/api/1/datasets/?page_size=1"
@@ -1107,6 +1127,9 @@
   ],
   "fr-603d0517c69f172c": [
     "https://www.info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
+  "fr-86d682fdbe4b3ddc": [
+    "https://transport.data.gouv.fr/api/autocomplete?q=Lyon"
   ],
   "fr-f212951a3bfcf267": [
     "https://france-chaleur-urbaine.beta.gouv.fr/api/v1/eligibility?lat=48.85&lon=2.35"
@@ -3574,6 +3597,9 @@
   "community-17": [
     "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535"
   ],
+  "community-19": [
+    "https://breedhealthscore.com/api/breeds.json"
+  ],
   "community-21": [
     "https://catfact.ninja/facts?limit=3"
   ],
@@ -3583,8 +3609,20 @@
   "community-26": [
     "https://dog.ceo/api/breeds/image/random/3"
   ],
+  "community-29": [
+    "https://http.cat/200"
+  ],
+  "community-30": [
+    "https://http.dog/200.jpg"
+  ],
   "community-32": [
     "https://meowfacts.herokuapp.com/?count=2"
+  ],
+  "community-35": [
+    "https://placebear.com/200/200"
+  ],
+  "community-36": [
+    "https://place.dog/200/200"
   ],
   "community-37": [
     "https://random.dog/woof.json"
@@ -3598,6 +3636,9 @@
   "community-41": [
     "https://shibe.online/api/shibes?count=3&urls=true&httpsUrls=true"
   ],
+  "community-45": [
+    "https://anibg.com/api/v1/search?q=night+classroom"
+  ],
   "community-54": [
     "https://api.jikan.moe/v4/anime?q=space&sfw=true&limit=3"
   ],
@@ -3610,14 +3651,29 @@
   "community-96": [
     "https://emojihub.yurace.pro/api/random"
   ],
+  "community-98": [
+    "https://myfaceshapechart.com/api/agent?query=oval"
+  ],
   "community-104": [
     "https://api.iconify.design/search?query=weather&limit=32"
   ],
   "community-119": [
     "https://www.thecolorapi.com/id?hex=006B59"
   ],
+  "community-158": [
+    "https://vedicscriptures.github.io/atharvaveda/shaunaka/1/1/1/"
+  ],
+  "community-162": [
+    "https://gita-api.vercel.app/tel/verse/1/1"
+  ],
   "community-164": [
     "https://bible-api.com/john%203:16?translation=web"
+  ],
+  "community-171": [
+    "https://acenes-of-sparta.pages.dev/api/v1/entries.json"
+  ],
+  "community-172": [
+    "https://greenlitbooks.com/api/v1/books?audience=operator"
   ],
   "community-174": [
     "https://gutendex.com/books/?search=water"
@@ -3625,11 +3681,35 @@
   "community-179": [
     "https://poetrydb.org/linecount/10/title,author"
   ],
+  "community-180": [
+    "https://api.quran.com/api/v4/chapters/1?language=en"
+  ],
   "community-181": [
     "https://api.alquran.cloud/v1/surah/1"
   ],
+  "community-182": [
+    "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ben-muhiuddinkhan/1/1.json"
+  ],
   "community-183": [
     "https://quranenc.com/api/v1/translation/sura/english_saheeh/1"
+  ],
+  "community-184": [
+    "https://bitwisebro.github.io/ramayana-api/slok/1/1/1.json"
+  ],
+  "community-185": [
+    "https://readark.app/wp-json/readark/v1/books?orderby=bestseller&per_page=5"
+  ],
+  "community-186": [
+    "https://vedicscriptures.github.io/rigveda/1/1/1/"
+  ],
+  "community-188": [
+    "https://vedicscriptures.github.io/samaveda/kauthuma/purvarchika/1/"
+  ],
+  "community-192": [
+    "https://vedicscriptures.github.io/upanishads/katha/1/"
+  ],
+  "community-193": [
+    "https://api.urantia.dev/search?q=thought+adjuster"
   ],
   "community-194": [
     "https://wizard-world-api.herokuapp.com/Houses"
@@ -3637,17 +3717,65 @@
   "community-195": [
     "https://wolnelektury.pl/api/books/lalka/"
   ],
+  "community-196": [
+    "https://vedicscriptures.github.io/yajurveda/madhyandina/1/1/"
+  ],
+  "community-229": [
+    "https://legal.ge/api/service-search?q=education&locale=en"
+  ],
+  "community-266": [
+    "https://amlichvietnam.vn/api/public/v1/lunar/convert?date=2026-02-17&direction=solar_to_lunar"
+  ],
+  "community-271": [
+    "https://countdownshq.com/api/v1/holidays?limit=5"
+  ],
+  "community-273": [
+    "https://dateclear.nuttakul-sv.workers.dev/v1/interpret?text=03%2F04%2F2027&today=2026-12-11"
+  ],
   "community-277": [
     "https://www.hebcal.com/converter?cfg=json&date=2024-04-15&g2h=1"
   ],
+  "community-278": [
+    "https://holidayexplore.com/api/v1/status?country=GB&date=2026-12-25"
+  ],
+  "community-280": [
+    "https://calendar-api-d7a8.onrender.com/v1/holidays?country=IN&year=2026&region=KA&scope=all"
+  ],
+  "community-282": [
+    "https://kalenderblick.de/api/feiertage/at/alle.json"
+  ],
+  "community-284": [
+    "https://marketsopen.today/api/v1/trading-days?markets=SSE,HKEX,NB,SB&start=2026-10-01&end=2026-10-31"
+  ],
   "community-287": [
     "https://date.nager.at/api/v3/PublicHolidays/2026/GB"
+  ],
+  "community-292": [
+    "https://www.publicholidayseu.com/api/holidays?country=DE&year=2026"
+  ],
+  "community-294": [
+    "https://salahtable.com/api/times/pakistan/karachi?method=karachi&school=hanafi"
   ],
   "community-295": [
     "https://the-calendar.net/api/holidays/us-federal/2026.json"
   ],
   "community-297": [
     "https://www.gov.uk/bank-holidays.json"
+  ],
+  "community-298": [
+    "https://api.usefulgoodsco.com/v1/holidays/federal/2027.json"
+  ],
+  "community-362": [
+    "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=inr"
+  ],
+  "community-366": [
+    "https://api.coinlore.net/api/tickers/?start=0&limit=3"
+  ],
+  "community-370": [
+    "https://api.coinpaprika.com/v1/tickers/btc-bitcoin?quotes=USD"
+  ],
+  "community-396": [
+    "https://api.gemini.com/v1/pubticker/btcusd"
   ],
   "community-458": [
     "https://cbu.uz/en/arkhiv-kursov-valyut/json/USD/"
@@ -3661,14 +3789,29 @@
   "community-467": [
     "https://economia.awesomeapi.com.br/json/last/USD-BRL"
   ],
+  "community-469": [
+    "https://api.exchangerate.dev/v1/latest/USD?symbols=EUR,GBP"
+  ],
   "community-470": [
     "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR"
   ],
   "community-475": [
     "https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json"
   ],
+  "community-478": [
+    "https://paralelo.bo/api/v1/rate"
+  ],
   "community-479": [
     "https://api.quotelinks.com/v1/fx/latest?base=USD"
+  ],
+  "community-482": [
+    "https://api.vatcomply.com/rates?base=USD"
+  ],
+  "community-492": [
+    "https://postman-echo.com/get?foo1=bar1&foo2=bar2"
+  ],
+  "community-493": [
+    "https://www.purgomalum.com/service/json?text=hello"
   ],
   "community-523": [
     "https://api.apis.guru/v2/providers.json"
@@ -3690,6 +3833,12 @@
   ],
   "community-574": [
     "https://endoflife.date/api/python.json"
+  ],
+  "community-592": [
+    "https://proxy.golang.org/golang.org/x/text/@latest"
+  ],
+  "community-603": [
+    "https://hex.pm/api/packages/phoenix"
   ],
   "community-604": [
     "https://formulae.brew.sh/api/formula/wget.json"
@@ -3718,11 +3867,32 @@
   "community-706": [
     "https://rubygems.org/api/v1/gems/rails.json"
   ],
+  "community-723": [
+    "https://color.serialif.com/aquamarine"
+  ],
+  "community-754": [
+    "https://time.foo/api/v1/now?format=iso&tz=Asia/Kolkata"
+  ],
+  "community-758": [
+    "https://toolchestco.com/api/dice?count=2&sides=20"
+  ],
   "community-783": [
     "https://api.dictionaryapi.dev/api/v2/entries/en/water"
   ],
+  "community-787": [
+    "https://bitwisebro.github.io/Marathi-Shabdakosh/eng-mar/optimism/"
+  ],
+  "community-789": [
+    "https://api.opendictionary.dev/api/v2/entries/en/water"
+  ],
   "community-795": [
     "https://en.wiktionary.org/w/api.php?action=query&prop=info&inprop=url&titles=Water&format=json"
+  ],
+  "community-936": [
+    "https://api.chucknorris.io/jokes/random?category=science"
+  ],
+  "community-938": [
+    "https://api.cosmyday.com/search-location?q=New%20York"
   ],
   "community-944": [
     "https://v2.jokeapi.dev/joke/Programming?safe-mode&amount=2"
@@ -3733,20 +3903,65 @@
   "community-951": [
     "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en"
   ],
+  "community-954": [
+    "https://yesnooracle.app/api/oracle?tool=tarot"
+  ],
   "community-963": [
     "https://api.energidataservice.dk/dataset/CO2Emis?start=2022-01-01T00:00&end=2022-01-01T01:00&limit=4"
+  ],
+  "community-970": [
+    "https://api.luchtmeetnet.nl/open_api/stations?page=1"
+  ],
+  "community-972": [
+    "https://api.neso.energy/api/3/action/package_search?q=wind&rows=2"
+  ],
+  "community-974": [
+    "https://pixelgust.com/v1/soil?lat=28.61&lon=77.21"
   ],
   "community-977": [
     "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45&lon=8&peakpower=1&loss=14&outputformat=json"
   ],
+  "community-981": [
+    "https://soilpoint.dev/v1/soil?lat=42.024&lon=-93.648"
+  ],
+  "community-984": [
+    "https://spotwave.eu/api/history?country=NL"
+  ],
   "community-988": [
     "https://api.carbonintensity.org.uk/intensity/date/2024-08-01"
+  ],
+  "community-989": [
+    "https://api.wattfigure.com/v1/charge?state=texas&vehicle=acura-zdx-awd"
+  ],
+  "community-998": [
+    "https://api.thingstodoapi.com/v1/search?q=jazz+this+weekend+in+oakland"
+  ],
+  "community-1038": [
+    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?page%5Bsize%5D=3&page%5Bnumber%5D=1"
+  ],
+  "community-1041": [
+    "https://financeclearly.com/api/uk-tax-rates.json"
+  ],
+  "community-1051": [
+    "https://api.goldprice.dev/v1/prices?symbol=XAU-USD-SPOT"
+  ],
+  "community-1062": [
+    "https://gst-hsn-sac-api.vercel.app/v1/hsn/search?q=rice"
   ],
   "community-1063": [
     "https://api.mfapi.in/mf/search?q=liquid"
   ],
+  "community-1083": [
+    "https://numbers.sg/api/v1/sora.csv?from=2026-01-01"
+  ],
   "community-1096": [
     "https://ifsc.razorpay.com/YESB0DNB002"
+  ],
+  "community-1143": [
+    "https://dailyfoodrecalls.com/api/recalls-latest.json"
+  ],
+  "community-1148": [
+    "https://fiberup.app/api/v1/foods/lentils.json"
   ],
   "community-1150": [
     "https://foodish-api.com/api/"
@@ -3763,8 +3978,17 @@
   "community-1159": [
     "https://world.openfoodfacts.org/api/v2/product/3017620422003.json?fields=product_name,brands,quantity"
   ],
+  "community-1162": [
+    "https://racion.app/api/recipes?q=chicken&country=DE&lang=en&limit=5"
+  ],
+  "community-1165": [
+    "https://shelfdays.nuttakul-sv.workers.dev/v1/random?category=7"
+  ],
   "community-1181": [
     "https://www.amiiboapi.com/api/amiibo/?name=mario"
+  ],
+  "community-1184": [
+    "https://api.astroworldmc.com/api/v1/mobs?search=creeper"
   ],
   "community-1194": [
     "https://www.cheapshark.com/api/1.0/games?title=portal&limit=3"
@@ -3781,14 +4005,35 @@
   "community-1210": [
     "https://www.dnd5eapi.co/api/2014/classes/wizard"
   ],
+  "community-1211": [
+    "https://api.open5e.com/v1/monsters/?search=dragon&limit=3"
+  ],
+  "community-1213": [
+    "https://ffxivcollect.com/api/mounts?limit=3"
+  ],
+  "community-1215": [
+    "https://v2.xivapi.com/api/sheet/Item/2"
+  ],
   "community-1218": [
     "https://www.freetogame.com/api/game?id=452"
   ],
   "community-1221": [
     "https://www.gamerpower.com/api/giveaways?platform=steam"
   ],
+  "community-1223": [
+    "https://geek-jokes.sameerkumar.website/api?format=json"
+  ],
+  "community-1235": [
+    "https://api.hyrule-compendium.com/v3/compendium/entry/white-maned_lynel"
+  ],
   "community-1239": [
     "https://v2.jokeapi.dev/joke/Programming?safe-mode&amount=2"
+  ],
+  "community-1246": [
+    "https://api.magicthegathering.io/v1/cards?name=Opt&pageSize=3"
+  ],
+  "community-1255": [
+    "https://mhw-db.com/monsters/1"
   ],
   "community-1259": [
     "https://opentdb.com/api.php?amount=5&difficulty=easy"
@@ -3805,6 +4050,12 @@
   "community-1281": [
     "https://api.scryfall.com/cards/named?fuzzy=lightning%20bolt"
   ],
+  "community-1292": [
+    "https://api.tcgdex.net/v2/en/cards?name=Pikachu"
+  ],
+  "community-1301": [
+    "https://valorant-api.com/v1/maps?language=en-US"
+  ],
   "community-1308": [
     "https://xkcd.com/614/info.0.json"
   ],
@@ -3814,14 +4065,50 @@
   "community-1317": [
     "https://data.geopf.fr/geocodage/search?q=Paris&limit=5"
   ],
+  "community-1322": [
+    "https://bdapis.com/api/v1.2/divisions"
+  ],
+  "community-1325": [
+    "https://api.getthedata.com/bng2latlong/529090/179645"
+  ],
   "community-1335": [
     "https://geo.api.gouv.fr/communes?codePostal=75001&fields=nom,code,population"
   ],
   "community-1358": [
     "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
   ],
+  "community-1379": [
+    "https://japan-places.local-connect-design.trade/api/v1/poi/municipality?prefecture=tokyo"
+  ],
+  "community-1383": [
+    "https://api.latlng.work/api?q=Seattle,WA&country=US"
+  ],
+  "community-1390": [
+    "https://sepomex.kurenn.dev/api/v1/zip_codes?zip_code=64000"
+  ],
+  "community-1392": [
+    "https://mypincode.live/api/v1/pincode/400001"
+  ],
   "community-1397": [
     "https://api.opentopodata.org/v1/srtm90m?locations=27.17,78.04"
+  ],
+  "community-1406": [
+    "https://pontofato.com/api/raio?cep=01310100&raio=800"
+  ],
+  "community-1408": [
+    "https://postalcodecheck.com/api/countries"
+  ],
+  "community-1409": [
+    "https://api.postalcr.dev/distritos/10203.json"
+  ],
+  "community-1410": [
+    "https://postali.app/api/v1/mx/cp/06700"
+  ],
+  "community-1412": [
+    "https://postalcodes.info/api/v1/pois?cc=FR&cp=75001"
+  ],
+  "community-1417": [
+    "https://searchpincode.in/api/pincode/560001"
   ],
   "community-1430": [
     "https://viacep.com.br/ws/01001000/json/"
@@ -3829,11 +4116,17 @@
   "community-1436": [
     "https://api.zippopotam.us/us/90210"
   ],
+  "community-1442": [
+    "https://api.bnm.gov.my/public/exchange-rate/USD"
+  ],
   "community-1445": [
     "https://www.boe.es/datosabiertos/api/boe/sumario/20250102"
   ],
   "community-1446": [
     "https://brasilapi.com.br/api/feriados/v1/2026"
+  ],
+  "community-1447": [
+    "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados/ultimos/5?formato=json"
   ],
   "community-1449": [
     "https://dadosabertos.camara.leg.br/api/v2/partidos?itens=5"
@@ -3841,8 +4134,17 @@
   "community-1450": [
     "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0"
   ],
+  "community-1452": [
+    "https://canadaservicemap.ca/api/find?q=passport&near=Halifax"
+  ],
+  "community-1454": [
+    "https://datenregister.berlin.de/api/3/action/package_search?q=Wasser&rows=2"
+  ],
   "community-1455": [
     "https://ckan.multimediagdansk.pl/api/3/action/package_search?q=transport&rows=3"
+  ],
+  "community-1457": [
+    "https://hri.fi/data/api/3/action/package_search?q=helsinki&rows=2"
   ],
   "community-1460": [
     "https://api.us.socrata.com/api/catalog/v1?domains=data.cityofnewyork.us&q=water&limit=5"
@@ -3856,8 +4158,17 @@
   "community-1469": [
     "https://api.datausa.io/tesseract/data.jsonrecords?cube=acs_yg_total_population_5&drilldowns=State,Year&measures=Population&include=Year:2023&limit=5,0"
   ],
+  "community-1471": [
+    "https://members-api.parliament.uk/api/Members/Search?Name=Singh&skip=0&take=3"
+  ],
+  "community-1479": [
+    "https://election.org/api/v1/representatives?address=90068"
+  ],
   "community-1487": [
     "https://www.federalregister.gov/api/v1/documents.json?per_page=5&page=1"
+  ],
+  "community-1489": [
+    "https://freetender.net/feed.json?country=KE"
   ],
   "community-1495": [
     "https://india-gi-tags-api.vercel.app/v1/gi?state=Maharashtra&goods=Handicraft&limit=5"
@@ -3916,20 +4227,74 @@
   "community-1557": [
     "https://catalogue.data.wa.gov.au/api/3/action/package_search?q=water&rows=3"
   ],
+  "community-1570": [
+    "https://represent.opennorth.ca/boundaries/?limit=3&offset=0"
+  ],
+  "community-1571": [
+    "https://righttodisconnect.jdries.nl/api/countries.json"
+  ],
+  "community-1575": [
+    "https://api.spatialindia.com/v1/districts?q=Jaipur"
+  ],
+  "community-1580": [
+    "https://uk-legal-changes.pages.dev/api/most-amended?limit=5"
+  ],
   "community-1583": [
     "https://api.usaspending.gov/api/v2/references/toptier_agencies/"
+  ],
+  "community-1584": [
+    "https://vergabeweiser.de/api/v1/tenders?was=Reinigung&wo=Rosenheim&km=50"
+  ],
+  "community-1588": [
+    "https://yiminshuju.com/paiqi.json"
   ],
   "community-1594": [
     "https://api.covidtracking.com/v2/us/current.json"
   ],
+  "community-1599": [
+    "https://data.covid19india.org/csv/latest/case_time_series.csv"
+  ],
   "community-1605": [
     "https://data.covid19.go.id/public/api/prov.json"
+  ],
+  "community-1607": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=aspirin&pagesize=2"
+  ],
+  "community-1622": [
+    "https://makeup-api.herokuapp.com/api/v1/products.json?brand=maybelline&product_type=blush"
   ],
   "community-1631": [
     "https://www.opendata.nhs.scot/api/3/action/package_search?q=hospital&rows=3"
   ],
+  "community-1632": [
+    "https://disease.sh/v3/covid-19/countries/India"
+  ],
+  "community-1639": [
+    "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=aspirin"
+  ],
+  "community-1661": [
+    "https://freehire.me/api/v1/companies/by-domain?domain=stripe.com"
+  ],
+  "community-1673": [
+    "https://jobsbylevel.com/api/v1/jobs?query=machine%20learning&ai_level_min=3&remote=1"
+  ],
   "community-1784": [
     "https://itunes.apple.com/search?term=jazz&media=music&limit=5"
+  ],
+  "community-1790": [
+    "https://api.listenbrainz.org/1/stats/sitewide/artists?count=3&range=week"
+  ],
+  "community-1794": [
+    "https://musicbrainz.org/ws/2/artist/?query=Bach&fmt=json&limit=3"
+  ],
+  "community-1797": [
+    "https://openguitarchords.com/data/chords.json"
+  ],
+  "community-1801": [
+    "https://all.api.radio-browser.info/json/stations/search?name=jazz&order=clickcount&reverse=true&limit=2"
+  ],
+  "community-1807": [
+    "https://staticradio.app/api/counts"
   ],
   "community-1836": [
     "https://api.spaceflightnewsapi.net/v4/articles/?limit=4&search=moon"
@@ -3940,8 +4305,17 @@
   "community-1866": [
     "https://consumersun.com/data/recalls.json"
   ],
+  "community-1876": [
+    "https://everyversion.net/api/v1/categories.json"
+  ],
   "community-1877": [
     "https://data.geopf.fr/geocodage/search?q=Paris&limit=5"
+  ],
+  "community-1894": [
+    "https://api.mapaoswiatowa.pl/api/locations/search?q=Czy%C5%BCowice"
+  ],
+  "community-1899": [
+    "https://mostexpensivewatches.net/api/brands/rolex?limit=8"
   ],
   "community-1903": [
     "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2022&limit=5"
@@ -3949,17 +4323,46 @@
   "community-1908": [
     "https://open.africa/api/3/action/package_search?q=water&rows=3"
   ],
+  "community-1928": [
+    "https://slashyear.com/api/date/september-7.json"
+  ],
+  "community-1931": [
+    "https://statisticsoftheworld.com/api/v1/countries?limit=2"
+  ],
+  "community-1932": [
+    "https://statorigin.org/api/v1/statistics?industry=electric-vehicles&limit=100"
+  ],
+  "community-1934": [
+    "https://www.technize.com/api/v1/ram-upgrade/lenovo-thinkpad-t480/"
+  ],
+  "community-1942": [
+    "https://opendata.umea.se/api/explore/v2.1/catalog/datasets?limit=3&offset=0"
+  ],
   "community-1955": [
     "https://en.wikipedia.org/w/api.php?action=query&prop=info&inprop=url&titles=Water&format=json"
   ],
   "community-1959": [
     "https://api.datamuse.com/words?ml=water&max=5"
   ],
+  "community-1960": [
+    "https://www.drupal.org/api-d7/node.json?type=project_module&field_project_machine_name=views"
+  ],
+  "community-1963": [
+    "https://github-readme-stats.vercel.app/api?username=anuraghazra&show_icons=true",
+    "https://github-readme-stats.vercel.app/api/pin/?username=anuraghazra&repo=github-readme-stats",
+    "https://github-readme-stats.vercel.app/api/top-langs/?username=anuraghazra&layout=compact"
+  ],
   "community-1974": [
     "https://api.adviceslip.com/advice/2"
   ],
   "community-1983": [
     "https://icanhazdadjoke.com/search?term=water&limit=3"
+  ],
+  "community-1989": [
+    "https://positivequotation.com/api/v1/quotes"
+  ],
+  "community-1993": [
+    "https://quotesondesign.com/wp-json/wp/v2/posts/?orderby=rand"
   ],
   "community-2001": [
     "https://zenquotes.io/api/today"
@@ -3969,6 +4372,9 @@
   ],
   "community-2067": [
     "https://export.arxiv.org/api/query?search_query=all:astronomy&max_results=3"
+  ],
+  "community-2074": [
+    "https://cosmodex.nuttakul-sv.workers.dev/v1/comets?limit=3"
   ],
   "community-2076": [
     "https://api.datacite.org/dois?query=astronomy&page%5Bsize%5D=3"
@@ -3991,6 +4397,18 @@
   "community-2086": [
     "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=3"
   ],
+  "community-2087": [
+    "https://macrostrat.org/api/v2/geologic_units/map?lat=37.75&lng=-122.4"
+  ],
+  "community-2095": [
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=rainfall&retmax=3&retmode=json"
+  ],
+  "community-2099": [
+    "https://api.obis.org/v3/occurrence?scientificname=Delphinus%20delphis&size=5"
+  ],
+  "community-2103": [
+    "https://api.osf.io/v2/nodes/?filter%5Btitle%5D=water&page%5Bsize%5D=2"
+  ],
   "community-2104": [
     "https://api.openalex.org/works?search=water&per_page=3&select=id,title,publication_year"
   ],
@@ -4003,8 +4421,14 @@
   "community-2117": [
     "https://api.sunrise-sunset.org/json?lat=28.6&lng=77.2&date=2025-06-01"
   ],
+  "community-2118": [
+    "https://tallytopia.com/api/v1/calculate/mortgage-payment?principal=300000&annualRate=7&years=30"
+  ],
   "community-2120": [
     "https://tle.ivanstanojevic.me/api/tle/25544"
+  ],
+  "community-2121": [
+    "https://toolalize.com/api/convert?value=10&from=cm&to=in&category=length"
   ],
   "community-2123": [
     "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=4&limit=5"
@@ -4012,11 +4436,29 @@
   "community-2124": [
     "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items?f=json&limit=5"
   ],
+  "community-2126": [
+    "https://www.marinespecies.org/rest/AphiaRecordsByName/Delphinus?like=true&marine_only=true&offset=1"
+  ],
+  "community-2209": [
+    "https://birkinbagstock.com/api/v1/alternatives/search?q=birkin&limit=2"
+  ],
+  "community-2221": [
+    "https://api.glowjakt.se/api/products/deals?page=1&size=3"
+  ],
   "community-2271": [
     "https://hacker-news.firebaseio.com/v0/topstories.json"
   ],
+  "community-2328": [
+    "https://ballranks.com/api/v1/rankings/season?sport=basketball"
+  ],
   "community-2336": [
     "https://api.citybik.es/v2/networks?fields=id,name,location"
+  ],
+  "community-2361": [
+    "https://statsapi.mlb.com/api/v1/teams?sportId=1&season=2024"
+  ],
+  "community-2365": [
+    "https://api-web.nhle.com/v1/schedule/2025-01-01"
   ],
   "community-2371": [
     "https://api.openf1.org/v1/sessions?year=2024"
@@ -4026,6 +4468,9 @@
   ],
   "community-2395": [
     "https://api.squiggle.com.au/?q=teams&year=2024"
+  ],
+  "community-2406": [
+    "https://whenstherace.com/schedule.json"
   ],
   "community-2409": [
     "https://baconipsum.com/api/?type=meat-and-filler&paras=2"
@@ -4054,6 +4499,9 @@
   "community-2433": [
     "https://api.restful-api.dev/objects/1"
   ],
+  "community-2434": [
+    "https://robohash.org/India.png?size=160x160"
+  ],
   "community-2443": [
     "https://www.uuidtools.com/api/generate/v4/count/3"
   ],
@@ -4066,14 +4514,35 @@
   "community-2474": [
     "https://api.postmon.com.br/v1/cep/01001000"
   ],
+  "community-2502": [
+    "https://api.chargealong.io/v1/search?q=sunshine"
+  ],
   "community-2517": [
     "https://ev-charging-stations-api.vercel.app/v1/stations/near?lat=12.9716&lng=77.5946&vehicle=car&current=dc&min_power_kw=50&limit=1"
+  ],
+  "community-2527": [
+    "https://openvan.camp/api/plates?locale=en"
   ],
   "community-2531": [
     "https://www.refugerestrooms.org/api/v1/restrooms.json?per_page=5&page=1"
   ],
+  "community-2533": [
+    "https://routeanyday.com/v1/places?q=Delhi&country=IN&limit=3"
+  ],
+  "community-2534": [
+    "https://rushhourplanner.com/api/forecast?from=New+York%2C+NY&to=Boston%2C+MA"
+  ],
+  "community-2543": [
+    "https://tieredtravel.com/api/v1/walks"
+  ],
+  "community-2549": [
+    "https://api.irail.be/v1/connections?from=Brussels&to=Ghent&format=json&lang=en"
+  ],
   "community-2550": [
     "https://v6.vbb.transport.rest/locations?query=Berlin&results=4"
+  ],
+  "community-2569": [
+    "https://data.renfe.com/api/3/action/package_search?q=viajeros&rows=2"
   ],
   "community-2572": [
     "https://transport.opendata.ch/v1/locations?query=Zurich"
@@ -4099,14 +4568,32 @@
   "community-2641": [
     "https://bobsburgers-api.herokuapp.com/characters/1"
   ],
+  "community-2651": [
+    "https://finalspaceapi.com/api/v0/character/1"
+  ],
   "community-2652": [
     "https://galaxymovies.app/api/streaming-changes?provider=netflix"
+  ],
+  "community-2655": [
+    "https://hp-api.onrender.com/api/characters/house/gryffindor"
+  ],
+  "community-2671": [
+    "https://ron-swanson-quotes.herokuapp.com/v2/quotes/2"
+  ],
+  "community-2675": [
+    "https://stapi.co/api/v1/rest/character/search?pageNumber=0&pageSize=3"
+  ],
+  "community-2676": [
+    "https://starwarsgallery.netlify.app/api/images.json"
   ],
   "community-2680": [
     "https://swapi.dev/api/planets/1/"
   ],
   "community-2681": [
     "https://www.swapi.tech/api/planets/1"
+  ],
+  "community-2686": [
+    "https://thronesapi.com/api/v2/Characters/1"
   ],
   "community-2695": [
     "https://api.tvmaze.com/search/shows?q=earth"
@@ -4132,11 +4619,20 @@
   "community-2734": [
     "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=28.6&longitude=77.2&hourly=temperature_2m&models=icon_seamless&forecast_days=1"
   ],
+  "community-2735": [
+    "https://api.opensensemap.org/boxes?near=13.4050,52.5200&maxDistance=1000"
+  ],
   "community-2741": [
     "https://api.rainviewer.com/public/weather-maps.json"
   ],
   "community-2746": [
     "https://api.weather.gov/gridpoints/TOP/32,81/forecast"
+  ],
+  "community-2749": [
+    "https://goweather.xyz/v2/weather/Berlin"
+  ],
+  "community-2752": [
+    "https://weathertotals.com/api/v1/snow/season?format=csv"
   ],
   "community-2754": [
     "https://wttr.in/Delhi?format=j1"
@@ -4145,5 +4641,3750 @@
     "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis/csv/MODIS_C6_1_South_Asia_24h.csv",
     "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis/csv/MODIS_C6_1_Europe_24h.csv",
     "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis/csv/MODIS_C6_1_Australia_NewZealand_24h.csv"
+  ],
+  "ca-valet": [
+    "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=1"
+  ],
+  "ca-geomet": [
+    "https://api.weather.gc.ca/collections?f=json"
+  ],
+  "us-cfpb-complaints": [
+    "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=1"
+  ],
+  "env-bright-sky": [
+    "https://api.brightsky.dev/weather?lat=52&lon=7.6&date=2020-04-21"
+  ],
+  "bis-sdmx": [
+    "https://stats.bis.org/api/v2/structure/dataflow/BIS"
+  ],
+  "jp-boj-series": [
+    "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=json&lang=en&db=CO&startDate=202401&endDate=202504&code=TK99F1000601GCQ01000"
+  ],
+  "il-boi-sdmx": [
+    "https://edge.boi.org.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_GBP_ILS?lastNObservations=2&format=csv"
+  ],
+  "sg-singstat": [
+    "https://tablebuilder.singstat.gov.sg/api/table/tabledata/M700001?limit=1"
+  ],
+  "intl-unicef": [
+    "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,GLOBAL_DATAFLOW,1.0/ALB+DZA.MNCH_INSTDEL.?format=sdmx-json"
+  ],
+  "intl-wds": [
+    "https://search.worldbank.org/api/v3/wds?format=json&qterm=wind%20turbine&fl=docdt,count&rows=1"
+  ],
+  "learn-codewars": [
+    "https://www.codewars.com/api/v1/code-challenges/valid-braces"
+  ],
+  "learn-booker": [
+    "https://restful-booker.herokuapp.com/booking?checkin=2025-01-01"
+  ],
+  "learn-brands": [
+    "https://automationexercise.com/api/brandsList"
+  ],
+  "learn-books": [
+    "https://simple-books-api.click/books?limit=1"
+  ],
+  "learn-challenges": [
+    "https://apichallenges.com/api/challenges"
+  ],
+  "za-municipal-money": [
+    "https://municipaldata.treasury.gov.za/api/cubes"
+  ],
+  "ar-georef": [
+    "https://apis.datos.gob.ar/georef/api/v2.1/provincias?max=2"
+  ],
+  "ar-series": [
+    "https://apis.datos.gob.ar/series/api/series/?ids=103.1_I2N_2016_M_15&limit=2"
+  ],
+  "br-senado-admin": [
+    "https://adm.senado.gov.br/adm-dadosabertos/api/v1/senadores/despesas_ceaps/2008"
+  ],
+  "pe-bcrpdata": [
+    "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01288PM/json/2023-1/2023-2"
+  ],
+  "science-pangaea": [
+    "https://ws.pangaea.de/oai/provider?verb=Identify"
+  ],
+  "science-harvard-dataverse": [
+    "https://dataverse.harvard.edu/api/search?q=rainfall&type=dataset&per_page=1"
+  ],
+  "science-dryad": [
+    "https://datadryad.org/api/v2/search?q=rainfall&per_page=1"
+  ],
+  "science-zenodo": [
+    "https://zenodo.org/api/records?q=rainfall&size=1"
+  ],
+  "science-ror": [
+    "https://api.ror.org/v2/organizations?query=Oxford"
+  ],
+  "science-re3data": [
+    "https://www.re3data.org/api/v40/repositories"
+  ],
+  "in-reclaim-geo": [
+    "https://api.reclaim.city/geo/api/lookup?lat=13.0604&lng=80.2496"
+  ],
+  "in-reclaim-transit-api": [
+    "https://api.reclaim.city/transit/v1/systems?query=Chennai"
+  ],
+  "in-reclaim-traffic": [
+    "https://api.reclaim.city/traffic/v1/near?lat=12.9172&lon=77.6229&radius=400"
+  ],
+  "in-reclaim-tenders": [
+    "https://api.reclaim.city/tenders/v1/tenders?limit=1"
+  ],
+  "in-reclaim-cpi": [
+    "https://cpi.reclaimchennai.city/api/meta",
+    "https://cpi.reclaimchennai.city/api/map?date=2025-07-15"
+  ],
+  "in-reclaim-hrce": [
+    "https://hrce.reclaimchennai.city/api/trend"
+  ],
+  "in-reclaim-aqi": [
+    "https://pol.reclaimchennai.city/api/history?uid=all&metric=pm25&hours=24"
+  ],
+  "in-reclaim-survey": [
+    "https://cpi.reclaimchennai.city/analiz/api/explore/cards?limit=5"
+  ],
+  "geo-boundaries": [
+    "https://www.geoboundaries.org/api/current/gbOpen/IND/ADM1/"
+  ],
+  "photon-komoot": [
+    "https://photon.komoot.io/api/?q=Berlin&limit=1"
+  ],
+  "usgs-epqs": [
+    "https://epqs.nationalmap.gov/v1/json?x=-105&y=40&units=Meters&wkid=4326"
+  ],
+  "us-census-geocoder": [
+    "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4600+Silver+Hill+Rd%2C+Washington%2C+DC+20233&benchmark=Public_AR_Current&format=json"
+  ],
+  "no-kartverket-adresser": [
+    "https://api.kartverket.no/adresser/v1/sok?sok=Storgata&treffPerSide=1"
+  ],
+  "hk-mtr-next": [
+    "https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TCL&sta=HOK"
+  ],
+  "hk-kmb-eta": [
+    "https://data.etabus.gov.hk/v1/transport/kmb/eta/18492910339410B1/1/1"
+  ],
+  "hk-batch-stop-eta": [
+    "https://rt.data.gov.hk/v1/transport/batch/stop-eta/CTB/001050?lang=en"
+  ],
+  "gb-ukhsa-dashboard": [
+    "https://api.ukhsa-dashboard.data.gov.uk/themes/"
+  ],
+  "gb-givefood": [
+    "https://www.givefood.org.uk/api/2/needs/"
+  ],
+  "global-unhcr-statistics": [
+    "https://api.unhcr.org/population/v1/countries/"
+  ],
+  "global-worldbank-pip": [
+    "https://api.worldbank.org/pip/v1/pip?country=IND&year=2011&povline=3"
+  ],
+  "world-v3-0032ebcd6cca19": [
+    "https://repozitorij.unizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-00b17afbc1c964": [
+    "https://geoportal.lifewatchdev.eu/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-00b6054647abff": [
+    "https://ckan.madiphs.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-00fb94934aa92e": [
+    "https://publications.ess.eu/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-01b31b6840a626": [
+    "https://repozitorij.fer.unizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-0229d6d339975b": [
+    "https://scholars.ln.edu.hk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-022a5f7b3ac568": [
+    "https://investigadores.ucu.edu.uy/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-02586c0a83b88f": [
+    "https://www.odwb.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-0313c7e0eb0da0": [
+    "https://xtoria.grupoxcaret.com/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-033516bd2cb366": [
+    "https://phaidra.fh-salzburg.ac.at/api/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-036efb45a7f711": [
+    "https://catalog-intaros.nersc.no/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-037100b631c972": [
+    "https://cris.utec.edu.pe/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-0380068c706473": [
+    "https://cora.ucc.ie/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-03a57f5ba9a995": [
+    "https://dspace.unima.ac.mw/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-03adda7e51f04b": [
+    "https://phaidra.kphvie.ac.at/api/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-03b6babd467eee": [
+    "https://discovery.dundee.ac.uk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-03e1f26120383b": [
+    "https://scholar.unair.ac.id/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-041b2f51eb5475": [
+    "https://surin.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-046a22383a03bf": [
+    "https://data.brugge.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-048cd227569a6b": [
+    "https://datosabiertos.valledelcauca.gov.co/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-048d24e7b6dd11": [
+    "https://geodata.wwf.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-0495bccd0e4d63": [
+    "https://dspace.emu.ee/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-04bec201aefaaa": [
+    "https://data.ahri.org/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-04d97f16f6d294": [
+    "https://opendata.fr.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-04de9abbe0ffb0": [
+    "https://acikveri.denizli.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0514987aee0fcd": [
+    "https://utdr.utoledo.edu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-0533cb669699a9": [
+    "https://riisp.insp.mx/nada/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-0546b8cab09243": [
+    "https://data.te44.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-057b57e2e50bfd": [
+    "https://kossda.snu.ac.kr/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-05a151e1b1debc": [
+    "https://www.datafirst.uct.ac.za/dataportal/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-05ce6f40420cf6": [
+    "https://mapas-energiaelectrica.mendoza.gov.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-05fd29b7bc00e8": [
+    "https://publikationsserver.phtg.ch/servlets/OAIDataProvider?verb=ListMetadataFormats"
+  ],
+  "world-v3-060faf2a717cd8": [
+    "https://ir.iba.edu.pk/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-0611c89a38981c": [
+    "https://ohioopen.library.ohio.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-0639806a230817": [
+    "https://geoportal.tanahdatar.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-0640fc5c4e7eb8": [
+    "https://oregondigital.org/catalog/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-06461d2094efa4": [
+    "https://teikyo-u.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-06824f1f2e5883": [
+    "https://dspace.sabauni.edu.ge/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-06b6c405ddb5f2": [
+    "https://catalogue.geomartinique.fr/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-06d4f7c0fa7990": [
+    "https://technorep.tmf.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-0753024808230c": [
+    "https://rei.iteso.mx/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-079fa3abbd3049": [
+    "https://catalogo.datos.gba.gob.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-07ac3a9d901b06": [
+    "https://repository.northsouth.edu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-088475b9706809": [
+    "https://trafficdata.se/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-08bed75c95a42f": [
+    "https://kumedata.ulagos.cl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-08ee74e747365f": [
+    "https://inspire.gios.gov.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-08fd75c2dd3676": [
+    "https://cdigital.uv.mx/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-0915f4637bd22e": [
+    "https://rc-repositorio.cplp.org/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-0917ef025ecad9": [
+    "https://eprints.nmlindia.org/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-09342b0383ddce": [
+    "https://cris.openu.ac.il/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-09523c54e81ca7": [
+    "https://fipod.ifpindia.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-0983e6a1676645": [
+    "https://datosabiertos.muniguarco.go.cr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-09c50d0514c856": [
+    "https://archivo.ues.edu.sv/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-09efb50ce49d40": [
+    "https://aperta.ulakbim.gov.tr/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-0a5cf8e765b6e4": [
+    "https://dataportal.eu-interact.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0aa29e3b997a21": [
+    "https://www.paikkatietohakemisto.fi/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-0ab0fa872afd66": [
+    "https://data.stadt-zuerich.ch/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0b21ac6c01e162": [
+    "https://opendata.nas.gov.ua/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-0b26d29bccc4c0": [
+    "https://metadata.helcom.fi/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-0b6a276317dc6b": [
+    "https://data.buenosaires.gob.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0b95bab16a7a39": [
+    "https://ir.mksu.ac.ke/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-0c3ac211c2dd4b": [
+    "https://vogis.cnv.at/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-0c583f0817902b": [
+    "https://dataverse.tec.ac.cr/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-0c5fcab95debf9": [
+    "https://dati.regione.liguria.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0ca977d377a406": [
+    "https://pure.sruc.ac.uk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-0d0c2fe1b94077": [
+    "https://gerontomics.aging-research.group/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0d442e02b9b044": [
+    "https://ri.uaemex.mx/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-0da53a249baf58": [
+    "https://lema2.acad.univali.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-0da813bc695232": [
+    "https://repository.utm.md/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-0dd6938fd71966": [
+    "https://data.wu.ac.at/portal/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0ded583a73b34a": [
+    "https://elmi.hbku.edu.qa/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-0e752ff8355fb8": [
+    "https://opendata.pacitankab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0e9571cab51019": [
+    "https://otwartedane.umrajgrod.pl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0edb77a73c6a8c": [
+    "https://catalog.uredjenazemlja.hr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-0f6f78174e26c2": [
+    "https://datos.gob.cl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-10001a6e32588b": [
+    "https://researcharchive.lincoln.ac.nz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-103b36146b8e5c": [
+    "https://codeforcroatia.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-1072c1b072d258": [
+    "https://phichit.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-10c08bd31b7969": [
+    "https://data.thelist.tas.gov.au/datagn/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-10cefed8c473c5": [
+    "https://research.dcu.ie/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-10d302716e6f4e": [
+    "https://data.cantho.gov.vn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-1127e24b289c8e": [
+    "https://opendata.gov.je/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-11591104724e70": [
+    "https://dalia-bo.cnr.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-117f010b058537": [
+    "https://vet-erinar.vet.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-11c5f410855365": [
+    "https://mta.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1251eb1c960f74": [
+    "https://rehovot.datacity.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-125794a025cf7b": [
+    "https://acikveri.gaziantep.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-125e3ad4b808cc": [
+    "https://datos.odepa.gob.cl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-12e79fdd15ab89": [
+    "https://www.drugsandalcohol.ie/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-12fbb22ca9a7be": [
+    "https://cecoldo.dimar.mil.co/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-132039372d5bef": [
+    "https://toubkal.imist.ma/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-132c12802b6035": [
+    "https://catalogo.cultura.gob.pe/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-1338a1be241507": [
+    "https://ckan.island.is/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-137efa2c76bb8a": [
+    "https://repository.usmf.md/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-138b02cbe757dd": [
+    "https://datashare.ed.ac.uk/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-13921f5db43824": [
+    "https://data.kyivcity.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-13c0037102d5be": [
+    "https://dspace.iucaa.in/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-13c9710544a721": [
+    "https://dspace.ankara.edu.tr/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1416b0a6af64e9": [
+    "https://opendata.eawag.ch/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-148602aaf1c882": [
+    "https://opendata.ruhr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-14956cd093476a": [
+    "https://metadata.imas.utas.edu.au/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-14a5550c6007ba": [
+    "https://repository.up.ac.za/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-14d2303e79ae46": [
+    "https://dk.mors.si/oai/oai2.php?verb=ListMetadataFormats"
+  ],
+  "world-v3-14e1caa80b6d27": [
+    "https://researchrepository.ucd.ie/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-152b9b5fff0ccc": [
+    "https://statistik.ponorogo.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-153a5f3252bb55": [
+    "https://sano.rodbuk.pl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-154c01ce809cdb": [
+    "https://pnin-niger.org/anadonutrition/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-155b53fe1807e1": [
+    "https://meral.edu.mm/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-166c32c4c87cdb": [
+    "https://repozitorij.unios.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-1735c087f79e60": [
+    "https://ideaexchange.uakron.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-17a0aa47672bd5": [
+    "https://dspace.auk.edu.kw/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-17b30b59f901a9": [
+    "https://platform.alternative-project.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-17e2163d0afeb1": [
+    "https://data.teo-paysdelaloire.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-180112cbe625b7": [
+    "https://gis.perpusnas.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-1822947375a638": [
+    "https://maps.evsfw.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-18c85d892a7206": [
+    "https://chiangrai-local.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-18e492b5679c6a": [
+    "https://dataverse.sytenko.org.ua/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-18ee19f75bd54e": [
+    "https://microdata.nbs.go.tz/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-19032f553e93ef": [
+    "https://eprints.uklo.edu.mk/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-190aff56ba81f7": [
+    "https://opendata.wewis.vlaanderen.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-19940aaaa61a31": [
+    "https://yorkspace.library.yorku.ca/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-19c1e8d4b49ef6": [
+    "https://qhdb.hku.hk/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-19d55f990705fa": [
+    "https://brocku.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-19fb59aaba0a66": [
+    "https://reirs.anas.az/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1a42ad23cd61c3": [
+    "https://trentu.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1a5392104ebfe4": [
+    "https://www.e-zybw.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-1a7a0b62365e05": [
+    "https://gis.ogunstate.gov.ng/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-1a8e6d25c007c2": [
+    "https://ecosur.repositorioinstitucional.mx/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1abb19092516a1": [
+    "https://cris.mruni.eu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1ad8a389f6e79a": [
+    "https://deltaenigma-landing.irods.surfsara.nl/oai/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-1b0436625ed4cd": [
+    "https://opendata.greifswald.de/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-1b943cc80f3ffb": [
+    "https://metadata.macmatlas.net/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-1b9c6c1dab0185": [
+    "https://nada.nis.gov.kh/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-1bc44f5bdce23e": [
+    "https://ssentransmission.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-1bdf6f69ea80b0": [
+    "https://data.bl.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-1c0d0b0093f1f0": [
+    "https://pure.unic.ac.cy/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-1c45f6e5968d8e": [
+    "https://microdata.gov.in/NADA/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-1ce76848cf8528": [
+    "https://repositori.uib.cat/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1d1778621dd1e0": [
+    "https://repozitar.fhv.uniza.sk/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1d9e01a32d788b": [
+    "https://ecommons.aku.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-1da806642ed88c": [
+    "https://repository.wyb.ac.lk/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1dfb0b78d3de48": [
+    "https://geovisor.smt-onic.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-1e085f0530af04": [
+    "https://geonode.ggcity.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-1e66ff8a254853": [
+    "https://inspireportal.egov.bg/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-1e8680f6ec99f9": [
+    "https://geoportal.ucr.ac.cr/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-1e92a0a3c07b0f": [
+    "https://researchspace.auckland.ac.nz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1eef2f8638d6b9": [
+    "https://acikveri.uskudar.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-1f0c734382e77c": [
+    "https://datosabiertos.malaga.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-1f483180f0f111": [
+    "https://opendata.aveyron.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-1f4a3264f3dcbd": [
+    "https://catalog.data.patras.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-1f4f4703aca1ff": [
+    "https://handelskammer.ei-basel.hasdai.org/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-1f75c66f993b17": [
+    "https://openscience.ge/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-1fa474af7d8e4a": [
+    "https://ir.library.oregonstate.edu/catalog/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-1ff5be56b0fe50": [
+    "https://fount.aucegypt.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-201cbdf505cb7a": [
+    "https://opendata.mons.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-207393345a1767": [
+    "https://jigd.kaltimprov.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-20857316a33863": [
+    "https://microdata.insd.bf/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-208fc260ae0956": [
+    "https://geoportal.bantulkab.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-21441a685779c7": [
+    "https://buleria.unileon.es/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-215bd087776474": [
+    "https://pk.rodbuk.pl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-220fa2bfbc87d1": [
+    "https://opendata.kreis-guetersloh.de/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-221a39e207d4c1": [
+    "https://researchhub.buan.ac.bw/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-225f14f6eaed60": [
+    "https://marmaradepremriski.bogazici.edu.tr/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-229f619017befe": [
+    "https://nada.zamstats.gov.zm/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-22d828489c08f8": [
+    "https://metadata.biodiversityireland.ie/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-22e7081ca35098": [
+    "https://opendata.cityofathens.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2347e8827beb48": [
+    "https://rivec.institut-palanka.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-23ce69e797734e": [
+    "https://hit.repozitorij.ffzg.unizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-2406ec524466c2": [
+    "https://datos.loberia.gov.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2415f098f509f0": [
+    "https://data.wollondilly.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-2467d70b89ffe3": [
+    "https://dataverse.deic.dk/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-250921aa63df75": [
+    "https://geostat.gov.hr/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-2521a584d908b1": [
+    "https://ide.igp.gob.pe/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-2538cfb5b447f7": [
+    "https://datahub.inowas.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-254b90f1dab4aa": [
+    "https://zu.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-25605515d20f2f": [
+    "https://rep.vstu.by/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2561f0aa052d85": [
+    "https://dl.lib.uom.lk/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-257d75c439d9cc": [
+    "https://cris.ucv.edu.pe/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-259b064d615d45": [
+    "https://ckan.urbanstack.de/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-25a836f9b70182": [
+    "https://data.rotterdam.nl/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-26381aaa633fe5": [
+    "https://idesca.munisc.go.cr/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-264145d31daa5d": [
+    "https://geodata.bandung.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-266fa0a24d57a7": [
+    "https://yala.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2670cb523a5b25": [
+    "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-267531a90c9835": [
+    "https://pure.kaist.ac.kr/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-26a279555de0c2": [
+    "https://pure.uos.ac.kr/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-26d16f1d39559e": [
+    "https://data.sbb.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-270c207a2448ab": [
+    "https://opendata.fluvius.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-271454cb57ac9e": [
+    "https://pub.mater.uni-mate.hu/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-271f9789e16718": [
+    "https://sistemas.inec.cr/pad5/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-2897774c1e079b": [
+    "https://gnanaganga.alliance.edu.in/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-28b5059e42f9e8": [
+    "https://ir.ucc.edu.gh/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2934f3d03129f5": [
+    "https://dataverse.adp.fdv.uni-lj.si/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-294a7f3d1799fe": [
+    "https://antiresist-catalog.unibas.ch/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2981d445b3582f": [
+    "https://geonode.bgeoinorca.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-29c0fe864fb214": [
+    "https://pisda.sukoharjokab.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-29c36a9eafc7ec": [
+    "https://faculty.up.edu.pe/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-29d154c4c3997d": [
+    "https://data.larochesuryon.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-2a35f42c46e23c": [
+    "https://dspace.nitrkl.ac.in/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2aace2ecbd54ef": [
+    "https://repositorio.columbia.edu.py/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2acb2eada4d581": [
+    "https://gery.gef.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2b0a8e7ba5f4bf": [
+    "https://opendata.hasadna.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2b3afa86d7f162": [
+    "https://redesdevalor-bogota-laburbano.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-2b6610db492b33": [
+    "https://cris.technion.ac.il/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-2b6e7ca897c3c7": [
+    "https://www.guyane-sig.fr/fr/indexer/service/ckan/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2bf149c9ce4b75": [
+    "https://ruor.uottawa.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2bf978f86792ba": [
+    "https://radar.ibiss.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2c3f352c78e56e": [
+    "https://repozitorij.srce.unizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-2ce18715499d80": [
+    "https://opendata.housing.gov.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2ced28b23f25c9": [
+    "https://microdata.instat.ml/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-2d033201a23aa9": [
+    "https://s2s.digimat.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-2d341ddf6378b9": [
+    "https://irek.ase.md/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2d470bca79f271": [
+    "https://scholar.mzumbe.ac.tz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-2dae4d28ec1d9d": [
+    "https://dataplatform.knmi.nl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2e1807aea129d4": [
+    "https://microdata.nsanamibia.com/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-2e3961c692769d": [
+    "https://opendata.ugr.es/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2e56cd10d71bb8": [
+    "https://maps.us.forestwatch.online/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-2e84c1c8664893": [
+    "https://dados.rs.gov.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2eb49720f99146": [
+    "https://mapas.bccba.org.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-2ee8dccd930d98": [
+    "https://researchdata.tuwien.ac.at/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-2eee60959fd9e5": [
+    "https://data.tampere.fi/data/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2ef9e5258c7e42": [
+    "https://geoportal.puna.org.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-2f14f11a30c658": [
+    "https://datosinvestigacion.udistrital.edu.co/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-2f66459a4efcd6": [
+    "https://maps.mapaction.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-2fa221a28dd03b": [
+    "https://breitband-in-sh.de/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-2fd22bcef3ed33": [
+    "https://sig.pgc-argane.ma/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-2fe61c30a010fd": [
+    "https://data-portal.climatecentre.be/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-3058a6b180a9e4": [
+    "https://aichiu.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-307b41ee13006d": [
+    "https://dspace.cusat.ac.in/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-309dbe2b564af3": [
+    "https://data.nbco.gov.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-30b8497a4ae685": [
+    "https://ir.bellsuniversity.edu.ng/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-30cbef52aa82d2": [
+    "https://datos.inidep.edu.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-3142021d96c1ff": [
+    "https://frame-vn.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-31461903d87733": [
+    "https://ibestat.es/edatos/apps/catalogo/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-318307487e6f46": [
+    "https://geoscience.data.qld.gov.au/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-31c462434d45c9": [
+    "https://karuspace.karu.ac.ke/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-31cfbc49c642c6": [
+    "https://rcn.inct.gov.tl/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-31d74140011562": [
+    "https://datosabiertos.sefircoahuila.gob.mx/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-322edae9ff1415": [
+    "https://sipww.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-325fc2b6c87c33": [
+    "https://sig-altotamega.pt/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-326459255f4ab7": [
+    "https://catalogue.eidf.ac.uk/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-327fd23f7c265d": [
+    "https://iris.unirsm.sm/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-329f3b28afac31": [
+    "https://taju.uniarts.fi/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-32d4f43a8298ec": [
+    "https://opensdi.icfoss.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-32e1a6abb77c75": [
+    "https://maps.acronex.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-3356c756e8e161": [
+    "https://opendata.angus.gov.uk/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-343921c19db2ca": [
+    "https://maps.ld.forestwatch.online/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-34632d80df325a": [
+    "https://research.sabanciuniv.edu/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-3467e0d88d3b87": [
+    "https://microdata.statsbots.org.bw/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-3468eb0502b34d": [
+    "https://dms.hiv.health.gov.mw/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-35666b7df14ed1": [
+    "https://veri.tuzla.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-358726e6445060": [
+    "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-35d81cf859827d": [
+    "https://redata.anii.org.uy/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-35dce0a79eb0fe": [
+    "https://ckanfeo.ymparisto.fi/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-361c218474a039": [
+    "https://digital.kenyon.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-363e9829c9121d": [
+    "https://etd.ohiolink.edu/acprod/odb_etd/ws/oai/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-368537f7a1fc67": [
+    "https://data.ajman.ae/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-369bc86b241072": [
+    "https://datospararesiliencia.cl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-36e03b09b481e1": [
+    "https://geoportal.cilss.int/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-36e84cf24b7ef9": [
+    "https://cgis.muntinlupacity.gov.ph/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-377b3c2e3026d6": [
+    "https://luims.dlpp.gov.pg/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-3782270e42f4b9": [
+    "https://geoportal.asahankab.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-37d5d09ad7b8dd": [
+    "https://data.gouv.nc/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-37f6ec4036ed53": [
+    "https://statistics.knbs.or.ke/nada/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-38a09a48583b95": [
+    "https://weizmann.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-38d56c252dc487": [
+    "https://lire.ubm.ac.cd/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-3913dda0c43ebf": [
+    "https://geodata.utu.fi/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-39144353378b4e": [
+    "https://su-plus.strathmore.edu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-39247dc99995c6": [
+    "https://repozitorij.ffos.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-397560a203119f": [
+    "https://sisaket.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-39b7bed6242673": [
+    "https://datarepository.kth.se/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-3a3a71f93e129c": [
+    "https://cris.bgu.ac.il/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-3a901154689f0c": [
+    "https://repozitorij.meteo.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-3aac7d8b0ace53": [
+    "https://research.abo.fi/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-3b57dbd7548681": [
+    "https://data.danubius-ri.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-3b721ad9817ad2": [
+    "https://khazna.ku.ac.ae/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-3be486da72599c": [
+    "https://geopresovregion.sk/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-3c332d2fca3e32": [
+    "https://repozitorij.sfzg.unizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-3c38162ae1f1ac": [
+    "https://repository.tugraz.at/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-3c79565857b28c": [
+    "https://microdata.statsghana.gov.gh/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-3c97e4ddbb5f81": [
+    "https://opendata.rvr.ruhr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-3cd7bfe22f7a7f": [
+    "https://datacatalog.tusla.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-3cdc4f103dad2d": [
+    "https://geonetwork.geoinfobox.com/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-3d0a66fc537201": [
+    "https://terralab.iieb.org.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-3d446bbc4ad782": [
+    "https://ckan.tirana.al/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-3d6c11131a4c08": [
+    "https://visorgis.lujandecuyo.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-3dc63b268a3413": [
+    "https://queensland.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-3e1f4ead07e15a": [
+    "https://intor.torlakinstitut.com/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-3e2ff93e54ebe9": [
+    "https://arrow.tudublin.ie/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-3e72a674249b52": [
+    "https://dspace.uac.bj/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-3e8ae9177304ae": [
+    "https://egeologija.si/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-3e9f32c1d85d4d": [
+    "https://repo.sadilar.org/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-3f26d5725647a8": [
+    "https://datos.acumar.gob.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-3f495acabe15a9": [
+    "https://gis.orasecom.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-3f7c99877c9e20": [
+    "https://portal.gfms.gistda.or.th/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-3f8471cecb96d7": [
+    "https://dati.lnb.lv/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-3fb8d47ef98103": [
+    "https://rses.ince.md/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-3fbf6446a5c657": [
+    "https://vinar.vin.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-3fcfaefdf0855a": [
+    "https://repository.damascusuniversity.edu.sy/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-3fe16365c0ec76": [
+    "https://mapas.ciefap.org.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-4021635b5ecd00": [
+    "https://data.taltech.ee/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-40345aa0eb3a98": [
+    "https://repositorio.ssn.unam.mx/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-408109ff74f1ef": [
+    "https://digitalcommons.isical.ac.in/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-40f4fea04caf1b": [
+    "https://imori.ac.mn/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4120aa75b2d4b8": [
+    "https://midas.lt/web/action/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-423ec46a1e2e0b": [
+    "https://cris.continental.edu.pe/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-425541bbbd227e": [
+    "https://microdata.armstat.am/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-426ac023a2689f": [
+    "https://greencities.cica.es/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-42794cc312b85d": [
+    "https://researchdata.ntu.edu.sg/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-427b72cce2022f": [
+    "https://hautespyrenees.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-42bc51bc9cfd39": [
+    "https://olympias.lib.uoi.gr/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-42f981ca46d95e": [
+    "https://opendata.euroinfosicilia.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-43088db51bc29b": [
+    "https://www.traffic4cyprus.org.cy/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4314116f193506": [
+    "https://geo.cidetic.unlu.edu.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-4323e40d936f48": [
+    "https://pure.uj.ac.za/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-434767620864db": [
+    "https://data.presov.sk/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4404e169d97f34": [
+    "https://data.gns.cri.nz/metadata/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-44063144e48052": [
+    "https://onderwijsdata.duo.nl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-443826e23422e2": [
+    "https://scidm.nchc.org.tw/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-443bf3e9057ec0": [
+    "https://repozitorij.forenzika.unist.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-443c643c53487f": [
+    "https://den-haag-opendata.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-4498719788de72": [
+    "https://res.sltc.ac.lk/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4498e9f0ca5e20": [
+    "https://mural.maynoothuniversity.ie/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-44e39146a720fe": [
+    "https://daten.sg.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-4505bc9e39f6c4": [
+    "https://geoportal.lujandecuyo.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-459a54f65d4373": [
+    "https://gkhub.earthobservations.org/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-45df0850f8b600": [
+    "https://open.nrw/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-45edaa9071c3f7": [
+    "https://www.researchbank.ac.nz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-461636db7a80e3": [
+    "https://dados.ipb.pt/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-4676a8540e1a83": [
+    "https://www.resiliencemada.gov.mg/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-4699a9bab12c89": [
+    "https://cookgeo.gov.ck/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-46d3c749aa4a58": [
+    "https://opendata.vnptit.vn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-470c27f4b3feeb": [
+    "https://data.endeavourenergy.com.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-4710c4f4f8aeb7": [
+    "https://catalogo.sit.comune.bassano.vi.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-473ca93a9ab88e": [
+    "https://researchdata.cuhk.edu.hk/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-47594a41defc33": [
+    "https://data.gov.kg/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-475f2593733b57": [
+    "https://cris.tau.ac.il/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-4797ee1b374d57": [
+    "https://znsdi.szi.gov.zm/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-47b213a65b4744": [
+    "https://geonode.revivetulago.mx/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-47c9f78b52ab11": [
+    "https://data.occitanie.education.gouv.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-481f8fced1d561": [
+    "https://scidc.nju.edu.cn/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-487402c66b542e": [
+    "https://pure.ulster.ac.uk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-48a5937095135f": [
+    "https://toho.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-48ef7cc36f9694": [
+    "https://data.govmu.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-49a350c5fc7c9e": [
+    "https://catalogodatos.gub.uy/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-49a36c46413fb3": [
+    "https://repo.uni.opole.pl/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-49a6d2d058cfb7": [
+    "https://geonetwork.swissdatacube.org/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-49f412d45d6404": [
+    "https://krepozit.kre.hu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4a013f90525c83": [
+    "https://natwork-data-portal.iti.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4a60d547258bec": [
+    "https://repozitorij.krs.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-4a808c9c14e797": [
+    "https://nadre.ethernet.edu.et/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-4c1196b056c1ab": [
+    "https://vtc.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-4c4553985ccd6b": [
+    "https://zuscholars.zu.ac.ae/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-4ca77c36719dd1": [
+    "https://ckan.mmhk.cz/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4cd893c5497cd8": [
+    "https://erepository.uonbi.ac.ke/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4cfe96df9a9309": [
+    "https://sk.oristano.cnr.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-4d0304b2493513": [
+    "https://geoportail.cdig.td/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-4d1c6865e4385c": [
+    "https://metadata.geokuup.ee/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-4e2301dc7fc033": [
+    "https://datosabiertos.motril.es/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4e235886a0f20d": [
+    "https://elib.bspu.by/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4e37c66935dcb4": [
+    "https://opendata.elia.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-4e515faa2092fa": [
+    "https://data.hawkesbury.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-4e5816b9e733bd": [
+    "https://yasothon.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4e5b196757ef18": [
+    "https://datosabiertos.infocdmx.org.mx/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4e6fb887eda16e": [
+    "https://metadata.geoportaal.ee/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-4e72fe73155b91": [
+    "https://www.juntadeandalucia.es/datosabiertos/portal/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4ead1077cf5edb": [
+    "https://researchspace.csir.co.za/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4ec0be4bbc195f": [
+    "https://ontariotechu.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4eea3639309e6d": [
+    "https://dati.lazio.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-4f023a5629b496": [
+    "https://microdata.insguinee.org/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-4f12c730bb4ec8": [
+    "https://repository.unam.edu.na/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4f2ec20d18efad": [
+    "https://dc.cbn.gov.ng/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-4f505ab5a0f71f": [
+    "https://dspace.univ-tlemcen.dz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-4f8a076cde0073": [
+    "https://eprints.unite.edu.mk/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-4fd62dbe90becb": [
+    "https://nienetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-506f0149e42f53": [
+    "https://ckan.jbrj.gov.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-50c3f0f3f62bca": [
+    "https://repozitorij.mef.unizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-50e36624fbf828": [
+    "https://mapas-mineria.mendoza.gov.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-5137091d31c242": [
+    "https://opendata.ncse.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5149b10e041604": [
+    "https://dspace.zcas.edu.zm/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-51549091c6d5e8": [
+    "https://eresearch.qmu.ac.uk/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-518426e26dac7b": [
+    "https://repository.act.ac.rw/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5187575b6c7508": [
+    "https://repo.ac.lk/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-519194fea9063e": [
+    "https://devisu.forscenter.ch/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-51924c4e0d09a9": [
+    "https://jerusalem.datacity.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-51c06a4cc1b4d5": [
+    "https://repozitorij.eizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-51c6b843d072ab": [
+    "https://geonode.dh.unica.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-51d807e1e5ded3": [
+    "https://kyutech.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-52074215f2bffb": [
+    "https://data.cimmyt.org/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-527f5d4abbe9d8": [
+    "https://libra.unine.ch/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-52d3de9401be2d": [
+    "https://smusg.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-52fe9abe541a7d": [
+    "https://carleton.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-530ed4ee830f1a": [
+    "https://w3.bsu.by/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-53b2fa0db12d14": [
+    "https://bridge.inu.ac.kr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-54113c994bd050": [
+    "https://data.smartdublin.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-54a372cc07506d": [
+    "https://carto-comores.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-553a79c4f470ab": [
+    "https://research.itu.edu.tr/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-557d0747fbb1bf": [
+    "https://opendata.herne.de/katalogopendata/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-55ba4c1b9fc2df": [
+    "https://metadata-dss.tecotec.vn/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-55f0104f6e9ce4": [
+    "https://dados.ifrn.edu.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-56264fff789e3a": [
+    "https://repository.efri.uniri.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-5653142b4bcded": [
+    "https://maps.geologyscience.ru/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-56934adb5d8920": [
+    "https://dataverse.lib.unb.ca/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-569d3222e3abfb": [
+    "https://ir.nust.na/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-56d695068feaef": [
+    "https://geo.idejuy.jujuy.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-57a9504f67ca62": [
+    "https://repositorio.unitec.edu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-57abd62a5f4bc7": [
+    "https://qspace.qu.edu.qa/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5804917b8bbc4e": [
+    "https://data.trca.ca/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-586fd6af748228": [
+    "https://repozitorij.hrstud.unizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-58894523ccdac4": [
+    "https://research.mpu.edu.mo/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-590c1e0aaceeef": [
+    "https://repository.adu.ac.ae/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-591624cacea21e": [
+    "https://datos.segeplan.gob.gt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5933e1c2dd6f04": [
+    "https://catalogo.datosabiertos.gob.pe/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-594ecc300f9b7f": [
+    "https://gisportal.bukidnon.gov.ph/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-59cc6ddf9a482f": [
+    "https://geoportal.slemankab.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-59dffc15927336": [
+    "https://dspace.tsu.ge/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-59f44367f10a8c": [
+    "https://rdm.inesctec.pt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-59f970d062577a": [
+    "https://dados.iff.edu.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5a169e93ff360e": [
+    "https://portalcris.ku.lt/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5a1ebf9f902f31": [
+    "https://iris.hi.is/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-5a265e7d1ebc51": [
+    "https://geossipp.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-5a4a21f8835c77": [
+    "https://datos.ucn.cl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-5b58038c33114e": [
+    "https://data.ncku.edu.tw/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5b5d31e4969ab7": [
+    "https://data.beta.geodan.nl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5b96622636e158": [
+    "https://geo.igb-berlin.de/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-5ba5c9d1eb94f0": [
+    "https://ide.santarosamendoza.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-5bf5d0e76882d5": [
+    "https://repository.ua.aw/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5c02a4d7cfc605": [
+    "https://ckan-stella-pss.greensupplychain.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5c05de23f4c15e": [
+    "https://dir.upsc.md/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5c13d19a7d105b": [
+    "https://datacatalog.limerick.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5c248a6af3103e": [
+    "https://dados.ifto.edu.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5ca466101e2c17": [
+    "https://acikveri.konya.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5cfaed3eff2540": [
+    "https://www.nb.no/sprakbanken/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-5cfd2a02cb7472": [
+    "https://idecapital.cc.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-5d5a3dabad298a": [
+    "https://kokushikan.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-5db46f21b8527e": [
+    "https://digitalcommons.linfield.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-5db512f91da8c0": [
+    "https://prc.digitalwallonia.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-5de2de0d478542": [
+    "https://microdata.mizizielimu.org/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-5debe496aa2bab": [
+    "https://acikveri.marmaris.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5e007ca67168e7": [
+    "https://scholars.wlu.ca/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-5e2ae9274e9501": [
+    "https://ide.ucuenca.edu.ec/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-5e417addafe21c": [
+    "https://geonode.balikpapan.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-5f10bd512009c6": [
+    "https://repository.uok.ac.rw/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5f20b9bbe80f8c": [
+    "https://arche.acdh.oeaw.ac.at/oaipmh/?verb=ListMetadataFormats"
+  ],
+  "world-v3-5f352d3d86f82b": [
+    "https://eduo.osu.cz/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5f531f3c3dc73a": [
+    "https://ir.jooust.ac.ke/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5f8cec5836ebd2": [
+    "https://opendata.cmu.ac.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-5fb7e67bb5bda9": [
+    "https://india.climateverse.net/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-5fcc1d0e3053a5": [
+    "https://openaccess.marmara.edu.tr/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-5ff3164a6b860a": [
+    "https://www.datastro.eu/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-5ffd723c5535de": [
+    "https://geoportal-stnmt.tphcm.gov.vn/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-60263a6ed285ca": [
+    "https://data.zagreb.hr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-602759303c6ba0": [
+    "https://nada.statistics.gov.lk/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-60750e14901349": [
+    "https://observatoire-climat.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-6083cfe8ae9cb1": [
+    "https://nistep.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-60a021f17c42de": [
+    "https://salmon.irea.cnr.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-61046edb1306f1": [
+    "https://data.namur.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-61193d0e7226ae": [
+    "https://cibnor.repositorioinstitucional.mx/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-6155629ba918d6": [
+    "https://opendata.comune.forli.fc.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6173267591f1d2": [
+    "https://repository.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-6205763cc8eb4e": [
+    "https://microdata.nigerianstat.gov.ng/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-627893560dff3d": [
+    "https://elib.gsmu.by/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-6292a9fb2037ca": [
+    "https://fis.upravazasume.gov.rs/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-62a8b2b9b18b26": [
+    "https://datosabiertos.mspas.gob.gt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-62e6532990cd8b": [
+    "https://dataverse.theacss.org/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-62f3099e602c7d": [
+    "https://research.knu.ac.kr/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-6334029ad58ba6": [
+    "https://phmecv.uemoa.int/nada/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-6375c08113bea6": [
+    "https://www.geoportalksk.sk/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-6411779526cc69": [
+    "https://data.maugescommunaute.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-64a076113d8538": [
+    "https://microdata.sbs.gov.ws/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-64a7e62698313e": [
+    "https://corescholar.libraries.wright.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-64b0163852fbc3": [
+    "https://cris.vtt.fi/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-64dfb4c2abaf2e": [
+    "https://rishonlezion.datacity.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-653c1d67c389f8": [
+    "https://journalismschemes.cnam.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-65aba77d28c272": [
+    "https://dspace.library.manuu.edu.in/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-6616eac7c0b654": [
+    "https://data.toll.no/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-661cfa40a37611": [
+    "https://hardmin.heal-link.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-667688ed5d2abb": [
+    "https://antcat.antarcticanz.govt.nz/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-6742c68fefd523": [
+    "https://scholarworks.aub.edu.lb/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-676ba28add93d9": [
+    "https://cris.haifa.ac.il/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-6778df824dd29b": [
+    "https://data.tanjabbarkab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-67f17957470292": [
+    "https://repository.eduhk.hk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-67f47c73ef070b": [
+    "https://datos.uautonoma.cl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-680d7c59eacadd": [
+    "https://data.uitm.edu.my/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-684f0fcc5049da": [
+    "https://pattani-local.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-686d2c9ca67d84": [
+    "https://adk.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-695069ef3c8b23": [
+    "https://cherry.chem.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-69b14e35eabc0d": [
+    "https://www.datosabiertos.gob.pa/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-69cdb1d9ff7216": [
+    "https://datacatalog.regione.emilia-romagna.it/catalogCTA/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6a12821a53627e": [
+    "https://pilot.data.gov.la/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6a3a4aa7e53482": [
+    "https://redicyt.dicyt.umss.edu.bo/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-6a9bb6d3018c68": [
+    "https://mental-data.datacity.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6ad1eb357178fa": [
+    "https://dati.comune.fe.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6b164a0919bcdc": [
+    "https://research-data.tmu.edu.tw/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-6b598d835cdea4": [
+    "https://data.gr.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-6ba44523dfb21d": [
+    "https://datamx.io/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6be403106e55b2": [
+    "https://veri.sakarya.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6c0360caad6bbd": [
+    "https://boris-portal.unibe.ch/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-6c3daf4ffddb4b": [
+    "https://data.liverpool.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-6d082152f4f2ec": [
+    "https://omega.polsl.pl/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-6d4c1daf3de3ee": [
+    "https://lawcommons.lclark.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-6d89d0275d409a": [
+    "https://eprints.iliauni.edu.ge/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-6d8a2bbb80965d": [
+    "https://www.envidat.ch/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6d8cdf77973820": [
+    "https://rep.vsu.by/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-6d9ff6163d684b": [
+    "https://dataset.gov.md/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6dacdf98b28a08": [
+    "https://idesep.senamhi.gob.pe/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-6df84fa370dd17": [
+    "https://bindani.izt.uam.mx/catalog/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-6e490c1c511616": [
+    "https://geonetwork.geocentive.at/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-6e701156513296": [
+    "https://dataverse.unisimon.edu.co/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-6e7f04a70abaf9": [
+    "https://data.nigeriase4all.gov.ng/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-6e9e3627d04a5c": [
+    "https://gis.smartbirds.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-6ebb249b50cbea": [
+    "https://geodata.benguelacc.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-6ec05d0e8ac9f2": [
+    "https://transportdata.be/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-6f028d05bd6efd": [
+    "https://rdb.p.lodz.pl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-6f0e33b3e8d657": [
+    "https://data.camden.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-6fb0ee25ae6a8f": [
+    "https://unicatt.digitalcommonsdata.com/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7063f2d196f6cf": [
+    "https://metadata.mkdc.vn/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-70b90b9890c285": [
+    "https://ckan.recetox.cz/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-713251fde18a73": [
+    "https://ckan.hidalgo2.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-714dde00e10880": [
+    "https://orion.tec.ac.cr/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7154da9eb399c7": [
+    "https://opendata.openscience.ubbcluj.ro/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-715deee8784383": [
+    "https://data.svk.se/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7187e26cdbec7c": [
+    "https://metadatos.igm.gub.uy/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-71d460ba7ced85": [
+    "https://geonetwork.geoservices.hu/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-7203dfd4cdbeb1": [
+    "https://cedoc-webgis.regione.sardegna.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-724f50bb75bceb": [
+    "https://liser.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7265499e14b1d4": [
+    "https://opendata.com.pk/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-72a45cd836acf8": [
+    "https://rep.barsu.by/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-72a56960bbaff6": [
+    "https://impressions.manipal.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-72bd252bab3c86": [
+    "https://dspace.usj.edu.mo/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-72cb49b4f8290a": [
+    "https://geonode.niagarageopark.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-72cc6babf91a8e": [
+    "https://repository.unab.edu.co/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-731eaa6e098903": [
+    "https://noad.sci.am/dlibra/oai-pmh-repository.xml?verb=ListMetadataFormats"
+  ],
+  "world-v3-736c419788d80c": [
+    "https://repo-ugs.infoacademia.org/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-73724086d59eff": [
+    "https://openworks.wooster.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-7384035c6632c0": [
+    "https://data.mel.cgiar.org/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-73cc46c949eab5": [
+    "https://b2find.eudat.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-73f072feacd48f": [
+    "https://data.malevizi.gov.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-744008474a10f9": [
+    "https://eurobodalla.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-74637b178e856a": [
+    "https://pda.ifpa.edu.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7487b910d4113e": [
+    "https://geoportalinds.gov.md/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-74a382897b3846": [
+    "https://cris.ulima.edu.pe/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-74d4c364866c73": [
+    "https://sig.lenyconseil.fr/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-74f61873f95d0e": [
+    "https://data.mukachevo-rada.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7606a5d70b77e2": [
+    "https://farmtech.tech4you.unical.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-76d006bb608594": [
+    "https://opendata.cittametropolitanaroma.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-770036118aa76e": [
+    "https://pure.ups.edu.ec/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-775a07a14c6382": [
+    "https://datos.entrerios.gov.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-779e912d083fe9": [
+    "https://rep.polessu.by/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-77e8dc0ccfe8cc": [
+    "https://dados.es.gov.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-781d240d3a25f2": [
+    "https://iochem-bd.matter.toronto.edu/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-7873e1b205b639": [
+    "https://msuir.usm.md/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-788bbc34b2f1a3": [
+    "https://microdatos.sunat.gob.pe/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-78fdeafa2747f2": [
+    "https://data.gov.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7973ee059003ba": [
+    "https://savagis.org/metadatacatalogue/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-798c070c848e56": [
+    "https://agridata.ansd.sn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-79db17148cd726": [
+    "https://repository.unesco.gov.ph/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-79e316ba5921cd": [
+    "https://korpus.cz/vlo/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-79fd0d9cccf665": [
+    "https://dspace.eatda.edu.az/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-7a2a54cc078807": [
+    "https://science.rsu.lv/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7a69350e2aa862": [
+    "https://data.depositar.io/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7a8816f22740f1": [
+    "https://sdi.thessaloniki.gr/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-7acea18272a6c1": [
+    "https://maale-adummim.datacity.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7ad3996d4e2222": [
+    "https://purerims.smu.ac.za/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7af280d316b142": [
+    "https://phaidra.vetmeduni.ac.at/api/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7b0beb0941ac95": [
+    "https://geoportal.bukittinggikota.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-7b66b0348f1fd6": [
+    "https://cris.biu.ac.il/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7b72a5d5b2efd0": [
+    "https://dataverse.ai4ec.ac.cn/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-7bba54af6a9ec1": [
+    "https://data.rivm.nl/meta/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-7bca2e411d81c1": [
+    "https://nhrdm.nimr.or.tz/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-7bfccef100700c": [
+    "https://ot-fmc.unison.mx/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7c14dbac3f74b1": [
+    "https://dati.comune.roma.it/catalog/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7c352d71a3f1ec": [
+    "https://sejong.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7cad33bd1e2eb7": [
+    "https://scholars.hkmu.edu.hk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-7d0777b491489b": [
+    "https://geoportal.salta.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-7d3d57959eed4d": [
+    "https://scholarworks.bgsu.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-7db8cee0157107": [
+    "https://saprindata.samrc.ac.za/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-7e6c9c01fe5060": [
+    "https://crd.resilienceacademy.ac.tz/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-7e8109eba35c04": [
+    "https://geonode.indiaobservatory.org.in/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-7ea1f13ee39cc6": [
+    "https://geoportale.regione.lazio.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-7f14f5c2f66664": [
+    "https://ide.godoycruz.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-7f74d59e1270d3": [
+    "https://geonode.rimes.int/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-7f8bdb3cb9f923": [
+    "https://dados.ifrs.edu.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-7fca67a7d0d838": [
+    "https://dati.port.taranto.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-80743c8412ecf0": [
+    "https://geonode.pyrcarto.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-80e2b81c3a93e7": [
+    "https://cbadatos.com.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-80f63bbae4ad48": [
+    "https://datos.ciudaddecorrientes.gov.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-81b50d39f1e3a8": [
+    "https://engagedscholarship.csuohio.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-81d487e3d26701": [
+    "https://www.geoportaligm.gob.ec/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-820d878d66284d": [
+    "https://oaks.kent.edu/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-8244348a70e247": [
+    "https://geonode.copeco.gob.hn/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-82586e4c9975bd": [
+    "https://microdata.lisgislr.org/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-8283fee9af633b": [
+    "https://e-book.fwf.ac.at/api/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-82a1385007d0b9": [
+    "https://repositorio.observatoriogeo.mx/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-83179c53eba174": [
+    "https://dados.ufba.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8331bd9e811004": [
+    "https://data.tg.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-834ee792430011": [
+    "https://scholars.cityu.edu.hk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-83be59d7385d06": [
+    "https://cer.ihtm.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-83cbb3486769f0": [
+    "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-83d77a7e19ae21": [
+    "https://nagoya.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-846c202a233daa": [
+    "https://data.openstate.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-84e290ff9ee89e": [
+    "https://data.theparks.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-851a93249c1ba4": [
+    "https://opendata.mkdc.vn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-855f1a29b86dca": [
+    "https://data.kildarecoco.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-85cb9d986dc51a": [
+    "https://datos.tsjbaires.gov.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8605934954e19a": [
+    "https://opendata.brussel.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-860607a188a49a": [
+    "https://lnada.statdb.lsb.gov.la/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-863713f6db1591": [
+    "https://pure.pmu.ac.at/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-865ffa3e08e69c": [
+    "https://saber.ucv.ve/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-866e76b1565d09": [
+    "https://teodoor.icg.kfa-juelich.de/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-86f4d5dd316579": [
+    "https://algomau.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-87562ebf6ca847": [
+    "https://reproducibility.worldbank.org/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-87e7b741e40c82": [
+    "https://virgo.mpwt.gov.la/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-8839d2c076b120": [
+    "https://datos.uandes.cl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-884db9bd115fc5": [
+    "https://profile.cpce-polyu.edu.hk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-888b35a28a4098": [
+    "https://phaidra.bibliothek.uni-ak.ac.at/api/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-8895a708cd1ed9": [
+    "https://datahuiswadden.openearth.nl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-8934b3c556a6f5": [
+    "https://datacatalogue.cessda.eu/oai-pmh/v0/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-895f8bfb7acf1c": [
+    "https://researchdata.nie.edu.sg/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-896be499434465": [
+    "https://dadosabertos.cimvdl.pt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8a882d1513f19a": [
+    "https://www.data.gov.ma/data/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8aa25f4a1bc33a": [
+    "https://data.waarismijnstemlokaal.nl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8ab49a974e542e": [
+    "https://gdi-mv.gajamatrix.de/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-8b1078fb2915bb": [
+    "https://prod-brisbane-queensland.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-8b2fe633c63671": [
+    "https://nada.nso.mn/mn/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-8b66f59974b875": [
+    "https://geoservicioside.tunja.gov.co/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-8b78132ef0a507": [
+    "https://geoportal.magelangkab.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-8baab03b8595e6": [
+    "https://ckan.himdataportal.com/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8bc6012957f3e2": [
+    "https://dl.nsf.gov.lk/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-8be063371a2c4b": [
+    "https://dataverse.lib.nycu.edu.tw/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-8c3921b02ece23": [
+    "https://cris.iucc.ac.il/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-8c3da94cb7e2ec": [
+    "https://acikerisim.anadolu.edu.tr/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-8c5382c995f1b6": [
+    "https://research.setu.ie/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-8c66d8938ce5f7": [
+    "https://irihs.ihs.ac.at/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-8c9ba361326557": [
+    "https://researchers.uss.cl/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-8ca298bb616eb8": [
+    "https://datos.pucp.edu.pe/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-8d1d93b329252e": [
+    "https://dk.um.si/oai/oai2.php?verb=ListMetadataFormats"
+  ],
+  "world-v3-8d7cc02c07ffe4": [
+    "https://datos.avellaneda.gob.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8defd6ffddde94": [
+    "https://geonode.whanganui.govt.nz/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-8df20e2d4526a6": [
+    "https://datos.conred.gob.gt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8e25bd0b3cc198": [
+    "https://jair.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-8e310babffd8e0": [
+    "https://yala-local.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8e365ee46b9917": [
+    "https://ckan.meghalayadataportal.com/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8e39d260a62ac6": [
+    "https://meiru.mw/microdataportal/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-8e3e50713c6142": [
+    "https://pure.lib.cgu.edu.tw/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-8e7f3e9c9ef5d9": [
+    "https://atlas.epi.geo.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-8e84e33f4400a0": [
+    "https://vbn.aau.dk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-8e92d1db60ba91": [
+    "https://dspace.nehu.ac.in/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-8ede3680b25e2a": [
+    "https://vicosa-mg.idataspace.tec.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-8eeb22e921b264": [
+    "https://nru.uncst.go.ug/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-8ef8821fa741e1": [
+    "https://dspace.nm-aist.ac.tz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-8f05bb5979c69d": [
+    "https://opendata.nikaia-rentis.gov.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8f4183bdf1ffca": [
+    "https://research.imc.ac.at/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-8fc583a7d4e38a": [
+    "https://trang.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-8fc62223c80657": [
+    "https://geonode.lewko.ca/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-8fcb80892695cb": [
+    "https://metapodaci.ippfbih.gov.ba/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-8fe63cf325ef32": [
+    "https://data.82amenagement.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-90af70a775916e": [
+    "https://datos.cnbs.gob.hn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-90d37bcbe99366": [
+    "https://thuvienso.hoasen.edu.vn/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-90e4ae94044f4a": [
+    "https://repositorio.upnfm.edu.hn/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-914d423e44a23b": [
+    "https://nfa.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-91cff789d69148": [
+    "https://www.geodata.se/geodataportalen/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-91eb21ac325156": [
+    "https://repozitorij.upr.si/oai/oai2.php?verb=ListMetadataFormats"
+  ],
+  "world-v3-91f3ca2f3b247a": [
+    "https://collected.jcu.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-9203d70be10505": [
+    "https://mapas.simet.amdc.hn/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-9217aa1bbb7632": [
+    "https://kyuspace.kyu.ac.ug/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-921da320c3b934": [
+    "https://cris.maastrichtuniversity.nl/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-921f24be368884": [
+    "https://umoncton.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-924d48c30e9f53": [
+    "https://data.rada-uzhgorod.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9254684cd6d3e1": [
+    "https://boondockeratlas.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-9293c19020d1da": [
+    "https://dv.dataverse.lv/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-92bb3365a5a459": [
+    "https://gis.wassan.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-92c623dca9edcf": [
+    "https://geocatalogue.africamuseum.be/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-930ab03e7af781": [
+    "https://dataportal.saeri.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-932787616e3eb8": [
+    "https://opendata.meteo.be/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-933f184004f226": [
+    "https://tufs.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-93c707d7b4f08d": [
+    "https://laurentian.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-93fdd96863c70f": [
+    "https://metadatos.geoenergia.gob.ec/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-942aeac91f51cb": [
+    "https://data.lakemac.com.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-9456f06632fe45": [
+    "https://epub.ub.uni-greifswald.de/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-945ab39042dc52": [
+    "https://siga.meioambiente.go.gov.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-94b51f01610605": [
+    "https://dspace.naa.edu.az/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-94e87f7be5d90d": [
+    "https://www.pure.fo/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-94fabc656ab982": [
+    "https://ckan.opendatalaquila.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-951de5f9a58e32": [
+    "https://researchdata.uibk.ac.at/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-951f4f5c2799fb": [
+    "https://repozytorium.ujk.edu.pl/dlibra/oai-pmh-repository.xml?verb=ListMetadataFormats"
+  ],
+  "world-v3-952bb3b5952c39": [
+    "https://datosabiertos.bcie.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-955e6d06970653": [
+    "https://ir.kagoshima-u.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-95dda4be34af51": [
+    "https://data.peclet.com.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-95e15460c0627f": [
+    "https://opendata.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-95f8024b8c9701": [
+    "https://datos.ine.gob.gt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9609d1c458d74d": [
+    "https://pure.ug.edu.gh/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-965c17c582f746": [
+    "https://repozitorium.omikk.bme.hu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-96d3ef0a9c85ce": [
+    "https://opendata.thanhhoa.gov.vn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-96e256acc8041f": [
+    "https://pnsgis.stelviopark.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-96e6dd8d501036": [
+    "https://www.um.edu.mt/library/oar/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-972cf2f4daa0d1": [
+    "https://repository.ukim.mk/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-974fa11f6f99a6": [
+    "https://dataverse.uclouvain.be/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-978369684e963d": [
+    "https://moenchengladbach.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-97d717b3fbe4bb": [
+    "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-97e106e2d5d3c4": [
+    "https://cris.upc.edu.pe/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-97fef067b18f74": [
+    "https://dspace.spbu.ru/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-9904e146651b8d": [
+    "https://dataportal.ponderful.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9968a59857ad14": [
+    "https://ide.santaana.go.cr/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-996da674379b08": [
+    "https://elib.gsu.by/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-99dc5483094f98": [
+    "https://forschungsdaten.uni-siegen.de/oai/OAIHandler?verb=ListMetadataFormats"
+  ],
+  "world-v3-99deea84eed18b": [
+    "https://repozitorij.aukos.unios.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-99f067afe07350": [
+    "https://erepo.usm.my/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-9a2c2e558d3275": [
+    "https://lib.nims.edu.gh/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-9a765cd89c6b61": [
+    "https://data.bioheritage.nz/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9a8298bb0e5488": [
+    "https://digitalcommons.otterbein.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-9a99302def5875": [
+    "https://datacore-gn.unepgrid.ch/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-9a99d608f6cd49": [
+    "https://repozitorij.foozos.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-9b37ea094013d7": [
+    "https://dadosabertos.poa.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9b834b40457b65": [
+    "https://geo.s34i.eu/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-9b9e2138bef6b7": [
+    "https://webgis.adbpo.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-9c584e65d3ff82": [
+    "https://catalog.digitraffic.fi/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9c60be51a59f6e": [
+    "https://pure.kfupm.edu.sa/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-9c66f3f8e0d023": [
+    "https://data.haiphong.gov.vn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9c8e5f11215cac": [
+    "https://nakhonsawan.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9ca168fbef4b77": [
+    "https://aspace.agrif.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-9ccdf9338d8a1d": [
+    "https://geodata.ikn.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-9d2ca2e5123936": [
+    "https://pedromiguez.com.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-9d7e8e610e4166": [
+    "https://dais.sanu.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-9df70b047d83c1": [
+    "https://imagine.imgge.bg.ac.rs/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-9e1ee17cc3b753": [
+    "https://backoffice-gis.visitgreece.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9e326b5912e32b": [
+    "https://nicaraguahydroportal.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-9e4d1faf48c165": [
+    "https://csdc.3is.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-9e6b56129a6ef4": [
+    "https://repo.clarino.uib.no/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-9ef3185adb03c7": [
+    "https://archive.materialscloud.org/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-9f1007b478c830": [
+    "https://data.kamparkab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-9f485a5deeba16": [
+    "https://oscar.open.unsa.ba/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-9f9c862de22c86": [
+    "https://fis.fhwn.ac.at/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-9fb53d47d45eab": [
+    "https://helda.helsinki.fi/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a002856a54cea2": [
+    "https://research.kfas.org.kw/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-a0061979dd9062": [
+    "https://data.dsds.medewsa.eu/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a04ff31ef25e8c": [
+    "https://andine.ine.gov.ao/nada/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-a08ed2c0c006fc": [
+    "https://ngodata.ru/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a0bdd78aae140f": [
+    "https://data.hub.geosphere.at/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a10d38ebb48840": [
+    "https://research.slu.se/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-a1187fff9bdeee": [
+    "https://sihote-alin.ru/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a14f596566844a": [
+    "https://smart.darwin.nt.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-a16554c9bef7a6": [
+    "https://libraryrepository.udsm.ac.tz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a1808a8cf0ec67": [
+    "https://geoserver.dainst.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a190ef16b92a84": [
+    "https://data.coat.no/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a19e65c42eb345": [
+    "https://dataverse.isae-supaero.fr/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-a1bc9933862bd2": [
+    "https://ckan.sampangkab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a1cc718cfb6069": [
+    "https://data.kavala.gov.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a1ccb02d338ce6": [
+    "https://csw.ekoportal.gov.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-a2ae85c9d16337": [
+    "https://rdm.damp.pef.czu.cz/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-a2c19205fb6590": [
+    "https://elib.psu.by/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a2ca48c43fea50": [
+    "https://repozitorij.kbsplit.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-a366df64faca57": [
+    "https://milton-geo.thw-fts.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a375d0d04baea0": [
+    "https://opendata.sgb.gov.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a390c4ec9309f0": [
+    "https://dadosabertos.cascais.pt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a3bdb1a32bb6d0": [
+    "https://opendata.cro.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a3d5c1c2546524": [
+    "https://ubonratchathani-local.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a3e1855788ea47": [
+    "https://bdigital.ufp.pt/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a3eaeb1500709e": [
+    "https://data.overheid.nl/data/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a461665f2da68e": [
+    "https://geoportal.cfi.org.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a4cd78f1ecd372": [
+    "https://repository.cern/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-a4cffcdcc21516": [
+    "https://opendata.gia.gov.ly/dashboard/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a4f28c45d6b05f": [
+    "https://georisques.ub.edu.bi/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a4f2cf1d7d7e53": [
+    "https://cam-ed-oar.com/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a504fb3e1fdde2": [
+    "https://maps.rijkswaterstaat.nl/dataregister/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-a548d374889727": [
+    "https://repository.amtap.md/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a5651f956e21cc": [
+    "https://etd.dbu.edu.et/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a567f50ba2f8e6": [
+    "https://uwcscholar.uwc.ac.za/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a5a14df3592e00": [
+    "https://sdss.dofps.gov.bt/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a6949f7a251810": [
+    "https://data.nimes-metropole.fr/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-a7acbc4aa71f16": [
+    "https://datastore.landcareresearch.co.nz/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a7b26ad96cc924": [
+    "https://invenio.abtk.hu/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-a7b76cba5fb725": [
+    "https://netanya.datacity.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a7c7fc04f8f05e": [
+    "https://idec.ineter.gob.ni/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a7cb23c2fe88e5": [
+    "https://datos.catamarcaciudad.gob.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a7dcc1d118e4e0": [
+    "https://research.lu.lv/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-a81ba3c32ca307": [
+    "https://inondation.gouv.bj/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a861b62740a038": [
+    "https://www.geomexicali.info/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a86f066b01877b": [
+    "https://geonode.minfra.gba.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-a89941b1bfc24f": [
+    "https://open.africa/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a8d34603d5715a": [
+    "https://data4research.unimas.my/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-a8f517429518aa": [
+    "https://repozitorij.ttf.unizg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-a9201b5df7920e": [
+    "https://dspace.njala.edu.sl/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-a94d9a9d31b4d2": [
+    "https://ckan.healthdata.nl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a95c106b6e97cd": [
+    "https://datosabiertos.unc.edu.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-a9eeb784c0e473": [
+    "https://www.nada.inseed-comores.org/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-aa2acd2fd9a423": [
+    "https://uwo.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-aab4e341e7befa": [
+    "https://data.ontario.ca/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-aab7e507d27fe0": [
+    "https://kalaidos-fh.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-aabfe5227dd304": [
+    "https://repozytorium.imp.gda.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-aaca253518db6b": [
+    "https://geoportal.beraukab.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-ab4d4f1cd68724": [
+    "https://pmpc-arandadeduero.geoinnova.es/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-ab4fa3d2ec56e2": [
+    "https://plataforma.sini.gob.do/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-ab647e7204a666": [
+    "https://ir.iitd.ac.in/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ab74bad281c2ff": [
+    "https://commons.case.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-ac463664f95dd9": [
+    "https://e-redes.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-ac609aca15c7a9": [
+    "https://plymouth.thedata.place/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ac7c03b0fd92f5": [
+    "https://anda.ine.gob.bo/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-ac7effe1ee3365": [
+    "https://cssd.ruc.edu.cn/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-ac9703f04b8481": [
+    "https://geoportal.pontianak.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-aca8d7c8bc9307": [
+    "https://catalog.growthfund.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ad01ea96d1906e": [
+    "https://opendata.slavuta-mvk.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ad34201931f557": [
+    "https://repositorio.uac.pt/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ad4047c3082b00": [
+    "https://opendata.cesa.edu.co/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-ad79baa0d7c6f6": [
+    "https://datosabiertos.puertollano.es/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ad980424803613": [
+    "https://greencity.terranis.fr/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-adb44019d61edd": [
+    "https://datos.usach.cl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-ae22dd8698f43b": [
+    "https://www.ucviden.dk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-aed6788629f9d7": [
+    "https://era.dpi.qld.gov.au/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-aed7f464a5e843": [
+    "https://investigadores.uta.cl/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-af280bae7271d9": [
+    "https://digitalcommons.oberlin.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-af3c4184b90660": [
+    "https://chorizo.marinespeed.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-afd7b17e616b2a": [
+    "https://scholarworks.uaeu.ac.ae/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-b00f1b9bf19e74": [
+    "https://dataverse.no/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-b041f7c51cf0ce": [
+    "https://niigata-u.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-b046364d0494e1": [
+    "https://catalog.opendata.pref.kanagawa.jp/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-b0abf68860c796": [
+    "https://idr.manit.ac.in/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-b0aeae55e4bacd": [
+    "https://geonet.mris.mn/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-b0fc6fe3604200": [
+    "https://anadrim.rgph5.mr/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-b10bcc9304bb3a": [
+    "https://microdata.nbs.gov.so/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-b1a7df2b1375e5": [
+    "https://opendata.ingenium-university.eu/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-b1bdcb3cd9ccdf": [
+    "https://geoservicios.inamhi.gob.ec/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b2074beab38b70": [
+    "https://digitwin.geoecomar.ro/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-b21163e78f594d": [
+    "https://tebaka.planetek.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b22eba4c8baf37": [
+    "https://www.atlas.alpconv.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b2955f3666d9bc": [
+    "https://data.upt.ro/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-b2a34678ce8448": [
+    "https://eprints.ugd.edu.mk/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-b2bd7b1038966a": [
+    "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-b31b1f9a14fc7e": [
+    "https://cuk.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-b34c612097eb21": [
+    "https://acma.africanmarineatlas.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b3583b49ef4126": [
+    "https://pure.ul.ie/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-b3769846f6e861": [
+    "https://dados.ifrr.edu.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-b3a05399eb3ff3": [
+    "https://ntut.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-b41eb3d9115259": [
+    "https://otn.ram-br.furg.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b42dc12f44fd37": [
+    "https://ktisis.cut.ac.cy/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-b4d54a6347fa31": [
+    "https://repository.aus.edu/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-b528286ec1f04f": [
+    "https://geoportal.rcmrd.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b529d2b5596b8f": [
+    "https://dair.dias.ie/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-b531c9a8567a0d": [
+    "https://repozitorij.kbco.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-b5a1d4a353ec5d": [
+    "https://mewiso.hetwa.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b5a825ea182c5d": [
+    "https://data.sz.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-b5e5e30bc4b062": [
+    "https://opendata.sidoarjokab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-b681347fc971ec": [
+    "https://cutscholar.cut.ac.za/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-b69402cedaa636": [
+    "https://openrepository.aut.ac.nz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-b6af9b69dcf2ee": [
+    "https://acikyesil.bursa.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-b6dbef9f1d1648": [
+    "https://repository.ui.edu.ng/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-b7bb513fd6ad23": [
+    "https://gis.orloa.net/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b7e5110093cd97": [
+    "https://phichit-local.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-b81c679bb9b373": [
+    "https://datarepo.eosc.cz/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-b88d07c210a55d": [
+    "https://wody.isok.gov.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-b88d706c056dbc": [
+    "https://geoportal-lavalldegallinera.geoinnova.es/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-b8b3562c03604b": [
+    "https://opendata.agrinio.gov.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-b91046dd91f2b4": [
+    "https://drought.openearth.eu/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-b91cf7cb21bf97": [
+    "https://anads.ansd.sn/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-b91e98feaa70f6": [
+    "https://visualizador.ide.uy/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-b984213b412052": [
+    "https://danube-data.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-b9884669f1f142": [
+    "https://zansdi.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-ba0d7b036404ea": [
+    "https://opendata.olpe.de/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ba14bd4e1aa7ec": [
+    "https://geo.universemapmaker.online/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-ba2dc00c2af15a": [
+    "https://rune.une.edu.au/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ba3d462318798f": [
+    "https://datadoi.ee/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-ba625db1fd5362": [
+    "https://data.housingagency.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ba90aa1bcbb7ac": [
+    "https://medat.samrc.ac.za/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-ba98ec831cf546": [
+    "https://dati.comune.genova.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-bb4d8cb5b81b1b": [
+    "https://data.malangkota.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-bbb4b9b0edb857": [
+    "https://geoservicios.entrerios.gov.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-bbbf8f24be75d0": [
+    "https://dataset.cnu.edu.ua/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-bc1c3b259d392b": [
+    "https://open.metu.edu.tr/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-bc46be9f3589da": [
+    "https://ulspace.ul.ac.za/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-bc6a3edd0ace27": [
+    "https://elib.vsmu.by/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-bcce17d77b0f32": [
+    "https://data.campbelltown.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-bce38c63079440": [
+    "https://ubonratchathani.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-bd16ccac8b4189": [
+    "https://geonetwork.ecudo.usz.edu.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-bd7fdfc0596e82": [
+    "https://lida.dataverse.lt/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-bdcf9ee881aa63": [
+    "https://datacocha.inaigem.gob.pe/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-be0ce5ae2fc6ff": [
+    "https://sigweb.cm-viladoporto.pt/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-be1ce1d840e116": [
+    "https://pure.fh-ooe.at/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-be2e81aacef147": [
+    "https://repository.participatorylab.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-be31f714723166": [
+    "https://data.bs.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-be43a38571c0e3": [
+    "https://tokyo-ondai.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-bed47a2ac36ee6": [
+    "https://qsardb.org/repository/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-bed815bb2e871e": [
+    "https://data.menarada.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-befc1b73ccbc6b": [
+    "https://cris.ucsm.edu.pe/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-bf56c60c520ba2": [
+    "https://data.demakkab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-bf5b381f314a90": [
+    "https://dataset.usm.cl/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-bf9d7bf0e5bc50": [
+    "https://r-gate.arabou.edu.kw/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c022e5910353ee": [
+    "https://sig.colonizacion.com.uy/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-c064dd2428c008": [
+    "https://research.usfq.edu.ec/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-c06cc788a72d50": [
+    "https://geonode.mastergiscience-academy.eu/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c0e37af9c5a45f": [
+    "https://repository.unitbv.ro/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c10a84ab7579d8": [
+    "https://baobab.wacren.net/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-c1279e692fa1bc": [
+    "https://geoserver4.kreis-re.de/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-c127b17d5f32b4": [
+    "https://mugakobisoreak.geoinnova.es/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c150d3e879c53f": [
+    "https://geonode.nema.go.ug/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c15b3d86ee4b65": [
+    "https://openarchive.tk.mta.hu/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-c17f755ad89ef4": [
+    "https://data.hkppdb.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c18b565e817c08": [
+    "https://repositorio.utb.edu.co/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c1960ea98f45c9": [
+    "https://krishikosh.egranth.ac.in/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c1bffe805bde8f": [
+    "https://elib.gstu.by/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c200909c321196": [
+    "https://data.opcina-tesanj.ba/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c22d6c73c433bc": [
+    "https://data.cumberland.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-c24df5757f4711": [
+    "https://opendata.ual.es/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c2d64aeb08fe07": [
+    "https://openlibrary.ge/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c2db711d128654": [
+    "https://dados.emel.pt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c310817acffa73": [
+    "https://datathek.oeaw.ac.at/oai/OAIHandler?verb=ListMetadataFormats"
+  ],
+  "world-v3-c31d3de247c876": [
+    "https://oceanobservatory.govmu.org/api/v2/datasets?page=1&page_size=1"
+  ],
+  "world-v3-c3505b206665ce": [
+    "https://ricg.ccg.unam.mx/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-c3aab60d5985cf": [
+    "https://data.corkcity.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c3db5b951a0223": [
+    "https://ide.sedatu.gob.mx/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c3e4bf6dd213f3": [
+    "https://datacommons.tdai.osu.edu/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-c464f1e8ec45e9": [
+    "https://bochum.opendata.ruhr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c4ced478098bd5": [
+    "https://data.city.yokohama.lg.jp/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c50c225e60d2dd": [
+    "https://digitalarchive.library.bogazici.edu.tr/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c53ea92f08e9ed": [
+    "https://geoportal.surakarta.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c56a62ef14002c": [
+    "https://repository.ufe.edu.mn/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c57e369a19952c": [
+    "https://geonodeiigeo.umsa.bo/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c5b22af540aba1": [
+    "https://agi.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-c5eb43ceb0734f": [
+    "https://idataspace.tec.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c6158009541fef": [
+    "https://research.ceu.edu/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-c61b83b4360dde": [
+    "https://prinserena.igag.cnr.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c63ba30ff92be1": [
+    "https://ela.kpi.ua/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c69ae9a3d590d7": [
+    "https://gisopendata.comune.treviso.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c6dbf9718fb004": [
+    "https://geoportal.incra.gov.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c6e1b8e79a99f6": [
+    "https://data.inhilkab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c6f9c9a854912d": [
+    "https://geoportal.scanterra.com/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c6fdc2b7c59664": [
+    "https://ciad.repositorioinstitucional.mx/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c72f97666bc35f": [
+    "https://opendata.city.minato.tokyo.jp/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c759a2b29fef0c": [
+    "https://opcnr.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-c791680c4445f9": [
+    "https://researchonline.gcu.ac.uk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-c7a1fdc03e7d4d": [
+    "https://geoportal.magelangkota.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c7b47c4622d0a6": [
+    "https://ide.cfi.org.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c7ba144f1d2673": [
+    "https://research.iadt.ie/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-c7c4f18f541047": [
+    "https://dati.toscana.it/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c8088602c38aa4": [
+    "https://pea.lib.pte.hu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c81c4b79c0d361": [
+    "https://u-ryukyu.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-c86a7913b9edc2": [
+    "https://erfdataportal.com/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-c88cfecbb77722": [
+    "https://data.fairfieldcity.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-c8c99d2c43e9a8": [
+    "https://data.aussda.at/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-c90617d203ce98": [
+    "https://sig.acehprov.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c90f354b450315": [
+    "https://mspace.lib.umanitoba.ca/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-c969ea379b2eb8": [
+    "https://data.opendata.am/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-c984503b8bcdc6": [
+    "https://nada.portail-fresh.fr/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-c9865f8877ca4a": [
+    "https://geonode.geoinnova.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-c98d237a656737": [
+    "https://rdm.saif.sjtu.edu.cn/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-ca06008a30b8aa": [
+    "https://opendata.upplandsvasby.se/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ca545d298c389c": [
+    "https://rdmcrepo.thri.gov.et/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ca7158e7463c10": [
+    "https://ckan.geomaster.pt/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ca861e60ad2525": [
+    "https://metadata.nersc.no/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-caad374935564b": [
+    "https://nurdata.nu.edu.kz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-cac3dc0d7b6f94": [
+    "https://resilientity.enea.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-cb21dcdaa2ccd1": [
+    "https://kris.kl.ac.at/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-cb2ed855f2405b": [
+    "https://geocatalogus.nl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-cb38d7413a2d90": [
+    "https://chiangrai.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-cb3965ebb5ae90": [
+    "https://geoportal-kp.inovasiapp.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-cb50de6b472198": [
+    "https://openresearch.ocadu.ca/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-cb7a7c2ef83748": [
+    "https://opus.fhv.at/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-cbe41aa8f833b5": [
+    "https://nakhonsawan-local.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-cc4138bd8eaf8c": [
+    "https://geoportal.klaten.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-cc444ea0998b2f": [
+    "https://opendata.teagasc.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-cc857a6f7f263a": [
+    "https://openaccess.hacettepe.edu.tr/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ccb0a006e69e4c": [
+    "https://cris.ariel.ac.il/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-ccd23e6ac35f7f": [
+    "https://repository.pravri.uniri.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-ccf8204ae2ba2e": [
+    "https://pure.southwales.ac.uk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-cd4a4d647fda1d": [
+    "https://geoplatform.tools4msp.eu/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-cd59ef449d85d2": [
+    "https://irju.jdvu.ac.in/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-cdb8ab5b9cd803": [
+    "https://libr.msu.by/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-cdf888d65ab74f": [
+    "https://uwindsor.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ce063fccd731ab": [
+    "https://repository.duchennedatafoundation.org/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ce31c9924a925c": [
+    "https://smartgis.dishut.kaltaraprov.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-ce576e9541f86b": [
+    "https://mapas.ianigla.mendoza-conicet.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-cea1f073822bfa": [
+    "https://data.bmcc.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-ced262112bd082": [
+    "https://geonode.ideal.ufpb.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-cedd313bf3857c": [
+    "https://geoportal.redspira.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-cee2faad240ac7": [
+    "https://nada.ucc.edu.gh/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-cf004b27a730e5": [
+    "https://scholarshub.louisiana.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-cf297f61d803b9": [
+    "https://tcu.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-cf2a752075b70b": [
+    "https://rock.pollub.pl/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-cfa6c3d6274a1d": [
+    "https://acikveri.kadikoy.bel.tr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-cfc3c6a915b2f1": [
+    "https://geo.drsrs.go.ke/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-cfd9537f2fbdbc": [
+    "https://ide.minagri.gob.cl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-d030b8886d1627": [
+    "https://kfar-saba.datacity.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d04e508e2c8c77": [
+    "https://repository.clarin.is/repository/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d070083ab161cd": [
+    "https://rep.bstu.by/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d0ee00652926ba": [
+    "https://wiredspace.wits.ac.za/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d0f446333d20cc": [
+    "https://lter-life-catalogue.qcdis.org/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-d10f190e610851": [
+    "https://cdmx.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-d1ba1dcdd70e63": [
+    "https://data-catalogue.operandum-project.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d1dbb8d9a6f563": [
+    "https://scholarbank.nus.edu.sg/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d1e2a00be8c7d8": [
+    "https://memorial.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d220c9634b516d": [
+    "https://researchportal.lih.lu/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d2b0b66434a66e": [
+    "https://nemertes.library.upatras.gr/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d36cdbc35db6e4": [
+    "https://loar.kb.dk/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d3b33094ed208f": [
+    "https://data.gov.bh/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-d47ab809a4cc4e": [
+    "https://data.neolaiacampus.eu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d49244c3a6219f": [
+    "https://agefmad-backoffice.data4citizen.com/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d49e4d0ee37a70": [
+    "https://spatial.faoswalim.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d4d8f12183f38d": [
+    "https://datos.riotercero.gob.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d503939bac37ec": [
+    "https://repository.dl.itc.u-tokyo.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d52a465b92da80": [
+    "https://mymaps.mygeoportal.gov.my/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d56701547fc162": [
+    "https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-d56df8b9a6d73b": [
+    "https://geonode.senasa.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d59c33f705697c": [
+    "https://researchers.umayor.cl/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d5a45f145f753d": [
+    "https://ucsh.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d5c1d4afe31de0": [
+    "https://iris.landsbokasafn.is/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d629c57254dc40": [
+    "https://pure.au.dk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d6505dab789f69": [
+    "https://digitalscholar.lsuhsc.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-d66126465582f6": [
+    "https://geovisor.fonag.org.ec/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d66b05262d4f75": [
+    "https://data.wpcouncils.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-d676c8fa2e2040": [
+    "https://canwin-datahub.ad.umanitoba.ca/data/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d68b1bbc95d31b": [
+    "https://geoportale.cittametropolitana.rc.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d68f11afb0ed07": [
+    "https://indata.cedia.edu.ec/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-d6a70f09c56766": [
+    "https://justicehub.in/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d6b0ba976d2d70": [
+    "https://eccnode.ogs.it/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d6b2d2bbb17312": [
+    "https://research.polyu.edu.hk/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d6c59548083d87": [
+    "https://geoportal.epmapasd.gob.ec/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-d6c6aa2a1d4b0d": [
+    "https://dani.kolrada.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d740a6cd618f67": [
+    "https://ir.nbu.ac.in/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d75ec125092362": [
+    "https://geo.lachute.ca/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d766a999dd2a3f": [
+    "https://mediasuitedata.clariah.nl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d77fc848fee932": [
+    "https://geonode-cam.marketsis.com.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d7f0606b00af31": [
+    "https://data.spatialhub.scot/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d803494172aada": [
+    "https://dataportal.igf.edu.pl/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d81a0a53a3c6c0": [
+    "https://research.sfu.ac.at/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d821db15ed9076": [
+    "https://repozitorij.vvg.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-d82ee046a175cf": [
+    "https://gcris.etu.edu.tr/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d832de21eeb9a0": [
+    "https://repository.cyi.ac.cy/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d8388d2de77cad": [
+    "https://phaidra.kug.ac.at/api/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d8589ff893c7f4": [
+    "https://dulieumo.caobang.gov.vn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d87cbde727dc5f": [
+    "https://www.riskinfo.lk/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d8a6655b0c192b": [
+    "https://www.clarin.si/repository/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-d8e395dc2ebc60": [
+    "https://data.airpl.org/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-d94f7a750cd82c": [
+    "https://geonetwork-central.ecudo.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-d9521815184d00": [
+    "https://e-publications.khm.de/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-d9628fe773e36b": [
+    "https://metadane.lckc.giap.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-d981112c96350b": [
+    "https://ckan.scoda.co.za/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-d98b52b33a13c3": [
+    "https://geonode.obsnev.es/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-d9e5c8145c72e1": [
+    "https://knowledgecenter.ubt-uni.net/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-da1c60c083188d": [
+    "https://data-dspace.zcu.cz/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-da3cf741d1f4d0": [
+    "https://geodatarisk.tg/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-dae6693e0532f2": [
+    "https://chiangmai.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-db32b5f49c5fb6": [
+    "https://jaljulia.datacity.org.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-db82c2a91d9c1c": [
+    "https://epub.wupperinst.org/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-db984a2905b8b4": [
+    "https://portulanclarin.net/repository/oaipmh/?verb=ListMetadataFormats"
+  ],
+  "world-v3-dbbe22a3a12147": [
+    "https://maps.trailblaze.co.za/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-dc97b3d097f474": [
+    "https://sapientia.ualg.pt/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-dcb25a04609b38": [
+    "https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-dcb42b0a2c9b61": [
+    "https://data.eindhoven.nl/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-dcf25a10138297": [
+    "https://ares-digitalwallonia.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-dd1a393d0456fe": [
+    "https://geonode.bapperida.grobogan.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-dd5061dad1c4d3": [
+    "https://catalogue.picto-occitanie.fr/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-dd82e6522c28fc": [
+    "https://treinamento.geoinfo.cnpm.embrapa.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-ddaeed82c25425": [
+    "https://repository.ffri.uniri.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-ddd5d5f9ea2df1": [
+    "https://drp.must.ac.mw/api/v2/datasets?page=1&page_size=1"
+  ],
+  "world-v3-de019932003971": [
+    "https://ecommons.udayton.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-de3e0c56f06d49": [
+    "https://dspace.ucf.edu.cu/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-df259fa0bd4bec": [
+    "https://uzspace.unizulu.ac.za/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-df61becd2766fa": [
+    "https://geonetwork.ztikm.szczecin.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-df771d301c8d8e": [
+    "https://digitalknowledge.cput.ac.za/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-dfbff2d60d4a3d": [
+    "https://datosabiertos.carchi.gob.ec/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-dfec758d6e68e6": [
+    "https://ccibis.priestoroveplanovanie.sk/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-dff549e6bb50cf": [
+    "https://utoronto.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-e0a5f6f814bb39": [
+    "https://pure.uai.cl/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-e16741e3aeb8ed": [
+    "https://d4w-digitalwallonia.opendatasoft.com/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-e1925169505dfb": [
+    "https://lekunberri.geoataria.eus/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e1b889beb0a378": [
+    "https://dados.ufrb.edu.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e29bddcb477a2e": [
+    "https://auhw.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-e2c0b97e770352": [
+    "https://cris.vilniustech.lt/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-e2d6c4c06e8549": [
+    "https://opendata.quangngai.gov.vn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e342d399b580cd": [
+    "https://offenedaten.aachen.de/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e36bd33389285f": [
+    "https://researchdata.lib.polyu.edu.hk/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-e370a11a4fc25c": [
+    "https://repozitorij.stin.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-e3968022ea5750": [
+    "https://kozadatportal.hu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e39d1b729e1181": [
+    "https://morainelakes.kz/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e3a3cfec6df877": [
+    "https://data.codc.govt.nz/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e3fdc0cf4b9047": [
+    "https://mic.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-e439e60d8bcbdc": [
+    "https://ide.corpocesar.gov.co/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e4623f46cdc035": [
+    "https://dmportal.biodata.pt/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-e4795128e5a315": [
+    "https://makerere-university-ai4d-hub.emergentai.ug/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e4955ba9e4995d": [
+    "https://opendata.city.machida.tokyo.jp/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e51f1d124ca0d4": [
+    "https://mapas.fau.usp.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e555332d4c22f0": [
+    "https://puceinvestiga.puce.edu.ec/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-e57b6aff1720fb": [
+    "https://pure.ewha.ac.kr/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-e5dcf3230070bd": [
+    "https://geosata.ambiente.gba.gob.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e606ca510aab54": [
+    "https://data.aeronomie.be/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e6443986041b9f": [
+    "https://geo.rovi-forest.eu/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e65380508cc025": [
+    "https://imde.portoalegre.rs.gov.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e667584dbb373c": [
+    "https://geonode-spss.bluesquare.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e67ac4a64c42a2": [
+    "https://eprints.cmfri.org.in/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-e6a94ef11a8271": [
+    "https://fmi.b2share.csc.fi/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-e6c477f2b72037": [
+    "https://khu.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-e6d15fc707cb3e": [
+    "https://geoportal.emergencymedicinekenya.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e73e825b1e6628": [
+    "https://svd.cvtisr.sk/svd-api/oai2d?verb=ListMetadataFormats"
+  ],
+  "world-v3-e796ad9f273647": [
+    "https://opendata.fdlmes.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e79f743cfbbe01": [
+    "https://opencom.no/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-e84de802985f9c": [
+    "https://geodatahub.library.auckland.ac.nz/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-e851a11cff9cd8": [
+    "https://geonode.communitygis.in/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e88add8b2cf0e0": [
+    "https://areatigs.ungs.edu.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e8d443ceb5da4a": [
+    "https://repository.nileuniversity.edu.sd/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-e8d8e70d19c2b0": [
+    "https://geonode.bcp-moz.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e8e89bcb1eebb7": [
+    "https://eiel.depourense.es/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e97bfb087235d9": [
+    "https://repositorio.ipicyt.edu.mx/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-e9987362bc67d7": [
+    "https://dataverse.pushdom.ru/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-e9db13b78a1e0a": [
+    "https://nileportal.org/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-e9f52da8361f0d": [
+    "https://lore.list.lu/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-ea6a1ef74df379": [
+    "https://clarin-repo.lt/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ea7bd965f2b8d8": [
+    "https://open-data.dortmund.de/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-ea8adbb43ff2f2": [
+    "https://dataut.vegvesen.no/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ea935ee094f662": [
+    "https://pub.uni-bielefeld.de/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-eb0ad45e7267b6": [
+    "https://repositorio.uti.edu.ec/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ebd16953dab858": [
+    "https://data.maitland.nsw.gov.au/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-ec0b5832d3e0d1": [
+    "https://digitalcommons.xula.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-ec6562db52ffa3": [
+    "https://data.archive.sigma2.no/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ec6bad6e2e5f25": [
+    "https://repozitorij.pfst.unist.hr/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-ec8f617ad3078f": [
+    "https://dspace.gipe.ac.in/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ecaf7b069b1365": [
+    "https://researchrepository.universityofgalway.ie/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ed31e21c43cdce": [
+    "https://www.research-collection.ethz.ch/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ed606624e8152c": [
+    "https://ckan.indiadataportal.com/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ed723a18845bea": [
+    "https://dataspace.hkust.edu.hk/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-eda1bf9e491461": [
+    "https://nchr.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-eda26edb9d4162": [
+    "https://researchcommons.waikato.ac.nz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ee773fa7af8ccc": [
+    "https://elpub.bib.uni-wuppertal.de/servlets/OAIDataProvider?verb=ListMetadataFormats"
+  ],
+  "world-v3-eebcaf266b0858": [
+    "https://data.agincourt.co.za/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-ef148e6f16f7c0": [
+    "https://chiangmai-local.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-ef24f6bcea379a": [
+    "https://data.gov.il/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-efc2c2850a4b42": [
+    "https://opendata.brebeskab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-efc66fc1a8dfe6": [
+    "https://opendata.angiang.gov.vn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-f005af079d32c5": [
+    "https://digitalcommons.denison.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-f0bd9c18f8ecae": [
+    "https://www.suaire.sua.ac.tz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-f0caeb157bbba5": [
+    "https://psau.sa.elsevierpure.com/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-f0d0a0ac9d5c18": [
+    "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-f0dab77380c7f7": [
+    "https://gcris.iyte.edu.tr/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-f0e6b00b5dddd4": [
+    "https://geonetwork.nhi.fourdigits.nl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-f13fe48addae71": [
+    "https://opendata-bc.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-f1408bb0b77c11": [
+    "https://unsworks.unsw.edu.au/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-f15178f023ce91": [
+    "https://guideorientation.spot.mq/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-f1d95b4006fb93": [
+    "https://voxly.pl/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-f22f988eadeeef": [
+    "https://geoportal.mimikakab.go.id/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-f33e1978b01407": [
+    "https://geonode.sefin.caucaia.ce.gov.br/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-f36ab67292a3a1": [
+    "https://opendata.chalandri.gr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-f4046462b12749": [
+    "https://scholars.lib.ntu.edu.tw/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-f4d9afa686d979": [
+    "https://dspace.elmergib.edu.ly/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-f5a7e77e9f5f7d": [
+    "https://rgin6.depdev.gov.ph/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-f61d4846a894af": [
+    "https://repositorio.unan.edu.ni/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-f6d066eca03401": [
+    "https://researchoutput.csu.edu.au/ws/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-f6e1011ebf72cc": [
+    "https://geodata.nz/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-f76d87d418940c": [
+    "https://opendata.parlamentodeandalucia.es/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-f7833715a393cc": [
+    "https://queensu.scholaris.ca/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-f7d50862fd3cef": [
+    "https://ir.wgtn.ac.nz/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-f81b0481b79dae": [
+    "https://dataverse.geus.dk/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-f8431ed372002f": [
+    "https://data.lutskrada.gov.ua/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-f8815ef59561c3": [
+    "https://adattar.unideb.hu/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-f8b6eff80b131b": [
+    "https://eprints.nirt.res.in/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-f8db51a4665461": [
+    "https://data.num.edu.mn/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-f92e2a1d778eb7": [
+    "https://archive-cete.tiss.ac.in/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-f9419811acd248": [
+    "https://opus4.kobv.de/opus4-repositorium-bochum/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-f99bb2ed7a52ba": [
+    "https://ide.mapee.com.ar/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-f9dd20d8234153": [
+    "https://www.insbu.bi/nada/index.php/api/catalog/search?page=1&ps=1"
+  ],
+  "world-v3-fa28fbd25185f0": [
+    "https://geonode.tafi-sig.online/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-fa4363556b797b": [
+    "https://opendata.liege.be/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-fa4e4ad76db5e3": [
+    "https://gupea.ub.gu.se/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-fa66c887ca53bd": [
+    "https://eprints.teachingandlearning.ie/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-fa91b8f4f133f2": [
+    "https://geoservicios.mtop.gub.uy/geonetwork/srv/eng/oaipmh?verb=ListMetadataFormats"
+  ],
+  "world-v3-fabdb007e93771": [
+    "https://rdr.aau.edu.et/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-fad7d959ae6876": [
+    "https://data.nsk.hr/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-fb22d68d146c8e": [
+    "https://dados.ufc.br/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-fb32c066225848": [
+    "https://opendata.rhein-kreis-neuss.de/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-fba82237056792": [
+    "https://datosabiertos.tigre.gob.ar/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-fbbea07d9830c0": [
+    "https://opendata.agriculture.gov.ie/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-fbf8a5f98d0a9e": [
+    "https://ru.iiec.unam.mx/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "world-v3-fcd3efc41c6026": [
+    "https://hcs.chrr.ohio-state.edu/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-fd2dbce2f64b05": [
+    "https://uthaithani.gdcatalog.go.th/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-fd3117c2d5a855": [
+    "https://hss-opus.ub.ruhr-uni-bochum.de/opus4/oai?verb=ListMetadataFormats"
+  ],
+  "world-v3-fd3e56595650d0": [
+    "https://dataverse.rsu.lv/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-fd6d76ab9d6596": [
+    "https://geonode.latelescop.fr/api/v2/datasets/?page=1&page_size=1"
+  ],
+  "world-v3-fdb0ebe8cd91cd": [
+    "https://repository.lsu.edu/do/oai/?verb=ListMetadataFormats"
+  ],
+  "world-v3-fdf8823acf7aeb": [
+    "https://statistik.merantikab.go.id/api/3/action/package_search?q=%2A%3A%2A&rows=1&start=0"
+  ],
+  "world-v3-fe2092b223401d": [
+    "https://archivdv.soc.cas.cz/api/search?q=%2A&type=dataset&per_page=1&start=0"
+  ],
+  "world-v3-feae28d0ba3d26": [
+    "https://data.tco.re/api/explore/v2.1/catalog/datasets?limit=1&offset=0"
+  ],
+  "world-v3-fedbed4492c24a": [
+    "https://greenstone.salcc.edu.lc/greenstone3/oaiserver?verb=ListMetadataFormats"
+  ],
+  "world-v3-ffa12df1256e7a": [
+    "https://ucudir.ucu.ac.ug/server/oai/request?verb=ListMetadataFormats"
+  ],
+  "world-v3-ffefa75c7c7e1f": [
+    "https://orgprints.org/cgi/oai2?verb=ListMetadataFormats"
+  ],
+  "in-gis-up": [
+    "https://onemapup.nic.in/server/rest/services?f=pjson"
+  ],
+  "in-gis-tg": [
+    "https://tgrac.telangana.gov.in/arcgis/rest/services?f=pjson"
+  ],
+  "in-gis-br": [
+    "https://gis.fmiscwrdbihar.gov.in/arcgis/rest/services?f=pjson"
+  ],
+  "in-kerala-shm": [
+    "https://shm.kerala.gov.in/wp-json/wp/v2/posts?per_page=2&page=1&_fields=id,date,link,title"
+  ],
+  "in-public-india-air-quality": [
+    "https://india-air-quality-api.vercel.app/v1/stations?state=Karnataka&limit=3"
+  ],
+  "in-public-india-census-2011": [
+    "https://india-census-2011-api.vercel.app/v1/districts?tru=total&sort_by=population&order=desc&limit=3"
+  ],
+  "in-public-india-criminal-law-crosswalk": [
+    "https://india-criminal-law-crosswalk-api.vercel.app/v1/crosswalk?pair=ipc-bns&change=new&limit=3"
+  ],
+  "in-public-india-disaster-alerts": [
+    "https://india-disaster-alerts-api.vercel.app/v1/alerts/active?severity=Moderate&limit=3"
+  ],
+  "in-public-india-fssai-additives": [
+    "https://india-fssai-additives-api.vercel.app/v1/additives?ins=211&limit=3"
+  ],
+  "in-public-india-isro-missions": [
+    "https://india-isro-missions-api.vercel.app/v1/launches?outcome=successful&limit=3"
+  ],
+  "in-public-india-monuments": [
+    "https://india-monuments-api.vercel.app/v1/monuments?state=Karnataka&type=national&limit=3"
+  ],
+  "in-public-india-nic-2025": [
+    "https://india-nic-2025-api.vercel.app/v1/nic2025?q=wheat&level=6&limit=3"
+  ],
+  "in-public-india-nlem-2022": [
+    "https://india-nlem-2022-api.vercel.app/v1/medicines?level=P&section=1&limit=3"
+  ],
+  "in-public-india-nppa": [
+    "https://india-nppa-api.vercel.app/v1/formulations?priced=true&limit=3"
+  ],
+  "in-public-india-nsqf": [
+    "https://india-nsqf-api.vercel.app/v1/qualifications?sector=Hydrocarbon&level=3&limit=3"
+  ],
+  "in-public-india-petroleum": [
+    "https://india-petroleum-api.vercel.app/v1/prices?city=delhi&from=2026-12-12&to=2026-12-18"
+  ],
+  "in-public-india-protected-areas": [
+    "https://india-protected-areas-api.vercel.app/v1/areas?type=national_park&limit=3"
+  ],
+  "in-public-india-railway-stations": [
+    "https://india-railway-stations-api.vercel.app/v1/stations?zone=SWR&has_coordinates=true&limit=3"
+  ],
+  "in-public-india-supreme-court-judgments": [
+    "https://india-supreme-court-judgments-api.vercel.app/v1/judgments?year=2024&language=ENG&limit=3"
+  ],
+  "in-public-indian-address-parser": [
+    "https://indian-address-parser-api.vercel.app/v1/parse?q=MG%20Road%2C%20Bengaluru%20560001"
+  ],
+  "in-public-rto-directory": [
+    "https://rto-directory-api.vercel.app/v1/rto/states/MH?plate_only=true&limit=3"
   ]
 }

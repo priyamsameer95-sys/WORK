@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 PRODUCT = 'Common Indices'
 VERSION = 'v2 Alpha'
 TITLE = f'{PRODUCT} · {VERSION}'
-PROMPT = 'Search by topic, place or provider'
+PROMPT = 'What data do you need today?'
 
 def swap(source, old, new):
     assert source.count(old) == 1, f'Expected exactly one home hook for {old!r}'
@@ -22,28 +22,33 @@ def swap(source, old, new):
 
 def markup(shell, services, datasets):
     intro = (HERE/'home.html').read_text().replace('@@API_COUNT@@',f'{services:,}').replace('@@DATA_COUNT@@',f'{datasets:,}')
+    navigation, content = intro.split('<!-- lockup -->')
+    intro, utilities = content.split('<!-- utilities -->')
+    shell = swap(shell, '<main>', navigation.strip()+'\n<main>')
+    shell = swap(shell, '</main>', '</main>\n'+utilities.strip())
+    mark=(HERE/'mark.svg').read_text().strip()
+    intro=intro.replace('@@MARK@@',mark)
+    submit = navigation[navigation.index('<a href='):navigation.index('</a>')+4].replace('Submit an index','Submit')
+    shell = shell.replace('</form>', '</form>\n<nav class="result-tools" aria-label="Page tools">'+submit+'<button type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>',1)
+    icon='data:image/svg+xml;base64,'+base64.b64encode(mark.encode()).decode()
+    shell=swap(shell, '</title>', '</title>\n<link rel="icon" href="'+icon+'">')
     shell = swap(shell, '<h1>Find the right <em>API.</em></h1>', intro)
     shell = swap(shell, 'Find the right API · Common Indices', TITLE)
-    shell = swap(shell, '<h2 id="infoTitle">Common Indices</h2>', f'<h2 id="infoTitle">{TITLE}</h2>')
+    shell = swap(shell, '<h2 id="infoTitle">Common Indices</h2>', '<h2 id="infoTitle">Sources and coverage</h2>')
     shell = swap(shell, 'Search by name, topic, or what you want to build', PROMPT)
-    start = '<button id="go" class="icon" type="submit" aria-label="Search">'
-    shell = swap(shell, 'aria-label="Search APIs"', 'aria-label="Search APIs and datasets" aria-describedby="homeIntro"')
-    shell = swap(shell, start, start + '<span class="go-label">Search</span>')
-    shell = swap(shell,'<body class="start">','<body class="start"><div class="home-art" aria-hidden="true"></div>')
+    shell = swap(shell, 'aria-label="Search APIs"', 'aria-label="Search APIs and datasets" aria-describedby="homeIntro" aria-keyshortcuts="/"')
     return shell.replace('</form>', '</form>\n'+(HERE/'examples.html').read_text(), 1)
 
 def home_css():
-    image = 'data:image/svg+xml;base64,'+base64.b64encode((HERE/'atlas.svg').read_bytes()).decode()
-    return swap((HERE/'home.css').read_text(),'@@ATLAS@@',image)
+    return (HERE/'home.css').read_text()+'\n'+(HERE/'browse.css').read_text()
 
 def behavior(js):
-    js = js.replace("'Search APIs'", "'Search a topic'").replace("'Search by topic or API'", "'Search a topic or place'")
     js = swap(js, 'Search by name, topic, or what you want to build', PROMPT)
     js = swap(js, "if (!n || ime || document.activeElement !== q)", "if ((!n && !offerExamples) || ime || document.activeElement !== q)")
     js = swap(js, 'function showSuggestions() {', 'function showSuggestions(offerExamples = false) {')
     js = swap(js, 'const hits = lookup(typed, true),', 'const hits = n ? lookup(typed, true) : {items: [],rules: []},')
     js = swap(js, 'if (!hits.rules.length) {', '''if (!n) {
-    for (const button of document.querySelectorAll('.examples [data-query]')) addSuggestion(button.textContent.trim(), null, opts);
+    for (const button of document.querySelectorAll('.examples [data-query]')) addSuggestion(button.dataset.query, null, opts);
   } else if (!hits.rules.length) {''')
     js = swap(js, 'if (panel.hidden) showSuggestions();', 'if (panel.hidden) showSuggestions(true);')
     js = swap(js, 'else search(q.value);','else submitQuery();')
@@ -56,7 +61,7 @@ function submitQuery() {
 }
 document.querySelector('.examples').addEventListener('click', event => {
   const example = event.target.closest('[data-query]');
-  if (example) search(example.dataset.query);
+  if (example) { rememberTopic(example.dataset.query); search(example.dataset.query); }
 });
 """
 
@@ -127,53 +132,74 @@ for start in range(0,len(head),32):
         choices[sid]=cfg
 
 assert set(routes)==set(approved), 'A reviewed request is no longer eligible'
+from expansion.catalogue import build as build_extension, enough
+extension=build_extension(dest,block,head,statistics['datasets'],'--refresh' in __import__('sys').argv,'--refresh-apis' in __import__('sys').argv)
+additional=json.loads(gzip.decompress(base64.b64decode(extension['services'])))
 from tester import compile_requests
 gaps={}
-coverage=compile_requests(block,head,choices,dest,gaps)
+coverage=compile_requests(block,head,choices,dest,gaps,additional,extension["suppressed"]["s"])
 routes={sid:[v['url'] for v in group] for sid,group in choices.items()}
-(p/'routes.json').write_text(json.dumps(routes,indent=2))
+(dest/'routes.json').write_text(json.dumps(routes,indent=2))
 print(len(routes),'listings,',sum(map(len,routes.values())),'preset requests')
 shell=(web/'shell.html').read_text().replace('@@CSS@@',(web/'detail.css').read_text()).replace('@@STATS@@',js(statistics))
+# Preserve the layout rules in one layer. The 2027 tokens and components override
+# the old visual defaults without competing with selector specificity.
+shell=shell.replace('<style>', '<style>@layer layout {',1).replace('</style>', '}</style>',1)
 shell=shell.replace('</head>','<link rel="stylesheet" href="/preview.css">\n</head>')
 shell=shell.replace('<script>','<script src="/preview.js"></script><script>')
 app=(web/'app.js').read_text().replace('renderDetail(r, sources);','mountView(r, sources);')
 app=swap(app, 'document.title = r.service +', 'document.title = pageName(r) +')
-# Replace the two listing templates, leave dataset loading and Rust pagination intact.
-app=app[:app.index('function headItem(i) {')] + """function headItem(i) {
-  return resultCard(head[i],i,cardLive && Boolean(plans[head[i][0]]?.length));
-}
-""" + app[app.index('function moreSources'):]
-a=app.index('      return (',app.index('async function moreData'))
-b=app.index('    }),',a)
-app=app[:a]+'      return cardMarkup(modelForDataset(r,id));\n'+app[b:]
-
-for hook in ['function reset(focus = false, record = true) {','function search(raw, strict = false, chosen = undefined, restore = false) {','async function openPage(kind, id, restore = false) {']:
-    assert hook in app
-    app=app.replace(hook,hook+'\n  cancelTrial();')
-app=swap(app, '  summaryStatus();\n  moreSources();','  summaryStatus();\n  moreSources();\n  offerTesterFilter();')
 app=app.replace('const readyPromise = Promise.all([',"""const readyPromise = new URLSearchParams(location.search).has('library') ?
-  (showLibrary(location.pathname,cardLive),Promise.resolve()) : Promise.all([""")
-app=app.replace("    '<p>Search runs locally", """    '<p><a href="?library=cards">Browse the card library</a></p>'+
-    (cardLive?'<p><a href="?library=cards&access=live">'+count(Object.keys(plans).length)+' listings have prepared requests</a>. Try now filters the current results. Other public listings may need a URL from the provider. A prepared request can fail if access or availability changes.</p>':'')+
-    '<p>Search runs locally""")
+  (openExpandedLibrary(location.pathname,cardLive),Promise.resolve()) : Promise.all([""")
 assert 'mountView(r, sources)' in app
 detail=(web/'detail.js').read_text()
 detail=detail.replace("action('open:s:' + i, head[i][1])","action('open:s:' + i, recordName(head[i]))")
 input_js=behavior((web/'input.js').read_text())
 app=app.replace('and 2,787 earlier community listings','2,787 community listings and four additional satellite services and feeds')
 input_js=input_js.replace("  'satellite',","  'satellite', 'satellite imagery', 'NDVI Patna', 'Sentinel-2', 'INSAT rainfall', 'wildfires',")
-shell=markup(shell,len(head),statistics['datasets'])
+total=extension['stats']
+visible_testers=sum(1 for i,h in enumerate(head)
+    if i not in extension['suppressed']['s'] and str(i) not in extension['suppressed']['s'] and h[0] in choices)+sum(r['id'] in choices for r in additional)
+print('Expanded catalog',total)
+shell=markup(shell,total['apis'],total['datasets'])
 index=(web/'index.js').read_text().replace('n: head[i][1],',"n: head[i][0]==='water-004' ? physName : recordName(head[i]),")
 index=index.replace('  const items = Array.from(ids.slice(0, 8)',"""  if (!typing && !strict) ids=withTopicMatches(ids,query,flags);
+  if(typeof rankAPIHits==='function') ids=rankAPIHits(ids,query,flags,s);
   if(flags&1) ids=ids.filter(i=>cardIndex.api[head[i][0]][6]!=='Check access');
   const items = Array.from(ids.slice(0, 8)""")
-scripts='\n'.join([index,input_js,'const testerGaps='+js(gaps)+';','const plans='+js(choices)+', examples='+js(saved)+';',app,detail])
+extra_js='const pilotGuides=@@PILOTS@@;\nconst extension='+js(extension)+';\n'+(p/'relevance.js').read_text()+'\n'+(p/'expansion/catalog.js').read_text()+'\n'+(p/'expansion/search.js').read_text()
+library(dest/'artwork')
+# Inline only the small set of header scenes. The image library stays on demand.
+topics = re.findall(r"""/,'([a-z]+)'\]""",(p/'home.js').read_text())
+topic_art = {key:'data:image/svg+xml;base64,'+base64.b64encode((dest/'artwork'/(key+'-1.svg')).read_bytes()).decode() for key in topics}
+assert 'weather' in topic_art
+scripts='\n'.join([index,input_js,extra_js,'const testerGaps='+js(gaps)+';','const plans='+js(choices)+', examples='+js(saved)+';',(p/'facets.js').read_text(),(p/'popularity.js').read_text(),(p/'explore.js').read_text(),(p/'browse.js').read_text(),app,detail,'const topicArt='+js(topic_art)+';',(p/'home.js').read_text()])
 assert '</script' not in scripts.lower()
 shell=shell.replace('@@JS@@',scripts)
 assert shell.count('@@PACK@@')==1
 dest.mkdir(exist_ok=True,parents=True)
-library(dest/'artwork')
-db,report=build_labels(packed,dest,choices)
+core_ids={h[0] for h in head}
+db,report=build_labels(packed,dest,{k:v for k,v in choices.items() if k in core_ids})
+report['coreLive']=report['live']
+report['live']=len(choices)
+report['presets']=sum(map(len,choices.values()))
+from popularity import build_popularity
+db['popularity'],report['popularity']=build_popularity(packed,head)
+import pilot_catalog
+guides=pilot_catalog.generate(dest,block,head,additional,extension,choices,db)
+assert '</script' not in js(guides).lower()
+shell=shell.replace('@@PILOTS@@',js(guides))
+report['reviewedGuides']={'count':len(guides),'ids':[g['stableId'] for g in guides.values()]}
+report['activeMeasurements']={
+    name:sum(key.startswith(kind) and str(key[1:]) not in set(map(str,extension['suppressed'][kind])) for key in db['popularity'])
+    for name,kind in [('apis','s'),('datasets','d')]}
+print('Public measurements',report['popularity'])
+report['expansion']=total
+report['availableTesterListings']=visible_testers+coverage['active'].get('Browser POST',0)
+report['apis']=total['apis']
+report['datasets']=total['datasets']
+from expansion.coverage import summarize
+coverage.update(summarize(dest,db,extension,additional))
 report['tester']=coverage
 report['product']=PRODUCT
 report['version']=VERSION
@@ -196,42 +222,58 @@ with (dest/'Satellite.csv').open('w',encoding='utf-8-sig',newline='') as f:
         ix=block('cats')[d['key']]['position']
         sheet.writerow(['Dataset',d['code'],d['service'],d['publisher'],db['datasetAccess'][d['access']],d['route_role'],d['url'] or d['docs_url'],f'http://localhost:8766/#q=satellite&view=d&id={ix}'])
 report['asset_count']=len(db['topics'])*4
-report['edits']=len(json.loads((p/'overrides.json').read_text()))
+import readme_stats
+report['edits']=len(set(json.loads((p/'overrides.json').read_text()))|{readme_stats.ID})
 report['rust_snapshot_sha256']=hashlib.sha256(packed_bytes).hexdigest()
 report['artwork']={f.stem:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted((dest/'artwork').glob('*.svg'))}
 report['dataset_scope']='One byte for each dataset in the source snapshot, ordered by dataset ID.'
 report['reference_ids']=['water-004','api-0034','community-0','community-6','community-7']
 
-controller=(p/'readings.js').read_text()+'\n'+(p/'editor.js').read_text()+'\n'+(p/'direct.js').read_text()+'\n'+(p/'preview.js').read_text()+'\n'+renderer(db)+'\n'+(p/'library.js').read_text()
-style=css(True)+'\n'+(p/'preview.css').read_text()+'\n'+(p/'library.css').read_text()+'\n'+home_css()
+controller=(p/'readings.js').read_text()+'\n'+(p/'editor.js').read_text()+'\n'+(p/'direct.js').read_text()+'\n'+(p/'post_trial.js').read_text()+'\n'+(p/'preview.js').read_text()+'\n'+renderer(db)+'\n'+(p/'library.js').read_text()
+# Keep the illustration archive out of normal searches. Only the library loads it.
+base_cards=(p/'result.css').read_text()
+artwork=css(True)[len(base_cards):]
+(dest/'artwork.css').write_text(artwork)
+style=base_cards+'\n'+(p/'preview.css').read_text()+'\n'+(p/'library.css').read_text()+'\n'+home_css()
+controller+='\nconst readmeStatsGuide='+js(readme_stats.load_guide(choices))+';\n'+(p/'readme_stats.js').read_text()
+controller+='\n'+(p/'guide.js').read_text()+'\n'+(p/'specimen.js').read_text()
+style+='\n'+(p/'readme_stats.css').read_text()+'\n'+(p/'guide.css').read_text()+'\n'+(p/'system.css').read_text()
+style='@layer layout {\n'+style+'\n}\n'+(p/'register.css').read_text()
+for surface in ('frontdoor','autocomplete','ledger','specimen'):
+    style+='\n'+(p/(surface+'.css')).read_text()
 assert '</script' not in controller.lower() and '</style' not in style.lower()
 # A standalone file has no request handler. It must not advertise live execution.
 def client(live):return 'const cardLive='+('true' if live else 'false')+';\n'+controller
 from shutil import copyfile
-for key in ('routes.json','request_rules.py','serve.py','test_serve.py'):
+(dest/'fonts').mkdir(exist_ok=True)
+for face in (p/'fonts').iterdir():
+    if face.is_file() and face.suffix in ('.woff2','.txt','.md'):
+        copyfile(face,dest/'fonts'/face.name)
+for key in ('post_reads.py','request_rules.py','serve.py','test_serve.py'):
     copyfile(p/key,dest/key)
 (dest/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-(dest/'index.html').write_text(shell)
+(dest/'index.html').write_text(shell.replace('<main>','<noscript><style>body.start main{display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p></noscript><main>').replace('</head>','<link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>'))
 (dest/'preview.js').write_text(client(True))
 (dest/'preview.css').write_text(style)
 library_doc=shell.split('</head>')[0].replace('href="/preview.css"','href="preview.css"')+'''</head><body><script src="preview.js"></script><script>
 '''+input_js.split('const paths =')[0]+'''
 const normalize=s=>String(s).normalize("NFKD").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
-showLibrary('@@MVP@@',false);
+const extension='''+js({key:extension[key] for key in ('stats','suppressed','services')})+''';
+'''+index[index.index('function bytes('):index.index('async function engine(')]+(p/'expansion/catalog.js').read_text()+'''
+openExpandedLibrary('@@MVP@@',false);
 </script></body></html>'''
 (dest/'Library.html').write_text(library_doc.replace('@@MVP@@',('' if mvp.parent==dest else '../')+mvp.name))
 if '--offline' in __import__('sys').argv:
     # Atomic replacement preserves the embedded search catalog byte-for-byte.
-    offline=shell.replace('<link rel="stylesheet" href="/preview.css">','<style>'+style+'</style>').replace('<script src="/preview.js"></script>','<script>'+client(False)+'</script>')
+    offline_style=style+'\n'+artwork
+    for face in (p/'fonts').glob('*.woff2'):
+        uri='data:font/woff2;base64,'+base64.b64encode(face.read_bytes()).decode()
+        offline_style=offline_style.replace('fonts/'+face.name,uri)
+    offline=shell.replace('<link rel="stylesheet" href="/preview.css">','<style>'+offline_style+'</style>').replace('<script src="/preview.js"></script>','<script>'+client(False)+'</script>')
     a,b=offline.split('@@PACK@@')
-    new=mvp.with_suffix('.html.part')
 
-    with new.open('wb') as f:
-        f.write(a.encode())
-        f.write(packed_bytes)
-        f.write(b.encode())
-    assert new.stat().st_size==len(a.encode())+len(b.encode())+len(packed_bytes)
-    new.replace(mvp)
+    from offline_pack import publish
+    publish(mvp,a.encode(),packed_bytes,b.encode())
 if (p/'DESIGN.md').is_file():copyfile(p/'DESIGN.md',dest/'DESIGN.md')
 if not portable:
     # Ship the generators alongside the generated catalog.
@@ -239,8 +281,17 @@ if not portable:
         (dest/'source'/name).mkdir(exist_ok=True,parents=True)
     (dest/'source/journey/art').mkdir(exist_ok=True)
     (dest/'source/journey/samples').mkdir(exist_ok=True)
+    (dest/'source/journey/fonts').mkdir(exist_ok=True)
+    for face in (p/'fonts').iterdir():
+        if face.is_file() and face.suffix in ('.woff2','.txt','.md'):
+            copyfile(face,dest/'source/journey/fonts'/face.name)
     for sample in (p/'samples').glob('*.json'):copyfile(sample,dest/'source/journey/samples'/sample.name)
-    for a in ['build.py','DESIGN.md','merge.py','test_merge.py','test_home.py','test_search.py','satellite.py','satellite-links.json','test_satellite.py','home.css','home.html','examples.html','atlas.svg','test_design.rb','landscape.py','labels.py','classify.py','scenes.py','card_parts.py','aquifer.svg','topics.json','overrides.json',
+    for a in ['relevance.js','test_relevance.py','pilot_catalog.py','test_pilot_catalog.py','pilot_guides.json','test_pilot_content.py','guide.js','guide.css','system.css','register.css','home.js','frontdoor.css','autocomplete.css','ledger.css','specimen.js','specimen.css','test_specimen.py','test_autocomplete.py','test_ledger.py','test_brand.py','test_spreadsheet.py','test_guides.py',
+      'readme_stats.py','readme_stats.json','readme_stats_samples.json','readme_stats.js','readme_stats.css','test_readme_stats.py',
+      'build.py','offline_pack.py','post_reads.py','post_trial.js','DESIGN.md','merge.py','test_merge.py','test_home.py','test_search.py','satellite.py','satellite-links.json','test_satellite.py','home.css','home.html','examples.html','mark.svg',
+      'explore.js','test_explore.py','test_json_default.py','guide_excerpts.json','popularity.js','popularity.py','test_popularity.py','github_map.json','github_signals.json','github_signals.py',
+      'dataset_signals.py','dataset_signals.json','test_dataset_signals.py','package_map.json','package_signals.py',
+      'package_signals.json','test_package_signals.py','french_signals.py','french_signals.json','test_french_signals.py','facets.js','browse.js','browse.css','test_browse.py','geography.py','test_geography.py','test_design.rb','landscape.py','labels.py','classify.py','scenes.py','card_parts.py','aquifer.svg','topics.json','overrides.json',
       'audit_inputs.py','editor.js','direct.js','request_rules.py','tester.py','community_routes.py','registry_routes.py','directory_routes.py',
       'test_tester.py','test_community_routes.py','test_registry_routes.py','test_directory_routes.py',
       'approved-routes.json','result.css','result.js','preview.js','readings.js','test_readings.cjs','preview.css','library.css','library.js','test_serve.py','serve.py',

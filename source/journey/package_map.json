@@ -1,0 +1,542 @@
+{
+  "uk-57f7f9c090cb4df4": {
+    "title": "Companies House",
+    "source": "https://developer.companieshouse.gov.uk/api/docs/",
+    "package": "@companieshouse/api-sdk-node",
+    "repository": "companieshouse/api-sdk-node"
+  },
+  "uk-5e719a10e1d722d9": {
+    "title": "GOV.UK Notify",
+    "source": "https://www.notifications.service.gov.uk/documentation",
+    "package": "notifications-node-client",
+    "repository": "alphagov/notifications-node-client"
+  },
+  "community-0": {
+    "title": "Open-Meteo",
+    "source": "https://open-meteo.com/en/docs",
+    "package": "openmeteo",
+    "repository": "open-meteo/typescript"
+  },
+  "community-71": {
+    "title": "Google Safe Browsing",
+    "source": "https://developers.google.com/safe-browsing/",
+    "package": "@googleapis/safebrowsing",
+    "repository": "googleapis/google-api-nodejs-client"
+  },
+  "community-124": {
+    "title": "Auth0",
+    "source": "https://auth0.com",
+    "package": "auth0",
+    "repository": "auth0/node-auth0"
+  },
+  "community-130": {
+    "title": "Stytch",
+    "source": "https://stytch.com/",
+    "package": "stytch",
+    "repository": "stytchauth/stytch-node"
+  },
+  "community-215": {
+    "title": "Gmail",
+    "source": "https://developers.google.com/gmail/api/",
+    "package": "@googleapis/gmail",
+    "repository": "googleapis/google-api-nodejs-client"
+  },
+  "community-216": {
+    "title": "Google Analytics",
+    "source": "https://developers.google.com/analytics/",
+    "package": "@googleapis/analyticsdata",
+    "repository": "googleapis/google-api-nodejs-client"
+  },
+  "community-231": {
+    "title": "Mailchimp",
+    "source": "https://mailchimp.com/developer/",
+    "package": "@mailchimp/mailchimp_marketing",
+    "repository": "mailchimp/mailchimp-marketing-node"
+  },
+  "community-232": {
+    "title": "mailjet",
+    "source": "https://www.mailjet.com/",
+    "package": "node-mailjet",
+    "repository": "mailjet/mailjet-apiv3-nodejs"
+  },
+  "community-246": {
+    "title": "Smartsheet",
+    "source": "https://smartsheet.redoc.ly/",
+    "package": "smartsheet",
+    "repository": "smartsheet/smartsheet-javascript-sdk"
+  },
+  "community-248": {
+    "title": "Square",
+    "source": "https://developer.squareup.com/reference/square",
+    "package": "square",
+    "repository": "square/square-nodejs-sdk"
+  },
+  "community-276": {
+    "title": "Google Calendar",
+    "source": "https://developers.google.com/google-apps/calendar/",
+    "package": "@googleapis/calendar",
+    "repository": "googleapis/google-api-nodejs-client"
+  },
+  "community-299": {
+    "title": "Box",
+    "source": "https://developer.box.com/",
+    "package": "box-node-sdk",
+    "repository": "box/box-node-sdk"
+  },
+  "community-302": {
+    "title": "Dropbox",
+    "source": "https://www.dropbox.com/developers",
+    "package": "dropbox",
+    "repository": "dropbox/dropbox-sdk-js"
+  },
+  "community-304": {
+    "title": "Filestack",
+    "source": "https://www.filestack.com",
+    "package": "filestack-js",
+    "repository": "filestack/filestack-js"
+  },
+  "community-307": {
+    "title": "Google Drive",
+    "source": "https://developers.google.com/drive/",
+    "package": "@googleapis/drive",
+    "repository": "googleapis/google-api-nodejs-client"
+  },
+  "community-314": {
+    "title": "Pinata",
+    "source": "https://docs.pinata.cloud/",
+    "package": "pinata",
+    "repository": "PinataCloud/pinata"
+  },
+  "community-333": {
+    "title": "Binance",
+    "source": "https://github.com/binance/binance-spot-api-docs",
+    "package": "@binance/connector",
+    "repository": "binance/binance-connector-node"
+  },
+  "community-362": {
+    "title": "CoinGecko",
+    "source": "https://github.com/public-apis/public-apis#cryptocurrency",
+    "package": "@coingecko/coingecko-typescript",
+    "repository": "coingecko/coingecko-typescript"
+  },
+  "community-412": {
+    "title": "Mempool",
+    "source": "https://mempool.space/api",
+    "package": "@mempool/mempool.js",
+    "repository": "mempool/mempool.js"
+  },
+  "community-527": {
+    "title": "Azure DevOps",
+    "source": "https://docs.microsoft.com/en-us/rest/api/azure/devops",
+    "package": "azure-devops-node-api",
+    "repository": "Microsoft/azure-devops-node-api"
+  },
+  "community-548": {
+    "title": "Cloudflare",
+    "source": "https://developers.cloudflare.com/api/",
+    "package": "cloudflare",
+    "repository": "cloudflare/cloudflare-typescript"
+  },
+  "community-587": {
+    "title": "GitHub",
+    "source": "https://docs.github.com/en/free-pro-team@latest/rest",
+    "package": "@octokit/rest",
+    "repository": "octokit/rest.js"
+  },
+  "community-626": {
+    "title": "IPinfo",
+    "source": "https://ipinfo.io/developers",
+    "package": "node-ipinfo",
+    "repository": "ipinfo/node"
+  },
+  "community-659": {
+    "title": "Netlify",
+    "source": "https://docs.netlify.com/api/get-started/",
+    "package": "@netlify/api",
+    "repository": "netlify/build"
+  },
+  "community-664": {
+    "title": "OneSignal",
+    "source": "https://developers.onesignal.com/",
+    "package": "@onesignal/node-onesignal",
+    "repository": "OneSignal/onesignal-node-api"
+  },
+  "community-747": {
+    "title": "SuprSend",
+    "source": "https://docs.suprsend.com/reference/overview",
+    "package": "@suprsend/node-sdk",
+    "repository": "suprsend/suprsend-node-sdk"
+  },
+  "community-779": {
+    "title": "ZenRows",
+    "source": "https://www.zenrows.com/",
+    "package": "zenrows",
+    "repository": "ZenRows/zenrows-node-sdk"
+  },
+  "community-801": {
+    "title": "Airtable",
+    "source": "https://airtable.com/api",
+    "package": "airtable",
+    "repository": "airtable/airtable.js"
+  },
+  "community-804": {
+    "title": "Asana",
+    "source": "https://developers.asana.com/docs",
+    "package": "asana",
+    "repository": "Asana/node-asana"
+  },
+  "community-810": {
+    "title": "CloudConvert",
+    "source": "https://cloudconvert.com/api/v2",
+    "package": "cloudconvert",
+    "repository": "cloudconvert/cloudconvert-node"
+  },
+  "community-818": {
+    "title": "DocSpring",
+    "source": "https://docspring.com/docs/api/",
+    "package": "docspring",
+    "repository": "DocSpring/docspring-javascript"
+  },
+  "community-835": {
+    "title": "Mattermost",
+    "source": "https://api.mattermost.com/",
+    "package": "@mattermost/client",
+    "repository": "mattermost/mattermost"
+  },
+  "community-838": {
+    "title": "Monday",
+    "source": "https://api.developer.monday.com/docs",
+    "package": "monday-sdk-js",
+    "repository": "mondaycom/monday-sdk-js"
+  },
+  "community-839": {
+    "title": "Notion",
+    "source": "https://developers.notion.com/docs/getting-started",
+    "package": "@notionhq/client",
+    "repository": "makenotion/notion-sdk-js"
+  },
+  "community-843": {
+    "title": "PandaDoc",
+    "source": "https://developers.pandadoc.com",
+    "package": "pandadoc-node-client",
+    "repository": "PandaDoc/pandadoc-api-node-client"
+  },
+  "community-860": {
+    "title": "Shortcut",
+    "source": "https://developer.shortcut.com",
+    "package": "@shortcut/client",
+    "repository": "useshortcut/shortcut-client-js"
+  },
+  "community-866": {
+    "title": "Todoist",
+    "source": "https://developer.todoist.com",
+    "package": "@todoist/sdk",
+    "repository": "todoist/todoist-sdk-typescript"
+  },
+  "community-900": {
+    "title": "Kickbox",
+    "source": "https://open.kickbox.com/",
+    "package": "kickbox",
+    "repository": "kickboxio/kickbox-node"
+  },
+  "community-913": {
+    "title": "Mailtrap",
+    "source": "https://mailtrap.io",
+    "package": "mailtrap",
+    "repository": "mailtrap/mailtrap-nodejs"
+  },
+  "community-919": {
+    "title": "Sendgrid",
+    "source": "https://docs.sendgrid.com/api-reference/",
+    "package": "@sendgrid/client",
+    "repository": "sendgrid/sendgrid-nodejs"
+  },
+  "community-920": {
+    "title": "Sendinblue",
+    "source": "https://developers.brevo.com/",
+    "package": "@getbrevo/brevo",
+    "repository": "getbrevo/brevo-node"
+  },
+  "community-991": {
+    "title": "Eventbrite",
+    "source": "https://www.eventbrite.com/platform/api/",
+    "package": "eventbrite",
+    "repository": "eventbrite/eventbrite-sdk-javascript"
+  },
+  "community-1073": {
+    "title": "MercadoPago",
+    "source": "https://www.mercadopago.com.br/developers/es/reference",
+    "package": "mercadopago",
+    "repository": "mercadopago/sdk-nodejs"
+  },
+  "community-1089": {
+    "title": "Plaid",
+    "source": "https://www.plaid.com/docs",
+    "package": "plaid",
+    "repository": "plaid/plaid-node"
+  },
+  "community-1133": {
+    "title": "YNAB",
+    "source": "https://api.youneedabudget.com/",
+    "package": "ynab",
+    "repository": "ynab/ynab-sdk-js"
+  },
+  "community-1159": {
+    "title": "Open Food Facts",
+    "source": "https://world.openfoodfacts.org/data",
+    "package": "@openfoodfacts/openfoodfacts-nodejs",
+    "repository": "openfoodfacts/openfoodfacts-js"
+  },
+  "community-1292": {
+    "title": "TCGdex",
+    "source": "https://tcgdex.dev/",
+    "package": "@tcgdex/sdk",
+    "repository": "tcgdex/javascript-sdk"
+  },
+  "community-1337": {
+    "title": "Geocod.io",
+    "source": "https://www.geocod.io/",
+    "package": "geocodio-library-node",
+    "repository": "Geocodio/geocodio-library-node"
+  },
+  "community-1350": {
+    "title": "Google Earth Engine",
+    "source": "https://developers.google.com/earth-engine/",
+    "package": "@google/earthengine",
+    "repository": "google/earthengine-api"
+  },
+  "community-1351": {
+    "title": "Google Maps",
+    "source": "https://developers.google.com/maps/",
+    "package": "@googlemaps/google-maps-services-js",
+    "repository": "googlemaps/google-maps-services-js"
+  },
+  "community-1387": {
+    "title": "Mapbox",
+    "source": "https://docs.mapbox.com/",
+    "package": "@mapbox/mapbox-sdk",
+    "repository": "mapbox/mapbox-sdk-js"
+  },
+  "community-1400": {
+    "title": "openrouteservice.org",
+    "source": "https://openrouteservice.org/",
+    "package": "openrouteservice-js",
+    "repository": "GIScience/openrouteservice-js"
+  },
+  "community-1431": {
+    "title": "What3Words",
+    "source": "https://what3words.com",
+    "package": "@what3words/api",
+    "repository": "what3words/w3w-node-wrapper"
+  },
+  "community-1705": {
+    "title": "Clarifai",
+    "source": "https://docs.clarifai.com/api-guide/api-overview",
+    "package": "clarifai",
+    "repository": "Clarifai/clarifai-javascript"
+  },
+  "community-1707": {
+    "title": "Cohere",
+    "source": "https://docs.cohere.com/reference/about",
+    "package": "cohere-ai",
+    "repository": "cohere-ai/cohere-typescript"
+  },
+  "community-1710": {
+    "title": "DeepAI",
+    "source": "https://deepai.org/",
+    "package": "deepai",
+    "repository": "deepai-org/deepai-js-client"
+  },
+  "community-1712": {
+    "title": "Dialogflow",
+    "source": "https://cloud.google.com/dialogflow/docs/",
+    "package": "@google-cloud/dialogflow",
+    "repository": "googleapis/google-cloud-node"
+  },
+  "community-1721": {
+    "title": "Groq",
+    "source": "https://console.groq.com/docs/quickstart",
+    "package": "groq-sdk",
+    "repository": "groq/groq-typescript"
+  },
+  "community-1723": {
+    "title": "Hugging Face",
+    "source": "https://huggingface.co",
+    "package": "@huggingface/inference",
+    "repository": "huggingface/huggingface.js"
+  },
+  "community-1738": {
+    "title": "Mistral AI",
+    "source": "https://docs.mistral.ai/api/",
+    "package": "@mistralai/mistralai",
+    "repository": "mistralai/client-ts"
+  },
+  "community-1740": {
+    "title": "NLP Cloud",
+    "source": "https://nlpcloud.io",
+    "package": "nlpcloud",
+    "repository": "nlpcloud/nlpcloud-js"
+  },
+  "community-1745": {
+    "title": "OpenRouter",
+    "source": "https://openrouter.ai/docs/quick-start",
+    "package": "@openrouter/sdk",
+    "repository": "OpenRouterTeam/typescript-sdk"
+  },
+  "community-1753": {
+    "title": "Replicate",
+    "source": "https://replicate.com/docs/reference/http",
+    "package": "replicate",
+    "repository": "replicate/replicate-javascript"
+  },
+  "community-1762": {
+    "title": "Together AI",
+    "source": "https://docs.together.ai/docs/quickstart",
+    "package": "together-ai",
+    "repository": "togethercomputer/together-typescript"
+  },
+  "community-1806": {
+    "title": "Spotify",
+    "source": "https://beta.developer.spotify.com/documentation/web-api/",
+    "package": "@spotify/web-api-ts-sdk",
+    "repository": "spotify/spotify-web-api-ts-sdk"
+  },
+  "community-1897": {
+    "title": "Microlink.io",
+    "source": "https://microlink.io",
+    "package": "@microlink/mql",
+    "repository": "microlinkhq/microlink"
+  },
+  "community-2027": {
+    "title": "Giphy",
+    "source": "https://developers.giphy.com/docs/",
+    "package": "@giphy/js-fetch-api",
+    "repository": "Giphy/giphy-js"
+  },
+  "community-2040": {
+    "title": "Pexels",
+    "source": "https://www.pexels.com/api/",
+    "package": "pexels",
+    "repository": "pexels/pexels-javascript"
+  },
+  "community-2055": {
+    "title": "Unsplash",
+    "source": "https://unsplash.com/developers",
+    "package": "unsplash-js",
+    "repository": "unsplash/unsplash-js"
+  },
+  "community-2249": {
+    "title": "WooCommerce",
+    "source": "https://woocommerce.github.io/woocommerce-rest-api-docs/",
+    "package": "@woocommerce/woocommerce-rest-api",
+    "repository": "woocommerce/woocommerce-rest-api-js-lib"
+  },
+  "community-2254": {
+    "title": "Blogger",
+    "source": "https://developers.google.com/blogger/",
+    "package": "@googleapis/blogger",
+    "repository": "googleapis/google-api-nodejs-client"
+  },
+  "community-2278": {
+    "title": "Lemmy",
+    "source": "https://join-lemmy.org/api/main",
+    "package": "lemmy-js-client",
+    "repository": "LemmyNet/lemmy-js-client"
+  },
+  "community-2283": {
+    "title": "Microsoft Graph",
+    "source": "https://docs.microsoft.com/en-us/graph/api/overview",
+    "package": "@microsoft/microsoft-graph-client",
+    "repository": "microsoftgraph/msgraph-sdk-javascript"
+  },
+  "community-2298": {
+    "title": "Slack",
+    "source": "https://api.slack.com/",
+    "package": "@slack/web-api",
+    "repository": "slackapi/node-slack-sdk"
+  },
+  "community-2311": {
+    "title": "Tumblr",
+    "source": "https://www.tumblr.com/docs/en/api/v2",
+    "package": "tumblr.js",
+    "repository": "tumblr/tumblr.js"
+  },
+  "community-2329": {
+    "title": "balldontlie",
+    "source": "https://www.balldontlie.io",
+    "package": "@balldontlie/sdk",
+    "repository": "balldontlie-api/typescript"
+  },
+  "community-2424": {
+    "title": "Mailsac",
+    "source": "https://mailsac.com/docs/api",
+    "package": "@mailsac/api",
+    "repository": "mailsac/mailsac-typescript-api"
+  },
+  "community-2451": {
+    "title": "Detect Language",
+    "source": "https://detectlanguage.com/",
+    "package": "detectlanguage",
+    "repository": "detectlanguage/detectlanguage-node"
+  },
+  "community-2454": {
+    "title": "Google Cloud Natural",
+    "source": "https://cloud.google.com/natural-language/docs/",
+    "package": "@google-cloud/language",
+    "repository": "googleapis/google-cloud-node"
+  },
+  "community-2488": {
+    "title": "Amadeus for Developers",
+    "source": "https://developers.amadeus.com/self-service",
+    "package": "amadeus",
+    "repository": "amadeus4dev/amadeus-node"
+  },
+  "community-2512": {
+    "title": "GraphHopper",
+    "source": "https://docs.graphhopper.com/",
+    "package": "@graphhopper/directions-api-js-client",
+    "repository": "graphhopper/directions-api-js-client"
+  },
+  "community-2635": {
+    "title": "Smartcar",
+    "source": "https://smartcar.com/docs/",
+    "package": "smartcar",
+    "repository": "smartcar/node-sdk"
+  },
+  "community-2673": {
+    "title": "Shotstack",
+    "source": "https://shotstack.io/",
+    "package": "shotstack-sdk",
+    "repository": "shotstack/shotstack-sdk-node"
+  },
+  "community-2702": {
+    "title": "Vimeo",
+    "source": "https://developer.vimeo.com/",
+    "package": "@vimeo/vimeo",
+    "repository": "vimeo/vimeo.js"
+  },
+  "community-2705": {
+    "title": "YouTube",
+    "source": "https://developers.google.com/youtube/",
+    "package": "@googleapis/youtube",
+    "repository": "googleapis/google-api-nodejs-client"
+  },
+  "community-2777": {
+    "title": "Appwrite",
+    "source": "https://appwrite.io/docs/references",
+    "package": "node-appwrite",
+    "repository": "appwrite/sdk-for-node"
+  },
+  "community-2781": {
+    "title": "InfluxDB",
+    "source": "https://docs.influxdata.com/influxdb/v2/api/",
+    "package": "@influxdata/influxdb-client",
+    "repository": "influxdata/influxdb-client-js"
+  },
+  "community-2782": {
+    "title": "Kubernetes",
+    "source": "https://kubernetes.io/docs/concepts/overview/kubernetes-api/",
+    "package": "@kubernetes/client-node",
+    "repository": "kubernetes-client/javascript"
+  }
+}

@@ -1,0 +1,95 @@
+/* 2027 Master Edition p.12. One title, two reading orders. */
+body:not(.start) main:has(#detail:not([hidden])){--size:min(1320px,91.6vw)}
+#detail .specPath{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:6px 0 10px;padding:0;border:0;font-size:14px;line-height:1.45}
+#detail .specPath .back{min-height:44px;font-size:inherit;color:var(--ci-ink);white-space:nowrap}
+#detail .specPath .back:hover{text-decoration:underline;background:none}
+#detail .specPath span{color:var(--ci-mute)}
+#detail .specPath span:before{content:"·";margin-inline-end:8px}
+#detail .specPath div:empty{display:none}
+#detail header.specTitle{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;min-width:0;padding:0 0 24px;border:0;border-bottom:2px solid var(--ci-ink);margin:0;overflow:visible}
+#detail header.specTitle h1{min-width:0;max-width:36ch;text-align:start;text-wrap:pretty;margin:0;padding:0;line-height:1.12;font-size:clamp(30px,2.65vw,40px)}
+#detail .specTitle .guideAction{margin:0;flex:none;max-width:min(38%,19rem)}
+#detail .specTitle .guideAction .run{gap:10px;text-align:center;min-height:46px;line-height:1.35;padding:10px 18px}
+#detail .specSheet{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);grid-template-areas:"body facts";--space:clamp(22px,2.6vw,40px);align-items:start}
+#detail .specBody{grid-area:body;padding:var(--space) var(--space) 0 0;padding-inline:0 var(--space);border-inline-end:1px solid var(--ci-hair);min-width:0;align-self:stretch}
+#detail .specFacts{grid-area:facts;position:sticky;top:96px;min-width:0;padding-block:var(--space) 10px;padding-inline-start:var(--space);margin:0}
+#detail .specSheet :is(.specSummary,.specFacts,.specCode,.sgCases) h2,#detail .specSheet .trialHead h2{font:600 22px/1.25 var(--ci-display);letter-spacing:-.028em;margin:0 0 13px}
+#detail .specSummary{margin:0 0 24px;padding:0;border:0}
+#detail .specSummary p{font:400 16px/1.62 var(--ci-body);letter-spacing:0;color:var(--ci-ink-2);max-width:76ch;margin:0;text-wrap:pretty}
+#detail .specSummary p+p{margin-top:8px}
+#detail .specFacts dl{display:block;min-width:0;border:0;border-top:1px solid var(--ci-hair);margin:0;padding:0}
+#detail .specFacts dl+dl{border-top:0}
+#detail .specFacts dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ci-hair);padding-block:10px}
+#detail .specFacts :is(dt,dd){font:400 14px/1.45 var(--ci-body);letter-spacing:0;margin:0;padding:0;border:0;min-width:0}
+#detail .specFacts dt{color:var(--ci-mute);flex:none;max-width:43%}
+#detail .specFacts dd{text-align:end;color:var(--ci-ink);font-weight:500;overflow-wrap:anywhere}
+#detail .specFacts [data-signal]{display:inline-block;padding:2px 6px;font-size:13px}
+#detail .specLinks{margin-top:14px;display:flex;align-items:start;flex-wrap:wrap;gap:0 20px}
+#detail .specLinks :is(button,a),#detail .specCSV{font:500 14px/1.4 var(--ci-body);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-flex;align-items:center;gap:5px;padding:0;border:0;min-height:44px;color:var(--ci-ink);max-width:100%}
+#detail .specLinks a svg{width:14px;height:14px}
+#detail .specLinks :is(a,button):hover,#detail .specCSV:hover{background:none;text-decoration-thickness:2px}
+#detail .specLinks .specCitation{display:block;font-size:14px;padding:10px;background:var(--ci-mist);overflow-wrap:anywhere;white-space:pre-wrap}
+#detail .specMore{display:none}
+#detail .specBody .sgWorkspace{display:block;border:0;min-width:0;margin:0 0 24px;padding:0}
+#detail .specBody .sgCases>div{display:flex;gap:0 16px;flex-wrap:wrap;border-bottom:1px solid var(--ci-hair)}
+#detail .specBody .sgCases button{width:auto;max-width:100%;min-width:0;min-height:44px;align-items:center;border:0;border-bottom:2px solid transparent;background:none;padding:6px 3px 5px;color:var(--ci-mute)}
+#detail .specBody .sgCases button :is(b,strong){font:500 14px/1.4 var(--ci-body);color:inherit}
+#detail .specBody .sgCases button[aria-pressed=true]{color:var(--ci-ink);border-color:var(--ci-ink)}
+#detail .specBody .sgCases button:hover{background:var(--ci-mist)}
+#detail .specBody .sgCases button :is(.taskDot,svg,small){display:none}
+#detail .specBody .sgCases h2{margin:0 0 6px}
+#detail .specBody .sgCases{margin:0 0 9px}
+#detail .specBody .taskCard{border:0;overflow:visible}
+#detail .specBody .pilotSample{margin:0;padding:0;border:0}
+#detail .specBody .pilotSample .sgBar{min-height:44px;gap:0 14px;flex-wrap:wrap;justify-content:flex-start;font-size:13px}
+#detail .specBody .sgBar a{min-height:44px;font-size:14px}
+#detail .specBody .sgBar>span{margin-inline-end:auto}
+#detail .specBody .pilotSample .formats{margin:0 0 8px}
+#detail .specBody .sampleTable{margin-top:0}
+#detail .specBody .sampleTable :is(td,th){padding:10px 12px;font-size:14px}
+#detail .specBody .nextStep{margin-top:22px;padding:0}
+#detail .specBody .nextStep h3{font-size:19px}
+#detail .specBody .nextStep p{font-size:16px;line-height:1.6}
+#detail .specBody .specCode{margin-block:22px 30px}
+#detail .specBody .specCode .languages{display:flex;width:auto;border:0;border-bottom:1px solid var(--ci-hair);gap:0 12px;flex-wrap:wrap}
+#detail .specBody .specCode .languages button{color:var(--ci-mute);background:none;border:0;border-bottom:2px solid transparent;padding:7px 6px}
+#detail .specBody .specCode .languages [aria-pressed=true]{color:var(--ci-ink);border-color:currentColor}
+#detail .specCode .codeBlock,#detail .specCode .codeBlock pre{background:var(--ci-ink);color:var(--ci-paper);overflow-wrap:anywhere;white-space:pre-wrap}
+#detail .specCode .copyBtn{background:var(--ci-ink);color:var(--ci-paper);border:1px solid var(--ci-hair)}
+#detail .specCode .copyBtn:hover{background:var(--ci-ink-2);color:var(--ci-paper)}
+#detail .specCode #develop{display:block;padding:0;margin:0;border:0}
+#detail .specCode .small{font-size:13px;margin-top:7px}
+#detail .specBody #trial{min-width:0;display:block;padding:18px 0;border-width:1px 0;scroll-margin-top:14px}
+#detail .specBody #trial .trialHead h2{margin:0}
+#detail .specBody #trial #responsePanel{padding:16px 0 0;border:0;margin:0}
+#detail .specBody #trial :is(.paramGrid,.trialHead,.endpoint,.picker,.run){min-width:0;max-width:100%}
+#detail .specBody #trial .paramGrid{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));margin:12px 0}
+#detail .specBody #trial .picker:has(select){grid-column:auto}
+#detail .specBody #trial .picker:only-child,#detail .specBody #trial .wideField{grid-column:1/-1}
+#detail .specBody #trial :is(select,input){min-width:0;width:100%;max-width:100%}
+#detail .specBody .guideLinks button{min-height:44px}
+#detail .specBody .whyGuide{margin:-10px 0 20px}
+@media(max-height:760px){#detail .specFacts{position:static}}
+@media(max-width:899px){
+ body:not(.start) main:has(#detail:not([hidden])){--size:100%}
+ #detail .specSheet{display:block}
+ #detail .specBody{padding:22px 0 0;border:0}
+ #detail .specFacts{position:static;padding:18px 0 0;border-bottom:1px solid var(--ci-hair)}
+ #detail .specFacts dl>div{padding:7px 0}
+ #detail .specFacts .specMore{display:flex;align-items:center;font:500 14px/1.4 var(--ci-body);gap:4px}
+ #detail .specMore svg{width:16px;height:16px}
+ #detail .specMore[aria-expanded=true] svg{transform:rotate(180deg)}
+ #detail .specMore[aria-expanded=false]+dl{display:none}
+ #detail .specLinks{margin:0}
+ #detail .specSheet :is(.specSummary,.specFacts,.specCode,.sgCases) h2{font-size:20px;margin-bottom:9px}
+}
+@media(max-width:600px){
+ #detail .specPath{gap:5px 8px;margin:0 0 7px;font-size:13px}
+ #detail header.specTitle{align-items:stretch;flex-direction:column;gap:14px;padding-bottom:16px}
+ #detail .specTitle .guideAction{max-width:none}
+ #detail .specBody .sgCases>div{gap:0 8px}
+ #detail .specBody #trial .paramGrid{grid-template-columns:minmax(0,1fr)}
+ #detail .specBody #trial :is(select,input){font-size:16px}
+ #detail .specBody .sgBar>span{flex-basis:100%}
+ #detail .specBody .specCode .codeBlock pre{clear:both}
+}

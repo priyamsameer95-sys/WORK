@@ -135,7 +135,8 @@ async function main() {
       checkMarkup(model, cardMarkup(model, '/#q=api&view=s&id=' + i), available, true);
     }
   }
-  assert.equal(live, report.live);
+  assert.equal(live, report.coreLive);
+  assert.equal(Object.keys(routes).length,report.live);
   console.log('Rendered ' + head.length + ' APIs in local and offline modes, including the library and ' + live + ' live paths.');
   let n = 0;
   for (; n < codes.length; n++) {
@@ -147,7 +148,34 @@ async function main() {
     assert.equal(model.access, db.datasetAccess[record.access], String(n));
     checkMarkup(model, cardMarkup(model), false);
   }
-  assert.equal(n, report.datasets);
+  const extension = JSON.parse(read(dest,'expansion.json'));
+  assert.equal(n, extension.stats.original.datasets);
+  assert.equal(head.length, extension.stats.original.apis);
+  const extSource=read(__dirname,'expansion','catalog.js');
+  assert(shell.includes(extSource.trim()));
+  const pages=read(dest,'datasets.js').split('\n').filter(line=>line.startsWith('"')).map(line=>line.slice(1,-2));
+  const extra=compileFunction([escSource,renderer,extSource,
+    'const cache=new Map(); pagesReady=Promise.resolve(pages); datasetSkin+=atob(extension.labels);',
+    'return {modelForApi,modelForDataset,addServiceCard,additionalDataset};'
+  ].join('\n'),['extension','cardIndex','pages','plans','inflate'])(extension,db,pages,JSON.parse(read(dest,'requests.json')),async encoded=>gunzipSync(Buffer.from(encoded,'base64')));
+  const additions=JSON.parse(gunzipSync(Buffer.from(extension.services,'base64')));
+  for(let i=0;i<additions.length;i++){
+    const row=extra.addServiceCard(additions[i],i);
+    const model=extra.modelForApi(row,i+head.length,true);
+    const ready=Object.hasOwn(routes,additions[i].id);
+    assert.equal(ready, additions[i].auth==='No key',additions[i].id);
+    checkMarkup(model,cardMarkup(model),ready);
+    assert.equal(extra.modelForApi(row,i+head.length,false).live,false);
+  }
+  assert.equal(head.length+additions.length-Object.keys(extension.suppressed.s).length,report.apis);
+  for(let i=0;i<extension.stats.added.datasets;i++){
+    const record=await extra.additionalDataset(n);
+    const model=extra.modelForDataset(record,n++);
+    assert(record.docs_url.startsWith('https://'));
+    checkMarkup(model,cardMarkup(model),false);
+  }
+  assert.equal(n-Object.keys(extension.suppressed.d).length,report.datasets);
+  console.log('Validated '+additions.length+' additional API cards and '+pages.length+' compressed dataset pages.');
   console.log('Rendered ' + n + ' dataset cards with matching source IDs, artwork and one action each.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

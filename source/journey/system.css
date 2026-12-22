@@ -1,0 +1,211 @@
+/* Responsive structure for the index, workspace, and inspection views. */
+:root{--ink:var(--ci-ink);--copy:var(--ci-ink-2);--quiet:var(--ci-mute);--accent:var(--ci-ink);--paper:var(--ci-paper);--edge:var(--ci-hair);--subtle:var(--ci-mist);--soft:var(--ci-mist);--rail:864px;--measure:1080px}
+body{background:var(--paper)}
+body.start main{--size:716px;padding-top:clamp(30px,calc(44svh - 137px),560px)}
+body.start .home-intro h1{gap:.28em;font-size:clamp(36px,9.4vw,76px);letter-spacing:-.067em}
+.ci-mark{width:1em;height:1em}
+.home-intro p{margin:12px 0 25px;font-size:17px}
+.home-intro p button{font-weight:550;text-decoration:underline;text-decoration-color:var(--ci-hair);text-underline-offset:4px}
+#box,#box.open{border-radius:0;border:1px solid var(--ci-hair);box-shadow:none}
+#box:focus-within{border-color:var(--ci-mute);box-shadow:none}
+#box.open{box-shadow:none}
+#go{border-radius:0}
+.examples{gap:0 23px;font-size:15px}
+.examples button{min-height:44px}
+.examples [data-act=explore]{color:var(--accent)}
+#suggest .phrase{color:var(--ink)}
+#suggest [aria-selected=true]{box-shadow:none}
+/* The small wordmark occupies its own column and never floats outside the viewport. */
+body:not(.start) main:has(#results:not([hidden])){--size:var(--rail)}
+body:not(.start) main:has(#detail:not([hidden])){--size:var(--measure)}
+body:not(.start) #dock,body:not(.start) main:has(#detail:not([hidden])) #dock{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:34px;padding:18px 0 10px;background:var(--paper);z-index:6}
+body:not(.start) .home-link{position:static;font-size:22px;margin:0;letter-spacing:-.055em;gap:.33em;min-height:44px}
+.home-link .ci-mark{width:1.18em;height:1.18em}
+body:not(.start) #searchForm{height:52px}
+body:not(.start) .bar{height:50px;padding:0 6px 0 16px;gap:11px}
+body:not(.start) #q{font-size:16px;height:44px}
+body:not(.start) #go{height:38px;width:38px}
+body:not(.start) #go svg{width:20px}
+body:not(.start) #box{border-radius:0}
+#results{padding-inline:0}
+.views{gap:clamp(22px,4vw,48px)}
+.views [aria-current]::after,.view-line{height:2px}
+.refine{padding-block:14px 5px}
+#count{margin-bottom:9px}
+#results .group-title{margin:0 0 10px}
+#results .group-title h2,.geography h2{font-size:20px}
+#results .listing-grid{gap:0;padding:0;border-top:1px solid var(--stroke)}
+/* Search reads like an index. The title and one useful sentence come first.
+   The library shares the same hierarchy and the illustration used by Explore. */
+.rc-card,.rc-card:hover{box-shadow:none;transition:background-color 140ms ease}
+#results .listing-grid .rc-card{background:transparent;border:0;border-bottom:1px solid var(--stroke);border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:19px 0}
+#results .listing-grid .rc-copy{padding:0;min-height:0;border-radius:0;overflow:visible}
+#results .listing-grid .rc-copy::before{display:none}
+#results .listing-grid .rc-foot{display:contents}
+#results .listing-grid .rc-copy{grid-column:1;grid-row:1}
+#results .listing-grid .rc-meta{grid-column:1;grid-row:2;margin-top:-13px}
+#results .listing-grid .rc-next{grid-column:2;grid-row:1/3;align-self:center}
+.rc-card .rc-next,.rc-card:not(.rc-playable) .rc-next,.rc-card:not(.rc-playable):hover .rc-next,.rc-card.rc-playable:hover .rc-next{background:none;color:var(--accent);font-weight:600;font-size:14px;gap:7px;border:0;padding:0;min-height:32px}
+.rc-card .rc-next:after{border-radius:0}
+@supports selector(:has(*)){.rc-card .rc-next:focus-visible{outline-color:transparent}}
+.rc-card:has(.rc-next:focus-visible){outline-offset:4px}
+.rc-card:hover h2,.rc-card:has(:focus-visible) h2{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.rc-card h2,#datasetResults .rc-card h2{font:650 22px/1.23 var(--brand);letter-spacing:-.035em;display:block;margin:0;overflow-wrap:anywhere;max-width:none}
+.rc-card .rc-desc{font-size:15.5px;letter-spacing:0;color:var(--copy);line-height:1.46;margin:5px 0 0;display:block;max-width:none;overflow-wrap:anywhere}
+.rc-card .rc-by{margin-top:10px;flex-wrap:wrap;gap:5px 9px}
+.rc-card .rc-by,.rc-card .rc-meta{font-size:13px;font-weight:440;color:var(--quiet)}
+.rc-meta .rc-icon,.rc-by .rc-icon{width:15px;height:15px}
+.rc-by .rc-topic{color:var(--quiet);font-weight:450}
+.rc-card .whyHit{max-width:none;margin:6px 0 0}
+.rc-type{font-size:12px;font-weight:650;color:var(--accent);margin:0 0 5px;letter-spacing:.01em}
+#apiResults .rc-type,#datasetResults .rc-type{display:none}
+#results .listing-grid>.rc-card{animation:none}
+#results :is(.geography,.exploreIntro){animation:none}
+/* Cropped scenes belong to the artwork archive. */
+
+#bookGrid .rc-copy{padding:17px 18px;flex:1;display:flex;flex-direction:column;border-radius:0}
+#bookGrid .rc-card .rc-copy:before{position:static;display:block;margin:-17px -18px 15px;width:auto;height:120px;aspect-ratio:auto;mask-image:none;background:var(--scene) 50% 63% / cover no-repeat}
+.exploreIntro .group-title{flex-wrap:wrap}
+.exploreIntro p{max-width:72ch}
+.geography button svg{transform:none}
+.geography button span:first-child{color:var(--ink)}
+.geography button:hover span:first-child{color:var(--accent)}
+.geography button,.geo-head{padding-inline:4px}
+/* Each detail starts with meaning, then access and evidence. */
+#detail.guide-page{padding-inline:0;overflow-wrap:anywhere}
+#detail .above{min-height:38px;margin:0 0 16px;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding-bottom:12px}
+#detail .identity{padding:0;min-height:0;gap:0}
+#detail .identity:before{display:none}
+#detail .identity .byline,#detail .identity h1{max-width:100%;min-height:0}
+#detail .identityLine{margin-top:10px}
+#detail.guide-page .identity h1,#detail .statsGuide header h1{font:680 clamp(29px,3.2vw,40px)/1.1 var(--brand);letter-spacing:-.045em;text-align:left;padding:0;max-width:36ch;margin:0 0 8px;overflow-wrap:anywhere;text-wrap:pretty}
+#detail .identity .byline,.statsGuide header .sgMeta{margin:0 0 9px}
+#detail.guide-page .identity p,#detail .statsGuide header p{font-size:16px;line-height:1.46;margin:0;max-width:78ch}
+#detail .statsGuide .sgWorkspace{margin-top:19px;gap:24px;padding-top:19px}
+.sgCases h2{font-size:19px;margin:0 0 10px}
+#detail .sgCases button{border-radius:0;padding:11px 12px;box-shadow:none}
+#detail .sgCases button[aria-pressed=true]{background:var(--soft);border-color:var(--ci-hair);color:var(--accent2)}
+#detail .sgCases small{color:var(--copy);font-size:13.5px;line-height:1.42}
+#detail .sgCases .guideAction{margin-top:14px;display:block}
+#detail .guideAction button.run,#detail .guideAction a.run{min-height:44px;padding:10px 16px;justify-content:center;width:100%;color:white;background:var(--ink)}
+.taskCard,#statsEditor,#detail .trial{box-shadow:none;border-radius:0;border:1px solid var(--stroke);background:white}
+#detail .taskCard .pilotSample{background:white;padding:14px 18px}
+#detail .exampleJson .codeBlock{border:0;background:var(--ci-mist)}
+#detail .exampleJson pre{max-height:226px;font-size:13px;padding:16px;overflow:auto;white-space:pre;user-select:text;background:transparent}
+#detail .taskCard .nextStep{padding:14px 18px}
+#detail .nextStep h3{font-size:16px}
+#detail .nextStep p{margin:4px 0 0;font-size:15px;color:var(--copy)}
+#detail .sgStatus{margin-top:10px}
+#detail .guideLinks{flex-wrap:wrap;gap:15px}
+#detail .guideLinks button{min-height:36px;color:var(--accent);font-weight:550}
+#detail .trial{padding:20px;min-width:0;scroll-margin-top:94px}
+#detail .trial :is(pre,code){tab-size:2}
+#detail .trial #responsePanel{min-width:0}
+#detail :is(.picker,.requestNote,.trialHead,.tryActions,.resultBar,.trial form){min-width:0}
+#detail :is(.trialHead,.tryActions,.resultBar){flex-wrap:wrap}
+#detail .scopeWarning,.archiveNote{color:var(--ci-signal-patch);background:var(--ci-tint-patch);border-left:3px solid var(--ci-signal-patch);padding:10px 14px;font-size:14px;margin:12px 0}
+#detail .scopeWarning p{margin:0}
+#detail .accessPath{padding:18px 0;background:none;border-radius:0;border:solid var(--stroke);border-width:1px 0}
+#detail .directFold{padding:16px 0}
+.directFold summary{color:var(--accent);font-weight:550;cursor:pointer}
+#detail .proof{font-size:14px}
+#detail button,#results button,dialog button,dialog a{transition:color .15s,background-color .15s,border-color .15s}
+#detail .guideRef .refTop{gap:8px}
+#detail details summary{cursor:pointer}
+
+body dialog{border-radius:0;background:white;max-height:80svh}
+dialog .row{position:sticky;top:0;padding:10px 0;z-index:1;background:white}
+dialog :is(h2,summary){letter-spacing:-.025em}
+#info details{border-top:1px solid var(--edge);padding:13px 0}
+#infoContent a{overflow-wrap:anywhere}
+#infoContent pre{max-height:210px;overflow:auto}
+#info summary{cursor:pointer;font-weight:570}
+#info .coverage{font-size:17px;color:var(--ink)}
+.noJS{max-width:42rem;margin:10vh auto;padding:24px}
+@media(min-width:900px){
+ #detail #trial:has(#responsePanel:not(:empty)){display:grid;grid-template-columns:minmax(310px,2fr) minmax(0,3fr);gap:12px 22px;align-items:start}
+ #trial>*{grid-column:1/-1;min-width:0}
+ #detail #trial:has(#responsePanel:not(:empty)) :is(#tryForm,.requestNote,.guideRequest){grid-column:1;margin:0}
+ #detail #trial:has(#responsePanel:not(:empty)) #responsePanel{grid-column:2;grid-row:3/span 3;margin:0;padding:0 0 0 20px;border:0;border-left:1px solid var(--stroke)}
+ #detail .taskControls #trial:has(#responsePanel:not(:empty)) #responsePanel{grid-row:2/span 3}
+ #detail #trial:has(#responsePanel:not(:empty)) .paramGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0}
+ #trial .picker:only-child,#trial .picker:has(select){grid-column:1/-1}
+ #trial :is(.picker select,.picker input){max-width:100%;width:100%}
+}
+@media(max-width:840px){
+ #detail .statsGuide .sgWorkspace{grid-template-columns:minmax(0,1fr);gap:15px}
+ #detail .sgCases .guideAction{margin-top:9px}
+ #detail .sgCases button{padding:10px 8px}
+ #detail .sgCases .guideAction button{width:100%}
+ #detail .trial{padding:15px}
+}
+@media(max-width:720px){
+ body:not(.start) #dock,body:not(.start) main:has(#detail:not([hidden])) #dock{gap:12px;padding:12px 0 6px}
+ body:not(.start) .home-link{font-size:0;width:34px}
+ body:not(.start) .home-link .ci-mark{height:31px;width:31px}
+ .views{gap:0}
+ #results .listing-grid .rc-card{grid-template-columns:minmax(0,1fr);gap:9px;padding:16px 0}
+ #results .listing-grid .rc-foot{display:flex;justify-content:space-between;padding:0;gap:6px 10px;flex-wrap:wrap;border:0}
+ #results .listing-grid .rc-meta{margin:0;gap:3px}
+ .rc-card h2,#datasetResults .rc-card h2{font-size:20px}
+ .rc-card .rc-desc{font-size:15px;line-height:1.42}
+ .rc-card .rc-by{margin-top:8px}
+ .rc-card .rc-meta{max-width:100%}
+ .rc-card .rc-topic{display:none}
+ #detail .above{font-size:13px}
+ #detail .identity .byline{line-height:1.45}
+ body.start .home-intro h1{font-size:9.4vw}
+ .home-intro p{font-size:clamp(13px,3.8vw,16px);margin:11px 0 18px}
+ .examples{font-size:clamp(12px,3.5vw,14px);gap:0 3.1vw}
+ .examples [data-act=explore]::before{margin-right:2px}
+ .examples button{min-height:44px}
+ #detail .exampleJson pre{font-size:12px;max-height:190px}
+}
+@media(max-width:480px){
+ body:not(.start) .bar{padding-left:12px;gap:6px}
+ body:not(.start) .bar>svg{display:none}
+ #detail .taskCard .pilotSample,#detail .taskCard .nextStep{padding:12px}
+ .sgBar{flex-wrap:wrap}
+ .geography button,.geo-head{gap:6px}
+ #detail .guideLinks{font-size:13px;gap:12px}
+}
+@media(max-height:530px){body.start main{padding-top:16px}body.start .home-intro h1{font-size:min(9.4vw,40px)}}
+@media(forced-colors:active){.rc-card:has(:focus-visible),#detail .sgCases button[aria-pressed=true]{outline:2px solid Highlight}}
+
+#library .book-head h1{font-size:clamp(30px,5vw,46px);font-weight:650}
+#library #bookGrid.listing-grid{gap:28px 18px}
+#library #bookGrid .rc-foot{padding:12px 18px;flex-wrap:wrap}
+#library .card-sample .rc-copy{padding:17px 18px}
+#library .sample-id{overflow-wrap:anywhere}
+#detail .identity p.firstUse{color:var(--quiet);font-size:14px}
+#detail .directTrial>summary{color:var(--accent);font-weight:560}
+#detail .scopeWarning+#trial{margin-top:10px}
+@media(max-width:650px){#library .library-controls input,#library .library-controls select{font-size:16px}#library .sample-id{font-size:11px}}
+
+/* Give data its own scroll area, separate from the toolbar. */
+#detail .exampleJson .copyBtn{position:static;float:right;margin:7px 8px 0 0}
+#detail .exampleJson pre{clear:both;padding-top:4px}
+#detail .exampleJson .codeBlock{display:flow-root}
+#detail .exampleJson pre:focus-visible{outline-offset:-3px}
+#results .rc-card .rc-region{max-width:100%}
+#results .rc-card .rc-publisher{max-width:100%}
+#detail .guideAction .run svg{color:currentColor}
+#detail .statsGuide .sgWorkspace .sgCases h2{letter-spacing:-.025em}
+#results .partial{padding:10px 0;font-size:14px}
+@media(max-width:420px){
+ #detail .above{margin-bottom:12px}
+ .refine .facet,.refine #filterTests{min-height:40px}
+ .views button{min-height:48px}
+}
+
+#detail h1[tabindex]:focus-visible{outline-offset:4px;outline-width:2px}
+#detail .trial input[aria-invalid=true]{border-color:var(--accent)}
+#detail .exampleJson .codeBlock{display:grid;grid-template-rows:auto auto}
+#detail .exampleJson .copyBtn{justify-self:end;float:none}
+@media(min-width:600px){
+ #detail .pilotSample:has(.formats) .exampleJson{position:relative}
+ #detail .pilotSample:has(.formats) .exampleJson .codeBlock{overflow:visible;position:static}
+ #detail .pilotSample:has(.formats) .exampleJson .copyBtn{position:absolute;inset:auto 0 calc(100% + 9px) auto;margin:0}
+ #detail .pilotSample:has(.formats) .exampleJson pre{padding-top:14px}
+}
+#detail .statsGuide .sgRef>.guideLinks{padding-top:12px}

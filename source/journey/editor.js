@@ -40,13 +40,21 @@ function providerInput(f,v){
 }
 function requestCode(opt){
   const headers=opt.headers||{}, names=Object.keys(headers);
-  const isJson=opt.format==='json';
+  const isJson=opt.format==='json', image=opt.format==='image';
   const js=JSON.stringify, shell=v=>"'"+v.replaceAll("'","'\\''")+"'";
+  if(opt.method==='POST'){
+    const args=js({method:'POST',headers,body:opt.body});
+    return {
+      JavaScript:'const response = await fetch('+js(opt.url)+', '+args+');\nif (!response.ok) throw new Error("HTTP " + response.status);\nconsole.log(await response.'+(isJson?'json':'text')+'());',
+      Python:'from urllib.request import Request, urlopen\nrequest = Request('+js(opt.url)+', data='+js(opt.body)+'.encode(), headers='+js(headers)+')\nwith urlopen(request, timeout=30) as response:\n    print(response.read().decode("utf-8-sig"))',
+      cURL:'curl --fail '+names.map(k=>'--header '+shell(k+': '+headers[k])).join(' ')+' --data-raw '+shell(opt.body)+' '+shell(opt.url)
+    };
+  }
   const extra=names.length?', { headers: '+js(headers)+' }':'';
   return {
-    JavaScript:'// Node.js 18+\nconst response = await fetch('+js(opt.url)+extra+');\nif (!response.ok) throw new Error("HTTP " + response.status);\nconst data = await response.'+(isJson?'json':'text')+'();\nconsole.log(data);',
-    Python:(isJson?'import json\n':'')+'from urllib.request import Request, urlopen\n\nrequest = Request('+js(opt.url)+(names.length?', headers='+js(headers):'')+')\nwith urlopen(request, timeout=50) as response:\n    data = '+(isJson?'json.load(response)':'response.read().decode("utf-8-sig")')+'\nprint(data)',
-    cURL:'curl --fail --silent --show-error --globoff '+names.map(k=>'--header '+shell(k+': '+headers[k])+' ').join('')+shell(opt.url)
+    JavaScript:'// Node.js 18+\nconst response = await fetch('+js(opt.url)+extra+');\nif (!response.ok) throw new Error("HTTP " + response.status);\nconst data = await response.'+(isJson?'json':image?'arrayBuffer':'text')+'();\nconsole.log(data);',
+    Python:(isJson?'import json\n':'')+'from urllib.request import Request, urlopen\n\nrequest = Request('+js(opt.url)+(names.length?', headers='+js(headers):'')+')\nwith urlopen(request, timeout=50) as response:\n    data = '+(isJson?'json.load(response)':image?'response.read()':'response.read().decode("utf-8-sig")')+'\nprint(data)',
+    cURL:'curl '+(image?'--output preview.img ':'')+'--fail --silent --show-error --globoff '+names.map(k=>'--header '+shell(k+': '+headers[k])+' ').join('')+shell(opt.url)
   };
 }
 function syncCode(){
@@ -57,7 +65,7 @@ function syncCode(){
     holder.textContent='Code will update when the inputs are valid.';
     return;
   }
-  endpoint(line,opt.url,'GET');
+  endpoint(line,opt.url,opt.method||'GET');
   line.querySelector('details').open=expanded;
   const source=requestCode(opt),tabs=Object.keys(source);
   holder.innerHTML='<div class="languages" role="group" aria-label="Request example">'+tabs.map(t=>'<button type="button" aria-pressed="'+(t===view.lang)+'">'+esc(t)+'</button>').join('')+'</div>'+
@@ -96,7 +104,7 @@ function createTrial(area){
   const {options,r,provider}=view;
   const labels=[...new Set(options.map(v=>v.label).filter(Boolean))];
   const pick=labels.length>1&&provider!=='community-7';
-  const caption=r.variants?'State':provider==='community-0'?'Starting city':provider==='community-1'?'Starting country':provider==='sat-firms'?'Feed':'Example';
+  const caption=provider==='in-reclaim-cpi'?'Request':r.variants?'State':provider==='community-0'?'Starting city':provider==='community-1'?'Starting country':provider==='sat-firms'?'Feed':'Example';
   area.innerHTML='<div class="trialHead"><h2>'+(!cardLive?'Saved example':r.family==='dataset'?'Try this dataset':'Try this API')+'</h2><button id="viewCode" type="button" aria-expanded="false" aria-controls="develop">'+svg('source')+'<span>Get code</span></button></div>'+
     '<div id="sampleURL" class="endpoint"></div>'+
     '<form id="tryForm" autocomplete="off" novalidate><div id="trialFields" class="paramGrid">'+
@@ -115,14 +123,18 @@ function createTrial(area){
   function update(){
     cancelTrial();
     clearTimeout(announcer);el('announce').textContent='';
-    view.raw=false;view.response=null;
+    clearResponse();
     const opt=options[view.i],params=Object.create(null);
     let error='';
     for(const input of grid.parentNode.querySelectorAll('[data-field]')){
       const f=opt.fields[+input.dataset.field],v=providerInput(f,input.value);
       const msg=!input.validity.valid?f.label+' — '+input.validationMessage:checkParameter(f,v);
       input.setAttribute('aria-invalid',String(!!msg));
-      if(!error)error=msg;
+      if(!error&&msg){
+        error=msg;
+        const fold=input.closest('details');
+        if(fold)fold.open=true;
+      }
       if(v!==f.default)params[f.key]=v;
     }
     const url=requestURL(opt,params);
@@ -150,10 +162,26 @@ function createTrial(area){
     const note=area.querySelector('.requestNote');
     const kind=/[Cc]atalog/.test(opt.evidence)?'Searches the provider’s dataset catalog. ':/[Cc]apabilit|metadata/.test(opt.evidence)?'Returns service metadata. ':'';
     note.textContent=!cardLive?'Open the local site to edit inputs or make a new request.':
-      kind+'Read-only GET to '+host+' via localhost.'+(opt.headers?.['x-v']?' Includes the required version header.':'');
+      kind+'Read-only '+(opt.method||'GET')+' to '+host+(typeof hostedIndex!=='undefined'&&hostedIndex?' directly from your browser.':' via localhost.')+(opt.headers?.['x-v']?' Includes the required version header.':'');
+    if(opt.method==='POST')note.insertAdjacentHTML('beforeend','<details><summary>Request body</summary>'+code(opt.body,'Copy body')+'</details>');
     if(opt.evidence?.startsWith('http')&&opt.evidence!==r.docs_url)note.insertAdjacentHTML('beforeend',' '+out(opt.evidence,'Endpoint docs'));
     update();
+    if(cardLive){
+      detail.querySelector('.directTrial')?.remove();
+      if(!fields.length&&!pick&&!opt.headers&&directURL(opt.url)){
+        note.textContent+=' This example has no documented variable inputs.';
+        manualTrial(area,opt.url,true);
+      }
+    }
+    if(provider==='community-1417')note.insertAdjacentHTML('beforeend',' '+out('https://searchpincode.in','SearchPincode.in'));
   }
+  view.pickExample=(i,params={})=>{
+    if(!options[i])return;
+    view.i=i;
+    if(pick)el('region').value=options[i].label;
+    history.replaceState({...history.state,preset:i},'');
+    setup(params);
+  };
   if(pick)el('region').onchange=e=>{
     const old=r.variants?view.params:null;
     view.i=options.findIndex(v=>v.label===e.target.value);
@@ -169,27 +197,4 @@ function createTrial(area){
     runLive();
   };
   setup();
-}
-
-// Filter only the API group. Leave the search engine cache and dataset matches intact.
-function offerTesterFilter(){
-  if(!cardLive||!current.ids.length)return;
-  const all=current,ready=all.ids.filter(i=>plans[head[i][0]]?.length);
-  if(!ready.length||ready.length===all.ids.length)return;
-  const toggle=document.createElement('button');
-  toggle.id='filterTests';toggle.type='button';toggle.className='countlink';
-  toggle.setAttribute('aria-pressed','false');
-  toggle.textContent='Try now ('+count(ready.length)+')';
-  toggle.title='Show APIs with a prepared request';
-  el('counts').after(toggle);
-  toggle.onclick=()=>{
-    const filtered=toggle.getAttribute('aria-pressed')!=='true';
-    current=filtered?{...all,ids:ready}:all;
-    toggle.setAttribute('aria-pressed',String(filtered));
-    toggle.textContent=filtered?'Show all APIs':'Try now ('+count(ready.length)+')';
-    svcCount=0;
-    el('apiResults').replaceChildren();
-    summaryStatus();moreSources();
-    say(count(current.ids.length)+(filtered?' APIs with a prepared request':' API listings'));
-  };
 }

@@ -1,26 +1,29 @@
 from card_parts import *
-import re,subprocess,xml.etree.ElementTree as ET
+import re,subprocess
 page=(dest/'index.html').read_text()
 assert page.count('role="search"')==1 and page.count('role="combobox"')==1
-assert 'Find public APIs and datasets' in page and 'Common <em>Indices' in page
+assert '<span>Common Indices</span>' in page
 report=json.loads((dest/'report.json').read_text())
 title=report['product']+' · '+report['version']
 assert title=='Common Indices · v2 Alpha'
 for file in (dest/'index.html',dest/'Library.html',mvp):
     with file.open(encoding='utf-8') as f:
         assert '<title>'+title+'</title>' in f.read(2048),file
-assert '<h2 id="infoTitle">'+title+'</h2>' in page
+assert '<h2 id="infoTitle">Sources and coverage</h2>' in page
 assert 'common-indices-' in page
 s=page.split('<script>')[-1].split('</script>')[0]
 controller=(dest/'preview.js').read_text()
-examples=re.findall(r'data-query="(\w+)"',page)
-styles=page if '.home-art{' in page else (dest/'preview.css').read_text()
-homeArt=styles.split('.home-art{',1)[1].split('}',1)[0]
-svg=base64.b64decode(re.search('url\\("data:image/svg\\+xml;base64,([^"]+)',homeArt).group(1))
-root=ET.fromstring(svg)
-assert root.get('viewBox')=='0 0 1600 390'
-svgids={elt.get("id") for elt in root.iter() if elt.get("id")}
-assert set(re.findall('(?:href="#|url\\(#)([a-zA-Z0-9_-]+)',svg.decode()))<=svgids
+examples=re.findall(r'data-query="([^"]+)"',page)
+assert len(set(examples))==4
+assert 'id="quickFilters"' in page and 'id="searchHelp"' in page
+assert 'aria-keyshortcuts="/"' in page and 'Browse packs' in page
+styles=(dest/'preview.css').read_text()
+assert 'home-art' not in page+styles and page.count('class="ci-mark"')==2
+assert 'prefers-reduced-motion:reduce' in styles and 'ci-arrive' in styles
+assert 'What data do you need today?' in page
+assert page.count('viewBox="0 0 34 36"')==2 and 'square-land' not in styles
+for group,label in [('apis','APIs'),('datasets','datasets')]:
+    assert f'data-catalog="{group}">{report[group]:,} {label}</button>' in page
 assert 'id="go"' in page
 mock="""
 const assert =require('node:assert/strict');
@@ -47,8 +50,9 @@ test="""
 byID=new Map(head.map(([id],i)=>[id,i]));ready=true;
 q.focus();
 form.listeners.submit({preventDefault(){}});
-assert.deepEqual(suggestions.map(s=>s.label.toLowerCase()),queries);
-key("ArrowDown");key("Enter");assert.equal(searched.pop().toLowerCase(),queries[0]);
+// Preserve query spelling.
+assert.deepEqual(suggestions.map(s=>s.label),queries);
+key("ArrowDown");key("Enter");assert.equal(searched.pop(),queries[0]);
 key("Escape");assert(panel.hidden)
 for (const btn of buttons)node('.examples').listeners.click({target:{closest:()=>btn}});
 assert.deepEqual(searched,queries)
@@ -60,7 +64,7 @@ key('Escape');assert(panel.hidden)
 q.value="भूजल";q.listeners.compositionstart();key('Enter');assert.deepEqual(searched,queries)
 q.listeners.compositionend();key('Enter');assert.equal(searched.pop(),q.value)
 q.value="weather no key";form.listeners.submit({preventDefault(){}});assert.equal(searched.pop(),q.value);
-closeList();console.log("Form, empty search, keyboard, IME, examples, illustration OK")
+closeList();console.log("Form, empty search, keyboard, IME, examples, both catalog shortcuts OK")
 })().catch(e=>{console.error(e);process.exit(1)})
 """
 js='const queries='+json.dumps(examples)+';const buttons=queries.map(query=>({dataset:{query},textContent:query}));'+mock+'const packed='+packed_source().decode()+';\n'+controller[controller.index('const physName'):controller.index('let view,')]+controller[controller.index('const cardIndex='):controller.index('// This inspection view')]+s[s.index('function bytes('):s.index('const plans=')]+test

@@ -1,11 +1,6 @@
 const productTitle = document.title;
 const detail = el('detail');
-let routeVersion = 0,
-  lastQuery = '',
-  dataIds,
-  svcCount = 0,
-  datasetCount = 0,
-  lastSnapshot = null;
+let routeVersion = 0;
 const count = (n) => Number(n).toLocaleString('en-US'),
   json = (x) => JSON.stringify(x, null, 2);
 const text = (x) =>
@@ -57,18 +52,27 @@ const meta = (values) =>
     .map((x) => '<span>' + esc(x) + '</span>')
     .join('<i aria-hidden="true">·</i>') +
   '</div>';
-const pill = (s) => '<span class="method">' + esc(s) + '</span>';
+const pill = (s) => '<span class="method" data-signal="' + methodSignal(s) + '">' + esc(s) + '</span>';
 function reset(focus = false, record = true) {
-  if (active && record) history.pushState({}, '', '#');
+  cancelTrial();
+  clearTimeout(announcer);
+  el('announce').textContent = '';
+  if (record && (!results.hidden || !detail.hidden)) {
+    remember();
+    history.pushState({}, '', '#');
+  }
+  scope = freshScope();
+  lookupCache = matches = null;
   active = '';
   routeVersion++;
   closeList();
   document.body.classList.add('start');
+  placeholder();
   q.value = '';
+  q.setAttribute('aria-describedby','homeIntro');
   clear.hidden = true;
   results.hidden = true;
   detail.hidden = true;
-  lastQuery = '';
   results.innerHTML = '';
   detail.innerHTML = '';
   document.title = productTitle;
@@ -88,71 +92,6 @@ function selectLink(kind, n, title) {
     esc(title) +
     '</button></h2>'
   );
-}
-function headItem(i) {
-  const [id, name, pub, place, access, kind, desc, num, review, method, family] = head[i];
-  const status =
-    family === 'measurement'
-      ? 'Sample checked'
-      : review === 'Sample passed'
-        ? 'Archived sample'
-        : review === 'Metadata only'
-          ? 'Metadata only'
-          : review === 'Failed check' || review === 'HTTP 401'
-            ? review
-            : num
-              ? count(num) + ' operations'
-              : family === 'community' && !method
-                ? 'Reference'
-                : method
-                  ? 'Request details'
-                  : 'Listing';
-  return (
-    '<article class="entry">' +
-    meta([place, access, status]) +
-    selectLink('s', i, name) +
-    '<p class="publisher">' +
-    esc(pub || 'Publisher unspecified') +
-    '</p>' +
-    (desc && desc !== name
-      ? '<p class="description">' + esc(desc.replace(/\s{2,}/g, ' ')) + '</p>'
-      : '') +
-    '</article>'
-  );
-}
-function moreSources(n = 8) {
-  const old = svcCount,
-    next = current.ids.slice(old, old + n);
-  svcCount += next.length;
-  el('apiResults').insertAdjacentHTML('beforeend', Array.from(next, headItem).join(''));
-  el('moreS').hidden = svcCount === current.ids.length;
-  if (old && next.length) el('hit-s' + next[0])?.focus();
-}
-async function moreData(n = 8) {
-  const v = routeVersion,
-    old = datasetCount,
-    seq = Array.from(dataIds.slice(old, old + n));
-  el('moreD').disabled = true;
-  const parts = await Promise.all(
-    seq.map(async (id) => {
-      const r = await drec(id);
-      return (
-        '<article class="entry">' +
-        meta([r.area, r.access, r.route_role]) +
-        selectLink('d', id, r.service) +
-        '<p class="publisher">' +
-        esc(r.publisher) +
-        (r.originName === r.publisher ? '' : ' · ' + esc(r.originName)) +
-        '</p></article>'
-      );
-    }),
-  );
-  if (v !== routeVersion) return;
-  el('datasetResults').insertAdjacentHTML('beforeend', parts.join(''));
-  datasetCount += seq.length;
-  el('moreD').disabled = false;
-  el('moreD').hidden = datasetCount === dataIds.length;
-  if (old && seq.length) el('hit-d' + seq[0])?.focus();
 }
 function noMatches() {
   let message = 'Try the provider’s name, an acronym or fewer words.',
@@ -183,134 +122,16 @@ function noMatches() {
     message +
     '</p><div class="sub">' +
     action('edit', 'Edit search') +
-    alt +
+    alt + out('https://github.com/priyamsameer95-sys/WORK/issues/new?title=Request%20a%20dataset', 'Request a dataset') +
     '</div></div>'
   );
 }
-function summaryStatus() {
-  const a = current.ids.length,
-    d = dataIds?.length;
-  const n = el('counts');
-  if (!n) return;
-  n.innerHTML =
-    '<span>' +
-    count(a) +
-    ' API ' +
-    (a === 1 ? 'listing' : 'listings') +
-    '</span> &nbsp;·&nbsp; ' +
-    (d != null
-      ? d
-        ? action('datasets', count(d) + ' datasets', 'countlink')
-        : '0 datasets'
-      : 'Checking datasets…') +
-    (current.rules.length ? ' &nbsp;·&nbsp; No key' : '');
-  if (!datasetsOK)
-    n.innerHTML =
-      '<span>' + count(a) + ' API listings · Dataset search unavailable in this browser</span>';
-}
-async function loadDatasetResults(v) {
-  const matched = await datasetLookup(current);
-  if (v !== routeVersion || detail.hidden === false) return;
-  dataIds = matched;
-  summaryStatus();
-  if (!matched.length && !current.ids.length) el('zero').innerHTML = noMatches();
-  if (matched.length) {
-    el('dgroup').hidden = false;
-    await moreData();
-  }
-  if (v === routeVersion)
-    say(count(current.ids.length) + ' listings and ' + count(matched.length) + ' datasets');
-}
-function remember() {
-  if (!results.hidden && active && history.state?.search)
-    history.replaceState(
-      { ...history.state, y: scrollY, focused: document.activeElement?.id || '' },
-      '',
-    );
-}
-function routeURL(qry, kind = '', i = '', strict = false) {
-  return (
-    '#' +
-    new URLSearchParams({
-      q: qry,
-      ...(kind ? { view: kind, id: i } : {}),
-      ...(strict ? { literal: '1' } : {}),
-    })
-  );
-}
-function search(raw, strict = false, chosen = undefined, restore = false) {
-  if (!ready) {
-    readyPromise.then(() => search(raw, strict, chosen, restore));
-    return;
-  }
-  const term = raw.trim().slice(0, 200);
-  if (!term) {
-    reset(true);
-    return;
-  }
-  closeList();
-  const v = ++routeVersion;
-  if (!restore) {
-    remember();
-    history.pushState({ search: true }, '', routeURL(term, '', '', strict));
-  }
-  q.value = term;
-  clear.hidden = false;
-  q.blur();
-  document.body.classList.remove('start');
-  results.hidden = false;
-  detail.hidden = true;
-  active = term;
-  document.title = term + ' · ' + productTitle;
-  if (restore && lastQuery === term + '#' + strict && el('counts')) {
-    if (!dataIds) loadDatasetResults(v);
-    el(history.state?.focused)?.focus({ preventScroll: true });
-    window.scrollTo(0, history.state?.y || 0);
-    return;
-  }
-  lastQuery = term + '#' + strict;
-  current = lookup(term, false, strict);
-  svcCount = 0;
-  datasetCount = 0;
-  dataIds = null;
-  results.innerHTML =
-    '<div id="count"><div id="counts"></div>' +
-    action('about', 'Sources', 'mild') +
-    '</div>' +
-    (current.correction
-      ? '<p class="break">Including <strong>' +
-        esc(current.correction) +
-        '</strong> · ' +
-        action('strict', 'Search as typed') +
-        '</p>'
-      : '') +
-    '<div id="zero"></div><div id="apiResults"></div><button id="moreS" class="more" type="button" data-act="services" hidden>More API listings ' +
-    svg('down') +
-    '</button>' +
-    '<section id="dgroup" hidden><h2 tabindex="-1" class="sectionTitle" id="related">Matching datasets</h2><p class="small">Multiple datasets can use the same API. Select a dataset to see its access route.</p><div id="datasetResults"></div><button type="button" class="more" id="moreD" data-act="records" hidden>More datasets ' +
-    svg('down') +
-    '</button></section>' +
-    '<div class="foot"><span>Access and terms can change.</span>' +
-    out(
-      'https://github.com/search?type=repositories&q=' + encodeURIComponent(term + ' API'),
-      'Search GitHub',
-    ) +
-    '</div>';
-  summaryStatus();
-  moreSources();
-  window.scrollTo(0, 0);
-  results.focus({ preventScroll: true });
-  if (normalize(active)) loadDatasetResults(v);
-  else {
-    dataIds = [];
-    summaryStatus();
-    el('zero').innerHTML = noMatches();
-  }
-}
 async function openPage(kind, id, restore = false) {
+  cancelTrial();
   const v = ++routeVersion;
   closeList();
   q.blur();
+  q.removeAttribute('aria-describedby');
   if (!restore) {
     remember();
     history.pushState({ parent: true, nested: !detail.hidden }, '', routeURL(active, kind, id));
@@ -320,6 +141,7 @@ async function openPage(kind, id, restore = false) {
   clearTimeout(announcer);
   el("announce").textContent = "";
   document.body.classList.remove('start');
+  placeholder();
   detail.innerHTML = '<p class="pending">Opening reference…</p>';
   window.scrollTo(0, 0);
   try {
@@ -327,45 +149,69 @@ async function openPage(kind, id, restore = false) {
       throw Error('No such entry');
     const r = kind === 's' ? await srec(id) : await drec(id);
     if (v !== routeVersion) return;
-    const sources = await Promise.all((r.spec_ids || []).map((k) => unpack(k)));
+    const files = await Promise.allSettled((r.spec_ids || []).map(async k => unpack(k)));
+    const sources = files.filter(f => f.status==='fulfilled').map(f => f.value);
     if (v !== routeVersion) return;
     renderDetail(r, sources);
-    detail.focus({ preventScroll: true });
+    if(files.length!==sources.length)detail.insertAdjacentHTML('afterbegin','<p class="scopeWarning" role="status">Some specifications could not be loaded. Check the provider documentation for the full list of endpoints.</p>');
+    const hidden=kind==='s'?hiddenAPIs:hiddenData;
+    if(hidden.has(id)){
+      const target=extension.suppressed[kind][id];
+      const replacement=kind==='s'?byID.get(target):target;
+      const alternative=Number.isInteger(replacement) && !hidden.has(replacement)
+        ?action('open:'+kind+':'+replacement,'Open current listing'):'Check availability with the provider.';
+      detail.insertAdjacentHTML('afterbegin','<aside class="archiveNote">Archived reference · Excluded from current results. '+alternative+'</aside>');
+    }
+    const back=detail.querySelector('[data-act="back"]');
+    if(back&&libraryReturn())back.textContent='← Back to library';
+    const heading=detail.querySelector('h1')||detail;
+    heading.tabIndex=-1;
+    heading.focus({ preventScroll: true });
     document.title = r.service + ' · ' + productTitle;
   } catch (e) {
+    if(v!==routeVersion)return;
     detail.innerHTML =
       action('back', '← Back to results') +
-      '<p class="empty">This entry could not be opened in the current snapshot.</p>';
+      '<p class="empty" role="alert">This entry could not be opened in the current snapshot. '+action('reload','Retry')+'</p>';
+    detail.focus({preventScroll:true});
     console.error(e);
   }
 }
+function libraryReturn(){
+  const query=new URLSearchParams(location.hash.slice(1)).get('libraryReturn');
+  if(!query || !query.startsWith('library='))return '';
+  const filters=new URLSearchParams(query);
+  return ['cards','art'].includes(filters.get('library'))?'?'+filters.toString():'';
+}
 function goBack() {
+  if(libraryReturn()){location.search=libraryReturn();return;}
   if (history.state?.parent) history.back();
-  else if (active) search(active);
-  else reset(true);
+  else search(active, scope.literal, { browse: true });
 }
 function navigate() {
   const state = new URLSearchParams(location.hash.slice(1)),
     query = (state.get('q') || '').slice(0, 200),
     kind = state.get('view');
+  scope = readScope(state);
   if (['s', 'd'].includes(kind)) {
     active = query;
     q.value = query;
-    clear.hidden = false;
-    openPage(kind, Number(state.get('id')), true);
-  } else if (query) search(query, state.has('literal'), null, true);
+    clear.hidden = !query;
+    openPage(kind, /^\d+$/.test(state.get('id')||'') ? Number(state.get('id')) : NaN, true);
+  } else if (query || state.has('tab') || hasFilters()) {
+    search(query, scope.literal, { browse: true, restore: true });
+  }
   else reset(false, false);
 }
 async function about() {
   el('infoContent').innerHTML =
-    '<p>Search runs locally in Rust and WebAssembly. Provider links leave this application. Access labels are specific to each source.</p>' +
-    '<p>' +
-    count(head.length) +
-    ' listings include 414 directory entries, 1,444 additional registry records, seven checked groundwater examples and 2,787 earlier community listings. Listings can overlap.</p>' +
-    '<p>' +
-    count(stats.datasets) +
-    ' dataset records are searchable separately. These include catalog metadata and templates. A record is not proof of an available data request.</p>' +
-    '<p>The supplied catalog includes 923 specifications, ' +
+    '<p class="coverage"><b>'+count(facets.s.ids.length)+' APIs</b> and <b>'+count(facets.d.ids.length)+' datasets</b> from public agencies, research archives and community projects.</p>'+
+    '<p>Listings describe what providers offer. Some requests return only field names or catalog records. Each provider sets its own access rules.</p>'+
+    (cardLive?'<p><a href="?library=cards&access=live">'+count(facets.s.ids.filter(i=>facets.s.live[i]).length)+' listings have prepared requests</a>. Select Testable APIs to narrow a search. A provider can still decline a request.</p><p><a href="/items">Reviewed guides in plain HTML</a> · <a href="/api/v1/items">JSON catalog of guides</a></p>':'')+
+    '<details><summary>Sources and verification</summary><p>Search runs locally. The Korean public register supplies field labels across operations. Verify exact parameters with each provider.</p>'+
+    '<p>Expanded records come from public government registers, the European data portal, research archives and public Hugging Face repositories. The research archive uses a 2020 snapshot. Dataset availability, licensing and access can change. Similar names and mirrors can survive automated duplicate checks.</p>'+
+    out('https://www.kaggle.com/datasets/googleai/dataset-search-metadata-for-datasets','Google AI · Dataset Search metadata (adapted, CC BY 4.0)')+
+    '<p>The original catalog includes 923 specifications, ' +
     count(stats.operations) +
     ' documented operations and ' +
     count(stats.models) +
@@ -374,7 +220,10 @@ async function about() {
     ' of ' +
     count(stats.url_audit.total) +
     ' reference URLs through direct retrieval or the official French register. This measures document coverage. Only samples labeled as checked were tested for this edition.</p>' +
+    '</details><details><summary>How search and filters work</summary><p>Country groups APIs by their reported coverage and datasets by source catalog. Global and unspecified coverage stay separate. A listing can cover several places. Type describes the published format or reference. Keyless index means the catalog can be read without a key. Access to the underlying data can differ.</p>' +
+    '<p>Explore includes APIs and datasets from every source. A rotating selection of worked examples leads the page before you search. Public repository and download counts appear only on individual guides. They do not affect search or browsing order.</p>' +
     '<p>Search by keyword or identifier. Add “no key” to limit results to sources labeled keyless. Try “water table India”, “जल स्तर” or “all APIs”.</p>' +
+    '</details><details><summary>Library and archive</summary><p><a href="?library=cards">API listings</a> · <a href="?library=art">Topic artwork</a> · <a href="?library=cards&archive=1">Archived references</a></p></details>'+
     '<details><summary>Attribution and usage</summary><p>Original directory guides may not be resold. Each publisher controls use of its data and APIs. Community material keeps its license.</p>' +
     out(
       'https://www.data.gouv.fr/datasets/catalogue-des-donnees-de-data-gouv-fr',
@@ -387,6 +236,10 @@ async function about() {
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-act]');
   if (!button) return;
+  if(button.matches('a[href]')){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+    e.preventDefault();
+  }
   const [action, a, b] = button.dataset.act.split(':');
   switch (action) {
     case 'about':
@@ -411,22 +264,14 @@ document.addEventListener('click', (e) => {
     case 'relax':
       search(current.base || 'all APIs');
       break;
-    case 'datasets':
-      el('related').focus();
-      el('related').scrollIntoView();
-      break;
-    case 'services':
-      moreSources();
-      break;
-    case 'records':
-      moreData();
-      break;
     case 'copy':
       copyBlock(button);
       break;
     case 'opmore':
       drawOps(false);
       break;
+    default:
+      browseAction(action, a);
   }
 });
 history.scrollRestoration = 'manual';
@@ -438,11 +283,15 @@ const readyPromise = Promise.all([
   unpack('head'),
   unpack('cats'),
 ])
-  .then(([fn, t, c]) => {
+  .then(async ([fn, t, c]) => {
     indexer = fn;
     head = t;
+    await extendCatalog(fn);
     cat = c;
     byID = new Map(t.map((r, i) => [r[0], i]));
+    facets = makeFacets();
+    facets.s.ids=facets.s.ids.filter(i=>!hiddenAPIs.has(i));
+    facets.d.ids=facets.d.ids.filter(i=>!hiddenData.has(i));
     ready = true;
     if (location.hash.length > 1) navigate();
     else if (q.value) showSuggestions();
@@ -452,5 +301,5 @@ const readyPromise = Promise.all([
     console.error(e);
     results.hidden = false;
     results.innerHTML =
-      '<p class="empty">Open this file in a current browser with WebAssembly and JavaScript enabled.</p>';
+      '<div class="empty" role="alert"><h2>Search couldn’t start</h2><p>Reload to try again. Search requires a browser with WebAssembly.</p><div class="sub">'+action('reload','Reload')+(cardLive?'<a href="/items">Read the reviewed guides</a>':'')+'</div></div>';
   });

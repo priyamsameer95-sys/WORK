@@ -1,0 +1,812 @@
+{
+  "uk-5e719a10e1d722d9": {
+    "package": "notifications-node-client",
+    "count": 5263659,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/notifications-node-client",
+    "evidence": "https://github.com/alphagov/notifications-node-client"
+  },
+  "community-0": {
+    "package": "openmeteo",
+    "count": 50593,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/openmeteo",
+    "evidence": "https://github.com/open-meteo/typescript"
+  },
+  "community-124": {
+    "package": "auth0",
+    "count": 3310942,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/auth0",
+    "evidence": "https://github.com/auth0/node-auth0"
+  },
+  "community-130": {
+    "package": "stytch",
+    "count": 421985,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/stytch",
+    "evidence": "https://github.com/stytchauth/stytch-node"
+  },
+  "community-232": {
+    "package": "node-mailjet",
+    "count": 247716,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/node-mailjet",
+    "evidence": "https://github.com/mailjet/mailjet-apiv3-nodejs"
+  },
+  "community-246": {
+    "package": "smartsheet",
+    "count": 56074,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/smartsheet",
+    "evidence": "https://github.com/smartsheet/smartsheet-javascript-sdk"
+  },
+  "community-248": {
+    "package": "square",
+    "count": 511675,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/square",
+    "evidence": "https://github.com/square/square-nodejs-sdk"
+  },
+  "community-299": {
+    "package": "box-node-sdk",
+    "count": 256948,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/box-node-sdk",
+    "evidence": "https://github.com/box/box-node-sdk"
+  },
+  "community-302": {
+    "package": "dropbox",
+    "count": 453337,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/dropbox",
+    "evidence": "https://github.com/dropbox/dropbox-sdk-js"
+  },
+  "community-304": {
+    "package": "filestack-js",
+    "count": 389354,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/filestack-js",
+    "evidence": "https://github.com/filestack/filestack-js"
+  },
+  "community-314": {
+    "package": "pinata",
+    "count": 64392,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/pinata",
+    "evidence": "https://github.com/PinataCloud/pinata"
+  },
+  "community-527": {
+    "package": "azure-devops-node-api",
+    "count": 3076648,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/azure-devops-node-api",
+    "evidence": "https://github.com/Microsoft/azure-devops-node-api"
+  },
+  "community-548": {
+    "package": "cloudflare",
+    "count": 24298034,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/cloudflare",
+    "evidence": "https://github.com/cloudflare/cloudflare-typescript"
+  },
+  "community-626": {
+    "package": "node-ipinfo",
+    "count": 145765,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/node-ipinfo",
+    "evidence": "https://github.com/ipinfo/node"
+  },
+  "community-779": {
+    "package": "zenrows",
+    "count": 23379,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/zenrows",
+    "evidence": "https://github.com/ZenRows/zenrows-node-sdk"
+  },
+  "community-801": {
+    "package": "airtable",
+    "count": 547517,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/airtable",
+    "evidence": "https://github.com/airtable/airtable.js"
+  },
+  "community-804": {
+    "package": "asana",
+    "count": 879613,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/asana",
+    "evidence": "https://github.com/Asana/node-asana"
+  },
+  "community-810": {
+    "package": "cloudconvert",
+    "count": 120891,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/cloudconvert",
+    "evidence": "https://github.com/cloudconvert/cloudconvert-node"
+  },
+  "community-818": {
+    "package": "docspring",
+    "count": 1608,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/docspring",
+    "evidence": "https://github.com/DocSpring/docspring-javascript"
+  },
+  "community-838": {
+    "package": "monday-sdk-js",
+    "count": 102244,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/monday-sdk-js",
+    "evidence": "https://github.com/mondaycom/monday-sdk-js"
+  },
+  "community-843": {
+    "package": "pandadoc-node-client",
+    "count": 58426,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/pandadoc-node-client",
+    "evidence": "https://github.com/PandaDoc/pandadoc-api-node-client"
+  },
+  "community-900": {
+    "package": "kickbox",
+    "count": 255238,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/kickbox",
+    "evidence": "https://github.com/kickboxio/kickbox-node"
+  },
+  "community-913": {
+    "package": "mailtrap",
+    "count": 74874,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/mailtrap",
+    "evidence": "https://github.com/mailtrap/mailtrap-nodejs"
+  },
+  "community-991": {
+    "package": "eventbrite",
+    "count": 4835,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/eventbrite",
+    "evidence": "https://github.com/eventbrite/eventbrite-sdk-javascript"
+  },
+  "community-1073": {
+    "package": "mercadopago",
+    "count": 355345,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/mercadopago",
+    "evidence": "https://github.com/mercadopago/sdk-nodejs"
+  },
+  "community-1089": {
+    "package": "plaid",
+    "count": 1746509,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/plaid",
+    "evidence": "https://github.com/plaid/plaid-node"
+  },
+  "community-1133": {
+    "package": "ynab",
+    "count": 7143,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/ynab",
+    "evidence": "https://github.com/ynab/ynab-sdk-js"
+  },
+  "community-1337": {
+    "package": "geocodio-library-node",
+    "count": 46709,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/geocodio-library-node",
+    "evidence": "https://github.com/Geocodio/geocodio-library-node"
+  },
+  "community-1400": {
+    "package": "openrouteservice-js",
+    "count": 3946,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/openrouteservice-js",
+    "evidence": "https://github.com/GIScience/openrouteservice-js"
+  },
+  "community-1705": {
+    "package": "clarifai",
+    "count": 746,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/clarifai",
+    "evidence": "https://github.com/Clarifai/clarifai-javascript"
+  },
+  "community-1707": {
+    "package": "cohere-ai",
+    "count": 696404,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/cohere-ai",
+    "evidence": "https://github.com/cohere-ai/cohere-typescript"
+  },
+  "community-1710": {
+    "package": "deepai",
+    "count": 998,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/deepai",
+    "evidence": "https://github.com/deepai-org/deepai-js-client"
+  },
+  "community-1721": {
+    "package": "groq-sdk",
+    "count": 1353178,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/groq-sdk",
+    "evidence": "https://github.com/groq/groq-typescript"
+  },
+  "community-1740": {
+    "package": "nlpcloud",
+    "count": 1621,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/nlpcloud",
+    "evidence": "https://github.com/nlpcloud/nlpcloud-js"
+  },
+  "community-1753": {
+    "package": "replicate",
+    "count": 756426,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/replicate",
+    "evidence": "https://github.com/replicate/replicate-javascript"
+  },
+  "community-1762": {
+    "package": "together-ai",
+    "count": 137835,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/together-ai",
+    "evidence": "https://github.com/togethercomputer/together-typescript"
+  },
+  "community-2040": {
+    "package": "pexels",
+    "count": 66765,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/pexels",
+    "evidence": "https://github.com/pexels/pexels-javascript"
+  },
+  "community-2055": {
+    "package": "unsplash-js",
+    "count": 277493,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/unsplash-js",
+    "evidence": "https://github.com/unsplash/unsplash-js"
+  },
+  "community-2278": {
+    "package": "lemmy-js-client",
+    "count": 8465,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/lemmy-js-client",
+    "evidence": "https://github.com/LemmyNet/lemmy-js-client"
+  },
+  "community-2311": {
+    "package": "tumblr.js",
+    "count": 2174,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/tumblr.js",
+    "evidence": "https://github.com/tumblr/tumblr.js"
+  },
+  "community-2451": {
+    "package": "detectlanguage",
+    "count": 16393,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/detectlanguage",
+    "evidence": "https://github.com/detectlanguage/detectlanguage-node"
+  },
+  "community-2488": {
+    "package": "amadeus",
+    "count": 9043,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/amadeus",
+    "evidence": "https://github.com/amadeus4dev/amadeus-node"
+  },
+  "community-2635": {
+    "package": "smartcar",
+    "count": 3569,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/smartcar",
+    "evidence": "https://github.com/smartcar/node-sdk"
+  },
+  "community-2673": {
+    "package": "shotstack-sdk",
+    "count": 1417,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/shotstack-sdk",
+    "evidence": "https://github.com/shotstack/shotstack-sdk-node"
+  },
+  "community-2777": {
+    "package": "node-appwrite",
+    "count": 91344,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/node-appwrite",
+    "evidence": "https://github.com/appwrite/sdk-for-node"
+  },
+  "uk-57f7f9c090cb4df4": {
+    "package": "@companieshouse/api-sdk-node",
+    "count": 7139,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@companieshouse/api-sdk-node",
+    "evidence": "https://github.com/companieshouse/api-sdk-node"
+  },
+  "community-71": {
+    "package": "@googleapis/safebrowsing",
+    "count": 1402,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@googleapis/safebrowsing",
+    "evidence": "https://github.com/googleapis/google-api-nodejs-client"
+  },
+  "community-215": {
+    "package": "@googleapis/gmail",
+    "count": 2254510,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@googleapis/gmail",
+    "evidence": "https://github.com/googleapis/google-api-nodejs-client"
+  },
+  "community-216": {
+    "package": "@googleapis/analyticsdata",
+    "count": 117206,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@googleapis/analyticsdata",
+    "evidence": "https://github.com/googleapis/google-api-nodejs-client"
+  },
+  "community-231": {
+    "package": "@mailchimp/mailchimp_marketing",
+    "count": 324177,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@mailchimp/mailchimp_marketing",
+    "evidence": "https://github.com/mailchimp/mailchimp-marketing-node"
+  },
+  "community-276": {
+    "package": "@googleapis/calendar",
+    "count": 1781355,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@googleapis/calendar",
+    "evidence": "https://github.com/googleapis/google-api-nodejs-client"
+  },
+  "community-307": {
+    "package": "@googleapis/drive",
+    "count": 2463446,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@googleapis/drive",
+    "evidence": "https://github.com/googleapis/google-api-nodejs-client"
+  },
+  "community-333": {
+    "package": "@binance/connector",
+    "count": 5332,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@binance/connector",
+    "evidence": "https://github.com/binance/binance-connector-node"
+  },
+  "community-362": {
+    "package": "@coingecko/coingecko-typescript",
+    "count": 28045,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@coingecko/coingecko-typescript",
+    "evidence": "https://github.com/coingecko/coingecko-typescript"
+  },
+  "community-412": {
+    "package": "@mempool/mempool.js",
+    "count": 2669,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@mempool/mempool.js",
+    "evidence": "https://github.com/mempool/mempool.js"
+  },
+  "community-587": {
+    "package": "@octokit/rest",
+    "count": 30143309,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@octokit/rest",
+    "evidence": "https://github.com/octokit/rest.js"
+  },
+  "community-659": {
+    "package": "@netlify/api",
+    "count": 607545,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@netlify/api",
+    "evidence": "https://github.com/netlify/build"
+  },
+  "community-664": {
+    "package": "@onesignal/node-onesignal",
+    "count": 241604,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@onesignal/node-onesignal",
+    "evidence": "https://github.com/OneSignal/onesignal-node-api"
+  },
+  "community-747": {
+    "package": "@suprsend/node-sdk",
+    "count": 135446,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@suprsend/node-sdk",
+    "evidence": "https://github.com/suprsend/suprsend-node-sdk"
+  },
+  "community-835": {
+    "package": "@mattermost/client",
+    "count": 17258,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@mattermost/client",
+    "evidence": "https://github.com/mattermost/mattermost"
+  },
+  "community-839": {
+    "package": "@notionhq/client",
+    "count": 3553197,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@notionhq/client",
+    "evidence": "https://github.com/makenotion/notion-sdk-js"
+  },
+  "community-860": {
+    "package": "@shortcut/client",
+    "count": 62145,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@shortcut/client",
+    "evidence": "https://github.com/useshortcut/shortcut-client-js"
+  },
+  "community-866": {
+    "package": "@todoist/sdk",
+    "count": 8142,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@todoist/sdk",
+    "evidence": "https://github.com/todoist/todoist-sdk-typescript"
+  },
+  "community-919": {
+    "package": "@sendgrid/client",
+    "count": 8177390,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@sendgrid/client",
+    "evidence": "https://github.com/sendgrid/sendgrid-nodejs"
+  },
+  "community-920": {
+    "package": "@getbrevo/brevo",
+    "count": 373775,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@getbrevo/brevo",
+    "evidence": "https://github.com/getbrevo/brevo-node"
+  },
+  "community-1159": {
+    "package": "@openfoodfacts/openfoodfacts-nodejs",
+    "count": 5473,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@openfoodfacts/openfoodfacts-nodejs",
+    "evidence": "https://github.com/openfoodfacts/openfoodfacts-js"
+  },
+  "community-1292": {
+    "package": "@tcgdex/sdk",
+    "count": 3678,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@tcgdex/sdk",
+    "evidence": "https://github.com/tcgdex/javascript-sdk"
+  },
+  "community-1350": {
+    "package": "@google/earthengine",
+    "count": 20213,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@google/earthengine",
+    "evidence": "https://github.com/google/earthengine-api"
+  },
+  "community-1351": {
+    "package": "@googlemaps/google-maps-services-js",
+    "count": 1459741,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@googlemaps/google-maps-services-js",
+    "evidence": "https://github.com/googlemaps/google-maps-services-js"
+  },
+  "community-1387": {
+    "package": "@mapbox/mapbox-sdk",
+    "count": 514618,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@mapbox/mapbox-sdk",
+    "evidence": "https://github.com/mapbox/mapbox-sdk-js"
+  },
+  "community-1431": {
+    "package": "@what3words/api",
+    "count": 4862,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@what3words/api",
+    "evidence": "https://github.com/what3words/w3w-node-wrapper"
+  },
+  "community-1712": {
+    "package": "@google-cloud/dialogflow",
+    "count": 33333,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@google-cloud/dialogflow",
+    "evidence": "https://github.com/googleapis/google-cloud-node"
+  },
+  "community-1723": {
+    "package": "@huggingface/inference",
+    "count": 556781,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@huggingface/inference",
+    "evidence": "https://github.com/huggingface/huggingface.js"
+  },
+  "community-1738": {
+    "package": "@mistralai/mistralai",
+    "count": 4751458,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@mistralai/mistralai",
+    "evidence": "https://github.com/mistralai/client-ts"
+  },
+  "community-1745": {
+    "package": "@openrouter/sdk",
+    "count": 1590820,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@openrouter/sdk",
+    "evidence": "https://github.com/OpenRouterTeam/typescript-sdk"
+  },
+  "community-1806": {
+    "package": "@spotify/web-api-ts-sdk",
+    "count": 37935,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@spotify/web-api-ts-sdk",
+    "evidence": "https://github.com/spotify/spotify-web-api-ts-sdk"
+  },
+  "community-1897": {
+    "package": "@microlink/mql",
+    "count": 45120,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@microlink/mql",
+    "evidence": "https://github.com/microlinkhq/microlink"
+  },
+  "community-2027": {
+    "package": "@giphy/js-fetch-api",
+    "count": 330612,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@giphy/js-fetch-api",
+    "evidence": "https://github.com/Giphy/giphy-js"
+  },
+  "community-2249": {
+    "package": "@woocommerce/woocommerce-rest-api",
+    "count": 205996,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@woocommerce/woocommerce-rest-api",
+    "evidence": "https://github.com/woocommerce/woocommerce-rest-api-js-lib"
+  },
+  "community-2254": {
+    "package": "@googleapis/blogger",
+    "count": 977,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@googleapis/blogger",
+    "evidence": "https://github.com/googleapis/google-api-nodejs-client"
+  },
+  "community-2283": {
+    "package": "@microsoft/microsoft-graph-client",
+    "count": 3872326,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@microsoft/microsoft-graph-client",
+    "evidence": "https://github.com/microsoftgraph/msgraph-sdk-javascript"
+  },
+  "community-2298": {
+    "package": "@slack/web-api",
+    "count": 21973323,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@slack/web-api",
+    "evidence": "https://github.com/slackapi/node-slack-sdk"
+  },
+  "community-2329": {
+    "package": "@balldontlie/sdk",
+    "count": 646,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@balldontlie/sdk",
+    "evidence": "https://github.com/balldontlie-api/typescript"
+  },
+  "community-2424": {
+    "package": "@mailsac/api",
+    "count": 43734,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@mailsac/api",
+    "evidence": "https://github.com/mailsac/mailsac-typescript-api"
+  },
+  "community-2454": {
+    "package": "@google-cloud/language",
+    "count": 109466,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@google-cloud/language",
+    "evidence": "https://github.com/googleapis/google-cloud-node"
+  },
+  "community-2512": {
+    "package": "@graphhopper/directions-api-js-client",
+    "count": 238,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@graphhopper/directions-api-js-client",
+    "evidence": "https://github.com/graphhopper/directions-api-js-client"
+  },
+  "community-2702": {
+    "package": "@vimeo/vimeo",
+    "count": 82516,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@vimeo/vimeo",
+    "evidence": "https://github.com/vimeo/vimeo.js"
+  },
+  "community-2705": {
+    "package": "@googleapis/youtube",
+    "count": 171547,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@googleapis/youtube",
+    "evidence": "https://github.com/googleapis/google-api-nodejs-client"
+  },
+  "community-2781": {
+    "package": "@influxdata/influxdb-client",
+    "count": 202487,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@influxdata/influxdb-client",
+    "evidence": "https://github.com/influxdata/influxdb-client-js"
+  },
+  "community-2782": {
+    "package": "@kubernetes/client-node",
+    "count": 5357625,
+    "start": "2026-12-13",
+    "end": "2026-12-19",
+    "checked": "2026-12-20",
+    "url": "https://api.npmjs.org/downloads/point/2026-12-13:2026-12-19/@kubernetes/client-node",
+    "evidence": "https://github.com/kubernetes-client/javascript"
+  }
+}

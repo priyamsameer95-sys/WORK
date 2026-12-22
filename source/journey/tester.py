@@ -4,10 +4,14 @@ from urllib.parse import urlsplit,parse_qsl
 import csv,re,json
 from serve import check_url
 from request_rules import prepare_plan,render
+import readme_stats
+from post_reads import POST_READS,POST_URLS,reviewed_post
 from community_routes import community_route,community_exceptions
 from directory_routes import directory_route,directory_reason
 from registry_routes import registry_route,registry_exceptions
 
+# These direct browser requests are not part of the server GET allowlist.
+BROWSER_POST={'api-0100':'GP','api-0217':'id, numberOfDepartures','api-0219':'lat, lon, range','api-0257':'limit'}
 ANON=('No key','No key, header','open')
 def field(key,label,kind='text',**kw):
     return dict(key=key,label=label,type=kind,**kw)
@@ -102,6 +106,16 @@ def expand(r,block):
     return [plan]
 
 def reason(r):
+    issue={
+        'community-1433':'Provider hostname could not be resolved during review.',
+        'community-1499':'Provider certificate could not be validated during review.',
+        'api-0033':'Requires an MCP client. Use the official client setup instructions.'}
+    if r['service_id'] in issue:return issue[r['service_id']]
+    if r['access'] in ANON and r.get('method')=='POST':
+        return {'api-0112':'A concrete table path is missing in the public example.',
+          'api-0182':'The documented HTTPS operation returned HTTP 404.',
+          'api-0143':'This API creates a download job and requires email delivery.',
+          'api-0180':'The public result includes buyer contact details and tax identifiers.'}.get(r['service_id'],'This operation requires a taxpayer identifier. Use the provider site.')
     if r['access'] not in ANON:return 'Provider access rules apply'
     if r['family']=='directory':return directory_reason(r)
     if r['service_id'] in exceptions():return exceptions()[r['service_id']]
@@ -114,15 +128,32 @@ def reason(r):
 def exceptions():
     return {**community_exceptions,**registry_exceptions}
 
-def compile_requests(block,head,choices,dest,gaps=None):
+def compile_requests(block,head,choices,dest,gaps=None,additional=(),hidden=()):
+    from expansion.trials import curated,from_listing,parameters,editable_fixed
+    reviewed=curated()
+    # All listings use one validator and one route map. IDs remain stable across editions.
+    def pages():
+        for start in range(0,len(head),32):yield start,block('s'+str(start//32))
+        yield len(head),[dict(service_id=r['id'],family='expansion',method=r.get('method'),service=r['name'],
+              access=r['auth'] or 'Check access',docs_url=r['docs'],extension=r) for r in additional]
     if gaps is None:gaps={}
     # Originals remain independently pinned in approved-routes.json.
     register=[]
-    for start in range(0,len(head),32):
-        for pos,r in enumerate(block('s'+str(start//32)),start):
+    for start,page in pages():
+        for pos,r in enumerate(page,start):
             sid=r['service_id']
             fixed=sid in choices
-            group=choices.get(sid) if fixed else expand(r,block)
+            if fixed:group=choices[sid]
+            elif sid in POST_READS:
+                assert r['method']=='POST' and r['url']==POST_URLS[sid]
+                group=[dict(option,url=r['url'],method='POST',evidence=r['docs_url'] or 'Read-only query') for option in POST_READS[sid]]
+            elif sid==readme_stats.ID:group=readme_stats.requests_for(r)
+            elif sid in reviewed:
+                plan=reviewed.pop(sid)
+                if 'fields' not in plan:plan['fields']=parameters(sid,plan['url'])
+                group=[plan]
+            elif 'extension' in r:group=from_listing(r['extension'])
+            else:group=expand(r,block)
             normalized=[]
             for obj in group:
                 rec=dict(obj)
@@ -132,7 +163,9 @@ def compile_requests(block,head,choices,dest,gaps=None):
                 rec.setdefault('label','')
                 rec.setdefault('n',None)
                 try:
-                    assert r['access'] in ANON and r.get('method')!='POST' and rec.get('method','GET')=='GET' and sid not in exceptions()
+                    assert r['access'] in ANON and sid not in exceptions()
+                    assert (r.get('method')!='POST' and rec.get('method','GET')=='GET') or (sid in POST_READS and reviewed_post(rec))
+                    editable_fixed(rec)
                     check_url(rec['url'])
                     plan=prepare_plan(rec)
                     assert render(plan,{})==rec['url']
@@ -142,25 +175,38 @@ def compile_requests(block,head,choices,dest,gaps=None):
             fields=sorted({f['key']for opt in normalized for f in opt['fields']})
             labels={v['label'] for v in normalized if v['label']}
             editable=bool(fields or len(labels)>1)
-            manual=r['access'] in ANON and r['family'] in ('community','registry') and r.get('method')!='POST' and sid not in exceptions()
+            manual=(r['access'] in ANON and r.get('method') in (None,'','GET') and
+                    (sid not in exceptions() or exceptions()[sid].startswith('Image output')) and
+                    sid not in ('api-0327','api-0218','api-0222','api-0231','api-0225','api-0198','api-0141'))
             mode='Editable' if editable else 'Fixed GET' if normalized else 'Browser only' if manual else 'Provider'
             if not normalized and r['access'] in ANON:gaps[sid]='manual' if manual else reason(r)
+            if sid in BROWSER_POST:
+                assert r.get('method')=='POST' and r['access']=='No key' and not normalized
+                mode='Browser POST'
+                gaps[sid]='post'
+                fields=BROWSER_POST[sid].split(', ')
             def safe(x):
                 if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')):return "'"+x
                 return x
-            register.append([safe(v) for v in [sid,r['service'],r['access'],mode,
-                normalized[0]['format'] if normalized else '',len(normalized),', '.join(fields),
-                normalized[0].get('evidence','') if normalized else reason(r),
-                r.get('docs_url') or r.get('source_url') or '',f'http://localhost:8766/#q=API&view=s&id={pos}']])
+            title=readme_stats.GUIDE['title'] if sid==readme_stats.ID else r['service']
+            register.append([safe(v) for v in [sid,title,r['access'],mode,
+                normalized[0]['format'] if normalized else 'json' if mode=='Browser POST' else '',len(normalized),', '.join(fields),
+                normalized[0].get('evidence','') if normalized else 'Read-only POST via browser' if mode=='Browser POST' else reason(r),
+                r.get('docs_url') or r.get('source_url') or '',f'http://localhost:8766/#q=API&view=s&id={pos}',
+                'Archived' if str(pos) in hidden or pos in hidden else 'Searchable']])
+    if reviewed:raise ValueError(f'Unknown or duplicate IDs: {list(reviewed)}')
     with (dest/'Tester-coverage.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f)
-        writer.writerow(['ID','Listing','Catalog access','Tester','Format','Presets','Editable parameters','Basis or gap','Source','Guide'])
+        writer.writerow(['ID','Listing','Catalog access','Tester','Format','Presets','Editable parameters','Basis or gap','Source','Guide','Visibility'])
         writer.writerows(register)
     tally=Counter(r[3] for r in register)
     coverage={'modes':dict(tally),'formats':dict(Counter(r[4] for r in register if r[4])),
               'inputs':sum(bool(r[6]) for r in register),
               'by_access':{k:dict(Counter(r[3]for r in register if r[2]==k)) for k in ANON}}
-    print('Tester coverage',coverage)
+    active=[r for r in register if r[-1]=='Searchable']
+    coverage['active']=dict(Counter(r[3] for r in active))
+    coverage['activeByAccess']={k:dict(Counter(r[3] for r in active if r[2]==k)) for k in ANON}
+    print('Tester coverage',coverage['active'],coverage['activeByAccess'])
     (dest/'requests.json').write_text(json.dumps(choices,ensure_ascii=False,separators=(',',':')))
     return coverage
 

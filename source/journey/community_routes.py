@@ -10,6 +10,9 @@ from copy import deepcopy
 # or point to a service outside the text/structured-data tester's remit.
 # Treat as provider-only even when browser-only entry is available elsewhere.
 community_exceptions = {
+    'community-381':'The price request returned HTTP 401. Check current access with CryptoCompare.',
+    'community-1405':'The Pinball Map example returned HTTP 401. Check provider authentication.',
+    'community-454':'The AllRatesToday example returned HTTP 401. Check provider authentication.',
     'community-43': 'xeno-canto v3 requires a member API key.',
     'community-1199': 'Comic Vine requires a personal API key.',
     'community-1414': 'REST Countries requires a key on every endpoint. See https://restcountries.com/docs',
@@ -20,7 +23,7 @@ community_exceptions = {
     'community-2599': 'Git.io no longer creates short links.',
     'community-2738': 'Pirate Weather requires a subscription key. See https://docs.pirateweather.net/en/dev/API/',
 }
-for n in (29, 30, 35, 36, 2434, 2440):
+for n in (2440,):
     community_exceptions['community-' + str(n)] = 'Image output requires a visual preview.'
 
 _EXAMPLES = {}

@@ -1,15 +1,30 @@
+<nav class="home-nav" aria-label="Index tools">
+  <button type="button" data-home-panel="packs" aria-haspopup="dialog">Browse packs</button>
+  <button type="button" data-home-panel="schema" aria-haspopup="dialog">Open schema</button>
+  <a href="https://github.com/priyamsameer95-sys/WORK/issues/new?title=Suggest%20an%20index&amp;body=Name%20of%20API%20or%20dataset%3A%20%0AProvider%20and%20public%20URL%3A%20%0AWhat%20it%20helps%20people%20do%3A%20%0AAccess%20requirements%3A%20" rel="noreferrer" title="Draft a suggestion on GitHub">Submit an index<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav>
+<!-- lockup -->
 <div class="home-intro">
-  <h1><svg class="brand" aria-hidden="true" viewBox="0 0 84 84" fill="none">
-    <defs><clipPath id="earth"><circle cx="42" cy="42" r="30"/></clipPath></defs>
-    <g transform="rotate(-23 42 42)" stroke-width="2.4">
-      <circle cx="42" cy="42" r="29.75" fill="#e4f6ef"/>
-      <g clip-path="url(#earth)">
-        <ellipse cx="42" cy="42" rx="15.5" ry="30"/><path d="M42 12v60M16 26q26 12 52 0M16 58q26-12 52 0M12 42h60"/>
-        <path stroke="#fdfcf8" stroke-width="8" d="M4 40q39 25 77-1"/>
-      </g>
-      <path d="M14 33C-20 48 44 65 77 47C86 42 77 35 70 34" stroke-width="3.1"/>
-      <circle cx="67" cy="19" r="6.5" stroke="#fdfcf8" fill="#efa947" stroke-width="2.5"/>
-    </g>
-  </svg><span>Common <em>Indices</em></span></h1>
-  <p id="homeIntro">Find public APIs and datasets from around the world.</p>
+  <h1>@@MARK@@<span>Common Indices</span></h1>
 </div>
+<button type="button" class="home-link" data-act="home" aria-label="Common Indices home">@@MARK@@Common Indices</button>
+<!-- utilities -->
+<footer class="home-footer">
+  <div id="homeIntro">
+    <span class="sr">Search </span><button type="button" data-catalog="apis">@@API_COUNT@@ APIs</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" data-catalog="datasets">@@DATA_COUNT@@ datasets</button>
+    <span class="signup-note">No sign-up required</span>
+  </div>
+  <nav aria-label="About Common Indices">
+    <button type="button" data-act="about" aria-haspopup="dialog">About</button>
+    <button type="button" data-home-panel="status" aria-haspopup="dialog">Status</button>
+    <button type="button" data-home-panel="privacy" aria-haspopup="dialog">Privacy</button>
+  </nav>
+</footer>
+<dialog id="homePanel" aria-labelledby="panelTitle">
+  <div class="row"><h2 id="panelTitle"></h2>
+    <form method="dialog"><button type="submit" class="icon" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+  </div>
+  <div id="panelBody"></div>
+</dialog>

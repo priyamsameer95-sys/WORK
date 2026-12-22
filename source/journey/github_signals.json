@@ -1,0 +1,640 @@
+{
+  "observed_at": "2026-12-20",
+  "rows": {
+    "api-0033": {
+      "id": 1104463863,
+      "repo": "nso-india/esankhyiki-mcp",
+      "stars": 152
+    },
+    "api-0075": {
+      "id": 1096274591,
+      "repo": "INDIAPOST-gov/digipin",
+      "stars": 124
+    },
+    "api-0345": {
+      "id": 155157234,
+      "repo": "austender/austender-ocds-api",
+      "stars": 26
+    },
+    "community-0": {
+      "id": 379877112,
+      "repo": "open-meteo/open-meteo",
+      "stars": 6849
+    },
+    "community-10": {
+      "id": 15987081,
+      "repo": "ideal-postcodes/postcodes.io",
+      "stars": 1428
+    },
+    "community-100": {
+      "id": 1464664174,
+      "repo": "peleda-app/favicons",
+      "stars": 195
+    },
+    "community-101": {
+      "id": 28979124,
+      "repo": "harvardartmuseums/api-docs",
+      "stars": 429
+    },
+    "community-1037": {
+      "id": 1473557958,
+      "repo": "trifectasignals/fear-gauge-feed",
+      "stars": 1
+    },
+    "community-1097": {
+      "id": 280400063,
+      "repo": "Real-time-finance/finance-websocket-API",
+      "stars": 120
+    },
+    "community-1119": {
+      "id": 1473873673,
+      "repo": "trifectasignals/oscillator-feed",
+      "stars": 1
+    },
+    "community-1150": {
+      "id": 302981566,
+      "repo": "surhud004/Foodish",
+      "stars": 129
+    },
+    "community-1158": {
+      "id": 235917001,
+      "repo": "openbrewerydb/openbrewerydb",
+      "stars": 225
+    },
+    "community-1159": {
+      "id": 14111770,
+      "repo": "openfoodfacts/openfoodfacts-server",
+      "stars": 1234
+    },
+    "community-1168": {
+      "id": 14133506,
+      "repo": "evz/tacofancy-api",
+      "stars": 133
+    },
+    "community-1170": {
+      "id": 55330319,
+      "repo": "andyklimczak/TheReportOfTheWeek-API",
+      "stars": 67
+    },
+    "community-1175": {
+      "id": 1466237039,
+      "repo": "dangduycuong/vietnamese-food-api",
+      "stars": 1
+    },
+    "community-118": {
+      "id": 710358903,
+      "repo": "Smithsonian/smithsonian-openaccess",
+      "stars": 8
+    },
+    "community-1223": {
+      "id": 94578448,
+      "repo": "sameerkumar18/geek-joke-api",
+      "stars": 130
+    },
+    "community-1226": {
+      "id": 218856223,
+      "repo": "favware/graphql-pokemon",
+      "stars": 201
+    },
+    "community-1228": {
+      "id": 5021035,
+      "repo": "rubensayshi/gw2spidy",
+      "stars": 231
+    },
+    "community-1235": {
+      "id": 326305501,
+      "repo": "gadhagod/Hyrule-Compendium-API",
+      "stars": 217
+    },
+    "community-1263": {
+      "id": 27534934,
+      "repo": "PokeAPI/pokeapi",
+      "stars": 5523
+    },
+    "community-1264": {
+      "id": 239970041,
+      "repo": "mazipan/graphql-pokeapi",
+      "stars": 191
+    },
+    "community-1270": {
+      "id": 356762643,
+      "repo": "deltadex7/puyodb-api-deno",
+      "stars": 2
+    },
+    "community-1275": {
+      "id": 120371205,
+      "repo": "afuh/rick-and-morty-api",
+      "stars": 1044
+    },
+    "community-1280": {
+      "id": 342618063,
+      "repo": "JessVel/sakura-card-captor-api",
+      "stars": 66
+    },
+    "community-1305": {
+      "id": 259080904,
+      "repo": "DiljotSG/MCU-Countdown",
+      "stars": 237
+    },
+    "community-1315": {
+      "id": 335397351,
+      "repo": "kamikazechaser/administrative-divisions-db",
+      "stars": 35
+    },
+    "community-1326": {
+      "id": 187368569,
+      "repo": "M-Media-Group/Cartes.io",
+      "stars": 129
+    },
+    "community-1352": {
+      "id": 256536967,
+      "repo": "lennertVanSever/graphcountries",
+      "stars": 82
+    },
+    "community-1390": {
+      "id": 39113829,
+      "repo": "IcaliaLabs/sepomex",
+      "stars": 109
+    },
+    "community-1394": {
+      "id": 3610486,
+      "repo": "osm-search/Nominatim",
+      "stars": 4599
+    },
+    "community-1400": {
+      "id": 103155862,
+      "repo": "GIScience/openrouteservice",
+      "stars": 2017
+    },
+    "community-1482": {
+      "id": 1374927954,
+      "repo": "humora2504/eu-vat-by-commodity-code",
+      "stars": 0
+    },
+    "community-1563": {
+      "id": 1426983174,
+      "repo": "Tintin-Intellegence-Limited/us-liquor-license-applications",
+      "stars": 0
+    },
+    "community-1601": {
+      "id": 244649309,
+      "repo": "mathdroid/covid-19-api",
+      "stars": 1345
+    },
+    "community-1602": {
+      "id": 280135866,
+      "repo": "Simperfy/Covid-19-API-Philippines-DOH",
+      "stars": 31
+    },
+    "community-1632": {
+      "id": 245077032,
+      "repo": "disease-sh/API",
+      "stars": 2503
+    },
+    "community-167": {
+      "id": 1440350440,
+      "repo": "khrlanamm/buku-indonesia",
+      "stars": 3
+    },
+    "community-1675": {
+      "id": 47280089,
+      "repo": "workforce-data-initiative/skills-api",
+      "stars": 214
+    },
+    "community-1681": {
+      "id": 1463789623,
+      "repo": "Skillzdunya/jobs-api",
+      "stars": 0
+    },
+    "community-174": {
+      "id": 79450168,
+      "repo": "garethbjohnson/gutendex",
+      "stars": 396
+    },
+    "community-1780": {
+      "id": 188310955,
+      "repo": "cyberboysumanjay/GaanaAPI",
+      "stars": 156
+    },
+    "community-1786": {
+      "id": 199725109,
+      "repo": "cyberboysumanjay/JioSaavnAPI",
+      "stars": 473
+    },
+    "community-179": {
+      "id": 25177924,
+      "repo": "thundercomb/poetrydb",
+      "stars": 665
+    },
+    "community-1812": {
+      "id": 1131682317,
+      "repo": "Kirazul/Verome-API",
+      "stars": 204
+    },
+    "community-182": {
+      "id": 285650585,
+      "repo": "fawazahmed0/quran-api",
+      "stars": 1241
+    },
+    "community-1820": {
+      "id": 7986664,
+      "repo": "feedbin/feedbin-api",
+      "stars": 410
+    },
+    "community-1821": {
+      "id": 1228991918,
+      "repo": "juliayxhuang/florida-man-api",
+      "stars": 6
+    },
+    "community-1824": {
+      "id": 247700168,
+      "repo": "cyberboysumanjay/Inshorts-News-API",
+      "stars": 291
+    },
+    "community-1838": {
+      "id": 10734931,
+      "repo": "theoldreader/api",
+      "stars": 204
+    },
+    "community-1910": {
+      "id": 445815142,
+      "repo": "opensanctions/yente",
+      "stars": 195
+    },
+    "community-1937": {
+      "id": 1400445797,
+      "repo": "dotcomjack/the-deploy-log",
+      "stars": 0
+    },
+    "community-1943": {
+      "id": 25596429,
+      "repo": "Hipo/university-domains-list",
+      "stars": 1693
+    },
+    "community-1953": {
+      "id": 1436334020,
+      "repo": "tobachat/whatsapp-api-rates",
+      "stars": 0
+    },
+    "community-1963": {
+      "id": 278335273,
+      "repo": "anuraghazra/github-readme-stats",
+      "stars": 79841
+    },
+    "community-1995": {
+      "id": 389340103,
+      "repo": "tlcheah2/stoic-quote-lambda-public-api",
+      "stars": 119
+    },
+    "community-20": {
+      "id": 80327777,
+      "repo": "alexwohlbruck/cat-facts",
+      "stars": 569
+    },
+    "community-2006": {
+      "id": 309034539,
+      "repo": "azharimm/phone-specs-api",
+      "stars": 183
+    },
+    "community-2045": {
+      "id": 359687154,
+      "repo": "DenverCoder1/readme-typing-svg",
+      "stars": 9592
+    },
+    "community-2079": {
+      "id": 25606800,
+      "repo": "iDigBio/idigbio-search-api",
+      "stars": 31
+    },
+    "community-2081": {
+      "id": 269110099,
+      "repo": "inspirehep/rest-api-doc",
+      "stars": 61
+    },
+    "community-2104": {
+      "id": 373313044,
+      "repo": "ourresearch/openalex-api",
+      "stars": 8
+    },
+    "community-2109": {
+      "id": 346523752,
+      "repo": "elizabethadegbaju/remoteCalc",
+      "stars": 6
+    },
+    "community-2119": {
+      "id": 447969423,
+      "repo": "FranP-code/API-Times-Adder",
+      "stars": 3
+    },
+    "community-2233": {
+      "id": 1452244628,
+      "repo": "hanchenxing1/outfit-showcase-card-api",
+      "stars": 0
+    },
+    "community-2250": {
+      "id": 5290586,
+      "repo": "4chan/4chan-API",
+      "stars": 1114
+    },
+    "community-2271": {
+      "id": 24732732,
+      "repo": "HackerNews/API",
+      "stars": 13507
+    },
+    "community-2277": {
+      "id": 346433598,
+      "repo": "Phineas/lanyard",
+      "stars": 1531
+    },
+    "community-2352": {
+      "id": 308836785,
+      "repo": "azharimm/football-standings-api",
+      "stars": 123
+    },
+    "community-2411": {
+      "id": 85701992,
+      "repo": "dicebear/dicebear",
+      "stars": 10321
+    },
+    "community-2412": {
+      "id": 424240341,
+      "repo": "Ovi/DummyJSON",
+      "stars": 3010
+    },
+    "community-2416": {
+      "id": 252965377,
+      "repo": "keikaavousi/fake-store-api",
+      "stars": 2597
+    },
+    "community-2513": {
+      "id": 1288847801,
+      "repo": "ChelseaKR/gtfs-scorecard",
+      "stars": 1
+    },
+    "community-2526": {
+      "id": 54411089,
+      "repo": "openskynetwork/opensky-api",
+      "stars": 481
+    },
+    "community-2550": {
+      "id": 40140481,
+      "repo": "derhuerst/vbb-rest",
+      "stars": 146
+    },
+    "community-2591": {
+      "id": 357933686,
+      "repo": "1pt-co/api",
+      "stars": 43
+    },
+    "community-2600": {
+      "id": 398479281,
+      "repo": "robvanbakel/gotiny-api",
+      "stars": 24
+    },
+    "community-2643": {
+      "id": 82846343,
+      "repo": "shevabam/breaking-bad-quotes",
+      "stars": 475
+    },
+    "community-2649": {
+      "id": 356311506,
+      "repo": "ywalia01/dune-api",
+      "stars": 71
+    },
+    "community-2662": {
+      "id": 405990990,
+      "repo": "shadowoff09/lucifer-quotes",
+      "stars": 11
+    },
+    "community-2665": {
+      "id": 345958286,
+      "repo": "F4R4N/movie-quote",
+      "stars": 44
+    },
+    "community-2677": {
+      "id": 406112593,
+      "repo": "shadowoff09/strangerthings-quotes",
+      "stars": 14
+    },
+    "community-2682": {
+      "id": 40998988,
+      "repo": "graphql/swapi-graphql",
+      "stars": 1064
+    },
+    "community-2704": {
+      "id": 313971343,
+      "repo": "yogeshwaran01/web-series-quotes",
+      "stars": 24
+    },
+    "community-2738": {
+      "id": 444842842,
+      "repo": "Pirate-Weather/pirateweather",
+      "stars": 917
+    },
+    "community-2749": {
+      "id": 98360812,
+      "repo": "robertoduessmann/weather-api",
+      "stars": 491
+    },
+    "community-2754": {
+      "id": 48623558,
+      "repo": "chubin/wttr.in",
+      "stars": 30903
+    },
+    "community-287": {
+      "id": 22983651,
+      "repo": "nager/Nager.Date",
+      "stars": 1452
+    },
+    "community-289": {
+      "id": 49778042,
+      "repo": "gadael/icsdb",
+      "stars": 21
+    },
+    "community-3": {
+      "id": 69609,
+      "repo": "internetarchive/openlibrary",
+      "stars": 7036
+    },
+    "community-305": {
+      "id": 1049829291,
+      "repo": "RealSinaSnp/FileUp",
+      "stars": 1
+    },
+    "community-32": {
+      "id": 205547429,
+      "repo": "wh-iterabb-it/meowfacts",
+      "stars": 560
+    },
+    "community-33": {
+      "id": 45835251,
+      "repo": "movebank/movebank-api-doc",
+      "stars": 197
+    },
+    "community-333": {
+      "id": 316913418,
+      "repo": "binance/binance-spot-api-docs",
+      "stars": 4932
+    },
+    "community-402": {
+      "id": 216516213,
+      "repo": "btcid/indodax-official-api-docs",
+      "stars": 178
+    },
+    "community-460": {
+      "id": 766680419,
+      "repo": "fawazahmed0/currency-api",
+      "stars": 95
+    },
+    "community-470": {
+      "id": 124404569,
+      "repo": "lineofflight/frankfurter",
+      "stars": 2217
+    },
+    "community-54": {
+      "id": 114011200,
+      "repo": "jikan-me/jikan-rest",
+      "stars": 571
+    },
+    "community-543": {
+      "id": 368645125,
+      "repo": "polarspetroll/ciprand",
+      "stars": 16
+    },
+    "community-549": {
+      "id": 383330341,
+      "repo": "fawazahmed0/cloudflare-trace-api",
+      "stars": 198
+    },
+    "community-551": {
+      "id": 319569409,
+      "repo": "Jaagrav/CodeX",
+      "stars": 295
+    },
+    "community-555": {
+      "id": 217963831,
+      "repo": "burhanuday/cors-proxy",
+      "stars": 54
+    },
+    "community-603": {
+      "id": 47819085,
+      "repo": "hexpm/specifications",
+      "stars": 54
+    },
+    "community-611": {
+      "id": 1778471,
+      "repo": "postmanlabs/httpbin",
+      "stars": 13634
+    },
+    "community-630": {
+      "id": 97043763,
+      "repo": "jsdelivr/data.jsdelivr.com",
+      "stars": 253
+    },
+    "community-661": {
+      "id": 145766570,
+      "repo": "npm/registry",
+      "stars": 498
+    },
+    "community-697": {
+      "id": 103797434,
+      "repo": "lukePeavey/quotable",
+      "stars": 2104
+    },
+    "community-7": {
+      "id": 12974571,
+      "repo": "typicode/jsonplaceholder",
+      "stars": 5275
+    },
+    "community-770": {
+      "id": 3457601,
+      "repo": "melpon/wandbox",
+      "stars": 1273
+    },
+    "community-783": {
+      "id": 133128687,
+      "repo": "meetDeveloper/freeDictionaryAPI",
+      "stars": 3639
+    },
+    "community-784": {
+      "id": 1437849487,
+      "repo": "HVTranslators/high-valyrian-api",
+      "stars": 0
+    },
+    "community-937": {
+      "id": 140418219,
+      "repo": "sameerkumar18/corporate-bs-generator-api",
+      "stars": 368
+    },
+    "community-949": {
+      "id": 208488379,
+      "repo": "theIYD/NaMoMemes",
+      "stars": 29
+    },
+    "community-955": {
+      "id": 359404405,
+      "repo": "beanboi7/yomomma-apiv2",
+      "stars": 76
+    },
+    "community-96": {
+      "id": 439691139,
+      "repo": "cheatsnake/emojihub",
+      "stars": 222
+    },
+    "community-973": {
+      "id": 329032562,
+      "repo": "openaq/openaq-api",
+      "stars": 72
+    },
+    "community-988": {
+      "id": 102128952,
+      "repo": "carbon-intensity/api-definitions",
+      "stars": 28
+    },
+    "fr-06a744e43dd1803f": {
+      "id": 436951508,
+      "repo": "BaseAdresseNationale/api-fantoir",
+      "stars": 11
+    },
+    "fr-15ef94d8c5506d08": {
+      "id": 755207547,
+      "repo": "BaseAdresseNationale/api-signalement",
+      "stars": 1
+    },
+    "fr-fbaeaa22ea232577": {
+      "id": 323349118,
+      "repo": "BaseAdresseNationale/api-depot",
+      "stars": 3
+    },
+    "uk-0bc1d0f9f5e1a8c2": {
+      "id": 271770910,
+      "repo": "wearefuturegov/outpost-api-service",
+      "stars": 4
+    },
+    "uk-2edfe44bcd20785e": {
+      "id": 759932597,
+      "repo": "OfqualGovUK/ofqual-register-api",
+      "stars": 3
+    },
+    "uk-3e18b6fc053be27a": {
+      "id": 260143623,
+      "repo": "DFE-Digital/get-into-teaching-api",
+      "stars": 8
+    },
+    "uk-4c2ae3985f959c62": {
+      "id": 1022009677,
+      "repo": "Crown-Commercial-Service/ccs-contract-map",
+      "stars": 0
+    },
+    "uk-5a054a155b9b3521": {
+      "id": 37074635,
+      "repo": "ministryofjustice/money-to-prisoners-api",
+      "stars": 5
+    },
+    "uk-aebbe7da7422c027": {
+      "id": 156829108,
+      "repo": "ministryofjustice/prison-api",
+      "stars": 4
+    }
+  }
+}

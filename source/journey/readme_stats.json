@@ -1,0 +1,61 @@
+{
+  "id": "community-1963",
+  "title": "GitHub Readme Stats",
+  "provider": "Anurag Hazra",
+  "summary": "Embed GitHub activity, a featured project or a language chart in your README. The original project is no longer maintained.",
+  "description": "Turn a GitHub username into a stats card for your README or website. Embed the SVG once and it updates as the service refreshes public data.",
+  "repository": "https://github.com/anuraghazra/github-readme-stats",
+  "about": ":zap: Dynamically generated stats for your github readmes",
+  "homepage": "https://github-readme-stats.vercel.app",
+  "license": "MIT",
+  "readme": "readme.md",
+  "revision": "d650a91e4535387e8d9c67a90e8dbaa557d29ed4",
+  "readmeBlob": "0a97aeb5ac803ca6fed554b0588259e62270bea4",
+  "successor": "https://github.com/stats-organization/github-stats-extended",
+  "action": "https://github.com/readme-tools/github-readme-stats-action#readme",
+  "status": "No longer maintained",
+  "cases": [
+    {
+      "key": "profile",
+      "name": "Profile README",
+      "compact": "Profile",
+      "benefit": "Give visitors a snapshot of your commits, stars and pull requests.",
+      "place": "Paste this into README.md in the repository that shares your GitHub username.",
+      "path": "/api",
+      "anchor": "github-stats-card",
+      "query": {
+        "username": "anuraghazra",
+        "show_icons": "true"
+      },
+      "details": "The card shows activity from public repositories. The totals may differ from a signed-in GitHub view that includes private activity."
+    },
+    {
+      "key": "pin",
+      "name": "Project showcase",
+      "compact": "Project",
+      "benefit": "Feature a project on a team page with its description, stars and forks.",
+      "place": "Add this linked card to your organization’s README. Clicking it opens the repository.",
+      "path": "/api/pin/",
+      "anchor": "github-extra-pins",
+      "query": {
+        "username": "anuraghazra",
+        "repo": "github-readme-stats"
+      },
+      "details": "Use the repository owner’s account and the short repository name. The card summarizes one public repository."
+    },
+    {
+      "key": "languages",
+      "name": "Language breakdown",
+      "compact": "Languages",
+      "benefit": "Show which languages you use across public projects on your portfolio.",
+      "place": "Place this chart next to your projects in a portfolio README.",
+      "path": "/api/top-langs/",
+      "anchor": "top-languages-card",
+      "query": {
+        "username": "anuraghazra",
+        "layout": "compact"
+      },
+      "details": "The chart counts code in up to 100 public, non-forked repositories owned by the account. Collaborators’ code can be included. Language share does not measure proficiency."
+    }
+  ]
+}

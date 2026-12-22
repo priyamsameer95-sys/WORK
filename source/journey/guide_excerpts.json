@@ -1,0 +1,419 @@
+{
+  "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=1": {
+    "captured": "2026-12-20",
+    "data": {
+      "success": true,
+      "result": {
+        "records": [
+          {
+            "Station": "6 PB",
+            "District": "BIKANER",
+            "State": "Rajasthan",
+            "Data Acquisition Time": "10-01-2021 00:00",
+            "Groundwater Level Quarterly Manual (meter)": "17.55"
+          }
+        ]
+      }
+    }
+  },
+  "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=10": {
+    "captured": "2026-12-22",
+    "data": {
+      "success": true,
+      "result": {
+        "records": [
+          {
+            "Station": "6 PB",
+            "District": "BIKANER",
+            "State": "Rajasthan",
+            "Data Acquisition Time": "10-01-2021 00:00",
+            "Groundwater Level Quarterly Manual (meter)": "17.55"
+          },
+          {
+            "Station": "6 PB",
+            "District": "BIKANER",
+            "State": "Rajasthan",
+            "Data Acquisition Time": "30-01-2022 07:00",
+            "Groundwater Level Quarterly Manual (meter)": "16.33"
+          },
+          {
+            "Station": "6 PB",
+            "District": "BIKANER",
+            "State": "Rajasthan",
+            "Data Acquisition Time": "10-01-2023 00:00",
+            "Groundwater Level Quarterly Manual (meter)": "14.7"
+          }
+        ]
+      }
+    }
+  },
+  "https://cpi.reclaimchennai.city/api/map?date=2025-07-15": {
+    "captured": "2026-12-22",
+    "data": {
+      "date": "2025-07-15",
+      "kind": "retail",
+      "centres": {
+        "143": {
+          "1": 40
+        },
+        "383": {
+          "1": 42
+        },
+        "443": {
+          "1": 39
+        }
+      }
+    }
+  },
+  "https://cpi.reclaimchennai.city/api/meta": {
+    "captured": "2026-12-22",
+    "data": {
+      "source": "Department of Consumer Affairs, Government of India",
+      "first_date": "2009-01-01",
+      "last_date": "2026-12-22",
+      "commodities": [
+        {
+          "id": 1,
+          "name": "Rice",
+          "unit": "1 kg"
+        },
+        {
+          "id": 2,
+          "name": "Broken Rice",
+          "unit": "1 kg"
+        }
+      ],
+      "centres": [
+        {
+          "id": 143,
+          "name": "DELHI",
+          "title": "Delhi",
+          "state": "Delhi"
+        },
+        {
+          "id": 383,
+          "name": "MUMBAI",
+          "title": "Mumbai",
+          "state": "Maharashtra"
+        },
+        {
+          "id": 443,
+          "name": "PUNE",
+          "title": "Pune",
+          "state": "Maharashtra"
+        }
+      ]
+    }
+  },
+  "https://india-air-quality-api.vercel.app/v1/stations?state=Karnataka&limit=3": {
+    "captured": "2026-12-22",
+    "data": {
+      "success": true,
+      "data": [
+        {
+          "id": "karnataka-bagalkot-vidayagiri-bagalkot-kspcb",
+          "name": "Vidayagiri, Bagalkot - KSPCB",
+          "city": "Bagalkot",
+          "state": "Karnataka",
+          "lat": 16.172806,
+          "lon": 75.659694
+        },
+        {
+          "id": "karnataka-belgaum-ramteerth-nagar-belgaum-kspcb",
+          "name": "Ramteerth Nagar, Belgaum - KSPCB",
+          "city": "Belgaum",
+          "state": "Karnataka",
+          "lat": 15.888653,
+          "lon": 74.541751
+        },
+        {
+          "id": "karnataka-bengaluru-btm-layout-bengaluru-cpcb",
+          "name": "BTM Layout, Bengaluru - CPCB",
+          "city": "Bengaluru",
+          "state": "Karnataka",
+          "lat": 12.9135218,
+          "lon": 77.5950804
+        }
+      ],
+      "meta": {
+        "state": "Karnataka",
+        "latest_fetched_at": "2026-12-22T11:30:00.000Z",
+        "total_matched": 33
+      }
+    }
+  },
+  "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6": {
+    "captured": "2026-12-22",
+    "data": {
+      "latitude": 28.576448,
+      "longitude": 77.18678,
+      "timezone": "Asia/Kolkata",
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C"
+      },
+      "hourly": {
+        "time": [
+          "2026-12-22T18:00",
+          "2026-12-22T19:00",
+          "2026-12-22T20:00"
+        ],
+        "temperature_2m": [
+          18.6,
+          17.8,
+          17.5
+        ]
+      }
+    }
+  },
+  "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=precipitation&timezone=Asia%2FKolkata&forecast_hours=6": {
+    "captured": "2026-12-22",
+    "data": {
+      "latitude": 19.086115,
+      "longitude": 72.85291,
+      "timezone": "Asia/Kolkata",
+      "hourly_units": {
+        "time": "iso8601",
+        "precipitation": "mm"
+      },
+      "hourly": {
+        "time": [
+          "2026-12-22T18:00",
+          "2026-12-22T19:00",
+          "2026-12-22T20:00"
+        ],
+        "precipitation": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc": {
+    "captured": "2026-12-21",
+    "data": {
+      "success": true,
+      "result": {
+        "records": [
+          {
+            "Station": "Kasa",
+            "District": "Palghar",
+            "State": "Maharashtra",
+            "Data Acquisition Time": "21-02-2022 15:57",
+            "Temperature (AoC)": "7.4",
+            "Turbidity (NTU)": null
+          },
+          {
+            "Station": "Deothana",
+            "District": "Washim",
+            "State": "Maharashtra",
+            "Data Acquisition Time": "25-05-2016 00:00",
+            "Temperature (AoC)": null,
+            "Turbidity (NTU)": "0"
+          },
+          {
+            "Station": "Borkund",
+            "District": "Dhule",
+            "State": "Maharashtra",
+            "Data Acquisition Time": "25-05-2016 00:00",
+            "Temperature (AoC)": null,
+            "Turbidity (NTU)": "0"
+          }
+        ]
+      }
+    }
+  },
+  "https://openlibrary.org/search.json?title=water&limit=5&fields=key,title,author_name,first_publish_year": {
+    "captured": "2026-12-22",
+    "data": {
+      "numFound": 118821,
+      "start": 0,
+      "docs": [
+        {
+          "key": "/works/OL5813796W",
+          "title": "Water for Elephants",
+          "author_name": [
+            "Sara Gruen",
+            "David LeDoux",
+            "John Randolph Jones"
+          ],
+          "first_publish_year": 2006
+        },
+        {
+          "key": "/works/OL17849707W",
+          "title": "The Water Knife",
+          "author_name": [
+            "Paolo Bacigalupi",
+            "Almarie Guerra"
+          ],
+          "first_publish_year": 2015
+        },
+        {
+          "key": "/works/OL2956952W",
+          "title": "The color of water",
+          "author_name": [
+            "James McBride"
+          ],
+          "first_publish_year": 1995
+        }
+      ]
+    }
+  },
+  "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson": {
+    "captured": "2026-12-22",
+    "data": {
+      "type": "FeatureCollection",
+      "metadata": {
+        "generated": 1797948096000,
+        "title": "USGS Magnitude 2.5+ Earthquakes, Past Day"
+      },
+      "features": [
+        {
+          "type": "Feature",
+          "id": "nc75482006",
+          "properties": {
+            "place": "28 km WNW of Ferndale, CA",
+            "mag": 3.35,
+            "time": 1797944307010,
+            "status": "automatic"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -124.558334350586,
+              40.6935005187988,
+              22.5300006866455
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson": {
+    "captured": "2026-12-22",
+    "data": {
+      "type": "FeatureCollection",
+      "metadata": {
+        "generated": 1797948105000,
+        "title": "USGS Significant Earthquakes, Past Week"
+      },
+      "features": [
+        {
+          "type": "Feature",
+          "id": "us7000u7bn",
+          "properties": {
+            "place": "34 km ESE of Erciş, Turkey",
+            "mag": 5.8,
+            "time": 1797716182332,
+            "status": "reviewed"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              43.7259,
+              38.91,
+              10
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "us7000u727",
+          "properties": {
+            "place": "East of Hokkaido, Japan",
+            "mag": 7.1,
+            "time": 1797598485853,
+            "status": "reviewed"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              147.6085,
+              44.0264,
+              79.744
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR": {
+    "captured": "2026-12-22",
+    "data": {
+      "amount": 1,
+      "base": "USD",
+      "date": "2026-12-21",
+      "rates": {
+        "INR": 92.38
+      }
+    }
+  },
+  "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=25.6&longitude=85.1&startDate=A2024065&endDate=A2024161&kmAboveBelow=0&kmLeftRight=0": {
+    "captured": "2026-12-21",
+    "data": {
+      "latitude": 25.6,
+      "longitude": 85.1,
+      "subset": [
+        {
+          "calendar_date": "2024-03-05",
+          "band": "250m_16_days_pixel_reliability",
+          "data": [
+            0
+          ]
+        },
+        {
+          "calendar_date": "2024-03-05",
+          "band": "250m_16_days_NDVI",
+          "data": [
+            6141
+          ]
+        },
+        {
+          "calendar_date": "2024-03-21",
+          "band": "250m_16_days_pixel_reliability",
+          "data": [
+            0
+          ]
+        },
+        {
+          "calendar_date": "2024-03-21",
+          "band": "250m_16_days_NDVI",
+          "data": [
+            5380
+          ]
+        },
+        {
+          "calendar_date": "2024-04-06",
+          "band": "250m_16_days_pixel_reliability",
+          "data": [
+            1
+          ]
+        },
+        {
+          "calendar_date": "2024-04-06",
+          "band": "250m_16_days_NDVI",
+          "data": [
+            5277
+          ]
+        }
+      ]
+    }
+  },
+  "https://mosdac.gov.in/apios/datasets.json?datasetId=3SIMG_L2B_CMK&count=1": {
+    "captured": "2026-12-21",
+    "data": {
+      "title": "MOSDAC Opensearch Response",
+      "updated": "2026-12-20T23:25:22Z",
+      "totalResults": 40854,
+      "entries": [
+        {
+          "id": "19068330",
+          "identifier": "3SIMG_20DEC2026_1700_L2B_CMK_V01R00.h5",
+          "dcDate": "2026-12-20T17:00:00Z/2026-12-20T17:30:00Z",
+          "searchLink": "https://mosdac.gov.in/apios/datasets.json?gId=19068330"
+        }
+      ]
+    }
+  }
+}

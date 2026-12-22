@@ -1,64 +1,17 @@
-/* Keep the landscape outside the form to give suggestions enough space. */
-body.start{position:relative;background:#fdfcf8;isolation:isolate;min-height:100svh}
-body.start main{--size:732px;padding:clamp(46px,calc(40svh - 155px),480px) 0 max(132px,22svh)}
-body:not(.start) :is(.home-intro,.examples,.go-label,.home-art){display:none}
-.home-art{background:url("@@ATLAS@@") center bottom / 100% 100% no-repeat;pointer-events:none;position:absolute;bottom:0;left:0;right:0;height:min(40svh,26vw);z-index:-1}
+/* Common Indices 2027. The same Register Mark identifies search and the home link. */
+body:not(.start) :is(.home-intro,.examples), body.start .home-link{display:none}
 .home-intro{text-align:center}
-body.start .home-intro h1{font:normal clamp(59px,6.3vw,88px)/1.1 var(--serif);color:#132f2c;letter-spacing:-.054em;padding:0;display:flex;gap:.15em;align-items:center;justify-content:center}
-body.start .home-intro em{color:#006b59;font-style:italic;letter-spacing:-.054em;padding-right:.06em}
-.brand{width:1.06em;height:1.06em;color:#006b59;transform:translateY(.04em)}
-.home-intro p{margin:15px 0 32px;color:#4e625e;font-size:clamp(18px,1.5vw,21px);line-height:1.45;letter-spacing:-.4px;text-wrap:balance}
-body.start #box{border-radius:20px;border-color:#b6c9c3;box-shadow:0 3px 5px #1d4b3e08,0 8px 27px #1938330b}
-body.start #box:focus-within{border-color:#6ca599;box-shadow:0 0 0 3px #0072610c,0 5px 21px #19383311}
-body.start #box.open{border-radius:20px}
-body.start #go{font-size:16px;font-weight:590;letter-spacing:-.09px;width:auto;height:48px;padding:0 27px;border-radius:13px;background:#006b59}
-body.start #go:hover{background:#005748}
-body.start #go svg{display:none}
-body.start #go:focus-visible{outline:2px solid #056556;outline-offset:3px}
-body.start #q::placeholder{color:#64736f}
-body.start .bar{padding-right:9px}
-.examples{display:flex;align-items:center;justify-content:center;gap:23px;margin-top:15px;line-height:1.4;font-size:15px;color:#60736e}
-.examples button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;font-weight:500;letter-spacing:-.1px;border-radius:6px;color:#354e48}
-.examples button svg{width:20px;height:20px;stroke:none}
-.examples button:hover{color:#006b59;text-decoration:underline;text-underline-offset:4px}
-body.start #searchForm:has(#box.open)+.examples{visibility:hidden}
-@media(max-width:920px){
- .home-art{background-size:max(100%,1010px) 100%;height:min(35svh,247px)}
+body.start .home-intro h1,.home-link{display:flex;align-items:center;justify-content:center;max-width:100%;padding:0;white-space:nowrap}
+.home-intro p{margin:15px auto 24px;text-wrap:balance}
+.examples{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 22px;margin-top:12px}
+.examples button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.examples svg{width:17px;height:17px}
+#searchForm:has(#box.open)+.examples{visibility:hidden}
+#box.open{z-index:3}
+#go{width:48px;height:48px}
+.start .bar{padding-right:9px}
+@media(max-width:640px){.start .bar{padding-right:5px}}
+@media(max-height:510px){body:not(.start) #dock{position:relative}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
-@media(max-width:640px){
- body.start main{padding-top:clamp(48px,calc(38svh - 130px),330px)}
- body.start .home-intro h1{font-size:clamp(30px,10vw,64px);gap:.1em}
- .home-intro p{margin:14px auto 25px;max-width:350px;font-size:17px;line-height:1.48;letter-spacing:-.19px}
- body.start #go{height:42px;font-size:15px;padding:0 18px;border-radius:11px}
- body.start #box,body.start #box.open{border-radius:16px}
- body.start .bar{padding-right:6px}
- .examples{gap:15px;margin-top:10px;font-size:14px}
- .examples button{gap:4px}
- .examples button svg{width:18px;height:18px}
- .home-art{height:min(32svh,200px);background-size:780px 100%;background-position:43% bottom}
-}
-@media(max-width:490px){
- .home-intro p{max-width:290px;font-size:16px}
- .examples{gap:clamp(9px,3.5vw,16px)}
- .examples>span{display:none}
- .examples button{font-size:13.5px}
-}
-@media(max-width:374px){
- body.start #go{padding:0 13px}
- body.start #clear{width:30px}
- .examples button{font-size:12.5px}
- .examples{gap:9px}
- .examples button svg{width:16px;height:16px}
-}
-@media(max-height:590px){
- body.start main{padding-top:clamp(12px,15vh,90px);padding-bottom:85px}
- body.start .home-intro h1{font-size:clamp(33px,8vw,52px)}
- body.start .home-intro p{margin:9px auto 17px;font-size:15px}
- .home-art{height:min(30svh,142px)}
-}
-@media(max-height:450px),(max-height:590px) and (pointer:coarse){
- body.start main:focus-within .home-intro{display:none}
- body.start main:focus-within{padding-top:15px}
- .home-art{display:none}
-}
-@media(forced-colors:active){body.start #go{border:1px solid ButtonText}}

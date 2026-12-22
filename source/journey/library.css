@@ -1,24 +1,24 @@
 #library{width:min(1424px,calc(100% - 88px));padding:58px 0 95px}
 #library .book-head,#library .library-controls,#library .sample-id,#library .book-count,.plate-label{display:flex;align-items:center;justify-content:space-between;gap:16px}
 #library .book-head{margin-bottom:28px;align-items:flex-end;flex-wrap:wrap}
-#library .book-head h1{display:block;text-align:left;font:normal 48px/1.1 var(--serif);letter-spacing:-.045em;padding:0 0 8px}
-#library .book-head p{color:#52635c;font-size:15px}
-#library .book-head a,#resetBook{font-size:14px;font-weight:550;text-decoration:none;display:flex;align-items:center;gap:9px;color:#046957}
+#library .book-head h1{display:block;text-align:left;font:normal 48px/1.1 var(--display);letter-spacing:-.045em;padding:0 0 8px}
+#library .book-head p{color:var(--quiet);font-size:15px}
+#library .book-head a,#resetBook{font-size:14px;font-weight:550;text-decoration:none;display:flex;align-items:center;gap:9px;color:var(--accent)}
 #library .library-controls{padding:18px 0;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);gap:12px;flex-wrap:wrap}
 .library-controls .pair button{min-height:36px;padding-inline:18px;font-size:14px}
-.library-controls input,.library-controls select{background:white;border:1px solid #cbd7d2;padding:10px 13px;min-height:42px;max-width:100%;font:inherit;font-size:14px;color:var(--ink);border-radius:10px}
+.library-controls input,.library-controls select{background:white;border:1px solid var(--ci-mute);padding:10px 13px;min-height:42px;max-width:100%;font:inherit;font-size:14px;color:var(--ink);border-radius:0}
 .library-controls input{flex:1;min-width:195px}
 .library-controls select{min-width:171px}
 .book-count{color:var(--quiet);font-size:14px;padding:18px 0 20px}
-#library .sample-id{color:var(--quiet);font:12px/1.5 ui-monospace,Menlo,monospace;gap:6px;padding:0 3px 8px;flex-wrap:wrap}
-#library .sample-id button{color:#146c60}
+#library .sample-id{color:var(--quiet);font:12px/1.5 var(--ci-code);gap:6px;padding:0 3px 8px;flex-wrap:wrap}
+#library .sample-id button{color:var(--accent)}
 #library .sample-id button:hover,#resetBook:hover,#library .book-head a:hover{text-decoration:underline;text-underline-offset:3px}
 .listing-grid,.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 26px}
 .card-sample,.card-sample .rc-card{display:flex;flex-direction:column;min-width:0}
 .card-sample .rc-card,.card-sample .rc-copy{flex:1}
 .gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.plate{border-radius:14px;overflow:hidden;border:1px solid var(--stroke);background:#fff;box-shadow:0 2px 6px #16362d07}
-.plate:hover{border-color:#7ca699;box-shadow:0 3px 13px #16362d19}
+.plate{border-radius:0;overflow:hidden;border:1px solid var(--stroke);background:var(--ci-paper);box-shadow:none}
+.plate:hover{border-color:var(--ci-mute);box-shadow:none}
 .art-crop{display:block;aspect-ratio:16/9;background:var(--scene,none) right bottom / cover no-repeat}
 .plate-label{padding:12px 15px;border-top:1px solid var(--stroke);font-size:14px;font-weight:550;gap:5px;flex-wrap:wrap}
 .plate-label small{font-size:12px;color:var(--quiet);font-weight:450}

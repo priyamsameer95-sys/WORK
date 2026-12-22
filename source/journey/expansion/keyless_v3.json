@@ -1,0 +1,1791 @@
+{
+  "community-1062": {
+    "url": "https://gst-hsn-sac-api.vercel.app/v1/hsn/search?q=rice",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Goods or HSN code",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "evidence": "https://github.com/shrinivas-sn/gst-hsn-sac-api",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-229": {
+    "url": "https://legal.ge/api/service-search?q=education&locale=en",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Service",
+        "type": "text"
+      },
+      {
+        "key": "locale",
+        "label": "Language",
+        "type": "enum",
+        "values": [
+          "en",
+          "ka"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://legal.ge/api/openapi.json",
+    "checked": "2026-12-21"
+  },
+  "community-1934": {
+    "url": "https://www.technize.com/api/v1/ram-upgrade/lenovo-thinkpad-t480/",
+    "fields": [
+      {
+        "key": "id",
+        "label": "Laptop model slug",
+        "type": "slug",
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://www.technize.com/api/v1/openapi.json",
+    "checked": "2026-12-21"
+  },
+  "community-2121": {
+    "url": "https://toolalize.com/api/convert?value=10&from=cm&to=in&category=length",
+    "fields": [
+      {
+        "key": "value",
+        "label": "Length",
+        "type": "number",
+        "min": 0,
+        "max": 1000000
+      },
+      {
+        "key": "from",
+        "label": "From unit",
+        "type": "slug"
+      },
+      {
+        "key": "to",
+        "label": "To unit",
+        "type": "slug"
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://toolalize.com/openapi.json",
+    "checked": "2026-12-21"
+  },
+  "community-2533": {
+    "url": "https://routeanyday.com/v1/places?q=Delhi&country=IN&limit=3",
+    "fields": [
+      {
+        "key": "q",
+        "label": "City or airport",
+        "type": "text"
+      },
+      {
+        "key": "country",
+        "label": "Country code",
+        "type": "iso"
+      },
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://routeanyday.com/v1/openapi.json",
+    "checked": "2026-12-21"
+  },
+  "community-1575": {
+    "url": "https://api.spatialindia.com/v1/districts?q=Jaipur",
+    "fields": [
+      {
+        "key": "q",
+        "label": "District name",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "evidence": "https://api.spatialindia.com/v1/openapi.json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1392": {
+    "url": "https://mypincode.live/api/v1/pincode/400001",
+    "fields": [
+      {
+        "key": "pin",
+        "label": "Postal PIN",
+        "type": "integer",
+        "min": 100000,
+        "max": 999999,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "evidence": "https://mypincode.live/api-documentation",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1417": {
+    "url": "https://searchpincode.in/api/pincode/560001",
+    "fields": [
+      {
+        "key": "pin",
+        "label": "Postal PIN",
+        "type": "integer",
+        "min": 100000,
+        "max": 999999,
+        "path": 2
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://searchpincode.in/api",
+    "checked": "2026-12-21"
+  },
+  "community-1599": {
+    "url": "https://data.covid19india.org/csv/latest/case_time_series.csv",
+    "fields": [
+      {
+        "key": "series",
+        "label": "Historical India series",
+        "type": "enum",
+        "path": 2,
+        "values": [
+          "case_time_series.csv",
+          "state_wise_daily.csv",
+          "states.csv"
+        ]
+      }
+    ],
+    "format": "csv",
+    "authEvidence": "Each of the three archive files returned HTTP 200 with CSV data without credentials or cookies.",
+    "evidence": "https://data.covid19india.org/",
+    "checked": "2026-12-21"
+  },
+  "community-158": {
+    "url": "https://vedicscriptures.github.io/atharvaveda/shaunaka/1/1/1/",
+    "fields": [
+      {
+        "key": "kanda",
+        "label": "Book",
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "path": 2
+      },
+      {
+        "key": "sukta",
+        "label": "Hymn",
+        "type": "integer",
+        "min": 1,
+        "max": 200,
+        "path": 3
+      },
+      {
+        "key": "mantra",
+        "label": "Verse",
+        "type": "integer",
+        "min": 1,
+        "max": 100,
+        "path": 4
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://vedicscriptures.github.io/docs/atharvaveda/",
+    "checked": "2026-12-21"
+  },
+  "community-186": {
+    "url": "https://vedicscriptures.github.io/rigveda/1/1/1/",
+    "fields": [
+      {
+        "key": "mandala",
+        "label": "Book",
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "path": 1
+      },
+      {
+        "key": "sukta",
+        "label": "Hymn",
+        "type": "integer",
+        "min": 1,
+        "max": 200,
+        "path": 2
+      },
+      {
+        "key": "mantra",
+        "label": "Verse",
+        "type": "integer",
+        "min": 1,
+        "max": 100,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://vedicscriptures.github.io/docs/rigveda/",
+    "checked": "2026-12-21"
+  },
+  "community-192": {
+    "url": "https://vedicscriptures.github.io/upanishads/katha/1/",
+    "fields": [
+      {
+        "key": "mantra",
+        "label": "Katha verse",
+        "type": "integer",
+        "min": 1,
+        "max": 119,
+        "path": 2
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://vedicscriptures.github.io/docs/upanishads/",
+    "checked": "2026-12-21"
+  },
+  "community-196": {
+    "url": "https://vedicscriptures.github.io/yajurveda/madhyandina/1/1/",
+    "fields": [
+      {
+        "key": "adhyaya",
+        "label": "Chapter",
+        "type": "integer",
+        "min": 1,
+        "max": 40,
+        "path": 2
+      },
+      {
+        "key": "mantra",
+        "label": "Verse",
+        "type": "integer",
+        "min": 1,
+        "max": 100,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://vedicscriptures.github.io/docs/yajurveda/",
+    "checked": "2026-12-21"
+  },
+  "community-188": {
+    "url": "https://vedicscriptures.github.io/samaveda/kauthuma/purvarchika/1/",
+    "fields": [
+      {
+        "key": "mantra",
+        "label": "Purvarchika verse",
+        "type": "integer",
+        "min": 1,
+        "max": 585,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://vedicscriptures.github.io/docs/samaveda/",
+    "checked": "2026-12-21"
+  },
+  "community-184": {
+    "url": "https://bitwisebro.github.io/ramayana-api/slok/1/1/1.json",
+    "fields": [
+      {
+        "key": "kanda",
+        "label": "Book",
+        "type": "integer",
+        "min": 1,
+        "max": 7,
+        "path": 2
+      },
+      {
+        "key": "sarga",
+        "label": "Chapter (first verse)",
+        "type": "integer",
+        "min": 1,
+        "max": 150,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://bitwisebro.github.io/ramayana-api/",
+    "checked": "2026-12-21"
+  },
+  "community-787": {
+    "url": "https://bitwisebro.github.io/Marathi-Shabdakosh/eng-mar/optimism/",
+    "fields": [
+      {
+        "key": "word",
+        "label": "English word",
+        "type": "slug",
+        "path": 2
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://bitwisebro.github.io/Marathi-Shabdakosh/",
+    "checked": "2026-12-21"
+  },
+  "community-2103": {
+    "url": "https://api.osf.io/v2/nodes/?filter%5Btitle%5D=water&page%5Bsize%5D=2",
+    "fields": [
+      {
+        "key": "filter[title]",
+        "label": "Project title",
+        "type": "text"
+      },
+      {
+        "key": "page[size]",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://developer.osf.io",
+    "checked": "2026-12-21"
+  },
+  "community-492": {
+    "url": "https://postman-echo.com/get?foo1=bar1&foo2=bar2",
+    "fields": [
+      {
+        "key": "foo1",
+        "label": "First value",
+        "type": "text"
+      },
+      {
+        "key": "foo2",
+        "label": "Second value",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "evidence": "https://www.postman.com/postman/free-public-apis/documentation/2fuvoml/postman-echo",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1942": {
+    "url": "https://opendata.umea.se/api/explore/v2.1/catalog/datasets?limit=3&offset=0",
+    "fields": [
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "key": "offset",
+        "label": "Offset",
+        "type": "integer",
+        "min": 0,
+        "max": 200
+      }
+    ],
+    "format": "json",
+    "evidence": "https://opendata.umea.se/api-console/explore/v2.1/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1801": {
+    "url": "https://all.api.radio-browser.info/json/stations/search?name=jazz&order=clickcount&reverse=true&limit=2",
+    "fields": [
+      {
+        "key": "name",
+        "label": "Station name",
+        "type": "text"
+      },
+      {
+        "key": "order",
+        "label": "Sort by",
+        "type": "enum",
+        "values": [
+          "clickcount",
+          "name",
+          "votes"
+        ]
+      },
+      {
+        "key": "reverse",
+        "label": "Reverse sort",
+        "type": "enum",
+        "values": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "headers": {
+      "User-Agent": "CommonIndices/2.0 (public API directory, interactive preview)"
+    },
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://api.radio-browser.info/",
+    "checked": "2026-12-21"
+  },
+  "community-1570": {
+    "url": "https://represent.opennorth.ca/boundaries/?limit=3&offset=0",
+    "fields": [
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 20
+      },
+      {
+        "key": "offset",
+        "label": "Offset",
+        "type": "integer",
+        "min": 0,
+        "max": 200
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://represent.opennorth.ca/",
+    "checked": "2026-12-21"
+  },
+  "community-970": {
+    "url": "https://api.luchtmeetnet.nl/open_api/stations?page=1",
+    "fields": [
+      {
+        "key": "page",
+        "label": "Stations page",
+        "type": "integer",
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://api-docs.luchtmeetnet.nl/",
+    "checked": "2026-12-21"
+  },
+  "community-972": {
+    "url": "https://api.neso.energy/api/3/action/package_search?q=wind&rows=2",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Search grid datasets",
+        "type": "text"
+      },
+      {
+        "key": "rows",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "evidence": "https://api.neso.energy/api/3/action/help_show?name=package_search",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1447": {
+    "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados/ultimos/5?formato=json",
+    "fields": [
+      {
+        "key": "count",
+        "label": "Latest observations",
+        "type": "integer",
+        "min": 1,
+        "max": 100,
+        "path": 5
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://dadosabertos.bcb.gov.br/",
+    "checked": "2026-12-21"
+  },
+  "community-1607": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=aspirin&pagesize=2",
+    "fields": [
+      {
+        "key": "drug_name",
+        "label": "Drug label name",
+        "type": "text"
+      },
+      {
+        "key": "pagesize",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm",
+    "checked": "2026-12-21"
+  },
+  "community-1632": {
+    "url": "https://disease.sh/v3/covid-19/countries/India",
+    "fields": [
+      {
+        "key": "country",
+        "label": "Country name or code",
+        "type": "slug",
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "evidence": "https://disease.sh/docs/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1639": {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=aspirin",
+    "fields": [
+      {
+        "key": "name",
+        "label": "Drug name",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "evidence": "https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.findRxcuiByString.html",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-2095": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=rainfall&retmax=3&retmode=json",
+    "fields": [
+      {
+        "key": "term",
+        "label": "Publication topic",
+        "type": "text"
+      },
+      {
+        "key": "retmax",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 20
+      }
+    ],
+    "format": "json",
+    "evidence": "https://www.ncbi.nlm.nih.gov/books/NBK25499/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-2099": {
+    "url": "https://api.obis.org/v3/occurrence?scientificname=Delphinus%20delphis&size=5",
+    "fields": [
+      {
+        "key": "scientificname",
+        "label": "Scientific name",
+        "type": "text"
+      },
+      {
+        "key": "size",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://manual.obis.org/access",
+    "checked": "2026-12-21"
+  },
+  "community-1794": {
+    "url": "https://musicbrainz.org/ws/2/artist/?query=Bach&fmt=json&limit=3",
+    "fields": [
+      {
+        "key": "query",
+        "label": "Artist",
+        "type": "text"
+      },
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "evidence": "https://musicbrainz.org/doc/MusicBrainz_API/Search",
+    "headers": {
+      "User-Agent": "CommonIndices/2.0 (https://github.com/priyamsameer95-sys/WORK)"
+    },
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1246": {
+    "url": "https://api.magicthegathering.io/v1/cards?name=Opt&pageSize=3",
+    "fields": [
+      {
+        "key": "name",
+        "label": "Card name",
+        "type": "text"
+      },
+      {
+        "key": "pageSize",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "evidence": "https://docs.magicthegathering.io/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1292": {
+    "url": "https://api.tcgdex.net/v2/en/cards?name=Pikachu",
+    "fields": [
+      {
+        "key": "name",
+        "label": "Card name",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://tcgdex.dev/",
+    "checked": "2026-12-21"
+  },
+  "community-493": {
+    "url": "https://www.purgomalum.com/service/json?text=hello",
+    "fields": [
+      {
+        "key": "text",
+        "label": "Example phrase",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "evidence": "https://www.purgomalum.com/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-2126": {
+    "url": "https://www.marinespecies.org/rest/AphiaRecordsByName/Delphinus?like=true&marine_only=true&offset=1",
+    "fields": [
+      {
+        "key": "name",
+        "label": "Scientific name",
+        "type": "slug",
+        "path": 2
+      },
+      {
+        "key": "like",
+        "label": "Partial match",
+        "type": "enum",
+        "values": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "key": "marine_only",
+        "label": "Marine species only",
+        "type": "enum",
+        "values": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "key": "offset",
+        "label": "First result",
+        "type": "integer",
+        "min": 1,
+        "max": 500
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://www.marinespecies.org/rest/",
+    "checked": "2026-12-21"
+  },
+  "community-482": {
+    "url": "https://api.vatcomply.com/rates?base=USD",
+    "fields": [
+      {
+        "key": "base",
+        "label": "Base currency",
+        "type": "enum",
+        "values": [
+          "USD",
+          "EUR",
+          "INR",
+          "JPY",
+          "BRL",
+          "MXN",
+          "GBP",
+          "AUD",
+          "CNY",
+          "CAD"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://www.vatcomply.com/documentation",
+    "checked": "2026-12-21"
+  },
+  "community-1038": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?page%5Bsize%5D=3&page%5Bnumber%5D=1",
+    "fields": [
+      {
+        "key": "page[size]",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 25
+      },
+      {
+        "key": "page[number]",
+        "label": "Page",
+        "type": "integer",
+        "min": 1,
+        "max": 100
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://fiscaldata.treasury.gov/api-documentation/",
+    "checked": "2026-12-21"
+  },
+  "community-1457": {
+    "url": "https://hri.fi/data/api/3/action/package_search?q=helsinki&rows=2",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Dataset search",
+        "type": "text"
+      },
+      {
+        "key": "rows",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 8
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://hri.fi/en_gb/",
+    "checked": "2026-12-21"
+  },
+  "community-2569": {
+    "url": "https://data.renfe.com/api/3/action/package_search?q=viajeros&rows=2",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Dataset search",
+        "type": "text"
+      },
+      {
+        "key": "rows",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 8
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://data.renfe.com/api/1/util/snippet/api_info.html?resource_id=a2368cff-1562-4dde-8466-9635ea3a572a",
+    "checked": "2026-12-21"
+  },
+  "community-1471": {
+    "url": "https://members-api.parliament.uk/api/Members/Search?Name=Singh&skip=0&take=3",
+    "fields": [
+      {
+        "key": "Name",
+        "label": "Member name",
+        "type": "text"
+      },
+      {
+        "key": "skip",
+        "label": "Skip results",
+        "type": "integer",
+        "min": 0,
+        "max": 400
+      },
+      {
+        "key": "take",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "evidence": "https://members-api.parliament.uk/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-2735": {
+    "url": "https://api.opensensemap.org/boxes?near=13.4050,52.5200&maxDistance=1000",
+    "fields": [
+      {
+        "key": "near",
+        "label": "Longitude, latitude",
+        "type": "text"
+      },
+      {
+        "key": "maxDistance",
+        "label": "Radius in metres",
+        "type": "integer",
+        "min": 50,
+        "max": 2000
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://api.opensensemap.org/",
+    "checked": "2026-12-21"
+  },
+  "community-1211": {
+    "url": "https://api.open5e.com/v1/monsters/?search=dragon&limit=3",
+    "fields": [
+      {
+        "key": "search",
+        "label": "Monster name",
+        "type": "text"
+      },
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "format": "json",
+    "evidence": "https://api.open5e.com/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1255": {
+    "url": "https://mhw-db.com/monsters/1",
+    "fields": [
+      {
+        "key": "id",
+        "label": "Monster ID",
+        "type": "integer",
+        "min": 1,
+        "max": 50,
+        "path": 1
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://docs.mhw-db.com/",
+    "checked": "2026-12-21"
+  },
+  "community-1790": {
+    "url": "https://api.listenbrainz.org/1/stats/sitewide/artists?count=3&range=week",
+    "fields": [
+      {
+        "key": "count",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "key": "range",
+        "label": "Time period",
+        "type": "enum",
+        "values": [
+          "week",
+          "month",
+          "year",
+          "all_time"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://listenbrainz.readthedocs.io/en/latest/users/api/index.html",
+    "checked": "2026-12-21"
+  },
+  "community-2087": {
+    "url": "https://macrostrat.org/api/v2/geologic_units/map?lat=37.75&lng=-122.4",
+    "fields": [
+      {
+        "key": "lat",
+        "label": "Latitude",
+        "type": "number",
+        "min": -90,
+        "max": 90
+      },
+      {
+        "key": "lng",
+        "label": "Longitude",
+        "type": "number",
+        "min": -180,
+        "max": 180
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://macrostrat.org/api",
+    "checked": "2026-12-21"
+  },
+  "community-603": {
+    "url": "https://hex.pm/api/packages/phoenix",
+    "fields": [
+      {
+        "key": "name",
+        "label": "Hex package",
+        "type": "slug",
+        "path": 2
+      }
+    ],
+    "format": "json",
+    "evidence": "https://hex.pm/docs/api",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-180": {
+    "url": "https://api.quran.com/api/v4/chapters/1?language=en",
+    "fields": [
+      {
+        "key": "chapter",
+        "label": "Chapter number",
+        "type": "integer",
+        "min": 1,
+        "max": 114,
+        "path": 3
+      },
+      {
+        "key": "language",
+        "label": "Language",
+        "type": "enum",
+        "values": [
+          "en",
+          "hi",
+          "ur",
+          "id",
+          "es",
+          "fr"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://quran.api-docs.io/",
+    "checked": "2026-12-21"
+  },
+  "community-1622": {
+    "url": "https://makeup-api.herokuapp.com/api/v1/products.json?brand=maybelline&product_type=blush",
+    "fields": [
+      {
+        "key": "brand",
+        "label": "Brand",
+        "type": "text"
+      },
+      {
+        "key": "product_type",
+        "label": "Product type",
+        "type": "slug"
+      }
+    ],
+    "format": "json",
+    "evidence": "https://makeup-api.herokuapp.com/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1442": {
+    "url": "https://api.bnm.gov.my/public/exchange-rate/USD",
+    "fields": [
+      {
+        "key": "currency",
+        "label": "Currency",
+        "type": "enum",
+        "path": 2,
+        "values": [
+          "USD",
+          "INR",
+          "EUR",
+          "GBP",
+          "JPY",
+          "CNY",
+          "AUD",
+          "SGD"
+        ]
+      }
+    ],
+    "format": "json",
+    "headers": {
+      "Accept": "application/vnd.BNM.API.v1+json"
+    },
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://apikijangportal.bnm.gov.my/",
+    "checked": "2026-12-21"
+  },
+  "community-2549": {
+    "url": "https://api.irail.be/v1/connections?from=Brussels&to=Ghent&format=json&lang=en",
+    "fields": [
+      {
+        "key": "from",
+        "label": "Departure station",
+        "type": "text"
+      },
+      {
+        "key": "to",
+        "label": "Destination station",
+        "type": "text"
+      },
+      {
+        "key": "lang",
+        "label": "Language",
+        "type": "enum",
+        "values": [
+          "en",
+          "fr",
+          "nl",
+          "de"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://docs.irail.be/",
+    "checked": "2026-12-21"
+  },
+  "community-789": {
+    "url": "https://api.opendictionary.dev/api/v2/entries/en/water",
+    "fields": [
+      {
+        "key": "word",
+        "label": "English word",
+        "type": "slug",
+        "path": 4
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://opendictionary.dev/docs/",
+    "checked": "2026-12-21"
+  },
+  "community-754": {
+    "url": "https://time.foo/api/v1/now?format=iso&tz=Asia/Kolkata",
+    "fields": [
+      {
+        "key": "format",
+        "label": "Time format",
+        "type": "enum",
+        "values": [
+          "iso",
+          "unix",
+          "unix_ms",
+          "rfc2822",
+          "http"
+        ]
+      },
+      {
+        "key": "tz",
+        "label": "IANA time zone",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://time.foo/api/",
+    "checked": "2026-12-21"
+  },
+  "community-723": {
+    "url": "https://color.serialif.com/aquamarine",
+    "fields": [
+      {
+        "key": "color",
+        "label": "Color name or hex code",
+        "type": "slug",
+        "path": 0
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://color.serialif.com/",
+    "checked": "2026-12-21"
+  },
+  "community-1580": {
+    "url": "https://uk-legal-changes.pages.dev/api/most-amended?limit=5",
+    "fields": [
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://uk-legal-changes.pages.dev/docs",
+    "checked": "2026-12-21"
+  },
+  "community-1213": {
+    "url": "https://ffxivcollect.com/api/mounts?limit=3",
+    "fields": [
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "evidence": "https://ffxivcollect.com/api",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-936": {
+    "url": "https://api.chucknorris.io/jokes/random?category=science",
+    "fields": [
+      {
+        "key": "category",
+        "label": "Joke category",
+        "type": "enum",
+        "values": [
+          "science",
+          "dev",
+          "food",
+          "history",
+          "movie",
+          "music",
+          "sport",
+          "travel"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://api.chucknorris.io",
+    "checked": "2026-12-21"
+  },
+  "community-2675": {
+    "url": "https://stapi.co/api/v1/rest/character/search?pageNumber=0&pageSize=3",
+    "fields": [
+      {
+        "key": "pageNumber",
+        "label": "Page number",
+        "type": "integer",
+        "min": 0,
+        "max": 50
+      },
+      {
+        "key": "pageSize",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "evidence": "https://stapi.co/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1301": {
+    "url": "https://valorant-api.com/v1/maps?language=en-US",
+    "fields": [
+      {
+        "key": "language",
+        "label": "Language",
+        "type": "enum",
+        "values": [
+          "en-US",
+          "de-DE",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ja-JP",
+          "ko-KR",
+          "pt-BR"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://valorant-api.com",
+    "checked": "2026-12-21"
+  },
+  "fr-86d682fdbe4b3ddc": {
+    "url": "https://transport.data.gouv.fr/api/autocomplete?q=Lyon",
+    "fields": [
+      {
+        "key": "q",
+        "label": "French place or network",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://transport.data.gouv.fr/api/openapi",
+    "checked": "2026-12-21"
+  },
+  "community-98": {
+    "url": "https://myfaceshapechart.com/api/agent?query=oval",
+    "fields": [
+      {
+        "key": "query",
+        "label": "Guide keyword",
+        "type": "text"
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://myfaceshapechart.com/openapi.json",
+    "checked": "2026-12-21"
+  },
+  "community-2209": {
+    "url": "https://birkinbagstock.com/api/v1/alternatives/search?q=birkin&limit=2",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Model",
+        "type": "text"
+      },
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://birkinbagstock.com/.well-known/openapi.json",
+    "checked": "2026-12-21"
+  },
+  "community-2221": {
+    "url": "https://api.glowjakt.se/api/products/deals?page=1&size=3",
+    "fields": [
+      {
+        "key": "page",
+        "label": "Page",
+        "type": "integer",
+        "min": 1,
+        "max": 100
+      },
+      {
+        "key": "size",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://glowjakt.se/openapi.json",
+    "checked": "2026-12-21"
+  },
+  "community-162": {
+    "url": "https://gita-api.vercel.app/tel/verse/1/1",
+    "fields": [
+      {
+        "key": "chapter",
+        "label": "Telugu chapter",
+        "type": "integer",
+        "min": 1,
+        "max": 18,
+        "path": 2
+      },
+      {
+        "key": "verse",
+        "label": "Verse",
+        "type": "integer",
+        "min": 1,
+        "max": 78,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "evidence": "https://gita-api.vercel.app/openapi.json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-182": {
+    "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ben-muhiuddinkhan/1/1.json",
+    "fields": [
+      {
+        "key": "chapter",
+        "label": "Chapter (first verse)",
+        "type": "integer",
+        "min": 1,
+        "max": 114,
+        "path": 5
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://github.com/fawazahmed0/quran-api#readme",
+    "checked": "2026-12-21"
+  },
+  "community-366": {
+    "url": "https://api.coinlore.net/api/tickers/?start=0&limit=3",
+    "fields": [
+      {
+        "key": "start",
+        "label": "Offset",
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      {
+        "key": "limit",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 20
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://www.coinlore.com/cryptocurrency-data-api",
+    "checked": "2026-12-21"
+  },
+  "community-370": {
+    "url": "https://api.coinpaprika.com/v1/tickers/btc-bitcoin?quotes=USD",
+    "fields": [
+      {
+        "key": "asset",
+        "label": "Asset ID",
+        "type": "slug",
+        "path": 2
+      },
+      {
+        "key": "quotes",
+        "label": "Quote currency",
+        "type": "enum",
+        "values": [
+          "USD",
+          "INR",
+          "EUR",
+          "GBP",
+          "JPY"
+        ]
+      }
+    ],
+    "format": "json",
+    "evidence": "https://docs.coinpaprika.com/api-reference/tickers/get-ticker-for-a-specific-coin",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-362": {
+    "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=inr",
+    "fields": [
+      {
+        "key": "ids",
+        "label": "Asset ID",
+        "type": "slug"
+      },
+      {
+        "key": "vs_currencies",
+        "label": "Quote currency",
+        "type": "enum",
+        "values": [
+          "inr",
+          "usd",
+          "eur",
+          "jpy",
+          "gbp",
+          "cad"
+        ]
+      }
+    ],
+    "format": "json",
+    "evidence": "https://docs.coingecko.com/reference/simple-price",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-396": {
+    "url": "https://api.gemini.com/v1/pubticker/btcusd",
+    "fields": [
+      {
+        "key": "market",
+        "label": "Market",
+        "type": "enum",
+        "path": 2,
+        "values": [
+          "btcusd",
+          "ethusd",
+          "ltcusd"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://docs.gemini.com/rest-api/",
+    "checked": "2026-12-21"
+  },
+  "community-2686": {
+    "url": "https://thronesapi.com/api/v2/Characters/1",
+    "fields": [
+      {
+        "key": "id",
+        "label": "Character ID",
+        "type": "integer",
+        "min": 0,
+        "max": 50,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://thronesapi.com/",
+    "checked": "2026-12-21"
+  },
+  "community-2361": {
+    "url": "https://statsapi.mlb.com/api/v1/teams?sportId=1&season=2024",
+    "fields": [
+      {
+        "key": "season",
+        "label": "MLB season",
+        "type": "integer",
+        "min": 2000,
+        "max": 2026
+      }
+    ],
+    "format": "json",
+    "evidence": "https://github.com/toddrob99/MLB-StatsAPI/wiki/Endpoints",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-2365": {
+    "url": "https://api-web.nhle.com/v1/schedule/2025-01-01",
+    "fields": [
+      {
+        "key": "day",
+        "label": "Schedule date",
+        "type": "date",
+        "path": 2
+      }
+    ],
+    "format": "json",
+    "evidence": "https://github.com/Zmalski/NHL-API-Reference",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1454": {
+    "url": "https://datenregister.berlin.de/api/3/action/package_search?q=Wasser&rows=2",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Dataset search",
+        "type": "text"
+      },
+      {
+        "key": "rows",
+        "label": "Results",
+        "type": "integer",
+        "min": 1,
+        "max": 8
+      }
+    ],
+    "format": "json",
+    "evidence": "https://datenregister.berlin.de/api/3/action/help_show?name=package_search",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1960": {
+    "url": "https://www.drupal.org/api-d7/node.json?type=project_module&field_project_machine_name=views",
+    "fields": [
+      {
+        "key": "field_project_machine_name",
+        "label": "Module machine name",
+        "type": "slug"
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://www.drupal.org/drupalorg/docs/api",
+    "checked": "2026-12-21"
+  },
+  "community-2651": {
+    "url": "https://finalspaceapi.com/api/v0/character/1",
+    "fields": [
+      {
+        "key": "character",
+        "label": "Character ID",
+        "type": "integer",
+        "min": 1,
+        "max": 25,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://finalspaceapi.com/docs/",
+    "checked": "2026-12-21"
+  },
+  "community-2655": {
+    "url": "https://hp-api.onrender.com/api/characters/house/gryffindor",
+    "fields": [
+      {
+        "key": "house",
+        "label": "House",
+        "type": "enum",
+        "path": 3,
+        "values": [
+          "gryffindor",
+          "ravenclaw",
+          "hufflepuff",
+          "slytherin"
+        ]
+      }
+    ],
+    "format": "json",
+    "evidence": "https://hp-api.onrender.com/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-2671": {
+    "url": "https://ron-swanson-quotes.herokuapp.com/v2/quotes/2",
+    "fields": [
+      {
+        "key": "count",
+        "label": "Quotes",
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "path": 2
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://github.com/jamesseanwright/ron-swanson-quotes#ron-swanson-quotes-api",
+    "checked": "2026-12-21"
+  },
+  "community-1215": {
+    "url": "https://v2.xivapi.com/api/sheet/Item/2",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item ID",
+        "type": "integer",
+        "min": 1,
+        "max": 10000,
+        "path": 3
+      }
+    ],
+    "format": "json",
+    "evidence": "https://v2.xivapi.com/",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-592": {
+    "url": "https://proxy.golang.org/golang.org/x/text/@latest",
+    "fields": [
+      {
+        "key": "module",
+        "label": "Go module",
+        "type": "enum",
+        "path": 2,
+        "values": [
+          "text",
+          "net"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://go.dev/ref/mod#goproxy-protocol",
+    "checked": "2026-12-21"
+  },
+  "community-273": {
+    "url": "https://dateclear.nuttakul-sv.workers.dev/v1/interpret?text=03%2F04%2F2027&today=2026-12-11",
+    "fields": [
+      {
+        "key": "text",
+        "label": "Date phrase",
+        "type": "text"
+      },
+      {
+        "key": "today",
+        "label": "Reference date",
+        "type": "date"
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://dateclear.nuttakul-sv.workers.dev/",
+    "checked": "2026-12-21"
+  },
+  "community-292": {
+    "url": "https://www.publicholidayseu.com/api/holidays?country=DE&year=2026",
+    "fields": [
+      {
+        "key": "country",
+        "label": "European country code",
+        "type": "iso"
+      },
+      {
+        "key": "year",
+        "label": "Year",
+        "type": "integer",
+        "min": 2025,
+        "max": 2027
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://www.publicholidayseu.com/sources#api",
+    "checked": "2026-12-21"
+  },
+  "community-298": {
+    "url": "https://api.usefulgoodsco.com/v1/holidays/federal/2027.json",
+    "fields": [
+      {
+        "key": "year",
+        "label": "Federal holiday file",
+        "type": "enum",
+        "path": 3,
+        "values": [
+          "2026.json",
+          "2027.json"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://api.usefulgoodsco.com/",
+    "checked": "2026-12-21"
+  },
+  "community-974": {
+    "url": "https://pixelgust.com/v1/soil?lat=28.61&lon=77.21",
+    "fields": [
+      {
+        "key": "lat",
+        "label": "Latitude",
+        "type": "number",
+        "min": -90,
+        "max": 90
+      },
+      {
+        "key": "lon",
+        "label": "Longitude",
+        "type": "number",
+        "min": -180,
+        "max": 180
+      }
+    ],
+    "format": "json",
+    "evidence": "https://pixelgust.com/docs#soil",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  },
+  "community-1876": {
+    "url": "https://everyversion.net/api/v1/categories.json",
+    "fields": [
+      {
+        "key": "file",
+        "label": "Directory file",
+        "type": "enum",
+        "path": 2,
+        "values": [
+          "categories.json",
+          "apps.json"
+        ]
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://everyversion.net/api/",
+    "checked": "2026-12-21"
+  },
+  "community-758": {
+    "url": "https://toolchestco.com/api/dice?count=2&sides=20",
+    "fields": [
+      {
+        "key": "count",
+        "label": "Dice",
+        "type": "integer",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "key": "sides",
+        "label": "Sides",
+        "type": "integer",
+        "min": 2,
+        "max": 20
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://toolchestco.com/#api",
+    "checked": "2026-12-21"
+  },
+  "community-1661": {
+    "url": "https://freehire.me/api/v1/companies/by-domain?domain=stripe.com",
+    "fields": [
+      {
+        "key": "domain",
+        "label": "Company domain",
+        "type": "identifier"
+      }
+    ],
+    "format": "json",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "evidence": "https://freehire.dev/docs/api",
+    "checked": "2026-12-21"
+  },
+  "community-280": {
+    "url": "https://calendar-api-d7a8.onrender.com/v1/holidays?country=IN&year=2026&region=KA&scope=all",
+    "fields": [
+      {
+        "key": "year",
+        "label": "Year (coverage varies)",
+        "type": "integer",
+        "min": 2025,
+        "max": 2027
+      },
+      {
+        "key": "region",
+        "label": "State code (blank for national)",
+        "type": "iso",
+        "optional": true
+      },
+      {
+        "key": "scope",
+        "label": "Holiday scope",
+        "type": "enum",
+        "values": [
+          "all",
+          "state"
+        ],
+        "optional": true
+      }
+    ],
+    "format": "json",
+    "evidence": "https://calendar-api-web.vercel.app/docs",
+    "authEvidence": "The sample GET returned HTTP 200 with JSON without credentials or cookies.",
+    "checked": "2026-12-21"
+  }
+}

@@ -25,17 +25,23 @@ class Tester(unittest.TestCase):
     def test_inventory(self):
         report=read('report.json')
         with (dest/'Tester-coverage.csv').open(encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
-        self.assertEqual(len({r['ID'] for r in rows}),4656)
+        self.assertEqual(len({r['ID'] for r in rows}),len(rows))
+        self.assertEqual(len(rows),report['apis']+report['expansion']['excluded']['coreAPIs'])
+        active=[r for r in rows if r['Visibility']=='Searchable']
+        self.assertEqual(len(active),report['apis'])
+        self.assertEqual(Counter(r['Tester'] for r in active),report['tester']['active'])
+        self.assertEqual(sum(r['Tester'] in ('Editable','Fixed GET','Browser POST') for r in active),report['availableTesterListings'])
         self.assertEqual(Counter(r['Tester'] for r in rows),report['tester']['modes'])
-        self.assertEqual(len(self.plans),1357)
-        self.assertEqual(sum(len(opts) for opts in self.plans.values()),1433)
-        self.assertEqual(report['tester']['modes'],{'Editable':1231,'Fixed GET':126,'Provider':2138,'Browser only':1161})
+        self.assertGreaterEqual(len(self.plans),1357+1181+46+21)
+        self.assertEqual(sum(len(opts) for opts in self.plans.values()),report['presets'])
+        self.assertGreaterEqual(report['tester']['active']['Editable'],1900)
         shell=(dest/'index.html').read_text()
         gaps,_=json.JSONDecoder().raw_decode(shell.split('const testerGaps=',1)[1])
         for r in rows:
             sid=r['ID']
             self.assertEqual(sid in self.plans,r['Tester'] in ('Editable','Fixed GET'),sid)
             self.assertEqual(gaps.get(sid)=='manual',r['Tester']=='Browser only',sid)
+            self.assertEqual(gaps.get(sid)=='post',r['Tester']=='Browser POST',sid)
             if sid in self.plans:
                 self.assertNotIn(sid,gaps)
                 for p in self.plans[sid]:
@@ -104,6 +110,37 @@ class Tester(unittest.TestCase):
         with self.assertRaises(Invalid):prepare_plan(dict(url='https://example.org/',headers={'Authorization':'key'}))
         self.assertLess(len(json.dumps({**form,'params':dict(q='गोवा',limit='50')})),MAX_INPUT)
         self.assertTrue(choose(self.plans,dict(id='community-7',choice=0,params={'post':'42'})).endswith('/posts/42'))
+
+    def test_restricted_variants(self):
+        from post_reads import POST_URLS
+        for sid,url in POST_URLS.items():
+            plans=self.plans[sid]
+            self.assertGreaterEqual(len({p['body'] for p in plans}),2)
+            for i,p in enumerate(plans):
+                self.assertEqual(p['url'],url)
+                for patch in [dict(body='{}'),dict(url=url+'?new=1'),dict(headers={}),dict(method='GET')]:
+                    with self.assertRaises(Invalid):prepare_plan({**p,**patch})
+                with self.assertRaises(Problem):choose(self.plans,dict(id=sid,choice=i,params={'body':'{}'}))
+        png=bytes.fromhex('89504e470d0a1a0a')
+        self.assertTrue(decode(0,png+b'\n200\timage/jpeg','image')[1].startswith('data:image/png;base64,'))
+        for sample in (b'<svg/>',b'<html>',b'not an image'):
+            with self.assertRaises(Problem):decode(0,sample+b'\n200\timage/jpeg','image')
+
+    def test_extension(self):
+        from expansion.verify import decode
+        meta=read('expansion.json')
+        new=decode(meta['services'])
+        self.assertGreaterEqual(len({r['country'] for r in new if r['lane']=='global_v3'}),148)
+        self.assertGreaterEqual(sum(r['country']=='India' and r['auth']=='No key' for r in new),50)
+        for r in new:
+            sid=r['id']
+            self.assertEqual(sid in self.plans,r['auth']=='No key',sid)
+            if r['lane'].endswith('_v3') and sid in self.plans:
+                self.assertTrue(self.plans[sid][0]['fields'],sid)
+            if sid.startswith('in-setu-'):
+                self.assertNotIn(sid,self.plans)
+                self.assertTrue(r['description'].startswith('Archived'))
+        self.assertEqual(len({r['id'] for r in new}),len(new))
 
     def test_content(self):
         for kind,value in [('csv',b'a,b\n1,2'),('xml',b'<r/>'),('text',b'sample')]:

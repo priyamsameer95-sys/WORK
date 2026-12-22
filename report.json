@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "apis": 4656,
-  "datasets": 210042,
-  "live": 1357,
-  "presets": 1433,
+  "apis": 11840,
+  "datasets": 1011650,
+  "live": 2768,
+  "presets": 2852,
   "label_sources": {
     "source": 2962,
     "editorial": 685,
@@ -246,35 +246,1301 @@
       "datasets": 18
     }
   },
+  "coreLive": 1520,
+  "popularity": {
+    "apis": 1081,
+    "datasets": 380,
+    "measures": {
+      "stars": 119,
+      "sdk": 90,
+      "views": 1259,
+      "reuses": 84,
+      "downloads": 380
+    },
+    "dates": [
+      "2026-12-20"
+    ]
+  },
+  "reviewedGuides": {
+    "count": 12,
+    "ids": [
+      "community-1963",
+      "water-001",
+      "in-reclaim-cpi",
+      "in-public-india-air-quality",
+      "community-0",
+      "water-004",
+      "api-0034",
+      "community-3",
+      "community-8",
+      "community-470",
+      "sat-ndvi:MOD13Q1",
+      "sat-3simg_l2b_cmk:3SIMG_L2B_CMK"
+    ]
+  },
+  "activeMeasurements": {
+    "apis": 440,
+    "datasets": 337
+  },
+  "expansion": {
+    "apis": 11840,
+    "datasets": 1011650,
+    "original": {
+      "apis": 4656,
+      "datasets": 210042
+    },
+    "added": {
+      "apis": 8113,
+      "datasets": 802284
+    },
+    "excluded": {
+      "coreAPIs": 929,
+      "coreDatasets": 676,
+      "apiCandidates": {},
+      "datasetCandidates": {
+        "duplicate or ambiguous title": 93976,
+        "file DOI": 41010,
+        "thin record or subset": 58219,
+        "unsuitable name or file": 1387,
+        "low information": 1150
+      }
+    },
+    "apiSources": {
+      "america": 6,
+      "asia": 6592,
+      "environment": 6,
+      "europe": 1,
+      "finance": 6,
+      "india": 9,
+      "international": 5,
+      "learning": 5,
+      "regional": 9,
+      "science": 6,
+      "states": 8,
+      "transport": 8,
+      "welfare": 6,
+      "global_v3": 1181,
+      "india_extra_v3": 4,
+      "india_v3": 261
+    },
+    "datasetSources": {
+      "archive": 220395,
+      "data-gov-ua": 122,
+      "data-gov-uk": 8954,
+      "fr": 81138,
+      "idee": 8810,
+      "kr": 2135,
+      "nkod-opendata-cz": 233,
+      "plateforme-ouverte-des-donnees-publiques-francaises": 4,
+      "zenodo": 7632,
+      "hub": 472861
+    },
+    "pages": 196,
+    "datasetPackBytes": 38273468,
+    "scope": "Searchable listings. Tester inventory includes archived entries separately. Popularity uses recorded public measurements."
+  },
+  "availableTesterListings": 2107,
   "tester": {
     "modes": {
-      "Editable": 1231,
-      "Fixed GET": 126,
-      "Provider": 2138,
-      "Browser only": 1161
+      "Editable": 2648,
+      "Fixed GET": 120,
+      "Provider": 8981,
+      "Browser POST": 4,
+      "Browser only": 1016
     },
     "formats": {
-      "json": 1283,
-      "xml": 66,
-      "csv": 4,
-      "text": 4
+      "json": 2138,
+      "xml": 616,
+      "csv": 8,
+      "text": 4,
+      "image": 5,
+      "svg": 1
     },
-    "inputs": 1230,
+    "inputs": 2646,
     "by_access": {
       "No key": {
-        "Editable": 351,
-        "Fixed GET": 96,
-        "Provider": 50,
-        "Browser only": 1141
+        "Editable": 1748,
+        "Fixed GET": 109,
+        "Provider": 28,
+        "Browser POST": 4,
+        "Browser only": 997
       },
       "No key, header": {
         "Editable": 113
       },
       "open": {
-        "Fixed GET": 30,
-        "Editable": 767,
+        "Fixed GET": 11,
+        "Editable": 787,
         "Provider": 33,
-        "Browser only": 20
+        "Browser only": 19
+      }
+    },
+    "active": {
+      "Editable": 1986,
+      "Fixed GET": 117,
+      "Provider": 8744,
+      "Browser POST": 4,
+      "Browser only": 989
+    },
+    "activeByAccess": {
+      "No key": {
+        "Editable": 1730,
+        "Fixed GET": 107,
+        "Provider": 28,
+        "Browser POST": 4,
+        "Browser only": 970
+      },
+      "No key, header": {
+        "Editable": 113
+      },
+      "open": {
+        "Editable": 143,
+        "Provider": 31,
+        "Fixed GET": 10,
+        "Browser only": 19
+      }
+    },
+    "displayedNoKey": {
+      "Editable": 1843,
+      "Fixed GET": 107,
+      "Provider": 15,
+      "Browser POST": 4,
+      "Browser only": 966
+    },
+    "countries": {
+      "Africa": {
+        "listings": 11,
+        "tryNow": 8,
+        "editable": 8,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Albania": {
+        "listings": 2,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Algeria": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Andorra": {
+        "listings": 1,
+        "tryNow": 0,
+        "editable": 0,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Angola": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Argentina": {
+        "listings": 42,
+        "tryNow": 41,
+        "editable": 41,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Armenia": {
+        "listings": 4,
+        "tryNow": 4,
+        "editable": 4,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Aruba": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Asia": {
+        "listings": 1,
+        "tryNow": 0,
+        "editable": 0,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Australia": {
+        "listings": 219,
+        "tryNow": 188,
+        "editable": 172,
+        "needsUrl": 4,
+        "historicalSetu": 0
+      },
+      "Austria": {
+        "listings": 31,
+        "tryNow": 30,
+        "editable": 29,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Azerbaijan": {
+        "listings": 5,
+        "tryNow": 4,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Bahrain": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Bangladesh": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Belarus": {
+        "listings": 14,
+        "tryNow": 14,
+        "editable": 14,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Belgium": {
+        "listings": 28,
+        "tryNow": 24,
+        "editable": 24,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Benin": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Bhutan": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Bolivia": {
+        "listings": 3,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Bosnia and Herzegovina": {
+        "listings": 4,
+        "tryNow": 4,
+        "editable": 4,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Botswana": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Brazil": {
+        "listings": 58,
+        "tryNow": 36,
+        "editable": 36,
+        "needsUrl": 11,
+        "historicalSetu": 0
+      },
+      "Bulgaria": {
+        "listings": 4,
+        "tryNow": 3,
+        "editable": 2,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Burkina Faso": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Burundi": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Cambodia": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Canada": {
+        "listings": 56,
+        "tryNow": 33,
+        "editable": 33,
+        "needsUrl": 7,
+        "historicalSetu": 0
+      },
+      "Cape Verde": {
+        "listings": 1,
+        "tryNow": 0,
+        "editable": 0,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Chad": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Chile": {
+        "listings": 16,
+        "tryNow": 15,
+        "editable": 15,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "China": {
+        "listings": 7,
+        "tryNow": 4,
+        "editable": 4,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Colombia": {
+        "listings": 12,
+        "tryNow": 12,
+        "editable": 12,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Comoros": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Cook Islands": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Costa Rica": {
+        "listings": 9,
+        "tryNow": 9,
+        "editable": 8,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Croatia": {
+        "listings": 33,
+        "tryNow": 33,
+        "editable": 33,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Cuba": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Cyprus": {
+        "listings": 6,
+        "tryNow": 5,
+        "editable": 5,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Czechia": {
+        "listings": 15,
+        "tryNow": 10,
+        "editable": 9,
+        "needsUrl": 5,
+        "historicalSetu": 0
+      },
+      "Democratic Republic of the Congo": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Denmark": {
+        "listings": 20,
+        "tryNow": 17,
+        "editable": 17,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Dominican Republic": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Ecuador": {
+        "listings": 12,
+        "tryNow": 12,
+        "editable": 12,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Egypt": {
+        "listings": 3,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "El Salvador": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Estonia": {
+        "listings": 11,
+        "tryNow": 8,
+        "editable": 8,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Ethiopia": {
+        "listings": 4,
+        "tryNow": 4,
+        "editable": 4,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Europe": {
+        "listings": 59,
+        "tryNow": 36,
+        "editable": 34,
+        "needsUrl": 9,
+        "historicalSetu": 0
+      },
+      "European Union": {
+        "listings": 60,
+        "tryNow": 15,
+        "editable": 12,
+        "needsUrl": 13,
+        "historicalSetu": 0
+      },
+      "Falkland Islands": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Faroe Islands": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Finland": {
+        "listings": 25,
+        "tryNow": 21,
+        "editable": 17,
+        "needsUrl": 3,
+        "historicalSetu": 0
+      },
+      "France": {
+        "listings": 295,
+        "tryNow": 192,
+        "editable": 180,
+        "needsUrl": 27,
+        "historicalSetu": 0
+      },
+      "Georgia": {
+        "listings": 7,
+        "tryNow": 6,
+        "editable": 6,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Germany": {
+        "listings": 58,
+        "tryNow": 39,
+        "editable": 38,
+        "needsUrl": 8,
+        "historicalSetu": 0
+      },
+      "Ghana": {
+        "listings": 6,
+        "tryNow": 5,
+        "editable": 5,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Global": {
+        "listings": 96,
+        "tryNow": 42,
+        "editable": 35,
+        "needsUrl": 13,
+        "historicalSetu": 0
+      },
+      "Greece": {
+        "listings": 22,
+        "tryNow": 19,
+        "editable": 19,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Guatemala": {
+        "listings": 4,
+        "tryNow": 4,
+        "editable": 4,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Guinea": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Honduras": {
+        "listings": 6,
+        "tryNow": 6,
+        "editable": 6,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Hong Kong": {
+        "listings": 18,
+        "tryNow": 16,
+        "editable": 16,
+        "needsUrl": 2,
+        "historicalSetu": 0
+      },
+      "Hungary": {
+        "listings": 14,
+        "tryNow": 11,
+        "editable": 10,
+        "needsUrl": 2,
+        "historicalSetu": 0
+      },
+      "Iceland": {
+        "listings": 10,
+        "tryNow": 8,
+        "editable": 6,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "India": {
+        "listings": 425,
+        "tryNow": 110,
+        "editable": 108,
+        "needsUrl": 2,
+        "historicalSetu": 244
+      },
+      "Indonesia": {
+        "listings": 36,
+        "tryNow": 35,
+        "editable": 34,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Ireland": {
+        "listings": 34,
+        "tryNow": 30,
+        "editable": 30,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Israel": {
+        "listings": 20,
+        "tryNow": 20,
+        "editable": 20,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Italy": {
+        "listings": 43,
+        "tryNow": 38,
+        "editable": 35,
+        "needsUrl": 2,
+        "historicalSetu": 0
+      },
+      "Japan": {
+        "listings": 29,
+        "tryNow": 25,
+        "editable": 25,
+        "needsUrl": 2,
+        "historicalSetu": 0
+      },
+      "Jersey": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Jordan": {
+        "listings": 1,
+        "tryNow": 0,
+        "editable": 0,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Kazakhstan": {
+        "listings": 4,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Kenya": {
+        "listings": 10,
+        "tryNow": 10,
+        "editable": 10,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Kosovo": {
+        "listings": 2,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Kuwait": {
+        "listings": 3,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Kyrgyzstan": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Laos": {
+        "listings": 3,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Latvia": {
+        "listings": 8,
+        "tryNow": 7,
+        "editable": 7,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Lebanon": {
+        "listings": 3,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Liberia": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Libya": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Liechtenstein": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 0,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Lithuania": {
+        "listings": 10,
+        "tryNow": 8,
+        "editable": 8,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Luxembourg": {
+        "listings": 7,
+        "tryNow": 6,
+        "editable": 6,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Macau": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Madagascar": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Malawi": {
+        "listings": 5,
+        "tryNow": 5,
+        "editable": 5,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Malaysia": {
+        "listings": 6,
+        "tryNow": 5,
+        "editable": 5,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Mali": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Malta": {
+        "listings": 2,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Mauritania": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Mauritius": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Mexico": {
+        "listings": 29,
+        "tryNow": 27,
+        "editable": 26,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Moldova": {
+        "listings": 12,
+        "tryNow": 12,
+        "editable": 10,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Monaco": {
+        "listings": 1,
+        "tryNow": 0,
+        "editable": 0,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Mongolia": {
+        "listings": 6,
+        "tryNow": 5,
+        "editable": 5,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Montenegro": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Morocco": {
+        "listings": 3,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Mozambique": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Multiple regions": {
+        "listings": 12,
+        "tryNow": 5,
+        "editable": 4,
+        "needsUrl": 4,
+        "historicalSetu": 0
+      },
+      "Myanmar": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Namibia": {
+        "listings": 4,
+        "tryNow": 4,
+        "editable": 4,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Netherlands": {
+        "listings": 33,
+        "tryNow": 25,
+        "editable": 25,
+        "needsUrl": 2,
+        "historicalSetu": 0
+      },
+      "New Caledonia": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "New Zealand": {
+        "listings": 19,
+        "tryNow": 16,
+        "editable": 16,
+        "needsUrl": 2,
+        "historicalSetu": 0
+      },
+      "Nicaragua": {
+        "listings": 3,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Niger": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Nigeria": {
+        "listings": 7,
+        "tryNow": 6,
+        "editable": 6,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "North America": {
+        "listings": 1,
+        "tryNow": 0,
+        "editable": 0,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "North Macedonia": {
+        "listings": 6,
+        "tryNow": 6,
+        "editable": 5,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Norway": {
+        "listings": 24,
+        "tryNow": 17,
+        "editable": 17,
+        "needsUrl": 3,
+        "historicalSetu": 0
+      },
+      "Pakistan": {
+        "listings": 6,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 3,
+        "historicalSetu": 0
+      },
+      "Panama": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Papua New Guinea": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Paraguay": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Peru": {
+        "listings": 16,
+        "tryNow": 15,
+        "editable": 15,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Philippines": {
+        "listings": 5,
+        "tryNow": 4,
+        "editable": 4,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Poland": {
+        "listings": 31,
+        "tryNow": 25,
+        "editable": 25,
+        "needsUrl": 2,
+        "historicalSetu": 0
+      },
+      "Portugal": {
+        "listings": 26,
+        "tryNow": 19,
+        "editable": 18,
+        "needsUrl": 3,
+        "historicalSetu": 0
+      },
+      "Qatar": {
+        "listings": 3,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Romania": {
+        "listings": 13,
+        "tryNow": 6,
+        "editable": 6,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Russia": {
+        "listings": 11,
+        "tryNow": 6,
+        "editable": 6,
+        "needsUrl": 5,
+        "historicalSetu": 0
+      },
+      "Rwanda": {
+        "listings": 3,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Saint Lucia": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Samoa": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "San Marino": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Sao Tome and Principe": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Saudi Arabia": {
+        "listings": 4,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Senegal": {
+        "listings": 3,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Serbia": {
+        "listings": 17,
+        "tryNow": 14,
+        "editable": 14,
+        "needsUrl": 3,
+        "historicalSetu": 0
+      },
+      "Sierra Leone": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Singapore": {
+        "listings": 8,
+        "tryNow": 6,
+        "editable": 6,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Slovakia": {
+        "listings": 8,
+        "tryNow": 7,
+        "editable": 6,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Slovenia": {
+        "listings": 9,
+        "tryNow": 9,
+        "editable": 9,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Somalia": {
+        "listings": 2,
+        "tryNow": 2,
+        "editable": 2,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "South Africa": {
+        "listings": 22,
+        "tryNow": 21,
+        "editable": 20,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "South Asia": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "South Korea": {
+        "listings": 6605,
+        "tryNow": 9,
+        "editable": 9,
+        "needsUrl": 2,
+        "historicalSetu": 0
+      },
+      "Spain": {
+        "listings": 36,
+        "tryNow": 26,
+        "editable": 26,
+        "needsUrl": 3,
+        "historicalSetu": 0
+      },
+      "Sri Lanka": {
+        "listings": 9,
+        "tryNow": 8,
+        "editable": 8,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Sudan": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Sweden": {
+        "listings": 20,
+        "tryNow": 16,
+        "editable": 14,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Switzerland": {
+        "listings": 36,
+        "tryNow": 32,
+        "editable": 30,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Syria": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Taiwan": {
+        "listings": 10,
+        "tryNow": 9,
+        "editable": 9,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Tanzania": {
+        "listings": 8,
+        "tryNow": 8,
+        "editable": 8,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Thailand": {
+        "listings": 23,
+        "tryNow": 21,
+        "editable": 21,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Timor-Leste": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Togo": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Türkiye": {
+        "listings": 28,
+        "tryNow": 24,
+        "editable": 23,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "Uganda": {
+        "listings": 5,
+        "tryNow": 5,
+        "editable": 5,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Ukraine": {
+        "listings": 20,
+        "tryNow": 17,
+        "editable": 15,
+        "needsUrl": 3,
+        "historicalSetu": 0
+      },
+      "United Arab Emirates": {
+        "listings": 9,
+        "tryNow": 8,
+        "editable": 8,
+        "needsUrl": 1,
+        "historicalSetu": 0
+      },
+      "United Kingdom": {
+        "listings": 309,
+        "tryNow": 34,
+        "editable": 30,
+        "needsUrl": 25,
+        "historicalSetu": 0
+      },
+      "United States": {
+        "listings": 212,
+        "tryNow": 59,
+        "editable": 52,
+        "needsUrl": 68,
+        "historicalSetu": 0
+      },
+      "Unspecified": {
+        "listings": 2187,
+        "tryNow": 229,
+        "editable": 196,
+        "needsUrl": 746,
+        "historicalSetu": 0
+      },
+      "Uruguay": {
+        "listings": 7,
+        "tryNow": 7,
+        "editable": 7,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Vatican City": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Venezuela": {
+        "listings": 1,
+        "tryNow": 1,
+        "editable": 1,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Vietnam": {
+        "listings": 14,
+        "tryNow": 14,
+        "editable": 14,
+        "needsUrl": 0,
+        "historicalSetu": 0
+      },
+      "Zambia": {
+        "listings": 3,
+        "tryNow": 3,
+        "editable": 3,
+        "needsUrl": 0,
+        "historicalSetu": 0
       }
     }
   },
@@ -316,7 +1582,7 @@
     ]
   },
   "asset_count": 184,
-  "edits": 714,
+  "edits": 715,
   "rust_snapshot_sha256": "be852d8cc8673cc1541e33a19d339182bfa0f50f5f85bcc25f0a22809376ea4a",
   "artwork": {
     "ai-1": "d9bb02bccce452f74040759d1189ddbf11b794133d61ea7084364bab040f766c",

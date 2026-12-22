@@ -1,0 +1,1014 @@
+{
+  "community-1963": {
+    "title": "GitHub Readme Stats",
+    "provider": "Anurag Hazra",
+    "source": "https://github.com/anuraghazra/github-readme-stats",
+    "coverage": "Public GitHub accounts and repositories",
+    "successor": "https://github.com/stats-organization/github-stats-extended",
+    "maintenance": "unmaintained",
+    "setup": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme",
+    "outcome": "Show your coding activity on your GitHub profile",
+    "audience": "Building a portfolio? Give visitors a snapshot of your public work without updating screenshots by hand.",
+    "caveat": "The original project is unmaintained. The public service can return cached results or hit rate limits.",
+    "action": "Try your username",
+    "next": "Enter your username. Paste the Markdown into the top-level README.md in the public repository named after your username. Save it and check your profile.",
+    "tasks": [
+      {
+        "key": "profile",
+        "name": "Profile card",
+        "aliases": [
+          "github profile card",
+          "github stats",
+          "embed GitHub stats",
+          "show my GitHub activity",
+          "show my GitHub activity on my profile",
+          "add GitHub stats to my README",
+          "GitHub portfolio card",
+          "show my public coding activity"
+        ],
+        "benefit": "Show commits, stars and pull requests on your public profile.",
+        "next": "Enter your username. Paste the Markdown into the top-level README.md in the public repository named after your username. Save it and check your profile.",
+        "preset": 0
+      },
+      {
+        "key": "pin",
+        "name": "Project showcase",
+        "aliases": [
+          "github project card",
+          "github repository card",
+          "feature a public repository",
+          "feature my team’s public project in a README",
+          "feature this public repository on a team page",
+          "show a public project in a team README",
+          "embed GitHub repo"
+        ],
+        "benefit": "Let visitors open a featured project from your team page.",
+        "next": "Enter the owner and repository name. Paste the HTML into a page you can edit and follow the card link to check the destination.",
+        "preset": 1
+      },
+      {
+        "key": "languages",
+        "name": "Language chart",
+        "aliases": [
+          "GitHub language breakdown",
+          "github language chart",
+          "most used languages on GitHub",
+          "show my programming languages",
+          "github top languages",
+          "show language mix"
+        ],
+        "benefit": "Show which languages appear in your public projects. Code volume cannot measure proficiency.",
+        "next": "Enter your username, choose a layout and paste the chart beside your portfolio projects.",
+        "preset": 2
+      }
+    ],
+    "notice": "Unmaintained"
+  },
+  "water-001": {
+    "title": "Quarterly groundwater levels",
+    "provider": "Central Ground Water Board",
+    "source": "https://nwdp.nwic.gov.in/dataset/gwl-manual-quarterly-central-ground-water-board-department",
+    "coverage": "India",
+    "sample": {
+      "kind": "number",
+      "caption": "Station 6 PB · Bikaner, Rajasthan · One quarterly observation",
+      "value": "17.55",
+      "unit": "m",
+      "observed": "10-01-2021 00:00",
+      "captured": "2026-12-20",
+      "request": "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=1",
+      "source": "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=1"
+    },
+    "outcome": "Look up a well’s recorded groundwater level",
+    "audience": "For a local water report, follow the same well across comparable seasons.",
+    "caveat": "The portal can omit records. Check the measuring reference before interpreting a change in level.",
+    "action": "Search Rajasthan records",
+    "next": "Search Rajasthan records for Bikaner. Match the station name and date before quoting the reading.",
+    "tasks": [
+      {
+        "key": "well",
+        "name": "Look up a well",
+        "aliases": [
+          "groundwater",
+          "groundwater in India",
+          "India groundwater",
+          "groundwater level",
+          "groundwater levels",
+          "water table",
+          "well water level",
+          "पानी",
+          "भूजल",
+          "भूजल स्तर",
+          "जल स्तर",
+          "Bikaner groundwater",
+          "well depth records"
+        ],
+        "benefit": "Find a station and check the measurement date.",
+        "next": "Search Rajasthan records for Bikaner. Match the station name and date before quoting the reading.",
+        "preset": 1
+      },
+      {
+        "key": "season",
+        "name": "Compare seasons",
+        "aliases": [
+          "compare groundwater levels",
+          "seasonal well levels",
+          "quarterly water table",
+          "well monitoring history",
+          "seasonal groundwater changes"
+        ],
+        "benefit": "Compare the same station in the same quarter across years.",
+        "next": "Search for the station, increase Rows and sort the readings by date. Check for missing quarters before plotting a change.",
+        "preset": 3,
+        "sample": {
+          "kind": "table",
+          "caption": "Station 6 PB · Bikaner, Rajasthan · January readings",
+          "columns": [
+            "Date",
+            "Level (m)"
+          ],
+          "rows": [
+            [
+              "10-01-2021",
+              "17.55"
+            ],
+            [
+              "30-01-2022",
+              "16.33"
+            ],
+            [
+              "10-01-2023",
+              "14.7"
+            ]
+          ],
+          "observed": "January 2021–2023",
+          "captured": "2026-12-22",
+          "request": "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=10",
+          "source": "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=10"
+        },
+        "action": "Compare well records"
+      }
+    ]
+  },
+  "in-reclaim-cpi": {
+    "title": "Retail food prices across India",
+    "provider": "Reclaim City Foundation",
+    "source": "https://api.reclaim.city/docs/#cpi",
+    "coverage": "India",
+    "sample": {
+      "kind": "table",
+      "caption": "Retail rice prices · 1 kg · Department of Consumer Affairs",
+      "columns": [
+        "Reporting centre",
+        "Rice (₹ per kg)"
+      ],
+      "rows": [
+        [
+          "Mumbai",
+          "₹42"
+        ],
+        [
+          "Pune",
+          "₹39"
+        ],
+        [
+          "Delhi",
+          "₹40"
+        ],
+        [
+          "Chennai",
+          "₹60"
+        ],
+        [
+          "Bengaluru",
+          "₹46"
+        ],
+        [
+          "Adilabad",
+          "₹55"
+        ]
+      ],
+      "observed": "2025-07-15",
+      "captured": "2026-12-22",
+      "request": "https://cpi.reclaimchennai.city/api/map?date=2025-07-15",
+      "source": "https://cpi.reclaimchennai.city/api/map?date=2025-07-15",
+      "metadataSource": "https://cpi.reclaimchennai.city/api/meta",
+      "unitSource": "https://cpi.reclaimchennai.city/",
+      "commodityId": "1",
+      "centreIds": [
+        "383",
+        "443",
+        "143",
+        "118",
+        "74",
+        "2"
+      ]
+    },
+    "dataPublisher": "Department of Consumer Affairs, Government of India",
+    "outcome": "Compare retail food prices across India",
+    "audience": "Planning a household budget? See how much a kilogram of rice cost in six cities on the same day.",
+    "caveat": "Prices describe individual reporting centres. A missing price means there was no reading for that centre and date.",
+    "action": "Choose a date",
+    "next": "Choose a date and compare the price of 1 kg of rice across reporting centres. Keep the date and city with each price you use.",
+    "tasks": [
+      {
+        "key": "compare",
+        "name": "Compare rice prices",
+        "aliases": [
+          "food prices",
+          "retail food prices",
+          "food prices India",
+          "retail prices in India",
+          "find staple food prices",
+          "खाद्य पदार्थों के दाम",
+          "compare retail prices",
+          "compare staple prices",
+          "compare rice prices",
+          "compare food prices across cities",
+          "grocery price comparison",
+          "rice prices",
+          "retail price of rice",
+          "rice prices in Mumbai",
+          "rice prices in Pune",
+          "rice prices in Delhi",
+          "rice prices in Chennai",
+          "rice prices in Bengaluru",
+          "rice prices in Adilabad",
+          "चावल का भाव"
+        ],
+        "benefit": "Compare the price of 1 kg of rice in six cities on the same day.",
+        "next": "Choose a date and compare the price of 1 kg of rice across reporting centres. Keep the date and city with each price you use.",
+        "preset": 1
+      },
+      {
+        "key": "centre",
+        "name": "Find a price centre",
+        "aliases": [
+          "price collection centres",
+          "rice price centres",
+          "find a price centre",
+          "food commodity list",
+          "rice commodity ID"
+        ],
+        "benefit": "Choose a centre that reports retail prices in your area.",
+        "next": "Find your centre in the list. Copy its ID into the centre history request in the provider guide, then find the product and date.",
+        "preset": 0,
+        "sample": {
+          "kind": "table",
+          "caption": "Use these IDs to look up specific reporting centres.",
+          "columns": [
+            "Reporting centre",
+            "Centre ID"
+          ],
+          "rows": [
+            [
+              "Mumbai",
+              "383"
+            ],
+            [
+              "Pune",
+              "443"
+            ],
+            [
+              "Delhi",
+              "143"
+            ]
+          ],
+          "observed": "2026-12-22",
+          "captured": "2026-12-22",
+          "request": "https://cpi.reclaimchennai.city/api/meta",
+          "source": "https://cpi.reclaimchennai.city/api/meta",
+          "commodity": [
+            "Rice",
+            "1 kg",
+            "1"
+          ]
+        },
+        "action": "Find a reporting centre"
+      }
+    ],
+    "verified": "2026-12-22"
+  },
+  "in-public-india-air-quality": {
+    "title": "Air quality monitoring stations in India",
+    "provider": "Shrinivas Nemagoudar",
+    "source": "https://india-air-quality-api.vercel.app/docs",
+    "coverage": "India",
+    "sample": {
+      "kind": "table",
+      "caption": "Karnataka · Three of 33 matching sites at capture",
+      "columns": [
+        "Station",
+        "City"
+      ],
+      "rows": [
+        [
+          "Vidayagiri",
+          "Bagalkot"
+        ],
+        [
+          "Ramteerth Nagar",
+          "Belgaum"
+        ],
+        [
+          "BTM Layout",
+          "Bengaluru"
+        ]
+      ],
+      "observed": "2026-12-22",
+      "captured": "2026-12-22",
+      "request": "https://india-air-quality-api.vercel.app/v1/stations?state=Karnataka&limit=3",
+      "source": "https://india-air-quality-api.vercel.app/v1/stations?state=Karnataka&limit=3"
+    },
+    "dataPublisher": "Central Pollution Control Board, India",
+    "outcome": "Find an air monitoring station in India",
+    "audience": "Planning an air quality map? Find each station’s location and ID before looking up readings.",
+    "caveat": "This independent directory lists stations. A station location alone tells you nothing about current pollution.",
+    "action": "Choose a state",
+    "next": "Enter a state such as Maharashtra and run the search. Keep the station ID for the provider’s measurements lookup.",
+    "tasks": [
+      {
+        "key": "stations",
+        "name": "Find a station",
+        "aliases": [
+          "air quality stations",
+          "air quality stations in India",
+          "air quality Maharashtra",
+          "Maharashtra air quality stations",
+          "find air monitoring stations",
+          "find an air monitoring station",
+          "pollution monitoring stations",
+          "air quality stations Karnataka",
+          "CPCB station list",
+          "वायु गुणवत्ता केंद्र"
+        ],
+        "benefit": "Find stations in a state and save their identifiers.",
+        "next": "Enter a state such as Maharashtra and run the search. Keep the station ID for the provider’s measurements lookup.",
+        "preset": 0
+      },
+      {
+        "key": "map",
+        "name": "Map monitoring sites",
+        "aliases": [
+          "map air quality stations",
+          "air monitoring network map",
+          "pollution station coordinates",
+          "CPCB station locations",
+          "plot air monitoring stations"
+        ],
+        "benefit": "See which locations have a monitoring site.",
+        "next": "Use latitude and longitude for each marker. Include the station ID and city so readers can check the source.",
+        "preset": 0,
+        "sample": {
+          "kind": "table",
+          "caption": "Karnataka · Location of each monitoring site",
+          "columns": [
+            "Station",
+            "Latitude",
+            "Longitude"
+          ],
+          "rows": [
+            [
+              "Vidayagiri",
+              "16.172806",
+              "75.659694"
+            ],
+            [
+              "Ramteerth Nagar",
+              "15.888653",
+              "74.541751"
+            ],
+            [
+              "BTM Layout",
+              "12.9135218",
+              "77.5950804"
+            ]
+          ],
+          "observed": "2026-12-22",
+          "captured": "2026-12-22",
+          "request": "https://india-air-quality-api.vercel.app/v1/stations?state=Karnataka&limit=3",
+          "source": "https://india-air-quality-api.vercel.app/v1/stations?state=Karnataka&limit=3"
+        },
+        "action": "Find station coordinates"
+      }
+    ],
+    "notice": "Locations only",
+    "verified": "2026-12-22"
+  },
+  "community-0": {
+    "title": "Open-Meteo",
+    "provider": "Open-Meteo",
+    "source": "https://open-meteo.com/en/docs",
+    "coverage": "Global",
+    "sample": {
+      "kind": "table",
+      "caption": "New Delhi · First three forecast hours in local time",
+      "columns": [
+        "Time",
+        "Temperature"
+      ],
+      "rows": [
+        [
+          "18:00",
+          "18.6 °C"
+        ],
+        [
+          "19:00",
+          "17.8 °C"
+        ],
+        [
+          "20:00",
+          "17.5 °C"
+        ]
+      ],
+      "observed": "2026-12-22",
+      "captured": "2026-12-22",
+      "request": "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6",
+      "source": "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6"
+    },
+    "outcome": "Check the weather hour by hour",
+    "audience": "Planning an outdoor event? Check the temperature and rain forecast before picking a time.",
+    "caveat": "Forecasts can change. The free hosted service has request limits and is for noncommercial use.",
+    "action": "Choose a city",
+    "next": "Choose a city or enter coordinates. Check the time zone, select the number of hours and compare temperatures.",
+    "tasks": [
+      {
+        "key": "temperature",
+        "name": "Hourly temperatures",
+        "aliases": [
+          "weather",
+          "मौसम",
+          "weather forecast",
+          "hourly weather",
+          "weather no key",
+          "temperature forecast",
+          "hourly temperature forecast",
+          "New Delhi weather",
+          "Delhi temperature",
+          "weather tomorrow",
+          "तापमान"
+        ],
+        "benefit": "Choose a time for an outdoor activity.",
+        "next": "Choose a city or enter coordinates. Check the time zone, select the number of hours and compare temperatures.",
+        "preset": 0
+      },
+      {
+        "key": "rain",
+        "name": "Rain forecast",
+        "aliases": [
+          "precipitation forecast",
+          "rain forecast",
+          "hourly rainfall forecast",
+          "will it rain in Mumbai",
+          "Mumbai rain forecast",
+          "बारिश का पूर्वानुमान"
+        ],
+        "benefit": "Look for hours with less expected precipitation.",
+        "next": "Start with the Mumbai rain forecast or change coordinates. Compare the hourly precipitation amounts in the response unit.",
+        "preset": 3,
+        "params": {
+          "hourly": "precipitation"
+        },
+        "sample": {
+          "kind": "table",
+          "caption": "Mumbai · First three forecast hours in local time",
+          "columns": [
+            "Time",
+            "Precipitation"
+          ],
+          "rows": [
+            [
+              "18:00",
+              "0 mm"
+            ],
+            [
+              "19:00",
+              "0 mm"
+            ],
+            [
+              "20:00",
+              "0 mm"
+            ]
+          ],
+          "observed": "2026-12-22",
+          "captured": "2026-12-22",
+          "request": "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=precipitation&timezone=Asia%2FKolkata&forecast_hours=6",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&hourly=precipitation&timezone=Asia%2FKolkata&forecast_hours=6"
+        }
+      }
+    ],
+    "verified": "2026-12-22"
+  },
+  "water-004": {
+    "title": "Groundwater temperature and turbidity",
+    "provider": "Central Ground Water Board",
+    "source": "https://nwdp.nwic.gov.in/dataset/ground-water-quality-manual-physical-parameters-cgwb",
+    "coverage": "India",
+    "sample": {
+      "kind": "table",
+      "caption": "Maharashtra · Source temperature label and turbidity readings",
+      "columns": [
+        "Station",
+        "Temperature (AoC)",
+        "Turbidity (NTU)"
+      ],
+      "rows": [
+        [
+          "Kasa",
+          "7.4",
+          "Missing"
+        ],
+        [
+          "Deothana",
+          "Missing",
+          "0"
+        ],
+        [
+          "Borkund",
+          "Missing",
+          "0"
+        ]
+      ],
+      "observed": "2016 and 2022",
+      "request": "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc",
+      "source": "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=9c4ee4b9-3aa2-49ab-806b-88df21d5ae4b&limit=3&sort=%22Temperature%20%28AoC%29%22%20asc%2C%22Turbidity%20%28NTU%29%22%20asc"
+    },
+    "outcome": "Check groundwater temperature and cloudiness",
+    "audience": "For a district water survey, see which wells have reported temperature or turbidity readings.",
+    "caveat": "Missing readings differ from zero. Confirm the temperature unit with the source. These readings cannot establish drinking water safety.",
+    "action": "Search by district",
+    "next": "Choose a state and search by district. Keep the station, date and turbidity in NTU together. Leave missing values blank.",
+    "tasks": [
+      {
+        "key": "turbidity",
+        "name": "Check turbidity",
+        "aliases": [
+          "groundwater turbidity",
+          "groundwater temperature and turbidity",
+          "groundwater cloudiness",
+          "groundwater physical parameters",
+          "well turbidity",
+          "Maharashtra groundwater turbidity"
+        ],
+        "benefit": "Find wells with a recorded measure of cloudiness.",
+        "next": "Choose a state and search by district. Keep the station, date and turbidity in NTU together. Leave missing values blank.",
+        "preset": 0
+      },
+      {
+        "key": "gaps",
+        "name": "Find data gaps",
+        "aliases": [
+          "groundwater temperature",
+          "compare well temperatures",
+          "missing groundwater readings",
+          "water quality data gaps",
+          "check groundwater temperature"
+        ],
+        "benefit": "See where a temperature or turbidity reading is missing.",
+        "next": "Group records by station and year. Count missing readings separately and confirm units before comparing values.",
+        "preset": 0
+      }
+    ]
+  },
+  "api-0034": {
+    "title": "AGMARKNET daily mandi prices",
+    "provider": "Ministry of Agriculture and Farmers Welfare",
+    "source": "https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
+    "coverage": "India",
+    "sample": {
+      "kind": "fields",
+      "caption": "A provider key is needed to retrieve prices.",
+      "columns": [
+        "Field",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "market",
+          "Reporting mandi"
+        ],
+        [
+          "arrival_date",
+          "Date of arrival"
+        ],
+        [
+          "modal_price",
+          "Most common price"
+        ]
+      ],
+      "observed": "2026-12-20",
+      "source": "https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi"
+    },
+    "license": "Government Open Data License – India (attribution)",
+    "outcome": "Compare crop prices across Indian mandis",
+    "audience": "Farmers and market reporters can compare what the same crop variety fetched at nearby wholesale markets.",
+    "caveat": "A free provider key is required. Check the market date, grade and unit before comparing wholesale prices.",
+    "action": "Get provider access",
+    "next": "Get your own key on data.gov.in. Retrieve the records there, select Maharashtra and compare modal_price for the same commodity, grade and date.",
+    "tasks": [
+      {
+        "key": "markets",
+        "name": "Compare markets",
+        "aliases": [
+          "crop prices",
+          "compare crop prices in Maharashtra",
+          "Maharashtra crop prices",
+          "mandi prices",
+          "agmarknet",
+          "compare wholesale crop prices",
+          "daily market prices for crops",
+          "मंडी भाव",
+          "फसल के दाम",
+          "महाराष्ट्र मंडी भाव"
+        ],
+        "benefit": "Compare the most common reported price for one variety across markets.",
+        "next": "Get your own key on data.gov.in. Retrieve the records there, select Maharashtra and compare modal_price for the same commodity, grade and date.",
+        "preset": null
+      },
+      {
+        "key": "range",
+        "name": "Track the price range",
+        "aliases": [
+          "mandi price trends",
+          "crop price range",
+          "min max crop price",
+          "daily agricultural prices",
+          "historical mandi price range"
+        ],
+        "benefit": "Track the low and high prices for a single market.",
+        "next": "In the provider response, select a market and variety. Group by arrival_date and plot min_price and max_price after checking the units.",
+        "preset": null,
+        "sample": {
+          "kind": "fields",
+          "caption": "A provider key is needed to retrieve prices.",
+          "columns": [
+            "Field",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "arrival_date",
+              "Date of arrival"
+            ],
+            [
+              "min_price",
+              "Lowest reported price"
+            ],
+            [
+              "max_price",
+              "Highest reported price"
+            ]
+          ],
+          "observed": "2026-12-20",
+          "source": "https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi"
+        }
+      }
+    ]
+  },
+  "community-3": {
+    "title": "Open Library",
+    "provider": "Internet Archive",
+    "source": "https://openlibrary.org/dev/docs/api/search",
+    "coverage": "Global",
+    "sample": {
+      "kind": "table",
+      "caption": "Search term “water” · First three of five returned works",
+      "columns": [
+        "Title",
+        "First published"
+      ],
+      "rows": [
+        [
+          "Water for Elephants",
+          "2006"
+        ],
+        [
+          "The Water Knife",
+          "2015"
+        ],
+        [
+          "The color of water",
+          "1995"
+        ]
+      ],
+      "observed": "2026-12-22",
+      "captured": "2026-12-22",
+      "request": "https://openlibrary.org/search.json?title=water&limit=5&fields=key,title,author_name,first_publish_year",
+      "source": "https://openlibrary.org/search.json?title=water&limit=5&fields=key,title,author_name,first_publish_year"
+    },
+    "outcome": "Find a book from a title you remember",
+    "audience": "For a classroom reading list, check which books share a title and when they first appeared.",
+    "caveat": "Results are catalogue entries. Check each work for available editions and borrowing options.",
+    "action": "Search book titles",
+    "next": "Enter a title and compare the author names and first publication years. Open the matching work on Open Library.",
+    "tasks": [
+      {
+        "key": "title",
+        "name": "Find a book",
+        "aliases": [
+          "book search",
+          "find a book by title",
+          "search books",
+          "book titles",
+          "open library search",
+          "book title search",
+          "किताब खोजें"
+        ],
+        "benefit": "Use a few words from the title to find possible matches.",
+        "next": "Enter a title and compare the author names and first publication years. Open the matching work on Open Library.",
+        "preset": 0
+      },
+      {
+        "key": "reading-list",
+        "name": "Make a reading list",
+        "aliases": [
+          "build a reading list",
+          "classroom reading list",
+          "reading list by title",
+          "first publication year",
+          "book publication timeline"
+        ],
+        "benefit": "Collect books and put them in publication order.",
+        "next": "Search each title, save its work key and first publication year, then sort the list by year. Check the edition before citing it.",
+        "preset": 0
+      }
+    ],
+    "verified": "2026-12-22"
+  },
+  "community-8": {
+    "title": "USGS Earthquakes",
+    "provider": "U.S. Geological Survey",
+    "source": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "coverage": "Global",
+    "sample": {
+      "kind": "number",
+      "caption": "Magnitude · 28 km WNW of Ferndale, California · Automatic report",
+      "value": "3.35",
+      "unit": "",
+      "observed": "2026-12-22 12:58 UTC",
+      "captured": "2026-12-22",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75482006",
+      "request": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson"
+    },
+    "outcome": "Map recently reported earthquakes",
+    "audience": "For a classroom map, locate seismic events and see how their magnitudes differ.",
+    "caveat": "The feed covers a rolling period. Automatic reports may be revised as more observations arrive.",
+    "action": "Choose a time period",
+    "next": "Choose a magnitude and time window. Use the first two coordinates as longitude and latitude, then label each point with its magnitude.",
+    "tasks": [
+      {
+        "key": "map",
+        "name": "Map recent events",
+        "aliases": [
+          "recent earthquakes",
+          "earthquakes today",
+          "earthquake map",
+          "world earthquake map",
+          "map earthquakes",
+          "USGS earthquakes",
+          "earthquakes in the past day",
+          "भूकंप"
+        ],
+        "benefit": "Place recently reported events on a map with their magnitudes.",
+        "next": "Choose a magnitude and time window. Use the first two coordinates as longitude and latitude, then label each point with its magnitude.",
+        "preset": 0
+      },
+      {
+        "key": "timeline",
+        "name": "Build a timeline",
+        "aliases": [
+          "earthquake timeline",
+          "past week earthquakes",
+          "significant earthquakes this week",
+          "earthquake history past week"
+        ],
+        "benefit": "Put a week of reported events in time order.",
+        "next": "Use the weekly significant events feed. Convert event times from milliseconds to UTC, order them by time and retain IDs for revisions.",
+        "preset": 0,
+        "params": {
+          "feed": "significant_week.geojson"
+        },
+        "sample": {
+          "kind": "table",
+          "caption": "Significant earthquakes · Weekly feed in time order",
+          "columns": [
+            "UTC",
+            "Location",
+            "Magnitude"
+          ],
+          "rows": [
+            [
+              "18 Dec 12:54",
+              "East of Hokkaido, Japan",
+              "7.1"
+            ],
+            [
+              "19 Dec 21:36",
+              "34 km ESE of Erciş, Turkey",
+              "5.8"
+            ]
+          ],
+          "observed": "18–19 Dec 2026",
+          "captured": "2026-12-22",
+          "request": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson",
+          "source": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson"
+        },
+        "action": "Explore the weekly feed"
+      }
+    ],
+    "verified": "2026-12-22"
+  },
+  "community-470": {
+    "title": "Frankfurter",
+    "provider": "Frankfurter",
+    "source": "https://frankfurter.dev/v1/",
+    "coverage": "Supported currency pairs",
+    "sample": {
+      "kind": "number",
+      "caption": "Value of 1 US dollar in Indian rupees",
+      "value": "92.38",
+      "unit": "INR",
+      "observed": "2026-12-21",
+      "captured": "2026-12-22",
+      "request": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR",
+      "source": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR"
+    },
+    "outcome": "Look up an exchange rate between currencies",
+    "audience": "Preparing a travel budget? Use one dated reference rate to compare costs in two currencies.",
+    "caveat": "Banks and payment services can apply different rates and fees. Check the rate date.",
+    "action": "Choose currencies",
+    "next": "Enter three-letter currency codes such as USD and INR. Read the rate alongside the date in the response.",
+    "tasks": [
+      {
+        "key": "rate",
+        "name": "Check a rate",
+        "aliases": [
+          "exchange rates",
+          "currency exchange rates",
+          "USD to INR",
+          "dollar to rupee",
+          "foreign exchange rates",
+          "latest exchange rate",
+          "currency rates",
+          "डॉलर से रुपया"
+        ],
+        "benefit": "Find the reference rate for one unit of a currency.",
+        "next": "Enter three-letter currency codes such as USD and INR. Read the rate alongside the date in the response.",
+        "preset": 0
+      },
+      {
+        "key": "budget",
+        "name": "Convert a budget",
+        "aliases": [
+          "convert currency",
+          "currency converter",
+          "convert a travel budget",
+          "convert dollars to rupees",
+          "travel budget converter"
+        ],
+        "benefit": "Estimate the cost of a trip in your home currency.",
+        "next": "Set the original currency and target currency. Multiply each expense by the returned rate and record the rate date beside your estimate.",
+        "preset": 0
+      }
+    ],
+    "verified": "2026-12-22"
+  },
+  "d:210024": {
+    "title": "MODIS vegetation index (NDVI and EVI)",
+    "provider": "NASA ORNL DAAC",
+    "source": "https://daac.ornl.gov/TESVIS/guides/TESViS_Web_Service.html",
+    "datasetId": "sat-ndvi:MOD13Q1",
+    "coverage": "Global",
+    "sample": {
+      "kind": "table",
+      "caption": "Near Patna · Period start dates in 2024 · Scaled vegetation index",
+      "columns": [
+        "Start",
+        "Pixel quality",
+        "NDVI"
+      ],
+      "rows": [
+        [
+          "5 March",
+          "Good",
+          "0.6141"
+        ],
+        [
+          "21 March",
+          "Good",
+          "0.5380"
+        ],
+        [
+          "6 April",
+          "Marginal",
+          "Excluded"
+        ]
+      ],
+      "observed": "March–April 2024",
+      "request": "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=25.6&longitude=85.1&startDate=A2024065&endDate=A2024161&kmAboveBelow=0&kmLeftRight=0",
+      "source": "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset?latitude=25.6&longitude=85.1&startDate=A2024065&endDate=A2024161&kmAboveBelow=0&kmLeftRight=0"
+    },
+    "outcome": "Compare vegetation greenness over time",
+    "audience": "For a local land study, follow the same patch of vegetation across 16-day satellite observations.",
+    "caveat": "A pixel can span several fields. Check its quality flag before comparing dates. Greenness alone cannot establish crop yield.",
+    "action": "Explore the Patna sample",
+    "next": "Use the Patna example or select a location. Match the coordinates across dates and compare only readings marked Good.",
+    "tasks": [
+      {
+        "key": "greenness",
+        "name": "Compare greenness",
+        "aliases": [
+          "NDVI Patna",
+          "Patna vegetation",
+          "satellite vegetation data",
+          "MODIS vegetation",
+          "vegetation greenness",
+          "vegetation change over time",
+          "Patna NDVI",
+          "measure greenness",
+          "वनस्पति सूचकांक"
+        ],
+        "benefit": "See how the same site changes across 16-day periods.",
+        "next": "Use the Patna example or select a location. Match the coordinates across dates and compare only readings marked Good.",
+        "preset": null
+      },
+      {
+        "key": "quality",
+        "name": "Check pixel quality",
+        "aliases": [
+          "NDVI pixel quality",
+          "MODIS cloudy days",
+          "NDVI reliability flags",
+          "cloudy satellite readings",
+          "MODIS quality flags"
+        ],
+        "benefit": "Flag observations affected by cloud or low pixel quality.",
+        "next": "Match each raw NDVI to its reliability flag. Keep flag 0, divide accepted values by 10,000 and mark other dates as gaps.",
+        "preset": null,
+        "action": "Inspect the quality flags"
+      }
+    ]
+  },
+  "d:210040": {
+    "title": "INSAT-3DS cloud mask",
+    "provider": "ISRO / Space Applications Centre",
+    "source": "https://mosdac.gov.in/downloadapi-manual",
+    "datasetId": "sat-3simg_l2b_cmk:3SIMG_L2B_CMK",
+    "coverage": "India",
+    "sample": {
+      "kind": "table",
+      "caption": "One file in the public index · 20 December 2026",
+      "columns": [
+        "File ID",
+        "UTC start",
+        "UTC end"
+      ],
+      "rows": [
+        [
+          "19068330",
+          "17:00",
+          "17:30"
+        ]
+      ],
+      "observed": "2026-12-20",
+      "source": "https://mosdac.gov.in/apios/datasets.json?gId=19068330",
+      "request": "https://mosdac.gov.in/apios/datasets.json?datasetId=3SIMG_L2B_CMK&count=1"
+    },
+    "outcome": "Find a satellite cloud mask by time",
+    "audience": "Planning an imagery study? Check which INSAT-3DS cloud mask files cover your observation window.",
+    "caveat": "The public index lists files and their time ranges. Downloading a mask requires approved MOSDAC credentials.",
+    "action": "Open the file index",
+    "next": "Open the public index and compare the start and end times in UTC. Save the matching file identifier.",
+    "tasks": [
+      {
+        "key": "find",
+        "name": "Find a file",
+        "aliases": [
+          "INSAT cloud mask",
+          "INSAT-3DS cloud mask",
+          "MOSDAC cloud mask",
+          "cloud mask files",
+          "3SIMG_L2B_CMK",
+          "satellite cloud mask metadata"
+        ],
+        "benefit": "Find a file for a particular observation window.",
+        "next": "Open the public index and compare the start and end times in UTC. Save the matching file identifier.",
+        "preset": null
+      },
+      {
+        "key": "access",
+        "name": "Request access",
+        "aliases": [
+          "download INSAT cloud mask",
+          "MOSDAC cloud mask access",
+          "INSAT cloud mask download",
+          "MOSDAC download permissions"
+        ],
+        "benefit": "Identify the exact file before requesting access.",
+        "next": "Keep the dataset code and file ID. Follow the MOSDAC download guide to request approval and check the data reuse policy.",
+        "preset": null
+      }
+    ],
+    "notice": "File index only"
+  }
+}

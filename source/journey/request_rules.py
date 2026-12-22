@@ -1,9 +1,10 @@
 """Public GET plans are compiled once. Only scalar declared values can change at runtime."""
+from post_reads import reviewed_post
 from datetime import date, datetime
 from urllib.parse import parse_qsl, urlsplit, unquote, unquote_plus, quote
 import re, math
 
-FORMATS={'json','csv','text','xml'}
+FORMATS={'json','csv','text','xml','image','svg'}
 FIXED_HEADERS={'accept','user-agent','x-v','x-min-v','digitraffic-user','pagesize','pagenumber','accept-language'}
 RESERVED=re.compile(r'(?i)(?:password|token|secret|^auth|(?:^|[_-])session|signature|credential|apikey|api[_-]key|^key$|callback|webhook|(?:url|uri)$|^redirect|^proxy|^host$|^endpoint$|^sql$|^sparql$|^headers?$|^__|^constructor$|^prototype$)')
 KINDS={'integer','number','date','text','enum','slug','month','year','iso','country','modis','compact','bbox','range','identifier'}
@@ -60,10 +61,17 @@ def prepare_plan(raw):
     parts=urlsplit(p['url'])
     if not p['url'].isascii() or len(p['url'])>4096 or parts.scheme!='https' or parts.fragment or not parts.hostname:
         raise Invalid('Expected a concrete public URL.')
+    if p.get('method','GET')!='GET' or 'body' in p:
+        if not reviewed_post(p):raise Invalid('Unrecognized read-only operation.')
+        p['fields']=[]
+        return p
     headers=p.get('headers') or {}
     if not isinstance(headers,dict) or any(k.lower() not in FIXED_HEADERS or not isinstance(v,str) or not re.fullmatch(r'[\x20-\x7e]{1,196}',v) for k,v in headers.items()):
         raise Invalid('Unrecognized fixed header.')
     if p.get('format','json') not in FORMATS:raise Invalid('Unknown response format.')
+    if p.get('format')=='svg' and (parts.netloc!='github-readme-stats.vercel.app' or
+            parts.path not in ('/api','/api/top-langs/','/api/pin/')):
+        raise Invalid('Unreviewed card endpoint.')
     fields=[]; seen=set()
     pairs=parse_qsl(parts.query,keep_blank_values=True)
     path=parts.path[1:].split('/')
@@ -101,6 +109,10 @@ def render(plan,params):
         valid(f,v)
         vals[k]=v
         if v!=f['default']:changed[k]=v
+    if plan.get('format')=='svg':
+        if not re.fullmatch(r'[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*',vals.get('username','')) or len(vals['username'])>39:
+            raise Invalid('Enter a GitHub username without @ or a profile URL.')
+        if vals.get('repo') in ('.','..'):raise Invalid('Enter the repository name.')
     if not changed:return plan['url']
     for start,end,fmt,n in [('startDate','endDate','A%Y%j',366),('start','end','%Y%m%d',366)]:
         if start in vals and end in vals and vals[start] and vals[end] and fields[start]['type'] in ('compact','modis'):
