@@ -1,59 +1,74 @@
 # Common Indices Terms of Use
 
-**Status — Draft for operator and counsel review.** This is a template for informational purposes. Consult with a qualified attorney for legal advice specific to your situation.
+**Draft for operator and counsel review.** The proposed website copy below uses placeholders for the operator’s identity and for routes that must be verified before publication. This is a template for informational purposes. Consult with a qualified attorney for legal advice specific to your situation.
 
 ## Proposed website copy
 
-**Effective [date]**
+### Common Indices Terms of Use
 
-[Legal operator name] operates Common Indices at commonindices.com. These Terms cover the website, its catalog feeds, its guides, and its API tester.
+**Version [version] · Effective [effective date]**
 
-### The directory
+[Legal operator name], based in India at [operator postal address], operates Common Indices at commonindices.com. These Terms cover the website, the directory and catalog feeds, the guides and examples, and the browser API tester.
 
-Common Indices helps you find third-party APIs and datasets. It indexes descriptions and links, publishes guides and examples, and lets you try supported read requests. You can browse the directory without creating a Common Indices account. Follow the provider's instructions when access requires registration, approval, credentials, or payment.
+#### Using the directory
 
-Listings can describe older versions or services with limited coverage. Snapshots, recorded responses, and examples show what was documented or observed at a particular time. Verify current documentation, access requirements, coverage, and results with the provider before relying on a listing or using an example in production.
+Common Indices helps you find third-party APIs and datasets. You can browse the directory without creating a Common Indices account. Arrange any provider registration, approval, purchase, or support directly with the provider under its terms. Provider names identify the corresponding services or sources. Use them accurately and avoid suggesting sponsorship, approval, or affiliation without permission.
 
-### Provider terms and reuse
+A listing may describe a historical release, a limited set of operations, or an example observed on a particular date. Verify the current provider documentation, access conditions, pricing, coverage, and results before relying on a listing or using an example in production.
 
-Check the provider's current access terms and the license for the specific material and version you want to use. A provider may use different terms for its metadata, documentation, API service, and underlying data. Labels such as “public,” “no API key,” and “testable” describe discoverability or access. Confirm whether you have permission for the reuse you intend, including copying, redistribution, commercial use, and automated collection.
+#### Source terms, licenses, and exports
 
-Follow any applicable attribution and other conditions. Provider names and marks identify their services. Permission to use third-party content comes from the applicable license, the rights holder, or the law. Rights you already have under a license or applicable law continue to apply when you find that material through Common Indices. See the [catalog source notes](https://commonindices.com/directory/sources) for source and coverage information.
+Check the notice on the listing and the current terms and license from the relevant provider or rights holder. A catalog’s metadata, the underlying dataset, a specification, the API service, and a saved or live response can have different permissions. A public URL, a working response, or an access label such as “no API key” tells you how material can be reached. Check separately whether you can copy, adapt, redistribute, collect in bulk, or use that material commercially. Read the [Sources and coverage page](https://commonindices.com/directory/sources) for the catalog’s sources and attribution.
 
-### Trying an API
+Use documented interfaces when making automated requests to the Common Indices site or its catalog feeds. Before reusing or sharing an export, confirm which fields are covered and whether the intended use is permitted. Include the applicable source credit, copyright and license notices, and any required change or version information when you pass material on. If a source notice lists a version or an archived example, apply it to the material it identifies. Confirm permissions with the provider or rights holder where the applicable scope is unclear.
 
-On commonindices.com, supported live requests go from your browser to the provider. When you select Run or Preview, the provider receives the request and the inputs it contains. Review the destination and the inputs before you send them. Provider limits, browser restrictions, and outages can affect whether a request works.
+Rights granted by a third-party license or applicable law continue to apply to the material they cover. A license displayed for a particular item or export applies to the material identified in that license notice. Common Indices’ original guides and other materials can have their own stated terms. Permission to browse the site and use its published features is limited to site access. Any additional permission to use protected material comes from the applicable license, rights holder, or law.
 
-Use examples and non-sensitive values in the tester. Keep API keys, passwords, access tokens, personal information, and confidential material out of search, request inputs, and shared links. Use the provider's approved tools for requests that require credentials or restricted information. Check terms and permissions before copying or sharing a response.
+#### Trying an API
 
-For information about how Common Indices handles information, see the [Privacy Notice URL].
+On commonindices.com, a supported live request goes from your browser to the provider when you run it. The provider receives the request, the inputs it includes, and information used to make the connection, such as your IP address. Check the destination, the operation, and the values before sending them. Provider terms, privacy practices, rate limits, and technical conditions apply to that request. A saved example shows a prior response or an illustrative result, as labelled by the site.
 
-### Acceptable use
+Use only authorized, read-only requests and public example values in the tester. Keep passwords, API keys, access tokens, personal information, and confidential material out of searches, test inputs, and shared request links. Use the provider’s approved tools for credentialed or restricted access. Review the applicable response terms before copying, downloading, or sharing the result. See the [Privacy Notice]({{PRIVACY_NOTICE_URL}}) for information about personal information and the choices available to you.
 
-Use Common Indices and the tester for lawful discovery and read-only requests you are authorized to make. For automated catalog access, use the published feeds and follow applicable usage limits. Respect provider terms, attribution requirements, and rate limits.
+#### Acceptable use
 
-Keep access controls and usage limits in place. Avoid overloading the website or a provider, sending malicious requests, accessing private or restricted resources without permission, or using the site to expose personal information, impersonate others, or infringe rights.
+- Use the site and its published feeds lawfully, and make requests only where the provider authorizes your use. Use documented interfaces for automated access and respect applicable usage limits.
+- Respect access controls, rate limits, and technical safeguards. Keep automated and manual requests within a volume and frequency the service supports.
+- Refrain from impersonation, infringing rights, publishing personal or confidential information without authority, or sending requests intended to damage, disrupt, or overload a service.
 
-We may limit access or disable a listing or test where reasonably necessary to address misuse, protect people or services, resolve a rights concern, or comply with law. Contact us at the address below to ask us to review an action that affects you.
+We may restrict access to the site or disable a request, listing, or export when reasonably necessary to protect people or systems, address misuse or a rights concern, or comply with law. Use the private reporting route below if you want us to review a decision that affects you.
 
-### Availability and reliance
+#### Availability and reliance
 
-Common Indices is an alpha service. Listing details, sample responses, and access labels can change, and the directory and tester can be unavailable. Use the provider's current documentation and data for decisions that depend on accuracy, completeness, or uptime. You retain all rights and remedies that applicable law makes mandatory.
+Common Indices is an alpha service. The directory, examples, and tester can change or be unavailable. Listings and examples are for discovery and technical reference. Use the current official source for decisions that depend on accuracy, availability, completeness, or timeliness. The provider’s terms and applicable law govern its own service. Common Indices is responsible for its obligations under applicable law.
 
-### Corrections and questions
+#### Corrections, rights requests, and grievances
 
-For a listing correction, privacy concern, rights claim, or suspected misuse, contact [monitored contact channel]. For a listing report, include the Common Indices listing URL, the provider or source URL, and a brief description of the issue. Keep personal information, credentials, and other sensitive evidence out of the initial report. The “Submit an index” link opens a GitHub issue draft. Use that route for suggestions you are comfortable making public.
+Use [private reporting]({{PRIVATE_REPORTING_URL}}) for a listing correction, provider request, rights claim, privacy request, security concern, or grievance. Include a listing URL or record ID if available, a short description, the action you are requesting, and a way for us to reply. Keep credentials and sensitive information out of the initial report. If we need sensitive evidence, we will direct you to a private way to provide it. Use the same route to ask for a review of our response and include your case reference if available.
 
-### Changes to these Terms
+The “Submit an index” link opens a GitHub issue draft. Use that link for suggestions you are comfortable making public. Use private reporting for grievances and confidential matters.
 
-We will post the effective date on this page when these Terms change. For material changes, we will explain what changed and give advance notice where required. Your rights under applicable law continue to apply.
+#### Applicable law and rights
 
-## Approval notes
+Indian law governs these Terms to the extent permitted by applicable law. You retain any mandatory consumer protections and other rights and remedies that apply. You may approach a court, consumer commission, regulator, or other authority that has jurisdiction. Our private reporting route is available in addition to any remedies available to you under applicable law.
 
-- Confirm the operator's full legal name, required business disclosures, contact ownership, and effective date. Verify which markets the operator serves and have counsel review consumer terms, assent, dispute handling, and any applicable age or accessibility requirements. Any liability cap, arbitration requirement, or choice-of-law clause requires an operator decision and market-specific review.
-- Have the operator approve where the Terms will appear and how material updates and any required assent will be communicated and dated. Give visitors access from the directory and tester, including generated pages. Use the final Privacy Notice URL before public release.
-- Verify the direct-to-provider description against the deployed website. The project README documents a separate local relay and saved examples. If a hosted relay is enabled, update these Terms and the Privacy Notice to describe both paths before using the revised copy.
-- Confirm the source-level reuse rights and attribution evidence independently of this draft. Decide whether to give an express license for Common Indices-authored code examples, metadata, or editorial content. Put any approved grant next to the specific material and identify its scope.
-- Verify the monitored intake channel and escalation owner before publication. Keep rights, personal information, and abuse reports in a private intake channel where the report warrants it. The new-issue link can remain an entry point for public suggestions.
-- Consumer review references where applicable include the EU rules on unfair standard terms and preserved consumer protection and India's definition of unfair contract. [EU Directive 93/13/EEC, arts. 3 and 6](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A31993L0013) · [Department of Consumer Affairs, Consumer Protection Act 2019 FAQ, Q13](https://consumeraffairs.nic.in/sites/default/files/file-uploads/latestnews/FAQ.pdf#page=3)
-- For CC BY 4.0 metadata, review attribution and any restrictions in the draft against the license grant and its downstream terms. [Creative Commons Attribution 4.0 legal code, §§2–3](https://creativecommons.org/licenses/by/4.0/legalcode.en)
+#### Changes to these Terms
+
+We will publish the version and effective date of revised Terms and maintain a [version history]({{TERMS_ARCHIVE_URL}}). We will identify material changes and give advance notice where required. Where your agreement to revised Terms is required, we will request it for the affected feature. Updates apply from the stated effective date, subject to applicable law and rights already granted under an applicable license.
+
+## Approval and implementation notes
+
+The website route should render the proposed website copy after operator and counsel approval. Replace the identity, address, version and date placeholders and the three URL tokens with reviewed values. The following decisions are internal release checks.
+
+| Check | Evidence to record before publishing |
+| --- | --- |
+| Operator and contact | Confirm the exact Indian operator name, suitable postal address, required business disclosures, monitored reporting route and fallback contact. Publish statutory officer information where the operator and features require it. |
+| Published scope | Confirm the browse-only baseline, outbound provider referrals, public GitHub suggestion route, static deployment and direct browser requests, and the distinction between saved, synthetic, and live examples. Reassess terms and India-specific duties before adding accounts, purchases, paid API features, provider seller transactions, uploads, credential entry, or a hosted relay. |
+| Source notices and feeds | Resolve notices from the approved rights register per record, artifact, operation and version. Confirm the relevant credits travel with approved bulk exports and examples. Review the clauses against the actual notice and export formats and preserve applicable license permissions. |
+| Privacy and reporting | Replace all route placeholders with verified public pages. Check that the terms, privacy notice, and private intake describe the deployed behavior consistently. Verify that rights and grievance submissions reach the private channel and that site links labelled “report” route correctly. Establish any statutory contact disclosures and response timings through the grievance process. |
+| Hosting and accessibility | Make the approved Terms and archive accessible from the interactive directory, generated pages, the tester, and feed documentation. Provide stable version links, a clear effective date, and a plain summary of material changes. |
+| Assent and applicable law | Confirm operator facts, India governing-law treatment, user-facing placement, and mandatory consumer protections with counsel. If a feature requires provable assent, present the applicable text before the user affirmatively accepts and record version, time, and scope with limited personal data. Evaluate any later change in countries, consumer functionality, or feature scope separately. |
+
+- Indian contract formation and limits on restraining legal proceedings. [Indian Contract Act, §§3–10 and 28](https://www.indiacode.nic.in/handle/123456789/12845) · [Information Technology Act, §10A](https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf#page=11)
+- Unfair contract and consumer terms, and the conditional application of marketplace duties when facilitating relevant transactions. [Consumer Protection Act, §2(46)](https://www.indiacode.nic.in/bitstream/123456789/15256/5/A2019-35.pdf#page=10) · [Consumer Protection (E-Commerce) Rules, rules 2–5](https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf)
+- An applicable open license’s downstream rights and portable notices take effect according to the license. [Creative Commons Attribution 4.0, §§2–3](https://creativecommons.org/licenses/by/4.0/legalcode.en)
