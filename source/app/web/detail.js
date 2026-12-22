@@ -37,28 +37,56 @@ const code = (value, label = 'Copy') =>
       '</pre></div>'
     : '';
 function copyBlock(button) {
-  const pre = button.parentElement.querySelector('pre'),
-    txt = pre.textContent;
-  const manual = () => {
-    if (pre.closest('details')) pre.closest('details').open = true;
-    const r = document.createRange();
-    r.selectNodeContents(pre);
-    const s = getSelection();
-    s.removeAllRanges();
-    s.addRange(r);
-    button.textContent = 'Use Copy';
-    say('Text selected. Use your device’s Copy command.');
-  };
-  if (!navigator.clipboard) {
-    manual();
-    return;
+  copyText(button,button.parentElement.querySelector('pre'));
+}
+// Feedback belongs to one control, its current payload and its most recent click.
+const copyState = new WeakMap();
+function resetCopy(button) {
+  const state = copyState.get(button);
+  if (!state) return;
+  clearTimeout(state.timer);
+  state.help?.remove();
+  state.label.textContent = state.original;
+  if(button.style)button.style.minInlineSize = state.minWidth;
+  copyState.delete(button);
+}
+async function copyText(button,node,label=button) {
+  if (!node) return;
+  resetCopy(button);
+  const original = label.textContent;
+  const state = {original,label,minWidth:button.style?.minInlineSize||''};
+  if(button.style)button.style.minInlineSize = Math.ceil(button.getBoundingClientRect().width)+'px';
+  copyState.set(button,state);
+  const text = node.copySource ?? node.textContent;
+  const current = () => copyState.get(button)===state && button.isConnected &&
+    node.isConnected && (node.copySource ?? node.textContent)===text;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (!current()) return;
+    label.textContent = 'Copied';
+    say(original + ' · Copied.');
+  } catch {
+    if (!current()) return;
+    node.hidden = false;
+    for(let box=node.closest('details');box;box=box.parentElement?.closest('details'))box.open=true;
+    // The fallback selects the exact source, including the provider's whitespace.
+    node.textContent = text;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = 'Selected';
+    const instructions='Text selected. Use your device’s Copy command.';
+    if(node.after){
+      state.help=document.createElement('small');
+      state.help.className='copyHelp';
+      state.help.textContent=instructions;
+      node.after(state.help);
+    }
+    say(instructions);
   }
-  navigator.clipboard.writeText(txt).then(() => {
-    const old = button.textContent;
-    button.textContent = 'Copied';
-    say('Copied');
-    setTimeout(() => (button.textContent = old), 1600);
-  }, manual);
+  state.timer = setTimeout(()=>resetCopy(button),state.help?4500:1600);
 }
 function table(labels, rows) {
   if (!rows?.length) return '';
@@ -193,13 +221,13 @@ function renderOps(r, sources) {
       (operations.length > 5
         ? '<input id="filterOps" type="search" placeholder="Filter by method, path or parameter" aria-label="Filter endpoints">'
         : '') +
-      '<span id="opCount" class="small"></span></div><div id="ops"></div><button class="link" type="button" data-act="opmore" id="opMore" hidden>More endpoints</button>';
+      '<span id="opCount" class="small" role="status" aria-atomic="true"></span></div><div id="ops"></div><button class="link" type="button" data-act="opmore" id="opMore" aria-controls="ops" hidden>More endpoints</button><button type="button" class="link" id="backToFilter" hidden>Back to filter</button>';
   if (models.length)
     html += toggle(
       count(models.length) + ' schema models',
-      '<label class="small" for="modelSelect">Choose a response or request model</label><select id="modelSelect">' +
+      '<label class="small" for="modelSelect">Choose a response or request model</label><select id="modelSelect" aria-controls="shape">' +
         models.map((m, i) => '<option value="' + i + '">' + esc(m.name) + '</option>').join('') +
-        '</select><div id="shape"></div>',
+        '</select><div id="shape" role="region" tabindex="0" aria-label="Selected schema"></div>',
     );
   if (sources.length)
     html += toggle(
@@ -279,9 +307,8 @@ function drawOps(reset = true) {
     );
     area.innerHTML = '';
     shownOps = 0;
-    el('opCount').textContent =
-      count(opRendered.length) + ' of ' + count(operations.length) + ' operations';
   }
+  const first = shownOps;
   const group = opRendered.slice(shownOps, shownOps + 16);
   for (const { op } of group) {
     const row = document.createElement('details');
@@ -304,9 +331,27 @@ function drawOps(reset = true) {
     });
     area.appendChild(row);
   }
-  el('opMore').hidden = shownOps >= opRendered.length;
-  if (!opRendered.length)
-    area.innerHTML = para('No matching operations. Try part of a path or field name.');
+  const filter = el('filterOps'), more = el('opMore'), back = el('backToFilter');
+  if (!reset && group.length) {
+    const next = area.children[first].querySelector('summary');
+    next.focus({preventScroll:true});
+    next.scrollIntoView({block:'start'});
+  }
+  more.hidden = shownOps >= opRendered.length;
+  back.hidden = !filter || shownOps <= 16;
+  back.onclick = () => filter.focus();
+  el('opCount').textContent =
+    (!reset && group.length ? 'Added '+count(first+1)+'–'+count(shownOps)+'. ' : '')+
+    count(shownOps)+' shown · '+count(opRendered.length)+' matching · '+count(operations.length)+' total';
+  if (!opRendered.length) {
+    area.innerHTML = para('No matching operations. Try part of a path or field name.')+
+      '<button type="button" class="link">Clear endpoint filter</button>';
+    area.querySelector('button').onclick = () => {
+      filter.value = '';
+      filter.focus();
+      drawOps(true);
+    };
+  }
 }
 function documentedInputs(r) {
   let html = para(r.parameters);
@@ -485,6 +530,7 @@ function downloadGuide(r) {
     save();
   };
   el('terms').showModal();
+  el('terms').scrollTop=0;
 }
 function renderDetail(root, sources, variantIndex) {
   const variants = root.variants || [];
@@ -681,6 +727,7 @@ function renderDetail(root, sources, variantIndex) {
   if (models.length) {
     const show = () => {
       const m = models[+el('modelSelect').value];
+      el('shape').setAttribute('aria-label','Schema for '+m.name);
       el('shape').innerHTML = para(m.ref) + code(m.shape, '');
     };
     el('modelSelect').onchange = show;

@@ -1,4 +1,5 @@
 """Offline public-route checks. Run python3 -B publish.py before this suite."""
+import html
 import json
 import re
 import unittest
@@ -6,7 +7,7 @@ from collections import deque
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
@@ -42,13 +43,15 @@ class Document(HTMLParser):
         super().__init__()
         self.titles, self.descriptions, self.canonicals, self.schemas = [], [], [], []
         self.anchors, self.assets, self.alternates = set(), set(), set()
-        self.robots = set()
+        self.ids, self.robots = set(), set()
         self.capture = None
         self.feed(source)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if a.get('id'):
+            self.ids.add(a['id'])
         if tag == "title":
             self.capture = self.titles
             self.capture.append("")
@@ -110,6 +113,19 @@ class PublishedDiscovery(unittest.TestCase):
             raise ValueError("Expected a clean absolute public URL: " + repr(url))
         return path
 
+    def test_script_free_home_routes(self):
+        text = resolve("/").read_text(encoding="utf-8")
+        fallback = text.split("<noscript>", 1)[1].split("</noscript>", 1)[0]
+        self.assertIn("body.start :is(main,.home-footer,.home-nav){display:none}", fallback)
+        self.assertNotIn("<button", fallback)
+        anchors = Document(fallback).anchors
+        self.assertTrue({"/directory", "/items", "/directory/sources", "/catalog/schema.json",
+                         "/catalog/index.json"}.issubset(anchors))
+        self.assertTrue(any(x.startswith("https://github.com/") for x in anchors))
+        for link in anchors:
+            if link.startswith("/"):
+                self.assertTrue(resolve(link).is_file(), link)
+
     def test_metadata(self):
         for url, page in self.urls.items():
             with self.subTest(url=url):
@@ -142,6 +158,8 @@ class PublishedDiscovery(unittest.TestCase):
                 if href in page.anchors and target.suffix == ".html":
                     target_url = SITE + (dest.path or "/")
                     self.assertTrue(target_url in self.urls, f"Unlisted page from {url}: {target_url}")
+                    if dest.fragment and dest.path != "/":
+                        self.assertIn(unquote(dest.fragment), self.urls[target_url].ids, (url, href))
                     edges[url].add(target_url)
         start = SITE + "/"
         self.assertIn(SITE + "/directory", edges[start])
@@ -173,7 +191,7 @@ class PublishedDiscovery(unittest.TestCase):
                 view = {"api": "s", "dataset": "d"}[row["kind"]]
                 target = f"{SITE}/#view={view}&id={int(record['position'])}"
                 self.assertEqual(urljoin(url, record["interactiveUrl"]), target)
-                self.assertIn(target, links)
+                self.assertIn(target + "&from=" + quote(urlsplit(url).path, safe=""), links)
         pages = {u for u in self.urls if u.startswith((
             SITE + "/items/", SITE + "/directory/apis/", SITE + "/directory/datasets/"))}
         self.assertTrue(pages)
@@ -181,6 +199,56 @@ class PublishedDiscovery(unittest.TestCase):
         guides = json.loads(resolve("/api/v1/items").read_bytes())["items"]
         self.assertEqual({SITE + "/items/" + key for key in guides},
                          {p for p in pages if p.startswith(SITE + "/items/")})
+
+    def test_directory_content_and_jumps(self):
+        for url,page in self.urls.items():
+            path = self.public_path(url)
+            if not path.startswith("/directory/"):
+                continue
+            with self.subTest(url=url):
+                source = resolve(path).read_text(encoding="utf-8")
+                if path.startswith(("/directory/topics/", "/directory/countries/")):
+                    spans = re.findall(
+                        r'<span class="row-title" [^>]*>(.*?)(?:</span><span class="row-note"|</span></a>)',
+                        source,
+                    )
+                    titles = [html.unescape(re.sub(r"<[^>]+>", "", content)) for content in spans]
+                    self.assertEqual(len(titles),len({x.casefold() for x in titles}))
+                    self.assertEqual(len([a for a in page.anchors if a.startswith("/#")]), 1)
+                    if "/#q=" in source:
+                        self.assertIn("for the words", source)
+                    if path == "/directory/countries/india":
+                        self.assertIn("/#tab=all&country=India",page.anchors)
+                if path in ("/directory/apis", "/directory/datasets"):
+                    for a in page.anchors:
+                        if a.startswith("/directory/topics/"):
+                            self.assertEqual(urlsplit(a).fragment,path.split("/")[-1])
+                if not path.startswith(("/directory/apis/","/directory/datasets/")):
+                    continue
+                for key in ("Access","Format"):
+                    self.assertIn("<dt>"+key+"</dt>",source)
+                self.assertIn('<div class="actions"><a href="/directory/topics/',source)
+                metadata = next(iter(page.alternates))
+                record = json.loads(resolve(self.public_path(metadata)).read_bytes())
+                if re.search(r"[가-힣]",record["title"]):
+                    element, heading = re.search(r'(<h1 [^>]*>)(.*?)</h1>',source).groups()
+                    self.assertEqual(html.unescape(re.sub(r"<[^>]+>","",heading)),record["title"])
+                    if re.search(r"[A-Za-z]",record["title"]):
+                        self.assertNotIn('lang="ko"',element)
+                        self.assertIn('<span lang="ko">',heading)
+                        self.assertNotRegex(re.sub(r'<span lang="ko">.*?</span>',"",heading),r"[가-힣]")
+                    else:
+                        self.assertIn('lang="ko"',element)
+                if record.get("exampleUrl"):
+                    self.assertIn(html.escape(record["exampleUrl"]),source)
+                if record.get("previewControls"):
+                    self.assertIn("Edit preview inputs",source)
+                    optional = sum(bool(c.get("optional")) for c in record["previewControls"])
+                    if optional:
+                        self.assertIn(f"<summary>Optional inputs ({optional})</summary>",source)
+                if record.get("identifier") == "bin-collection-calendar":
+                    self.assertIn("Check the collection day and next bin dates for a Brisbane address.",source)
+                    self.assertIn("<code>property_id</code>",source)
 
     def test_crawler_entry_points(self):
         token = "googleb8eb0fb552c3fe7f.html"

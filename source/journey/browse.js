@@ -11,19 +11,22 @@ function readScope(params) {
   if(params.get('tab')==='popular')state.tab='explore';
   state.guides=state.tab==='explore' && (params.get('guides')==='1'||params.get('metric')==='guides');
   state.literal=params.has('literal');
-  state.try=cardLive && params.has('try') && state.tab!=='datasets';
+  state.try=cardLive && params.has('try');
   return state;
 }
-function routeURL(term,kind='',id='') {
+function routeURL(term,kind='',id='',state=scope) {
   const params=new URLSearchParams();
   if(term) params.set('q',term);
-  if(scope.tab!=='all'||!term) params.set('tab',scope.tab);
-  for(const key of facetKeys) if(scope[key]) params.set(key,scope[key]);
-  if(scope.tab==='explore'&&scope.guides)params.set('guides','1');
-  if(scope.try) params.set('try','1');
-  if(scope.literal) params.set('literal','1');
+  if(state.tab!=='all'||!term) params.set('tab',state.tab);
+  for(const key of facetKeys) if(state[key]) params.set(key,state[key]);
+  if(state.tab==='explore'&&state.guides)params.set('guides','1');
+  if(state.try) params.set('try','1');
+  if(state.literal) params.set('literal','1');
   if(kind) { params.set('view',kind); params.set('id',id); }
   return '#'+params;
+}
+function tabURL(tab,guides=false) {
+  return routeURL(active,'','',{...scope,tab,guides:tab==='explore'&&guides});
 }
 function remember() {
   if(!results.hidden && history.state?.search)
@@ -41,9 +44,8 @@ function search(raw,strict=false,options={}) {
   const v=++routeVersion;
   if(!options.restore) remember();
   scope={...scope,...options.patch,literal:strict};
-  // A new search should never inherit a reviewed-only restriction.
-  if(term && !options.browse && scope.tab==='explore')scope.tab='all';
-  if(scope.tab==='datasets') scope.try=false;
+  options.place=options.restore ? history.state?.place || '' :
+    active===term ? el('findPlace')?.value || '' : '';
   if(scope.tab!=='explore')scope.guides=false;
   if(!options.restore) history.pushState({search:true},'',routeURL(term));
   else if(!history.state?.search||new URLSearchParams(location.hash.slice(1)).get('tab')==='popular')
@@ -66,18 +68,21 @@ function search(raw,strict=false,options={}) {
   if(lookupCache?.key!==key) {
     current=term?lookup(term,false,strict):{ids:facets.s.ids,tokens:[],rules:[]};
     lookupCache={key,ids:term?(normalize(term)?null:[]):facets.d.ids};
-    if(!lookupCache.ids) {
-      const cache=lookupCache;
-      cache.loading=datasetLookup(current).then(ids=>{cache.ids=ids;});
-    }
   }
-  const run=()=>{ if(v===routeVersion) paintResults(v,options); };
-  if(lookupCache.ids) run();
-  else {
-    // Render the first API cards before the larger dataset index is ready.
-    paintResults(v,options);
-    lookupCache.loading.then(run);
+  const cache=lookupCache;
+  const needsDatasets=scope.tab!=='apis' && !scope.try;
+  if(needsDatasets && !cache.ids && !cache.loading){
+    cache.loading=datasetLookup(current)
+      .then(ids=>{cache.ids=ids})
+      .catch(()=>{cache.failed=true;cache.ids=[]});
   }
+  // The API view has no dependency on the dataset worker. In All,
+  // merge late rows without disturbing the mounted API links.
+  const pending=needsDatasets && cache.ids===null;
+  paintResults(v,{...options,pending,needsDatasets});
+  if(pending)cache.loading.then(()=>{
+    if(v===routeVersion)paintResults(v,{...options,pending:false,needsDatasets,late:true});
+  });
 }
 function refine(patch,focus) {
   search(active,scope.literal,{browse:true,patch,focus});
@@ -120,9 +125,10 @@ let ledgerLens='everyone';
 try { if(localStorage.getItem(lensPreference)==='dev')ledgerLens='dev'; } catch {}
 function lensMarkup(){
   results.dataset.lens=ledgerLens;
-  return '<div class="rc-lens" role="group" aria-label="Result lens"><span>Lens</span>'+
-    ['everyone','dev'].map(id=>'<button type="button" data-lens-option="'+id+'" id="lens-'+id+'" aria-pressed="'+(ledgerLens===id)+'">'+
-      (id==='dev'?'Dev':'Everyone')+'</button>').join('')+'</div>';
+  return '<div class="rc-lens" role="group" aria-label="Display"><span>Display</span>'+
+    ['everyone','dev'].map(id=>'<button type="button" aria-describedby="displayHint" data-lens-option="'+id+'" id="lens-'+id+'" aria-pressed="'+(ledgerLens===id)+'">'+
+      (id==='dev'?'Dev':'Everyone')+'</button>').join('')+
+    '<span id="displayHint">Everyone shows plain labels and copies endpoint links. Dev shows technical labels and copies curl commands when available.</span></div>';
 }
 function applyLens(lens){
   if(lens===ledgerLens)return;
@@ -130,8 +136,12 @@ function applyLens(lens){
   try { localStorage.setItem(lensPreference,lens); } catch {}
   for(const choice of results.querySelectorAll('[data-lens-option]'))
     choice.setAttribute('aria-pressed',String(choice.dataset.lensOption===lens));
-  for(const box of results.querySelectorAll('.rc-manual'))box.remove();
-  for(const button of results.querySelectorAll('[data-copied]'))button.removeAttribute('data-copied');
+  for(const box of results.querySelectorAll('.rc-fallback'))box.remove();
+  for(const button of results.querySelectorAll('.rc-transfer')){
+    clearTimeout(button.feedbackTimer);
+    button.copyRevision=(button.copyRevision||0)+1;
+    button.removeAttribute('data-copied');
+  }
   say(lens==='dev'?'Developer view. Technical labels and curl commands when available.':'Everyone view. Plain labels and endpoint links when available.');
 }
 async function copyLedgerRequest(button){
@@ -140,67 +150,86 @@ async function copyLedgerRequest(button){
   if(!url)return;
   const lens=ledgerLens, dev=lens==='dev';
   const payload=dev?"curl --globoff -- '"+url+"'":url;
-  row.querySelector('.rc-manual')?.remove();
+  row.querySelector('.rc-fallback')?.remove();
+  clearTimeout(button.feedbackTimer);
+  button.removeAttribute('data-copied');
+  const revision=button.copyRevision=(button.copyRevision||0)+1;
   try {
     await navigator.clipboard.writeText(payload);
-    if(!button.isConnected || lens!==ledgerLens || results.hidden)return;
+    if(button.copyRevision!==revision || !button.isConnected || lens!==ledgerLens || results.hidden)return;
     button.setAttribute('data-copied','');
     clearTimeout(button.feedbackTimer);
     button.feedbackTimer=setTimeout(()=>button.removeAttribute('data-copied'),1500);
     say(dev?'Copied curl command.':'Copied endpoint.');
   } catch {
-    if(!button.isConnected || lens!==ledgerLens || results.hidden)return;
+    if(button.copyRevision!==revision || !button.isConnected || lens!==ledgerLens || results.hidden)return;
     const box=document.createElement('input');
     box.className='rc-manual';
     box.setAttribute('aria-label',dev?'Copy curl command':'Copy endpoint');
     box.readOnly=true;
     box.value=payload;
-    row.append(box);
+    const label=document.createElement('label');
+    label.className='rc-fallback';
+    label.textContent='Use your device’s Copy command on the selected text.';
+    label.append(box);
+    row.append(label);
     box.focus();
     box.select();
     say('Text selected. Use your device’s Copy command.');
   }
 }
-const ledgerFilters=[['access','No API key','No key'],['type','CSV','CSV'],['type','JSON','JSON']];
-function filterMarkup(groups) {
+function filterMarkup(groups,expanded=false) {
   const {s,d}=groups;
-  const expanded=el('extraFilters')?.getAttribute('aria-expanded')==='true';
   const totals=(k,i)=>(scope.tab==='datasets'?0:s.totals[k][i])+(scope.tab==='apis'?0:d.totals[k][i]);
-  const quick=ledgerFilters.map(([k,value,label],i)=>{
-    if(k==='access'&&current.rules.length&&!scope.access)return '';
-    const selected=scope[k]===value;
-    const ix=facets.values[k].indexOf(value);
-    if(!selected&&(ix<0||!totals(k,ix)))return '';
-    return '<button type="button" id="quick-'+i+'" data-quick="'+i+'" aria-pressed="'+selected+'">'+label+'</button>';
-  }).join('');
-  const options=facetKeys.map(k=>{
-    const value=scope[k], label=facetLabels[k];
+  const selected=[], fields=[];
+  const hasMatches=scope.tab!=='datasets'&&s.ids.length || scope.tab!=='apis'&&d.ids.length;
+  const cross='<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg>';
+  function remove(key,label,value) {
+    const name=value?label+' · '+value:label;
+    return `<button type="button" class="removeFilter" data-act="${key==='try'?'try':'removeFacet:'+key}" aria-label="Remove ${esc(name)}">${cross}</button>`;
+  }
+  for(const k of ['access','type','country','topic']) {
+    const value=scope[k],label=facetLabels[k];
+    if(!value&&(!hasMatches||k==='country'&&scope.tab==='countries'||k==='access'&&current.rules.length))continue;
     const choices=facets.values[k].map((name,i)=>({name,n:totals(k,i)}))
       .filter(x=>x.n||x.name===value).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+    if(!choices.length)continue;
     const items=choices.map(x=>`<option value="${esc(x.name)}" ${value===x.name?'selected':''}>${esc(x.name)} (${count(x.n)})</option>`).join('');
-    return `<span class="filterPair${k!=='country'&&!value?' extraFacet':''}"><label class="facet${value?' picked':''}" title="${label}${value?' · '+esc(value):''}">
-      <span aria-hidden="true">${esc(value||label)}</span>${svg('down')}
-      <select id="f-${k}" data-facet="${k}" aria-label="${label}" ${!choices.length?'disabled':''}>
+    const text=esc(value?label+' · '+value:label),clear=value?remove(k,label,value):'';
+    if(value)selected.push(`<span class="filterPair"><span class="picked"><span class="fieldName">${label} · </span>${esc(value)}</span>${clear}</span>`);
+    fields.push(`<span class="filterPair"><label class="facet${value?' picked':''}">
+      <span aria-hidden="true">${text}</span>${svg('down')}
+      <select id="f-${k}" data-facet="${k}" aria-label="${label}">
         <option value="">${k==='country'?'All countries and regions':'Any '+label.toLowerCase()}</option>${items}
-      </select></label>${value?`<button type="button" class="removeFilter" data-act="removeFacet:${k}" aria-label="Remove ${label} filter ${esc(value)}">×</button>`:''}</span>`;
-  });
-  const secondary=options.splice(1);
-  if(scope.tab==='countries'&&!scope.country)options.shift();
-  if(cardLive && scope.tab!=='datasets' && (scope.try||s.live))
-    options.push(`<button type="button" id="filterTests" data-act="try" aria-pressed="${scope.try}" title="Only APIs with a prepared request">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg>Testable APIs · ${count(s.live)}</button>`);
-  if(facetKeys.some(key=>key!=='country'&&!scope[key]))
-    options.push(`<button class="facet" type="button" id="extraFilters" aria-expanded="${expanded}" aria-label="More filters">More filters ${svg('down')}</button>`);
-  options.push(...secondary);
-  if(facetKeys.filter(k=>scope[k]).length+Number(scope.try)>1) options.push(action('clearFilters','Reset','reset-filters'));
-  const shortcuts=quick?'<div class="rc-quick" role="group" aria-label="Quick result filters">'+quick+'</div>':'';
-  return '<div class="rc-tools">'+shortcuts+'<div class="refine" role="group" aria-label="Filters">'+options.join('')+'</div>'+
-    (scope.tab==='countries'?'':lensMarkup())+'</div>';
+      </select></label>${clear}</span>`);
+  }
+  if(scope.try || cardLive && scope.tab!=='datasets' && s.live && (s.live<s.ids.length || d.ids.length)){
+    const label='Can test here';
+    if(scope.try) selected.push('<span class="filterPair"><span class="picked">'+label+'</span>'+remove('try',label,'')+'</span>');
+    fields.push(`<button type="button" id="filterTests" data-act="try" aria-pressed="${scope.try}">${label} · ${count(s.live)}</button>`);
+  }
+  const n=selected.length;
+  const clear=n?action('clearFilters','Clear filters','reset-filters'):'';
+  const opener=fields.length?`<button class="facet" type="button" id="extraFilters" aria-controls="facetPanel" aria-expanded="${expanded}">Filters${n?' ('+n+')':''} ${svg('down')}</button>`:'';
+  const toggle=scope.tab==='explore'?'<button class="guide-toggle" type="button" data-act="toggleGuides">'+
+    (scope.guides?'Search all':'<span class="long-label">Reviewed </span>Guides')+'</button>':'';
+  return '<div class="rc-tools">'+opener+(scope.tab==='countries'?'':lensMarkup())+toggle+'</div>'+
+    (n?'<div class="refine" id="activeFilters" role="group" aria-label="Applied filters" '+(expanded?'hidden':'')+'>'+selected.join('')+clear+'</div>':'')+
+    (fields.length?'<div class="refine" id="facetPanel" role="group" aria-label="Filters" '+(expanded?'':'hidden')+'>'+fields.join('')+clear+'</div>':'')+
+    (current.rules.length?'<div class="query-rule">No API key required · '+action('relax','Remove no-key condition')+'</div>':'');
+}
+function showFilterPanel(show) {
+  const opener=el('extraFilters');
+  if(!opener)return;
+  opener.setAttribute('aria-expanded',String(show));
+  el('facetPanel').hidden=!show;
+  if(el('activeFilters'))el('activeFilters').hidden=show;
+  if(!show)opener.focus();
 }
 function amount(n,kind) {
   return count(n)+' '+(kind==='s'?'API':'dataset')+(n===1?'':'s');
 }
-function countryMarkup(groups) {
+function countryMarkup(groups,place) {
   const rows=facets.values.country.map((name,i)=>({
     name,i,a:groups.s.totals.country[i],d:groups.d.totals.country[i]
   })).filter(r=>r.a+r.d && (!scope.country||scope.country===r.name));
@@ -211,10 +240,13 @@ function countryMarkup(groups) {
       <span>${esc(name)}</span><span>${count(a)}</span><span>${count(d)}</span>${resultIcon('arrow')}</button>`;
   }).join('');
   return `<section class="geography">
-    <h2>Countries and regions</h2><p>Grouped by API coverage and dataset source catalog. Some listings cover multiple places.</p>
-    ${rows.length>6?'<input type="search" id="findPlace" aria-label="Find a country or region" placeholder="Find a country or region">':''}
+    <p>Places use API coverage and dataset source catalogs. A listing can cover multiple places.</p>
+    ${rows.length>6||place?`<div class="place-tools"><label for="findPlace">Filter these places</label>
+      <input type="text" id="findPlace" value="${esc(place||'')}" autocomplete="off" aria-describedby="placeCount">
+      <button id="placeClear" data-act="clearPlaces" type="button" ${place?'':'hidden'}>Clear</button>
+      <span id="placeCount" role="status"></span></div>`:''}
     <div class="geo-head"><span>Place</span><span>APIs</span><span>Datasets</span></div>
-    ${entries}<p id="placeEmpty" role="status" hidden>No matching place in these results.</p></section>`;
+    ${entries}<p id="placeEmpty" hidden>No matching place in these results.</p></section>`;
 }
 function groupMarkup(kind,preview) {
   const api=kind==='s', explore=kind==='p';
@@ -231,6 +263,10 @@ function renderCard(kind,id) {
     if(kind==='s'&&id>=coreCounts.apis&&additionalServices[id-coreCounts.apis]?.protocol){
       model={...model,info:'Catalog metadata · '+model.info};
     }
+    if(kind==='s' && /repository metadata/i.test(model.title) && /ListMetadataFormats/i.test(plans[key]?.[0]?.url||model.summary||'')){
+      const short=model.title.split(/ · | [–—] /)[0];
+      model={...model,title:short+' · Repository metadata',summary:'List the metadata formats supported by '+short+(model.region&&model.region!=='Global'?' in '+model.region:'')+'.'};
+    }
     const g=pilotGuides[key];
     // Keep what comes back visible even if the matched task only explains why to use it.
     if(g){
@@ -239,6 +275,7 @@ function renderCard(kind,id) {
     }
     const reason=active && !scope.literal ? searchReason(key,active,model) : '';
     if(reason && reason!==model.summary && reason!==model.title)model.reason=reason;
+    if(matches.lead?.has(kind+id))model.reason='Featured guide';
     return cardMarkup(model,routeURL(active,kind,id),true);
   };
   if(kind==='s')return asCard(modelForApi(head[id],id,Boolean(facets.s.live[id])));
@@ -248,32 +285,53 @@ async function addPage(kind,limit,paint,append=false) {
   const group=el(kind==='p'?'exploreResults':kind==='s'?'apiResults':'datasetResults');
   if(!group) return;
   const more=el('more-'+kind);
-  if(more) more.disabled=true;
+  if(more?.getAttribute('aria-busy')==='true')return;
+  more?.setAttribute('aria-busy','true');
   const from=append?shown[kind]:0;
   const list=kind==='p'?matches.p:matches[kind].ids;
   const slice=kind==='p'&&!scope.guides
     ?explorePage(matches,matches.featured,from,limit,Boolean(active))
     :Array.from(list.slice(from,from+limit));
+  const entries=kind==='p'?slice:slice.map(id=>({kind,id}));
   try {
-    const batch=await Promise.allSettled(slice.map(async item=>kind==='p'
-      ?renderCard(item.kind,item.id):renderCard(kind,item)));
+    const batch=await Promise.allSettled(entries.map(async row=>renderCard(row.kind,row.id)));
     if(paint!==paintNumber || results.hidden) return;
-    const html=batch.filter(r=>r.status==='fulfilled').map(r=>r.value);
+    let success=0,first;
+    const html=batch.map((result,index)=>{
+      const row=entries[index],key=row.kind+row.id;
+      if(result.status==='fulfilled'){
+        success++;
+        first ||= 'hit-'+key;
+        return result.value;
+      }
+      return `<div class="partial">Could not load this ${row.kind==='s'?'API':'dataset'}.
+        <button type="button" id="retry-${key}" data-act="retryRow:${key}">Retry</button></div>`;
+    });
     group.insertAdjacentHTML('beforeend',html.join(''));
-    if(html.length!==slice.length && !group.querySelector('.partial')){
-      group.insertAdjacentHTML('beforeend','<p class="partial" role="alert">Some records could not be loaded. '+action('reload','Reload results')+'</p>');
+    shown[kind]=from+entries.length;
+    if(append && entries.length) {
+      const failed=entries.length-success;
+      if(!more || document.activeElement===more || document.activeElement===document.body)
+        el(first||'retry-'+entries[0].kind+entries[0].id)?.focus();
+      say(count(success)+' more '+(success===1?'result':'results')+(failed?'. '+count(failed)+' failed to load. Retry each missing record.':''));
     }
-    shown[kind]=from+slice.length;
     if(more) more.hidden=shown[kind]>=list.length;
-    if(append && slice.length) {
-      const first=slice[0];
-      el('hit-'+(kind==='p'?first.kind+first.id:kind+first))?.focus();
-      say(count(slice.length)+' more results');
-    }
-  } catch(e) {
-    if(paint===paintNumber) group.insertAdjacentHTML('beforeend','<p>Could not open these results. Please reload this page.</p>');
-    console.error(e);
-  } finally { if(more) more.disabled=false; }
+  } finally { more?.removeAttribute('aria-busy'); }
+}
+async function retryRecord(key) {
+  const button=el('retry-'+key);
+  if(!button||button.getAttribute('aria-busy')==='true')return;
+  button.setAttribute('aria-busy','true');
+  try{
+    const html=await renderCard(key[0],Number(key.slice(1)));
+    if(!button.isConnected||results.hidden)return;
+    const focus=document.activeElement===button;
+    button.closest('.partial').outerHTML=html;
+    if(focus)el('hit-'+key)?.focus();
+    say('Record loaded.');
+  }catch{
+    if(button.isConnected&&!results.hidden)say('The record is still unavailable. Try again later.');
+  }finally{button.removeAttribute('aria-busy')}
 }
 // Interleave countries only when browsing. Never change relevance,
 // card positions or counts. India has one highlighted slot per five available cards.
@@ -303,8 +361,40 @@ function discoverOrder(ids,table,names){
   }
   return out;
 }
+function orderingExplanation() {
+  if(scope.tab==='countries')return 'Places with the most matching records appear first. Ties are alphabetical. A listing may cover several places.';
+  if(scope.guides)return 'Only reviewed guides are shown. Matching guides keep their editorial order, with unmaintained projects last.';
+  const parts=[];
+  if(scope.tab==='explore'){
+    if(!active)parts.push('Up to four weekly featured guides come first.');
+    parts.push('Explore alternates two APIs with one dataset while both are available.');
+  }else if(scope.tab==='all')parts.push('APIs and datasets are ranked separately.');
+  if(active){
+    if(scope.literal)parts.push('This search uses your terms as typed.');
+    if(scope.tab!=='datasets')parts.push('Exact API IDs and names lead, then matching tasks, titles and descriptions. Testability can break ties.');
+    if(scope.tab!=='apis')parts.push('Datasets favor matching IDs, titles and reviewed tasks. Ties use a stable order based on the record ID.');
+  }else{
+    if(scope.tab!=='datasets')parts.push('APIs rotate across places. India gets one slot in five while available. APIs you can test here lead within each place.');
+    if(scope.tab!=='apis')parts.push('Datasets follow catalog order.');
+  }
+  return parts.join(' ');
+}
+function emptyResults(a,d) {
+  const dataset=scope.tab==='datasets',api=scope.tab==='apis';
+  const incompatible=(dataset||api)&&!supportsFilters(dataset?'d':'s',scope);
+  if(!hasFilters()&&!scope.guides&&!dataset&&!api)return noMatches();
+  const message=incompatible?'This view cannot match the selected filters. Remove a filter above or switch views.':
+    scope.guides?'Try the full catalog or edit the search.':
+    hasFilters()?'Remove a filter above or edit the search.':'Try a provider name or fewer words.';
+  const alternative=scope.guides?'':incompatible?action(dataset?'tab:apis':'tab:datasets',dataset?'Show APIs':'Show datasets'):
+    dataset&&a?action('tab:apis','See matching APIs'):api&&!scope.try&&!current.rules.length?action('tab:all','Search all'):'';
+  const request=out('https://github.com/priyamsameer95-sys/WORK/issues/new?title='+encodeURIComponent('Request a dataset'+(active?' · '+active:'')), 'Request a dataset on GitHub');
+  return '<div class="empty"><h2>No matching '+(scope.guides?'guides':dataset?'datasets':api?'APIs':'results')+'</h2><p>'+
+    message+'</p><div class="sub">'+action('edit','Edit search')+alternative+request+'</div></div>';
+}
 async function paintResults(v,options) {
-  const paint=++paintNumber, pending=lookupCache.ids===null;
+  const {pending,needsDatasets,late}=options;
+  const paint=++paintNumber;
   const was=results.querySelector('[aria-current]')?.getBoundingClientRect();
   const {tab}=scope;
   const selected=scope.guides?guideSelection('guides'):null;
@@ -315,93 +405,110 @@ async function paintResults(v,options) {
     }
     return narrow(kind,ids,scope);
   }
-  matches={s:matching('s',current.ids),d:matching('d',lookupCache.ids||[])};
+  const keepAPIs=late&&tab==='all'&&el('apiResults');
+  matches={s:keepAPIs?matches.s:matching('s',current.ids),
+    d:matching('d',needsDatasets&&lookupCache.ids||[])};
   if(!active&&(tab==='all'||tab==='apis'||tab==='explore')){
     matches.s.ids=discoverOrder(matches.s.ids,facets.s,facets.values.country);
   }
   const a=matches.s.ids.length, d=matches.d.ids.length;
-  const preview=tab==='all' && a>0 && (pending||d>0);
-  const datasetSummary=pending?'Checking datasets…':
-    active && (!datasetsOK||packError)?amount(d,'d')+' · Partial results. Check the local dataset files.':amount(d,'d');
-  const total=tab==='apis'?amount(a,'s'):tab==='datasets'?datasetSummary:
+  const preview=tab==='all' && a>0 && needsDatasets;
+  const failed=needsDatasets&&active&&!pending&&(!datasetsOK||packError||lookupCache.failed);
+  const datasetSummary=pending?'Checking datasets…':failed&&!d?'Datasets unavailable':amount(d,'d');
+  const total=tab==='apis'||(!needsDatasets&&tab!=='datasets')?amount(a,'s'):tab==='datasets'?datasetSummary:
     amount(a,'s')+' · '+datasetSummary;
-  let content='', groups=[];
+  let groups=[];
+  const findPlace=late?(el('findPlace')?.value??options.place):options.place;
+  let content='';
   if(tab==='explore') {
     matches.featured=active||selected?[]:guideSelection('explore');
+    matches.lead=new Set(matches.featured.filter(({kind,id})=>explorePosition(matches[kind].ids,id)>=0).slice(0,4).map(({kind,id})=>kind+id));
     matches.p=selected?selected.filter(item=>matches[item.kind].ids.includes(item.id)):{length:a+d};
-    const title=selected?'Reviewed guides':active?'Explore matches':'Explore APIs and datasets';
-    const intro=selected?'Pick a task for a worked example and next steps.':
-      active?'APIs and datasets together, ordered by relevance within each type.':
-      matches.featured.length?'This week’s examples come first, followed by APIs and datasets from across the catalog.':
-        'Browse across sources or narrow the results by country and topic.';
-    content=`<section class="exploreIntro"><div class="group-title"><h2>${title}</h2>
-      ${action('toggleGuides',selected?'Show full catalog':'Reviewed guides →','mild')}</div><p>${intro}</p></section>`;
-    if(a||d){
-      content+=groupMarkup('p',false);
+    if(!pending && (a||d)){
+      content=groupMarkup('p',false);
       groups=['p'];
-    }else if(!pending){
-      content+=`<div class="empty"><h3>${selected?'No reviewed guides here':'No matches in this view'}</h3>
-        <div class="sub">${selected?action('tab:all','Show all matches'):''}
-        ${hasFilters()?action('clearFilters','Reset filters'):''}</div></div>`;
-      if(!hasFilters()&&!selected)content=noMatches();
     }
-  } else if(tab==='countries' && (a||d)) {
-    content=countryMarkup(matches);
+  } else if(tab==='countries'){
+    if(a||d)content=countryMarkup(matches,findPlace);
   } else {
-    if(a && tab!=='datasets') groups.push('s');
-    if(d && tab!=='apis') groups.push('d');
+    if(a && tab!=='datasets' && !keepAPIs)groups.push('s');
+    if(d && tab!=='apis')groups.push('d');
     content=groups.map(k=>groupMarkup(k,preview)).join('');
-    if(!groups.length && !pending) {
-      const alternatives=(a||d)?action('tab:all','See all matches'):'';
-      content=!hasFilters()&&!alternatives ? noMatches() :
-        '<div class="empty"><h2>No matches in this view</h2><p>Try a different view or broaden your search.</p><div class="sub">'+
-        (hasFilters()?action('clearFilters','Reset filters'):'')+alternatives+'</div></div>';
-    }
   }
+  if(!content&&!keepAPIs&&!pending&&!failed)content=emptyResults(a,d);
   const correction=current.correction?'<p class="break">Including <strong>'+esc(current.correction.replace(/\bindia\b/g,'India'))+'</strong> · '+action('strict','Search as typed')+'</p>':'';
   const sourceNote=scope.country && tab!=='countries' && tab!=='apis' && d?
     '<p class="scope-note">Country uses the dataset’s source catalog. Individual records can cover other places.</p>':'';
-  const footer='<div class="foot"><span>Access and terms can change.</span>'+
-    (active?out('https://github.com/search?type=repositories&q='+encodeURIComponent(active+' API'),'Search GitHub'):'')+'</div>';
+  const failure=failed?'<div class="partial" role="alert">Some dataset sources could not be searched. '+action('retryDatasets','Retry datasets')+'</div>':'';
+  const external=active && (tab==='datasets'?
+    out('https://datasetsearch.research.google.com/search?query='+encodeURIComponent(active),'Find more datasets on Google'):
+    out('https://github.com/search?type=repositories&q='+encodeURIComponent(active+' API'),'Search GitHub repositories'));
+  const footer='<div class="foot"><span>Access and terms can change.</span>'+(external||'')+'</div>';
   const keep=document.activeElement;
   const focused=results.contains(keep)?keep.id:'';
   const y=scrollY;
-  const findPlace=options.restore?history.state?.place:el('findPlace')?.value;
-  const filters=filterMarkup(matches);
-  const heading=active?'Results for “<bdi>'+esc(active)+'</bdi>”':
+  const expanded=el('extraFilters')?.getAttribute('aria-expanded')==='true'&&
+    (late||options.focus==='filterTests'||options.focus==='extraFilters'||options.focus?.startsWith('f-'));
+  const filters=filterMarkup(matches,expanded);
+  const heading=active?(scope.guides?'Guides':'Results')+' for “<bdi>'+esc(active)+'</bdi>”':
     tab==='all'?'Browse the index':scope.guides?'Reviewed guides':modes[tab];
   const art=active && typeof topicVignette==='function'?topicVignette(active):'';
-  const summary=total+(current.rules.length?' · No key':'')+
-    (active&&['apis','datasets','all'].includes(tab)&&!scope.literal?' · Best match':'');
-  results.innerHTML='<header class="rc-heading"><div><h1>'+heading+'</h1>'+
-    '<div id="count"><span id="counts">'+summary+'</span>'+action('about','Sources','mild')+'</div>'+
-    navigationMarkup()+'</div>'+art+'</header>'+filters+correction+
-    sourceNote+content+(pending&&tab!=='apis'?'<p class="scope-note" role="status">Loading dataset matches…</p>':'')+footer;
-  if(options.focus?.startsWith('tab-')) moveIndicator(was);
-  if(findPlace && el('findPlace')) {
-    el('findPlace').value=findPlace;
-    filterPlaces(findPlace);
+  const tested=!scope.try&&tab!=='datasets'&&a&&a===matches.s.live&&!d&&!pending;
+  const summary=scope.guides&&!pending&&!failed?count(a+d)+' reviewed '+(a+d===1?'guide':'guides'):
+    (tab==='countries'?'Catalog · ':'')+total+(tested?' · Can test here':'');
+  const status=sourceNote+failure;
+  if(late){
+    el('counts').textContent=summary;
+    el('resultFilters').innerHTML=filters;
+    el('sourceNotice').innerHTML=status;
+    if(keepAPIs)el('resultGroups').insertAdjacentHTML('beforeend',content);
+    else el('resultGroups').innerHTML=content;
+  }else{
+    results.innerHTML='<header class="rc-heading"><div><h1>'+heading+'</h1>'+
+      '<div id="count"><span id="counts">'+summary+'</span>'+
+      '<button id="resultOrder" class="mild" type="button" aria-controls="orderNote" aria-expanded="false" aria-label="How results are ordered">Order</button>'+
+      action('about','Sources','mild')+'</div><p class="scope-note" id="orderNote" hidden>'+orderingExplanation()+'</p>'+
+      navigationMarkup()+'</div>'+art+'</header><div id="resultFilters">'+filters+'</div>'+correction+
+      '<div id="sourceNotice">'+status+'</div><div id="resultGroups">'+content+'</div>'+footer;
+    if(options.focus?.startsWith('tab-'))moveIndicator(was);
   }
+  if(el('findPlace'))filterPlaces(findPlace||'');
   results.setAttribute('aria-busy',String(pending));
+  if(late && keep!==document.body&&!keep.isConnected && focused){
+    (el(focused)||el('extraFilters')||el('tab-'+tab)).focus({preventScroll:true});
+    if(focused==='findPlace')el('findPlace')?.setSelectionRange(keep.selectionStart,keep.selectionEnd);
+  }
   await Promise.all(groups.map(k=>addPage(k,preview?3:Math.max(8,shown[k]||0),paint)));
   if(v!==routeVersion || paint!==paintNumber) return;
-  if(!pending) say((scope.guides?'Reviewed guides':modes[tab])+'. '+total);
-  // Don't steal the next keystroke if the visitor is already editing a new query.
-  if(document.activeElement===q) return;
+  if(!pending && document.activeElement!==q)say((scope.guides?'Reviewed guides':modes[tab])+'. '+total+(failed?'. Some dataset sources were unavailable.':''));
+  // Later dataset responses never take focus away from a visitor.
+  if(document.activeElement===q || document.activeElement!==document.body && document.activeElement!==results && document.activeElement!==keep)return;
+  if(late&&(!options.restore||document.activeElement!==results))return;
   const target=options.restore?history.state?.focused:(options.focus||focused);
-  (el(target)||results).focus({preventScroll:true});
+  const node=el(target);
+  const fallback=tab==='countries'?el('findPlace')||el('tab-countries'):el('extraFilters')||el('tab-'+tab);
+  const destination=node&&!node.closest('[hidden]')?node:target?fallback:results;
+  (destination||results).focus({preventScroll:true});
   window.scrollTo(0,options.restore?(history.state?.y||0):y);
 }
 function filterPlaces(term) {
   let found=0;
-  for(const node of results.querySelectorAll('[data-places]')) {
-    node.hidden=!node.dataset.places.includes(normalize(term));
+  const text=normalize(term);
+  const rows=results.querySelectorAll('[data-places]');
+  for(const node of rows) {
+    node.hidden=!node.dataset.places.includes(text);
     if(!node.hidden) found++;
   }
   el('placeEmpty').hidden=found>0;
+  el('placeClear').hidden=!term;
+  el('placeCount').textContent=count(found)+' of '+count(rows.length)+' places';
 }
 // Results receive focus after a search. Keep native Enter, Tab and form navigation.
 results.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&event.target.closest?.('#facetPanel,#extraFilters')&&el('extraFilters')?.getAttribute('aria-expanded')==='true'){
+    event.preventDefault();
+    return showFilterPanel(false);
+  }
   if(event.key!=='ArrowDown' && event.key!=='ArrowUp')return;
   if(results.hidden || event.defaultPrevented || event.isComposing || ime ||
      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
@@ -420,20 +527,21 @@ results.addEventListener('click',event=>{
   if(lens)return applyLens(lens.dataset.lensOption);
   const copy=event.target.closest('.rc-transfer');
   if(copy)return copyLedgerRequest(copy);
-  const quick=event.target.closest('[data-quick]');
-  if(quick){
-    const [key,value]=ledgerFilters[quick.dataset.quick];
-    return refine({[key]:scope[key]===value?'':value},quick.id);
+  const opener=event.target.closest('#extraFilters');
+  if(opener)return showFilterPanel(opener.getAttribute('aria-expanded')!=='true');
+  const order=event.target.closest('#resultOrder');
+  if(order){
+    const next=order.getAttribute('aria-expanded')!=='true';
+    order.setAttribute('aria-expanded',String(next));
+    el('orderNote').hidden=!next;
   }
-  const btn=event.target.closest('#extraFilters');
-  if(btn)btn.setAttribute('aria-expanded',String(btn.getAttribute('aria-expanded')!=='true'));
 });
 results.addEventListener('input',event=>{
   if(event.target.id==='findPlace') filterPlaces(event.target.value);
 });
 results.addEventListener('change',event=>{
   const control=event.target;
-  if(control.dataset.facet) refine({[control.dataset.facet]:control.value},control.value||control.dataset.facet==='country'?control.id:'extraFilters');
+  if(control.dataset.facet) refine({[control.dataset.facet]:control.value},control.id);
 });
 function browseCatalog(tab) {
   search('',false,{browse:true,patch:{...freshScope(),tab}});
@@ -442,18 +550,28 @@ document.querySelector('#homeIntro').addEventListener('click',event=>{
   const link=event.target.closest('[data-catalog]');
   if(link) browseCatalog(link.dataset.catalog);
 });
-function browseAction(cmd,arg) {
+function browseAction(cmd,arg,event) {
   switch(cmd) {
+    case 'retryDatasets':
+      retryDatasetSources();
+      lookupCache=null;
+      remember();
+      return search(active,scope.literal,{browse:true,restore:true});
+    case 'retryRow': return retryRecord(arg);
+    case 'clearPlaces':
+      el('findPlace').value='';
+      filterPlaces('');
+      return el('findPlace').focus();
     case 'reload': return location.reload();
-    case 'home': return reset(true);
+    case 'home': return reset(!event?.detail||!matchMedia('(pointer:coarse)').matches);
     case 'tab': return switchTab(arg);
     case 'more': return addPage(arg,8,paintNumber,true);
     case 'place': return refine({tab:'all',country:facets.values.country[+arg]},'tab-all');
-    case 'removeFacet': if(facetKeys.includes(arg))return refine({[arg]:''},arg==='country'?'f-country':'extraFilters');break;
+    case 'removeFacet': if(facetKeys.includes(arg))return refine({[arg]:''},arg==='country'&&scope.tab==='countries'?'findPlace':'extraFilters');break;
     case 'clearFilters': return clearFilters();
     case 'try': return refine({try:!scope.try},'filterTests');
     case 'browseIndia': return search('',false,{browse:true,patch:{...freshScope(),tab:'all',country:'India'}});
     case 'explore': return browseCatalog('explore');
-    case 'toggleGuides': return refine({guides:!scope.guides},'tab-explore');
+    case 'toggleGuides': return scope.guides?switchTab('all'):refine({guides:true},'tab-explore');
   }
 }

@@ -147,7 +147,7 @@ body:not(.start) #q{font-size:16px}
 [data-signal=post],.downloadCSV{--status-ink:var(--ci-signal-post);--status-tint:var(--ci-tint-post)}
 [data-signal=patch],.sgStatus,.scopeWarning,.archiveNote{--status-ink:var(--ci-signal-patch);--status-tint:var(--ci-tint-patch)}
 [data-signal=del],.tryError{--status-ink:var(--ci-signal-del);--status-tint:var(--ci-tint-del)}
-[data-signal=""]{background:transparent;color:var(--ci-mute)}
+[data-signal=""]{background:transparent;color:var(--ci-ink-2)}
 .rc-meta [data-signal]:not([data-signal=""]),.identityLine [data-signal]:not([data-signal=""]),.sgMeta [data-signal]:not([data-signal=""]),.liveFlag,.method,.verb{font-weight:500;padding:3px 7px}
 .rc-meta [data-signal] svg{color:inherit}
 :where(.sgStatus,.scopeWarning,.archiveNote,.tryError){padding:11px 14px;border:0;border-inline-start:2px solid var(--status-ink);font-size:14px;line-height:1.55}
@@ -183,7 +183,7 @@ body:not(.start) #q{font-size:16px}
 #detail .copyBtn:hover,.sgCopy:hover,.endpointCopy:hover{border-color:var(--ci-ink);background:var(--ci-mist)}
 .resultBar{flex-wrap:wrap;align-items:center;gap:8px 12px}
 .resultBar .downloadCSV{border:1px solid currentColor;font-weight:500}
-.resultBar .downloadCSV:hover{background:var(--ci-signal-post);color:var(--ci-paper)}
+.resultBar .downloadCSV:enabled:hover{background:var(--ci-signal-post);color:var(--ci-paper)}
 dialog{border:1px solid var(--ci-ink);background:var(--ci-paper);color:var(--ci-ink)}
 dialog::backdrop{background:rgb(11 13 16 / 28%)}
 #library .book-head h1,dialog h2{font:600 clamp(28px,4vw,40px)/1.18 var(--ci-display);letter-spacing:-.028em}
@@ -257,3 +257,23 @@ dialog h2{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){#box:focus-within,.rc-card:has(:focus-visible),[aria-pressed=true]{outline:2px solid Highlight}#go,.run{border:1px solid ButtonText}}
+/* Programmatic region focus follows the title. Local keyboard focus is retained. */
+:root{scroll-padding-top:104px}
+#results:focus-visible,#detail:focus-visible{outline:0}
+#results:focus-visible :is(h1,.empty h2),#detail:focus-visible h1,#detail h1:focus-visible{
+ outline:2px solid var(--ci-ink);outline-offset:3px;width:fit-content;max-width:100%
+}
+.rc-card:is(:hover,:focus-within),.geography button:is(:hover,:focus-visible),:is(tr,summary,.packList a,.sgCases button):hover{
+ --ci-mute:var(--ci-ink-2)
+}
+#detail .resultBar button.downloadCSV:disabled{
+ background:var(--ci-mist);color:var(--ci-ink-2);opacity:1;cursor:not-allowed;text-decoration:none
+}
+#detail .resultBar button.downloadCSV:enabled:hover{text-decoration:underline}
+@media(max-width:540px){
+ #detail .sgEmbed [role=group] button{padding-inline:2px;min-width:0;font-size:13px;white-space:nowrap}
+}
+/* Inverting ink and paper midway through a fade makes the label disappear. */
+button[aria-pressed],.formats button,.pair button,.sgEmbed button{
+ transition-property:border-color,outline-color,text-decoration-color
+}

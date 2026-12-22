@@ -39,10 +39,6 @@
 .guideAction .run svg{stroke:currentColor;fill:none}
 .guideAction [aria-expanded=true] svg{transform:rotate(180deg)}
 .taskControls .trial{margin:0 0 26px;scroll-margin-top:20px}
-.guideRequest{color:var(--quiet);font-size:14px;margin:12px 0}
-.guideRequest summary{display:flex;align-items:center;gap:6px;width:fit-content;cursor:pointer;font-weight:550}
-.guideRequest summary::-webkit-details-marker{display:none}
-.guideRequest[open] summary>svg{transform:rotate(180deg)}
 .refTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--ci-hair);padding:20px 0 10px}
 .guideRef .reference{margin-top:10px}
 .guideRef details>.part{overflow:auto}
@@ -92,3 +88,4 @@
 .exampleJson pre{padding:14px 16px;margin:0;max-height:240px;overflow:auto;font:13px/1.55 var(--ci-code);color:var(--ink);white-space:pre}
 .taskCard,.taskPreview,.pilotSample{min-width:0}
 @media(max-width:600px){.exampleJson pre{padding:12px;font-size:12px;max-height:194px}.exampleJson .copyBtn{position:static;float:right;margin:5px 6px 0 0}.exampleJson pre{clear:both}}
+.taskGuide .taskBenefit{margin:12px 0 0;line-height:1.5;color:var(--ci-mute)}

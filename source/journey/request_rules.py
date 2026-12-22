@@ -56,6 +56,20 @@ def valid(field,value):
     if kind not in KINDS or re.search(r'[<>{}\\&=?#%|\x60]|://|(?:^|\s)//|\.\.',value):
         raise Invalid('Use plain text for '+label+'.')
 
+# Both values of a pair use the same format, including ordinal dates.
+DATE_PAIRS = {'startDate':'endDate', 'start':'end', 'startPeriod':'endPeriod',
+              'fromdate':'todate', 'from':'to'}
+
+def date_constraints(fields):
+    by_key = {f['key']: f['type'] for f in fields}
+    for start, end in DATE_PAIRS.items():
+        kind = by_key.get(start)
+        if kind in ('date','compact','modis') and kind == by_key.get(end):
+            pair = {'start':start, 'end':end}
+            if kind in ('compact','modis'):
+                pair['maxDays'] = 366
+            yield pair
+
 def prepare_plan(raw):
     p=dict(raw)
     parts=urlsplit(p['url'])
@@ -93,6 +107,9 @@ def prepare_plan(raw):
         valid(f,value)
         fields.append(f)
     p['fields']=fields
+    constraints = list(date_constraints(fields))
+    if constraints:
+        p['dateRanges'] = constraints
     return p
 
 def encode(v):
@@ -114,10 +131,15 @@ def render(plan,params):
             raise Invalid('Enter a GitHub username without @ or a profile URL.')
         if vals.get('repo') in ('.','..'):raise Invalid('Enter the repository name.')
     if not changed:return plan['url']
-    for start,end,fmt,n in [('startDate','endDate','A%Y%j',366),('start','end','%Y%m%d',366)]:
-        if start in vals and end in vals and vals[start] and vals[end] and fields[start]['type'] in ('compact','modis'):
-            if not 0<=(datetime.strptime(vals[end],fmt)-datetime.strptime(vals[start],fmt)).days<=n:
-                raise Invalid('Choose an end date after the start and within a year.')
+    for pair in date_constraints(fields.values()):
+        start,end=pair['start'],pair['end']
+        if not vals[start] or not vals[end]:continue
+        if vals[end] < vals[start]:
+            raise Invalid('Choose an end date on or after the start date.')
+        if 'maxDays' in pair:
+            fmt = 'A%Y%j' if fields[start]['type']=='modis' else '%Y%m%d'
+            if (datetime.strptime(vals[end],fmt)-datetime.strptime(vals[start],fmt)).days>pair['maxDays']:
+                raise Invalid('Choose an end date within 366 days of the start date.')
     url=plan['url']
     base,_,query=url.partition('?')
     root,_,path=base[8:].partition('/')

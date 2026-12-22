@@ -8,7 +8,7 @@
 .trialHead .smallLink{font-size:14px}
 .tryControls{justify-content:flex-start;align-items:flex-end;margin:15px 0 9px}
 .picker{display:grid;gap:5px;color:var(--copy);font-size:14px;line-height:1.35;font-weight:500;min-width:0;flex:1}
-.picker+.picker{max-width:128px;flex:0 0 20%}
+.tryControls>.picker+.picker{max-width:128px;flex:0 0 20%}
 .picker select{appearance:none;display:block;padding:9px 34px 9px 12px;border:1px solid var(--ci-mute);border-radius:0;min-height:45px;font:400 16px/1.4 var(--ci-body);color:var(--ink);width:100%;min-width:0;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2348505B' stroke-width='1.6'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 9px center/18px}
 .run{background:var(--ink);color:var(--ci-paper);border-radius:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:45px;padding:9px 22px;font-size:15px;font-weight:600}
 .run svg{fill:currentColor;stroke:none;width:15px;height:15px}
@@ -55,7 +55,7 @@
 
 @media(max-width:640px){
   .tryControls{gap:10px;flex-wrap:wrap;margin:12px 0 9px}
-  .picker+.picker{flex:0 0 28%}
+  .tryControls>.picker+.picker{flex:0 0 28%}
   .run{width:100%}
   .resultBar{gap:8px}
   .receipt{gap:2px 8px}
@@ -84,23 +84,20 @@ main:has(#detail:not([hidden])) #dock{padding-top:20px}
 .identityLine{flex-wrap:wrap;margin-top:13px;font-size:13.5px}
 .identityLine span+span{display:inline-flex;align-items:center;gap:11px}
 .identityLine span+span:before{content:'';width:3px;height:3px;border-radius:0;background:var(--ci-mute);margin-left:4px}
-.trial,.accessPath{margin:26px 0 0;border-radius:0;border:1px solid var(--stroke);padding:18px 23px 21px;background:linear-gradient(165deg,var(--ci-mist),var(--ci-paper) 40%);box-shadow:none}
+.trial,.accessPath{margin:26px 0 0;border-radius:0;border:1px solid var(--stroke);padding:18px 23px 21px;background:var(--ci-paper);box-shadow:none}
 .trialHead h2,.accessPath h2,.linkedProducts h2{font-size:21px;font-weight:630;line-height:1.35;letter-spacing:-.55px}
 #viewCode{color:var(--accent);display:flex;gap:7px;align-items:center;min-height:36px;font-weight:550;font-size:14px}
 #viewCode:hover,#viewCode[aria-expanded=true]{text-decoration:underline;text-underline-offset:4px}
 #viewCode svg{width:17px}
 .endpoint{display:flex;align-items:baseline;gap:12px;padding:0 14px;background:var(--ci-mist);border-radius:0;margin:10px 0 0;font-size:13px;min-width:0;line-height:1.5}
 .verb{font:700 13px/1.5 var(--ci-code);color:var(--accent)}
-.endpointText{min-width:0;flex:1;padding:11px 0}
-.endpointText summary{list-style:none;cursor:pointer;display:flex;gap:6px;align-items:center}
+.endpointText{min-width:0;max-width:100%;flex:1}
+.endpointText summary{min-height:44px;max-width:100%;font-weight:550;overflow-wrap:anywhere;list-style:none;cursor:pointer;display:flex;gap:6px;align-items:center}
 .endpointText summary::-webkit-details-marker{display:none}
 .endpointText summary svg{width:15px;height:15px;color:var(--copy)}
 .endpointText[open] summary svg{transform:rotate(180deg)}
-.endpointText summary code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--copy);font:13px/1.5 var(--ci-code)}
-.endpointText[open] summary code{display:none}
-.endpointText[open] summary:before{content:'Full request';color:var(--accent);font-weight:600}
-.endpointText pre{margin-top:6px;background:none;padding:0;word-break:break-word;max-height:185px;overflow:auto}
-.endpointCopy{white-space:nowrap;color:var(--accent);font-size:13px;font-weight:590;min-height:36px}
+#detail .endpointText pre{margin:6px 0 12px;min-width:0;max-width:100%;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:185px;overflow:auto}
+.endpointCopy{white-space:nowrap;min-width:108px;min-height:44px}
 .endpointCopy:hover{text-decoration:underline}
 .guide-page #develop{padding-top:12px}
 #responsePanel{padding-top:15px;border-top:1px solid var(--stroke);margin-top:16px}
@@ -126,7 +123,6 @@ main:has(#detail:not([hidden])) #dock{padding-top:20px}
  #detail.guide-page .identity p{font-size:15px}
  #detail .byline,#detail .identityLine{font-size:13px}
  .endpoint{padding:0 10px;gap:7px}
- .endpointText summary code{font-size:12px}
  .trialHead h2,.accessPath h2,.linkedProducts h2{font-size:19px}
  .picker select{padding-left:9px}
  #detail .trial .liveGrid td{padding:4px 12px}
@@ -141,20 +137,20 @@ main:has(#detail:not([hidden])) #dock{padding-top:20px}
  .identityLine{margin-top:10px}
  #detail .trial .formats button{font-size:12.5px}
  .receipt strong{font-size:14px}
- .picker+.picker{max-width:95px;flex-basis:32%}
+ .tryControls>.picker+.picker{max-width:95px;flex-basis:32%}
 }
 @media(max-width:350px){.trial,.accessPath{padding:11px}.picker select{padding-right:26px}.resultBar{flex-wrap:wrap}}
 
 /* Request inputs stay close to the URL and the response they control. */
 .paramGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px 14px;align-items:start;margin-top:16px}
 .paramGrid:empty,.directTrial .jsonView:empty,#responsePanel:empty{display:none}
-.paramGrid .picker+.picker{max-width:none}
+
 .paramGrid .wideField{grid-column:1/-1}
 .picker label,.paramGrid label{overflow-wrap:anywhere}
 .picker small{color:var(--quiet);font-weight:400;font-size:13px}
 .picker input,.picker select{background-color:white;box-sizing:border-box;min-width:0;width:100%;max-width:100%;height:45px;border-radius:0;border:1px solid var(--ci-mute);padding:9px 12px;color:var(--ink);font:400 16px/1.4 var(--ci-body)}
 .picker select{padding-right:32px;text-overflow:ellipsis}
-.picker input:focus,.picker select:focus{border-color:var(--accent);outline:3px solid #241b1123;outline-offset:1px}
+.picker input:focus,.picker select:focus{border-color:var(--accent);outline:2px solid var(--ci-ink);outline-offset:2px}
 .picker [aria-invalid=true]{border-color:var(--ci-signal-del)}
 .picker input::placeholder{font-size:15px;color:var(--quiet)}
 #inputError:not(:empty),.directStatus:not(:empty){font-size:14px;margin-top:10px;color:var(--ci-signal-del)}
@@ -192,4 +188,27 @@ main:has(#detail:not([hidden])) #dock{padding-top:20px}
 .directTrial .queryRow button{min-height:44px}
 .directTrial .addParam{display:block;margin:12px 0}
 .directTrial summary{cursor:pointer;font-weight:600}
-@media(max-width:540px){.directTrial .queryRow{grid-template-columns:1fr 1fr}.directTrial .queryRow button{min-height:28px}}
+@media(max-width:540px){.directTrial .queryRow{grid-template-columns:repeat(2,minmax(0,1fr))}.directTrial .queryRow button{grid-column:1/-1;justify-self:end;min-height:44px}}
+
+#trialStatus,.directTrial .directStatus{display:block;min-height:40px;font-size:14px;line-height:1.5;margin-top:10px;padding:8px 0;overflow-wrap:anywhere}
+#trialStatus[data-signal],.directTrial .directStatus[data-signal]{padding-inline:12px}
+#inputError button,.directTrial .clearURL,.directTrial .addParam,.directTrial .customCode>summary{min-height:44px}
+#inputError button{display:inline-block;padding-inline:8px;text-decoration:underline}
+#detail .picker .fieldIssue{color:var(--ci-signal-del)}
+#detail .trial .picker label small{font-weight:400;font-size:12px}
+#exportSummary{flex-basis:100%;max-width:100%;color:var(--ci-mute);overflow-wrap:anywhere;line-height:1.5;font-size:13px}
+#detail .trial .longValue{max-width:40ch;min-width:min(15ch,33vw)}
+#detail .trial .longValue summary{cursor:pointer;overflow-wrap:anywhere;white-space:normal}
+#detail .trial .longValue summary span{text-decoration:underline}
+#detail .trial .longValue pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#detail .trial .tryError .sub{flex-wrap:wrap;gap:10px}
+#detail .trial .tryError .codeBlock{width:100%;min-width:0}
+#detail .trial .run{max-width:100%;overflow-wrap:anywhere}
+#detail .copyBtn{min-width:100px}
+@media(max-width:540px){
+  #detail .endpoint{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:4px 8px}
+  #detail .endpoint .endpointCopy{grid-column:1/-1;justify-self:start;margin-bottom:8px}
+}
+
+#detail .copyHelp{display:block;grid-column:1/-1;flex-basis:100%;font:400 13px/1.5 var(--ci-body);color:var(--ci-ink-2)}
+#detail .codeBlock:has(.copyHelp){flex-wrap:wrap}

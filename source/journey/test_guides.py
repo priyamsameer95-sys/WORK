@@ -17,6 +17,7 @@ class GuideTests(unittest.TestCase):
             + section(shell, 'const pilotGuides=', '\n')
             + section(shell, 'const measureNames=', 'const explorePositions =')
             + section(js, 'function guideKey(', 'function showTaskGuide(')
+            + section(js, 'function tableValue(', 'function csvPreview(')
             + section(js, 'function renderRows(', 'function snapshot(')
             + """
 const esc=v=>String(v).replaceAll('<','&lt;'),out=url=>url, text=String;

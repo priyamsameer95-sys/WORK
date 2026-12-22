@@ -117,7 +117,8 @@
     "topic": "finance"
   },
   "community-1196": {
-    "topic": "lifestyle"
+    "topic": "lifestyle",
+    "summary": "Retrieve a joke for display in an app or chat interface."
   },
   "community-12": {
     "topic": "environment"
@@ -2054,7 +2055,8 @@
     "topic": "housing"
   },
   "uk-c1c0d18dfa829e16": {
-    "topic": "housing"
+    "topic": "housing",
+    "summary": "Inspect the source record for estimated completion dates and their definitions."
   },
   "uk-c4ab93dafdb7e9ce": {
     "topic": "health"
@@ -2208,5 +2210,113 @@
   "api-0301": {
     "topic": "satellite",
     "variant": 1
+  },
+  "community-40": {
+    "summary": "Look up animals available for adoption through participating shelters and rescue groups."
+  },
+  "community-87": {
+    "summary": "Search the Art Institute of Chicago’s collection by keyword and choose how many artworks to return."
+  },
+  "community-101": {
+    "summary": "Find museum collection records by artist, artwork or medium and read the catalog details."
+  },
+  "community-103": {
+    "summary": "Search for icons by keyword and inspect available sizes and formats."
+  },
+  "community-110": {
+    "summary": "Search the Noun Project for icons and check creator attribution before reuse."
+  },
+  "community-166": {
+    "summary": "Find bibliographic records for books published in the UK and Ireland."
+  },
+  "community-170": {
+    "summary": "Search for books by title, author or ISBN and retrieve volume details."
+  },
+  "community-1155": {
+    "summary": "Look up alcoholic beverage products and store information in Ontario."
+  },
+  "community-1199": {
+    "summary": "Look up comic issues, characters and publishers for a reading list."
+  },
+  "community-1777": {
+    "summary": "Find tracks, artists and albums in the Deezer catalog."
+  },
+  "community-1778": {
+    "summary": "Look up recordings, release editions and record labels for a music collection."
+  },
+  "community-1785": {
+    "summary": "Search for independent music and inspect track metadata."
+  },
+  "community-1789": {
+    "summary": "Explore listening charts and artist information from Last.fm."
+  },
+  "community-1793": {
+    "summary": "Look up radio shows, DJ mixes and creator profiles."
+  },
+  "community-1794": {
+    "summary": "Identify a recording and connect it to artists and release metadata."
+  },
+  "community-1795": {
+    "summary": "Match songs to artist information and check lyrics availability."
+  },
+  "community-1796": {
+    "summary": "Find tracks and albums by artist in the Napster music catalog."
+  },
+  "community-1810": {
+    "summary": "Look up artist profiles, album details and music artwork."
+  },
+  "community-2030": {
+    "summary": "Retrieve image and album details from Imgur."
+  },
+  "community-2042": {
+    "summary": "Search Pixabay for images matching a keyword."
+  },
+  "community-2055": {
+    "summary": "Find photos by subject and check the photographer’s attribution details."
+  },
+  "community-2057": {
+    "summary": "Search for wallpapers and inspect image dimensions."
+  },
+  "community-2058": {
+    "summary": "Look up digital assets and their metadata in a Webdam library."
+  },
+  "community-2536": {
+    "summary": "Look up flight information for Amsterdam Schiphol Airport."
+  },
+  "community-2547": {
+    "summary": "Look up MARTA public transport information in Atlanta."
+  },
+  "community-2555": {
+    "summary": "Find public transport information for Denver’s RTD network."
+  },
+  "community-2568": {
+    "summary": "Look up bus information for São Paulo’s SPTrans network."
+  },
+  "community-2575": {
+    "summary": "Find transit information for Toronto’s TTC network."
+  },
+  "community-2578": {
+    "summary": "Check transit information for Metro Vancouver’s TransLink network."
+  },
+  "community-2671": {
+    "summary": "Retrieve a quote from the collection to display in an app."
+  },
+  "community-2710": {
+    "summary": "Look up weather information for a location. Check current access with the provider."
+  },
+  "community-2713": {
+    "summary": "Look up local weather conditions for a forecast display."
+  },
+  "community-2716": {
+    "summary": "Find weather forecasts for a selected location."
+  },
+  "community-2737": {
+    "summary": "Look up local weather measurements such as temperature and humidity."
+  },
+  "community-2751": {
+    "summary": "Retrieve weather conditions for a location to display in a dashboard."
+  },
+  "community-868": {
+    "summary": "HR teams can use staffSign to sign employment contracts digitally."
   }
 }

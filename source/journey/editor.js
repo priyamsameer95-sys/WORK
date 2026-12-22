@@ -71,19 +71,20 @@ function syncCode(){
   holder.innerHTML='<div class="languages" role="group" aria-label="Request example">'+tabs.map(t=>'<button type="button" aria-pressed="'+(t===view.lang)+'">'+esc(t)+'</button>').join('')+'</div>'+
     code(source[view.lang],'Copy code')+
     '<p class="small">This code calls the provider directly. Some providers only accept requests from a server.</p>';
-  holder.querySelectorAll('.languages button').forEach((b,i)=>b.onclick=()=>{view.lang=tabs[i];syncCode();holder.querySelectorAll('.languages button')[i].focus({preventScroll:true})});
+  holder.querySelectorAll('.languages button').forEach((b,i)=>b.onclick=()=>{if(view.lang===tabs[i])return;view.lang=tabs[i];syncCode();holder.querySelectorAll('.languages button')[i].focus({preventScroll:true})});
 }
 function parameterControl(f,i){
   const name='param-'+i, kind=f.type;
   const type=['integer','number','year'].includes(kind)?'number':['date','modis','compact'].includes(kind)?'date':kind==='month'?'month':'text';
   const value=displayInput(f);
-  const attrs=' id="'+name+'" data-field="'+i+'"'+(f.optional?'':' required')+(f.hint?' aria-describedby="'+name+'-tip"':'');
+  const attrs=' id="'+name+'" data-field="'+i+'"'+(f.optional?'':' required')+' aria-describedby="'+(f.hint?name+'-tip ':'')+name+'-error"';
   const displayName=v=>f.key==='hourly'?({temperature_2m:'Air temperature (2 m)',wind_speed_10m:'Wind speed (10 m)',relative_humidity_2m:'Relative humidity',precipitation:'Precipitation',cloud_cover:'Cloud cover'})[v]||v:v.replaceAll('_',' ');
   const input=kind==='enum'
     ?'<select'+attrs+'>'+(f.optional?'<option value="">Any</option>':'')+f.values.map(v=>'<option value="'+esc(v)+'"'+(v===value?' selected':'')+'>'+esc(displayName(v))+'</option>').join('')+'</select>'
     :'<input'+attrs+' type="'+type+'" value="'+esc(value)+'"'+
-     (type==='number'?' step="'+(kind==='number'?'any':'1')+'"'+(f.min!=null?' min="'+f.min+'"':'')+(f.max!=null?' max="'+f.max+'"':''):' maxlength="180"')+(f.optional?' placeholder="Optional"':'')+'>';
-  return '<div class="picker'+(['bbox','range','country'].includes(kind)?' wideField':'')+'"><label for="'+name+'" title="'+esc(f.key)+'">'+esc(f.label)+'</label>'+input+
+     (type==='number'?' step="'+(kind==='number'?'any':'1')+'"'+(f.min!=null?' min="'+f.min+'"':'')+(f.max!=null?' max="'+f.max+'"':''):' maxlength="180"')+'>';
+  return '<div class="picker'+(['bbox','range','country'].includes(kind)?' wideField':'')+'"><label for="'+name+'" title="'+esc(f.key)+'">'+esc(f.label)+' <small>'+(f.optional?'Optional':'Required')+'</small></label>'+input+
+    '<small class="fieldIssue" id="'+name+'-error" hidden></small>'+
     (f.hint?'<small id="'+name+'-tip">'+esc(f.hint)+'</small>':'')+'</div>';
 }
 function checkParameter(f,v){
@@ -100,6 +101,18 @@ function checkParameter(f,v){
   if(v!==v.trim()||/[<>{}\\&=?#%|\x60]|:\/\/|(?:^|\s)\/\/|\.\./.test(v))return 'Use plain text for '+f.label+'.';
   return '';
 }
+// Compare the same dates the reader sees, before converting to an ordinal
+// day (MODIS) or compact YYYYMMDD for the provider.
+function dateErrors(ranges,values){
+  const errors=new Map();
+  for(const {start,end,maxDays} of ranges||[]){
+    if(!values[start]||!values[end])continue;
+    const span=(Date.parse(values[end])-Date.parse(values[start]))/86400000;
+    if(span<0)errors.set(end,'Choose an end date on or after the start date.');
+    else if(maxDays&&span>maxDays)errors.set(end,'Choose an end date within '+maxDays+' days of the start date.');
+  }
+  return errors;
+}
 function createTrial(area){
   const {options,r,provider}=view;
   const labels=[...new Set(options.map(v=>v.label).filter(Boolean))];
@@ -111,7 +124,7 @@ function createTrial(area){
     (pick?'<div class="picker"><label for="region">'+caption+'</label><select id="region">'+labels.map(v=>'<option '+(v===chosen().label?'selected ':'')+'value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></div>':'')+
     '</div><div id="advancedParams"></div><div id="inputError" role="status"></div>'+
     '<div class="tryActions"><button class="run" type="submit" id="goLive"></button><button class="link" id="resetParams" type="button" hidden>Reset inputs</button></div></form>'+
-    '<div class="requestNote"></div><div id="develop" class="part" hidden></div><div id="responsePanel"></div>';
+    '<div class="requestNote"></div><div id="trialStatus" role="status" aria-atomic="true"></div><div id="develop" class="part" hidden></div><div id="responsePanel"></div>';
   const form=el('tryForm'),grid=el('trialFields'),button=el('goLive'),reset=el('resetParams');
   const codeButton=el('viewCode');
   codeButton.onclick=()=>{
@@ -120,33 +133,59 @@ function createTrial(area){
     codeButton.setAttribute('aria-expanded',String(!code.hidden));
     codeButton.querySelector('span').textContent=code.hidden?'Get code':'Hide code';
   };
-  function update(){
+  function update(message=''){
+    const cancelled=!!view.controller;
     cancelTrial();
     clearTimeout(announcer);el('announce').textContent='';
     clearResponse();
-    const opt=options[view.i],params=Object.create(null);
-    let error='';
-    for(const input of grid.parentNode.querySelectorAll('[data-field]')){
+    const opt=options[view.i],params=Object.create(null),values=Object.create(null);
+    const inputs=Array.from(form.querySelectorAll('[data-field]'));
+    for(const input of inputs)values[opt.fields[+input.dataset.field].key]=input.value;
+    const rangeErrors=dateErrors(opt.dateRanges,values);
+    const errors=[];
+    let edited=false,custom=false;
+    for(const input of inputs){
       const f=opt.fields[+input.dataset.field],v=providerInput(f,input.value);
-      const msg=!input.validity.valid?f.label+' — '+input.validationMessage:checkParameter(f,v);
+      const msg=!input.validity.valid?f.label+' — '+input.validationMessage:checkParameter(f,v)||rangeErrors.get(f.key)||'';
       input.setAttribute('aria-invalid',String(!!msg));
-      if(!error&&msg){
-        error=msg;
+      const issue=el(input.id+'-error');
+      if(issue){issue.textContent=msg;issue.hidden=!msg}
+      if(msg){
+        errors.push({input,msg,label:f.label});
         const fold=input.closest('details');
         if(fold)fold.open=true;
       }
       if(v!==f.default)params[f.key]=v;
+      if(input.value!==(view.taskDefaults?.[f.key]??displayInput(f))){
+        edited=true;
+        if(f.key==='hourly'||Object.hasOwn(view.taskDefaults||{},f.key))custom=true;
+      }
     }
     const url=requestURL(opt,params);
-    if(url.length>4096&&!error)error='Shorten the request to fit the preview limit.';
-    el('inputError').textContent=error;
-    view.params=params;view.invalid=!!error;view.editedURL=error?null:url;
-    button.disabled=!!error;
-    reset.hidden=!error&&!Object.keys(params).length;
-    syncCode();paintResponse();
+    const summary=el('inputError');
+    summary.textContent='';
+    if(errors.length){
+      summary.textContent=errors.length===1?'Check this field. ':'Check '+errors.length+' fields. ';
+      for(const {input,msg,label} of errors){
+        const link=document.createElement('button');
+        link.type='button';link.className='link';link.textContent=label;
+        link.setAttribute('aria-label',label+' · '+msg);
+        link.onclick=()=>{const fold=input.closest('details');if(fold)fold.open=true;input.focus()};
+        summary.append(link);
+      }
+    }else if(url.length>4096)summary.textContent='Shorten the request to fit the preview limit.';
+    if(!summary.textContent&&typeof hostedIndex!=='undefined'&&hostedIndex){
+      try{browserRequest({...opt,url})}
+      catch{summary.textContent='This request cannot run in the browser. Change the inputs or reset to the prepared values.'}
+    }
+    view.params=params;view.displayValues=values;view.invalid=!!summary.textContent;view.editedURL=view.invalid?null:url;
+    view.customized=custom;
+    button.disabled=view.invalid;
+    reset.hidden=!view.invalid&&!edited;
+    syncCode();paintResponse((cancelled?'Request cancelled because the inputs changed. ':'')+message);
     if(el('liveParams'))syncReference();
   }
-  function setup(previous){
+  function setup(previous,message=''){
     grid.querySelectorAll('.picker:not(:has(#region))').forEach(n=>n.remove());
     const opt=options[view.i],fields=cardLive?opt.fields:[];
     const first=[],rest=[];
@@ -165,35 +204,43 @@ function createTrial(area){
       kind+'Read-only '+(opt.method||'GET')+' to '+host+(typeof hostedIndex!=='undefined'&&hostedIndex?' directly from your browser.':' via localhost.')+(opt.headers?.['x-v']?' Includes the required version header.':'');
     if(opt.method==='POST')note.insertAdjacentHTML('beforeend','<details><summary>Request body</summary>'+code(opt.body,'Copy body')+'</details>');
     if(opt.evidence?.startsWith('http')&&opt.evidence!==r.docs_url)note.insertAdjacentHTML('beforeend',' '+out(opt.evidence,'Endpoint docs'));
-    update();
+    view.customSandbox=!!(cardLive&&!fields.length&&!pick&&!opt.headers&&directURL(opt.url));
+    update(message);
     if(cardLive){
       detail.querySelector('.directTrial')?.remove();
-      if(!fields.length&&!pick&&!opt.headers&&directURL(opt.url)){
+      if(view.customSandbox){
         note.textContent+=' This example has no documented variable inputs.';
         manualTrial(area,opt.url,true);
       }
     }
     if(provider==='community-1417')note.insertAdjacentHTML('beforeend',' '+out('https://searchpincode.in','SearchPincode.in'));
   }
-  view.pickExample=(i,params={})=>{
+  view.pickExample=(i,params={},restored)=>{
     if(!options[i])return;
     view.i=i;
     if(pick)el('region').value=options[i].label;
     history.replaceState({...history.state,preset:i},'');
-    setup(params);
+    view.taskDefaults={...params};
+    setup({...params,...restored});
   };
   if(pick)el('region').onchange=e=>{
-    const old=r.variants?view.params:null;
+    const old={...view.taskDefaults};
+    if(r.variants)Object.assign(old,view.displayValues);
+    if(provider==='community-0'){
+      for(const key of ['hourly','forecast_hours','timezone']){
+        if(Object.hasOwn(view.displayValues,key))old[key]=view.displayValues[key];
+      }
+    }
     view.i=options.findIndex(v=>v.label===e.target.value);
     history.replaceState({...history.state,preset:view.i},'');
     setup(old);
   };
   form.oninput=e=>{if(e.target.hasAttribute('data-field'))update()};
-  reset.onclick=()=>{setup();(form.querySelector('[data-field]')||button).focus({preventScroll:true})};
+  reset.onclick=()=>{setup(view.taskDefaults,'Inputs restored. ');(form.querySelector('[data-field]')||button).focus()};
   form.onsubmit=e=>{
     e.preventDefault();
     if(!cardLive||view.invalid)return;
-    if(view.controller){cancelTrial();view.response={cancelled:true};paintResponse();say('Request cancelled.');return;}
+    if(view.controller){cancelTrial();view.response={cancelled:true};paintResponse();return;}
     runLive();
   };
   setup();

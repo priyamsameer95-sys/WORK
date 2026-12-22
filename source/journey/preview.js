@@ -1,6 +1,6 @@
 'use strict';
 const physName = 'Groundwater temperature and turbidity in India';
-const pageName = r => r.service_id === 'water-004' ? physName : cardIndex.api[r.service_id]?.[2] || r.service;
+const pageName = r => r.family==='dataset' ? (datasetTitle(r)||r.service) : r.service_id === 'water-004' ? physName : cardIndex.api[r.service_id]?.[2] || r.service;
 let view, currentVariant=0;
 function cancelTrial(){
   view?.cancelDirect?.();
@@ -54,8 +54,8 @@ function mountView(r,sources){
   }
   const term=prepare(active).term;
   let i=options.findIndex(opt=>opt.label && term.includes(normalize(opt.label.split(' · ')[0])));
-  if(r.service_id==='sat-ornl' && /evapotranspiration|mod16|water loss/.test(term))i=3;
-  if(r.service_id==='api-0136' && /optical|sentinel ?2|cloud/.test(term))i=1;
+  if(options[3] && r.service_id==='sat-ornl' && /evapotranspiration|mod16|water loss/.test(term))i=3;
+  if(options[1] && r.service_id==='api-0136' && /optical|sentinel ?2|cloud/.test(term))i=1;
   if(provider==='sat-ornl' && /january|cloudy/.test(term) && options[1])i=1;
   const point=history.state?.preset;
   if(Number.isInteger(point)&&options[point])i=point;
@@ -66,9 +66,10 @@ function mountView(r,sources){
 }
 function endpoint(target,url,method){
   if(!url)return;
-  target.innerHTML='<span class="verb" data-signal="'+methodSignal(method)+'">'+esc(method)+'</span><details class="endpointText"><summary><code>'+esc(url)+'</code>'+foldIcon()+'</summary><pre>'+esc(url)+'</pre></details>'+
+  target.innerHTML='<span class="verb" data-signal="'+methodSignal(method)+'">'+esc(method)+'</span>'+
+    '<details class="endpointText"><summary>Request URL '+foldIcon()+'</summary>'+
+    '<pre tabindex="0" aria-label="Complete request URL">'+esc(url)+'</pre></details>'+
     action('copy','Copy URL','endpointCopy');
-  target.querySelector('summary').setAttribute('aria-label','Show full request URL');
 }
 function drawView(){
   const {r,sources,options}=view;
@@ -91,6 +92,8 @@ function drawView(){
   intro.className='identity rc-'+safeScene(info.topic,info.variant);
   const indiaData=dataset&&r.key==='ogd';
   if(indiaData&&/^data\.gov\.in · Collection /i.test(desc||''))desc='Open Government Data India';
+  if(dataset)desc=datasetDescription(r)||desc;
+  else if(info.summary&&(!desc||desc.trim().split(/\s+/).length<3||id==='community-868'))desc=info.summary;
   const metaInfo=[label,info.region!==publisher&&id!=='water-004'?info.region:'',dataset?(r.asof&&r.asof!=='0'?'Catalog date '+r.asof:''):(/^(JSON|GeoJSON|CSV|XML|SDMX|SOAP XML|CKAN JSON)$/.test(info.info)?info.info:'')].filter(Boolean);
   intro.innerHTML='<div class="byline">'+resultIcon(dataset?'dataset':info.icon)+esc(publisher===title?topicName(info.topic)+' API':publisher)+
     (dataset?' · Dataset':'')+'</div><h1>'+clean(title)+'</h1>'+
@@ -150,7 +153,7 @@ function drawView(){
       why='You can inspect the field names without a key. To fetch records, get your own key from data.gov.in and use the request template below on your server.';
     }
     const target=fields||(secure&&r.signup_url?r.signup_url:direct?example:docURL);
-    const cta=mapImage?'Open map image':fields?'View fields and metadata':secure&&r.signup_url?'Get access':direct?(csv?'Download CSV':metadata?'View metadata':'Open request'):directory?'Open directory':dataset?'View dataset at source':secure?'Access instructions':'Open documentation';
+    const cta=id==='community-868'?'Open staffSign documentation':mapImage?'Open map image':fields?'View fields and metadata':secure&&r.signup_url?'Get access':direct?(csv?'Download CSV':metadata?'View metadata':'Open request'):directory?'Open directory':dataset?'View dataset at source':'Open documentation';
     help.innerHTML='<h2>'+heading+'</h2>'+para(why)+'<div class="sub">'+out(target,cta)+
       (r.op_count?action('see-ops','View endpoints'):'')+'</div>';
     if(target===docURL)bar.querySelector('a')?.remove();
@@ -174,7 +177,12 @@ function drawView(){
       const pick=parts.get('request')?.querySelector('.variant');
       if(pick)help.prepend(pick);
     }
-    if(secure&&parts.has('access'))help.append(parts.get('access'));
+    if(!valid&&!r.op_count&&!gap&&!unavailable&&!dataset&&!r.variants?.length&&!mosdac&&!directory){
+      help.classList.add('noPreset');
+      help.querySelector('h2').textContent='Before you start';
+      help.querySelector('p').textContent=secure?'Use the provider’s documentation to set up access. Keep credentials on your own server.':'Check access and request options with the provider.';
+    }
+    if(secure&&(r.auth||r.credential||r.headers?.length)&&parts.has('access'))help.append(parts.get('access'));
     if(r.key?.startsWith('sat-')&&r.notes)help.insertAdjacentHTML('beforeend','<p class="readerTip">'+esc(r.notes)+'</p>');
   }
   if(id==='sat-firms'){
@@ -210,7 +218,12 @@ function drawView(){
   const see=detail.querySelector('[data-act="see-ops"]');
   if(see&&ops)see.onclick=()=>{ops.open=true;ops.querySelector('summary').focus();ops.scrollIntoView()};
   if(see&&!ops)see.remove();
-  if(!trial)add('Request and response',['request','inputs','outputs','sample']);
+  if(!trial){
+    const requested=Boolean(r.url||r.variants?.length||r.method&&r.parameters);
+    const response=Boolean(r.fields?.length||has(r.example)||r.data_path);
+    add(requested&&response?'Request and response':requested?'Request details':'Response fields',
+      [...(requested?['request']:[]),...(r.parameters||r.fields?.length?['inputs']:[]),...(response?['outputs','sample']:[])]);
+  }
   else{
     const inputs=document.createElement('div');inputs.id='liveParams';inputs.className='part';
     const fields=document.createElement('div');fields.id='liveFields';fields.className='part';
@@ -221,7 +234,18 @@ function drawView(){
   add('What you can build',['uses']);
   const attribution=document.createElement('div');attribution.className='sourceExtra';
   attribution.innerHTML=facts([['Published by',r.publisher],['Dataset identifier',dataset?r.code:''],['Catalog description',indiaData&&desc!==r.data?r.data:''],['Original listing',r.service!==title?r.service:''],['Access',label]]);
-  add('Access, limits and sources',[attribution,'access',notes,'sources']);
+  if(id==='community-868'){
+    attribution.innerHTML=facts([['Signing standards','The provider lists qualified electronic signatures (QES) under the European eIDAS framework.'],
+      ['Browser access','The directory lists cross-origin requests (CORS) as enabled. The provider still controls which websites can connect.']]);
+    add('Source details',[attribution]);
+  }else{
+    if(dataset&&r.key==='bris'&&datasetDescription(r)){
+      const names=document.createElement('p');
+      names.textContent=r.data;
+      add('Field names',[names]);
+    }
+    add(r.limits?'Access, limits and sources':'Source details',[attribution,r.auth||r.credential?'access':null,notes,'sources']);
+  }
   const guide=pilotGuides[guideKey(r)];
   if(guide)showTaskGuide(detail,view,guide);
   mountSpecimen();
@@ -345,11 +369,11 @@ function renderRows(payload){
     cols=selection.map(k=>[k.replaceAll('_',' '),k]);
     if(keys.length>cols.length)hint='Showing '+cols.length+' fields. Open JSON for the complete response.';
   }
-  if(rows.length>10)hint='Showing the first 10 rows. Open JSON for all records.';
+  const rowLimit=rows.length>10?'<p class="readingNote">Showing the first 10 rows. Open JSON for all records.</p>':'';
   const body=rows.slice(0,10).map(row=>'<tr>'+cols.map(([label,k])=>{
     const v=mapValue(row,k),absent=missing(v);
-    let value=absent?'<span class="absent" aria-label="Missing">—</span>':esc(text(v).slice(0,320));
-    if(id==='community-0'&&k==='time'&&!absent)value=value.replace('T',' ');
+    let value=absent?'<span class="absent" aria-label="Missing">—</span>':tableValue(text(v));
+    if(id==='community-0'&&k==='time'&&!absent&&String(v).length<=320)value=value.replace('T',' ');
     if((id==='community-1'||id==='api-0408')&&k==='value'&&typeof v==='number')value=count(v);
     if(k==='Station'&&row?.District)value+='<small>'+esc(row.District)+'</small>';
     if(k==='Data Acquisition Time'&&!absent){
@@ -358,8 +382,8 @@ function renderRows(payload){
     }
     return '<td data-label="'+esc(label)+'">'+value+'</td>';
   }).join('')+'</tr>').join('');
-  return {n:rows.length,rows,cols,html:'<div class="liveGrid"><table><thead><tr>'+cols.map(([l])=>'<th scope="col">'+esc(l)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
-    (hint?'<p class="readingNote">'+esc(hint)+'</p>':'')};
+  return {n:rows.length,rows,cols,html:'<div class="liveGrid"><table><thead><tr>'+cols.map(([l])=>'<th scope="col">'+tableValue(l,90)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+    rowLimit+(hint?'<p class="readingNote">'+esc(hint)+'</p>':'')};
 }
 // Export the table's projected fields across all matching rows, including those
 // past the preview cut-off. Never reparse HTML or request a second payload.
@@ -383,6 +407,12 @@ function bindSpreadsheet(table,status){
   button.disabled=!table.rows?.length;
   button.title=button.disabled?'No rows to download':
     'All '+count(table.n)+' matching rows, using the fields in Table. Empty cells indicate missing values.';
+  const summary=el('exportSummary');
+  if(summary){
+    summary.textContent=button.disabled?'No matching rows. Clear the centre filter to download the table.':
+      (status.saved?'Saved':'Live')+' table · '+count(table.n)+(table.n===1?' row':' rows')+' · '+table.cols.map(([label])=>label).join(', ')+
+      '. Open JSON for the complete response.';
+  }
   button.onclick=()=>{
     if(button.disabled)return;
     const file=document.createElement('a');
@@ -410,32 +440,44 @@ function clearResponse(){
   view.responseFormat=null;
   view.centreFilter='';
 }
-function paintResponse(){
+function providerRecovery(opt,record=view.r){
+  const headers=Object.keys(opt.headers||{});
+  const linkable=(opt.method||'GET')==='GET'&&headers.every(name=>name.toLowerCase()==='user-agent');
+  if(linkable)return out(opt.url,'Open request at provider');
+  const docs=record.docs_url||record.source_url;
+  return (docs?out(docs,'Open provider documentation'):'')+code(requestCode(opt).cURL,'Copy full request');
+}
+function paintResponse(message=''){
   const btn=el('goLive'),host=el('responsePanel');
   if(!btn||!host)return;
   const status=view.response||snapshot();
+  const updateStatus=(text,signal='')=>requestStatus(el('trialStatus'),message+(view.customized?'Custom inputs. ':'')+text,signal);
   btn.innerHTML=view.controller?'Cancel request':'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 2L14 8L3 14Z"/></svg>'+(view.response?.error?'Retry request':'Run request');
   host.setAttribute('aria-busy',String(Boolean(view.controller)));
   if(view.controller){
-    host.innerHTML='<div class="waiting" role="status">'+(view.provider==='sat-ornl'?'Waiting for NASA. This can take up to 45 seconds…':'Waiting for the provider…')+'</div>';return;
+    updateStatus(view.provider==='sat-ornl'?'Waiting for NASA. This can take up to 45 seconds…':'Waiting for '+new URL(chosen().url).hostname+'…');
+    host.replaceChildren();return;
   }
   if(!status){
-    if(view.invalid){host.replaceChildren();return;}
-    host.innerHTML='<div class="waiting">Run the request to see what the provider returns.</div>';return;
+    updateStatus(view.invalid?'Correct the inputs to run the request.':'Run the request to see what the provider returns.');
+    host.replaceChildren();return;
   }
   if(status.cancelled){
-    host.innerHTML='<div class="waiting">Request cancelled. Your inputs are unchanged.</div>';
-    return;
+    updateStatus('Request cancelled. Your inputs are unchanged.');
+    host.replaceChildren();return;
   }
   if(status.error){
-    host.innerHTML='<div class="tryError" role="alert"><strong>Couldn’t show a live response</strong>'+para(status.error)+
-      '<div class="sub">'+(snapshot()?'<button class="link" id="loadExample">Show saved example</button>':'')+
-      out(chosen().url,'Open request at provider')+'</div></div>';
-    if(el('loadExample'))el('loadExample').onclick=()=>{clearResponse();paintResponse()};
+    updateStatus('Couldn’t show a live response. '+status.error,'del');
+    host.innerHTML='<div class="tryError"><div class="sub">'+
+      (snapshot()?'<button class="link" id="loadExample">Show saved example</button>':'')+
+      providerRecovery(chosen())+'</div></div>';
+    if(el('loadExample'))el('loadExample').onclick=()=>{clearResponse();paintResponse('Showing the saved example. ');btn.focus()};
     return;
   }
   const fmt=chosen().format.toUpperCase();
-  const receipt=status.saved?'':['HTTP '+status.http,Number.isFinite(status.elapsed)?status.elapsed+' ms':'',status.time].filter(Boolean).join(' · ');
+  const receipt=status.saved?(status.captured?'Captured '+status.captured:'Capture date unavailable'):
+    ['HTTP '+status.http,Number.isFinite(status.elapsed)?status.elapsed+' ms':'',chosen().method||'GET',status.time].filter(Boolean).join(' · ');
+  updateStatus(status.saved?(cardLive?'Run to fetch a new response.':'Saved response only.'):'Live response received. HTTP '+status.http,status.saved?'':'get');
   if(fmt==='IMAGE'){
     host.innerHTML='<div class="resultBar"><strong class="liveFlag">Live response · '+esc(receipt)+'</strong></div>';
     const image=document.createElement('img');
@@ -457,12 +499,16 @@ function paintResponse(){
   const stamp=status.saved?'Saved '+(status.excerpt?'excerpt':'example'):'Live response';
   const info=[receipt,n!=null&&(!raw||fmt!=='JSON')?count(n)+(n===1?' row':' rows'):''].filter(Boolean).join(' · ');
   const extra=view.provider==='water-004'&&chosen().url.includes('&sort=')?'<p class="readingNote sortInfo">Sorted by temperature, then turbidity. These are historical observations.</p>':'';
-  const printable=raw&&fmt==='JSON'?json(status.data):status.data;
+  const printable=raw&&fmt==='JSON'?(status.rawJSON?prettyJSON(status.rawJSON):json(status.data)):status.data;
   host.innerHTML='<div class="resultBar"><div class="receipt"><strong class="'+(status.saved?'':'liveFlag')+'">'+stamp+'</strong><span>'+esc(info)+'</span></div>'+
     (!hasTable?'':'<div class="pair formats" role="group" aria-label="Response format">'+formats.map(label=>
       '<button type="button" aria-pressed="'+(selected===label)+'">'+label+'</button>').join('')+'</div>')+
-    (fmt==='JSON'&&hasTable?'<button type="button" class="downloadCSV" id="downloadTable">Download table CSV</button>':'')+'</div>'+
+    (fmt==='JSON'&&hasTable?'<button type="button" class="downloadCSV" id="downloadTable" aria-describedby="exportSummary">Download table CSV</button><small id="exportSummary"></small>':'')+'</div>'+
     (notice?para(notice):'')+(raw?'<div class="part jsonView">'+code(printable,'Copy '+fmt)+'</div>':html+extra);
+  if(raw&&fmt==='JSON'&&status.rawJSON){
+    const pre=host.querySelector?.('.jsonView pre');
+    if(pre)pre.copySource=status.rawJSON;
+  }
   if(fmt==='JSON'&&hasTable)bindSpreadsheet(tableView,status);
   if(!raw&&view.provider==='in-reclaim-cpi'&&Array.isArray(status.data?.centres)){
     const label=document.createElement('label');
@@ -487,6 +533,7 @@ function paintResponse(){
     };
   }
   host.querySelectorAll('.formats button').forEach((button,i)=>button.onclick=()=>{
+    if(formats[i]===selected)return;
     view.responseFormat=formats[i];paintResponse();host.querySelectorAll('.formats button')[i].focus({preventScroll:true});
   });
 }
@@ -495,19 +542,20 @@ async function runLive(){
   const ctx=view, controller=new AbortController(), opt=chosen();
   clearResponse();
   ctx.controller=controller;
-  paintResponse();say('Request sent to '+new URL(opt.url).hostname);
+  paintResponse();
   const timer=setTimeout(()=>controller.abort(),ctx.provider==='sat-ornl'?50000:16500);
   try{
-    const started=performance.now();
+    const started=performance.now(),sent=new Date().toLocaleString();
     const response=typeof hostedIndex!=='undefined'&&hostedIndex?await hostedRead(opt,controller.signal):await fetch('/api/try',{method:'POST',credentials:'omit',cache:'no-store',
-      headers:{'Content-Type':'application/json'},signal:controller.signal,
+      headers:{'Content-Type':'application/json','X-Preview-JSON':'raw'},signal:controller.signal,
       body:JSON.stringify({id:ctx.provider,choice:opt.preset??ctx.i,params:ctx.params||{}})});
     const body=await response.json();
     if(ctx!==view||ctx.controller!==controller)return;
+    if(typeof body.rawJSON==='string')body.data=projectJSON(body.rawJSON);
     if(!response.ok||body.error)ctx.response={error:body.error||'The local tester could not complete the request.'};
     else if(body.url!==opt.url)ctx.response={error:'The selected request does not match the local server. Reload this page.'};
     else if(body.data?.success===false||body.data?.error===true||body.data?.error?.message)ctx.response={error:'The provider rejected this example. Check its documentation or try another selection.'};
-    else ctx.response={data:body.data,http:body.http,elapsed:Math.round(performance.now()-started),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+    else ctx.response={data:body.data,rawJSON:body.rawJSON,http:body.http,elapsed:Math.round(performance.now()-started),time:sent};
   }catch(err){
     if(ctx!==view||ctx.controller!==controller)return;
     ctx.response={error:err.name==='AbortError'?'The provider took too long to respond.':typeof hostedIndex!=='undefined'&&hostedIndex?hostedError(err):'Could not reach the local tester. Check that the preview server is running.'};
@@ -515,7 +563,7 @@ async function runLive(){
     clearTimeout(timer);
     if(ctx===view&&ctx.controller===controller){
       ctx.controller=null;paintResponse();
-      say(ctx.response.error||'Live response received. HTTP '+ctx.response.http);
+      if(el('trial')?.closest('[hidden]'))say(ctx.response.error||'Live response received. Show inputs to inspect it.');
     }
   }
 }

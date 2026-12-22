@@ -93,3 +93,50 @@ body:not(.start) main:has(#detail:not([hidden])){--size:min(1320px,91.6vw)}
  #detail .specBody .sgBar>span{flex-basis:100%}
  #detail .specBody .specCode .codeBlock pre{clear:both}
 }
+/* Title, purpose and one useful next step stay in document order. */
+#detail .specPath{flex-wrap:wrap}
+#detail header.specTitle{flex-direction:row;text-align:start;align-items:center}
+#detail .specTitle .specLead{min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:start}
+#detail header.specTitle .specLead h1{text-align:start;margin:0;max-width:100%;width:fit-content}
+#detail header.specTitle .specLead p{margin:10px 0 0;max-width:72ch;text-align:start;color:var(--ci-ink-2);font:400 16px/1.55 var(--ci-body);text-wrap:pretty}
+#detail .specTitle .guideAction{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+#detail .guideAction [data-signal]{font:500 14px/1.45 var(--ci-body);padding:3px 7px}
+#detail .specFacts dl~dl{border-top:0}
+#detail .specFacts .specNote,#detail .guideAction small,#detail .sgBar small,#detail #guideExportScope{
+ font:400 13px/1.5 var(--ci-body);color:var(--ci-ink-2);text-align:start;white-space:normal;max-width:100%
+}
+#detail .specFacts .specNote{margin:12px 0 0}
+#detail .specBody>.accessPath,#detail .specBody>#trial{margin:0;padding-block:0 18px;border:0}
+#detail .specBody>.reference{margin:0;padding:0;border-top:1px solid var(--ci-hair)}
+#detail .reference:empty{display:none}
+#detail .specBody>.reference>.guideFold{border-width:0 0 1px;border-color:var(--ci-hair)}
+#detail :is(.guideAction .run,.accessPath .sub a.smallLink,.run),dialog .ok{
+ background:var(--ci-ink);color:var(--ci-paper);display:inline-flex;align-items:center;justify-content:center;
+ min-height:44px;white-space:normal;max-width:100%;text-align:center;line-height:1.4;gap:8px;
+ padding:10px 16px;text-decoration:none;overflow-wrap:anywhere
+}
+#detail :is(.guideAction .run,.accessPath .sub a.smallLink,.run) svg{color:inherit;width:17px;height:17px;flex:none}
+#detail :is(.guideAction .run,.accessPath .sub a.smallLink,.run):not(:disabled):hover,dialog .ok:hover{
+ color:var(--ci-paper);background:var(--ci-ink-2);text-decoration:underline;text-underline-offset:4px
+}
+#detail :is(.guideAction .run,.accessPath .sub a.smallLink,.run):not(:disabled):active,dialog .ok:active{background:var(--ci-mute);color:var(--ci-paper)}
+#detail :is(.guideAction .run,.accessPath .sub a.smallLink,.run):focus-visible,dialog .ok:focus-visible{outline:2px solid var(--ci-ink);outline-offset:3px}
+#detail .specBody .specCSV{color:var(--ci-signal-post);padding-inline:6px;background:var(--ci-tint-post)}
+#detail .specBody .specCSV:hover{color:var(--ci-signal-post);text-decoration-thickness:2px}
+#detail .specBody .languages button{min-height:44px;min-width:44px}
+#detail .specBody .languages button:hover{background:var(--ci-mist);color:var(--ci-ink)}
+#detail .specBody .languages button:active{background:var(--ci-ink);color:var(--ci-paper)}
+#detail .specBody .languages button[aria-pressed=true]{border-bottom:2px solid currentColor}
+@media(max-width:600px){
+ #detail header.specTitle{flex-direction:column;align-items:stretch}
+ #detail .specTitle .guideAction{width:100%}
+ #detail .specTitle .guideAction .run{width:100%}
+ #detail header.specTitle .specLead p{font-size:15px}
+}
+#detail .proof a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+#detail .proof li{align-items:center}
+#detail :is(.guideAction .run,.run):disabled{color:var(--ci-ink-2);background:var(--ci-mist);cursor:not-allowed}
+#detail #advancedParams summary{min-height:44px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#detail #advancedParams summary::-webkit-details-marker{display:none}
+#detail #advancedParams summary::after{content:"";width:7px;height:7px;margin-inline-end:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#detail #advancedParams details[open] summary::after{transform:rotate(225deg)}

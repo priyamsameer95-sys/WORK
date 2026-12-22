@@ -116,7 +116,13 @@ def _core(row, pos, catalog, topic, access):
             out["description"] += f' The source identifier is {code}.'
     elif key in ("act", "mel", "bris") and text:
         fields = [x for x in _clean(text).split(", ") if not x.startswith(":@computed_region")]
-        out["description"] = "Listed fields include " + ", ".join(fields) + "."
+        out["outputs"] = fields
+        if key == "bris" and code == "bin-collection-calendar":
+            out["description"] = "Check the collection day and next bin dates for a Brisbane address."
+        else:
+            # The municipal feeds give us column names in place of prose.
+            measure = ", ".join(x.replace("_", " ") for x in fields[:3])
+            out["description"] = f'Explore {out["title"]} in {out["country"].split(" – ")[-1]}. The records include {measure}.'
     elif key == "ogd":
         if text and "Collection " in text:
             out["collection"] = text.partition("Collection ")[2]
@@ -252,8 +258,10 @@ def _eligible(record, group):
                 and _RANGE.search(title) and _METRIC.search(title)
                 and len(record["provider"]) <= 170)
     if group in ("act", "mel", "bris"):
-        fields = record.get("description", "")
-        return 55 <= len(fields) <= 380 and fields.count(",") >= 4 and record.get("date")
+        fields = record.get("outputs", [])
+        # Keep the published selection criteria stable across presentation changes.
+        length = len("Listed fields include " + ", ".join(fields) + ".")
+        return 55 <= length <= 380 and len(fields) >= 5 and record.get("date")
     if group == "sdg":
         return record.get("description") and "Series codes " in record["description"]
     if group == "euro":
@@ -313,8 +321,7 @@ def choose_featured(records):
                         f'The record cites {record["license"]}.'))
                 elif group == "kr":
                     record = dict(record, description=(
-                        f'The Korea Public Data Portal lists this CSV under the keywords {record["tags"]}. '
-                        f'The source reports a publication frequency of {record["frequency"]}.'))
+                        f'The Korea Public Data Portal lists this CSV under the keywords {record["tags"]}.'))
                 chosen.append(record)
                 taken += 1
     return chosen

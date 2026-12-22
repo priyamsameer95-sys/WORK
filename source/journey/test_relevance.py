@@ -123,3 +123,24 @@ class RelevanceTests(unittest.TestCase):
     assert.equal(mergeDatasetHits(null,null,lookup(guide.title))[0],id);
   }
 """)
+
+    def test_topic_case_archive_and_context_words(self):
+        self.run_checks("""
+  for (const term of ['water','art','hr','weather','inda']){
+    assert.deepEqual(lookup(term).ids,lookup(term.toUpperCase()).ids,term);
+    assert.equal(lookup(term).flags,lookup(term.toUpperCase()).flags);
+  }
+  for (const term of ['app','website','project','dashboard','lookup']){
+    assert.equal(prepare(term).term,term);
+    assert.ok(lookup(term).ids.length < head.length / 2,term);
+  }
+  const art=lookup('art').ids;
+  const top=Array.from(art.slice(0,3),i=>head[i][1]);
+  assert.match(top.join(' '),/Art Institute of Chicago/);
+  assert.match(top.join(' '),/Harvard Art Museums/);
+  assert.ok(!top.some(x=>/repository metadata/i.test(x)));
+  const archive='world-v3-9d7e8e610e4166';
+  assert.equal(first(archive),archive);
+  assert.ok(lookup('DAIS').ids.includes(byID.get(archive)));
+  assert.ok(art.includes(byID.get(archive)));
+""")

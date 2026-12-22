@@ -1,6 +1,6 @@
 const productTitle = document.title;
 const detail = el('detail');
-let routeVersion = 0;
+let routeVersion = 0, indexFailed = false;
 const count = (n) => Number(n).toLocaleString('en-US'),
   json = (x) => JSON.stringify(x, null, 2);
 const text = (x) =>
@@ -77,7 +77,7 @@ function reset(focus = false, record = true) {
   detail.innerHTML = '';
   document.title = productTitle;
   window.scrollTo(0, 0);
-  if (focus) q.focus();
+  if (focus) q.focus({preventScroll:true});
 }
 function selectLink(kind, n, title) {
   return (
@@ -100,7 +100,7 @@ function noMatches() {
     message = /\bondc\b/i.test(active)
       ? 'ONDC retail requires network participation. There is no anonymous price feed in this index.'
       : 'I found no results that report keyless access for this query.';
-    alt = action('relax', 'See results without the key restriction');
+    // The active filter already provides the removal action.
   } else if (/india/i.test(active) && /\b(train|trains|railway|railways)\b/i.test(active)) {
     message =
       'You can also check the Ministry of Railways catalog for older timetables. Check dates and formats before using them.';
@@ -122,11 +122,42 @@ function noMatches() {
     message +
     '</p><div class="sub">' +
     action('edit', 'Edit search') +
-    alt + out('https://github.com/priyamsameer95-sys/WORK/issues/new?title=Request%20a%20dataset', 'Request a dataset') +
+    alt + out('https://github.com/priyamsameer95-sys/WORK/issues/new?title=Request%20a%20dataset', 'Request a dataset on GitHub') +
     '</div></div>'
   );
 }
-async function openPage(kind, id, restore = false) {
+// Retain a small stack of detached local views for nested navigation. No
+// request data is written to the URL, storage or the browser history object.
+const parentDetails=new Map();
+let detailSerial=0;
+function rememberDetail(trigger){
+  if(!view || !detail.querySelector('.specSheet') || view.controller)return;
+  const key=++detailSerial;
+  history.replaceState({...history.state,detailKey:key},'');
+  parentDetails.set(key,{path:location.hash,view,currentVariant,trigger,y:scrollY,
+    className:detail.className,title:document.title,nodes:Array.from(detail.childNodes),
+    operations,opRendered,models,shownOps});
+  if(parentDetails.size>5)parentDetails.delete(parentDetails.keys().next().value);
+}
+function sourcePath(){
+  const path=new URLSearchParams(location.hash.slice(1)).get('from')||'';
+  return /^\/(?:directory\/(?:apis|datasets)|items)\/[a-zA-Z0-9_:-]+$/.test(path)?path:'';
+}
+function returnFromDetail(){
+  if(history.state?.nested)return history.back();
+  const path=sourcePath();
+  if(!path)return goBack();
+  if(document.referrer===location.origin+path && history.length>1)return history.back();
+  location.assign(path);
+}
+function labelBack(){
+  const back=detail.querySelector('[data-act="back"]');
+  if(back)back.textContent=history.state?.nested?'← Back':libraryReturn()?'← Back to library':
+    sourcePath()?'← Back to '+(sourcePath().startsWith('/items/')?'guide':'directory'):
+    history.state?.parent?'← Back to results':active?'← View search results':'Browse all sources';
+}
+async function openPage(kind, id, restore = false, trigger = document.activeElement) {
+  if(!restore&&!detail.hidden)rememberDetail(trigger);
   cancelTrial();
   const v = ++routeVersion;
   closeList();
@@ -142,11 +173,28 @@ async function openPage(kind, id, restore = false) {
   el("announce").textContent = "";
   document.body.classList.remove('start');
   placeholder();
+  const saved=restore&&parentDetails.get(history.state?.detailKey);
+  if(saved&&saved.path===location.hash){
+    ({view,currentVariant,operations,opRendered,models,shownOps}=saved);
+    detail.className=saved.className;
+    detail.replaceChildren(...saved.nodes);
+    document.title=saved.title;
+    (saved.trigger?.isConnected?saved.trigger:detail.querySelector('h1')).focus({preventScroll:true});
+    window.scrollTo(0,saved.y);
+    parentDetails.delete(history.state.detailKey);
+    return;
+  }
   detail.innerHTML = '<p class="pending">Opening reference…</p>';
   window.scrollTo(0, 0);
   try {
     if (!Number.isInteger(id) || id < 0 || id >= (kind === 's' ? head.length : stats.datasets))
-      throw Error('No such entry');
+    {
+      detail.innerHTML='<h1 tabindex="-1">Listing unavailable</h1><p>This link does not match an entry in this catalog.</p>'+action('back','Browse all sources','back');
+      document.title='Listing unavailable · '+productTitle;
+      labelBack();
+      detail.querySelector('h1').focus({preventScroll:true});
+      return;
+    }
     const r = kind === 's' ? await srec(id) : await drec(id);
     if (v !== routeVersion) return;
     const files = await Promise.allSettled((r.spec_ids || []).map(async k => unpack(k)));
@@ -162,18 +210,20 @@ async function openPage(kind, id, restore = false) {
         ?action('open:'+kind+':'+replacement,'Open current listing'):'Check availability with the provider.';
       detail.insertAdjacentHTML('afterbegin','<aside class="archiveNote">Archived reference · Excluded from current results. '+alternative+'</aside>');
     }
-    const back=detail.querySelector('[data-act="back"]');
-    if(back&&libraryReturn())back.textContent='← Back to library';
+    labelBack();
     const heading=detail.querySelector('h1')||detail;
+    const alerts=Array.from(detail.querySelectorAll('.scopeWarning,.archiveNote'));
+    if(alerts.length)heading.setAttribute('aria-describedby',alerts.map((el,i)=>el.id||= 'detailNotice'+i).join(' '));
     heading.tabIndex=-1;
     heading.focus({ preventScroll: true });
     document.title = r.service + ' · ' + productTitle;
   } catch (e) {
     if(v!==routeVersion)return;
     detail.innerHTML =
-      action('back', '← Back to results') +
-      '<p class="empty" role="alert">This entry could not be opened in the current snapshot. '+action('reload','Retry')+'</p>';
-    detail.focus({preventScroll:true});
+      action('back', '← Back to results','back') +
+      '<h1 tabindex="-1">Couldn’t load this listing</h1><p role="alert">Check your connection and try again.</p>'+action('retry-read','Retry');
+    labelBack();
+    detail.querySelector('h1').focus({preventScroll:true});
     console.error(e);
   }
 }
@@ -205,9 +255,8 @@ function navigate() {
 }
 async function about() {
   el('infoContent').innerHTML =
-    '<p class="coverage"><b>'+count(facets.s.ids.length)+' APIs</b> and <b>'+count(facets.d.ids.length)+' datasets</b> from public agencies, research archives and community projects.</p>'+
-    '<p>Listings describe what providers offer. Some requests return only field names or catalog records. Each provider sets its own access rules.</p>'+
-    (cardLive?'<p><a href="?library=cards&access=live">'+count(facets.s.ids.filter(i=>facets.s.live[i]).length)+' listings have prepared requests</a>. Select Testable APIs to narrow a search. A provider can still decline a request.</p><p><a href="/items">Reviewed guides in plain HTML</a> · <a href="/api/v1/items">JSON catalog of guides</a></p>':'')+
+    '<p>Common Indices helps you find public APIs and datasets. Each provider sets its own access rules.</p>'+
+    coveragePanel()+
     '<details><summary>Sources and verification</summary><p>Search runs locally. The Korean public register supplies field labels across operations. Verify exact parameters with each provider.</p>'+
     '<p>Expanded records come from public government registers, the European data portal, research archives and public Hugging Face repositories. The research archive uses a 2020 snapshot. Dataset availability, licensing and access can change. Similar names and mirrors can survive automated duplicate checks.</p>'+
     out('https://www.kaggle.com/datasets/googleai/dataset-search-metadata-for-datasets','Google AI · Dataset Search metadata (adapted, CC BY 4.0)')+
@@ -230,7 +279,9 @@ async function about() {
       'French registry · data.gouv.fr · December 2026',
     ) +
     '<pre id="license"></pre></details>';
+  el('info').removeAttribute('data-navigate');
   el('info').showModal();
+  el('info').scrollTop=0;
   el('license').textContent = new TextDecoder().decode(await inflate(packed.license));
 }
 document.addEventListener('click', (e) => {
@@ -246,10 +297,13 @@ document.addEventListener('click', (e) => {
       about();
       break;
     case 'open':
-      openPage(a, Number(b));
+      openPage(a, Number(b), false, button);
+      break;
+    case 'retry-read':
+      navigate();
       break;
     case 'back':
-      goBack();
+      returnFromDetail();
       break;
     case 'edit':
       q.focus();
@@ -262,7 +316,7 @@ document.addEventListener('click', (e) => {
       search(a);
       break;
     case 'relax':
-      search(current.base || 'all APIs');
+      search(current.base || '', false, {browse:true});
       break;
     case 'copy':
       copyBlock(button);
@@ -271,13 +325,14 @@ document.addEventListener('click', (e) => {
       drawOps(false);
       break;
     default:
-      browseAction(action, a);
+      browseAction(action, a, e);
   }
 });
 history.scrollRestoration = 'manual';
 window.addEventListener('popstate', () => {
   if (ready) navigate();
 });
+if(hostedIndex)configureHostedPlans(plans,cardIndex.api,testerGaps);
 const readyPromise = Promise.all([
   engine(packed.engine, packed.services, 0),
   unpack('head'),
@@ -293,11 +348,14 @@ const readyPromise = Promise.all([
     facets.s.ids=facets.s.ids.filter(i=>!hiddenAPIs.has(i));
     facets.d.ids=facets.d.ids.filter(i=>!hiddenData.has(i));
     ready = true;
+    refreshCoverage();
     if (location.hash.length > 1) navigate();
     else if (q.value) showSuggestions();
-    else if (!matchMedia('(pointer:coarse)').matches) q.focus({ preventScroll: true });
+    else if (!document.querySelector('dialog[open]')&&!matchMedia('(pointer:coarse)').matches) q.focus({ preventScroll: true });
   })
   .catch((e) => {
+    indexFailed=true;
+    refreshCoverage();
     console.error(e);
     results.hidden = false;
     results.innerHTML =

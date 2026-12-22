@@ -29,7 +29,7 @@ body.start{display:flex;flex-direction:column;min-height:100svh}
 body.start main{width:min(960px,67vw);padding:0;margin-block:auto;position:relative}
 body.start .home-intro h1{
  font-size:clamp(40px,3.8vw,54px);gap:.38em;line-height:1.1;
- margin:0 auto clamp(26px,4svh,38px);padding:0
+ margin:0 auto 8px;padding:0
 }
 body.start .ci-mark{width:1.33em;height:1.42em}
 body.start #box{border-color:var(--ci-ink)}
@@ -49,7 +49,6 @@ body.start .examples button{
 body.start .examples button:hover{text-decoration-thickness:2px}
 .examples button+button{margin-inline-start:7px}
 .examples button+button::before{content:"·";position:absolute;inset-inline-start:-13px;pointer-events:none}
-body.start:has(#box.open) main{margin-block-start:clamp(6px,calc(100svh - 730px),calc(50svh - 206px))}
 body.start:has(#box.open) .home-footer{visibility:hidden}
 body:not(.start) main{--measure:1200px;--rail:1200px;width:min(90%,1200px)}
 body:not(.start) #dock{grid-template-columns:1fr minmax(320px,55%) 1fr;gap:22px;padding:18px 0}
@@ -97,10 +96,6 @@ body:not(.start) #box:not(.open) #go:hover{background:var(--ci-mist)}
  body.start .home-intro h1{font-size:clamp(25px,8.5vw,41px)}
  .home-footer{flex-direction:column;justify-content:center;gap:0;padding-block:4px}
  body:not(.start) #dock{gap:7px}
- .result-tools{display:none}
- body:not(.start) #dock{grid-template-columns:44px minmax(0,1fr)}
- body.start:has(#box.open) .home-intro{display:none}
- body.start:has(#box.open) main{margin-top:12px}
 }
 @media(max-width:540px){
  body.start main,body:not(.start) main{width:calc(100% - 32px)}
@@ -120,18 +115,54 @@ body:not(.start) #box:not(.open) #go:hover{background:var(--ci-mist)}
  body.start #go svg{display:block}
  .home-nav{gap:9px;padding-inline:12px}
 }
-@media(max-height:790px){
- body.start:has(#box.open) .home-intro{display:none}
- body.start:has(#box.open) main{margin-top:18px}
-}
+
 @media(max-height:500px){
- body.start:has(#box.open) .home-nav{display:none}
  body.start .home-intro h1{margin-bottom:12px;font-size:26px}
  .home-footer,.home-nav{min-height:44px}
  body.start .examples{margin-top:4px}
 }
-@media(max-width:700px){
+@media(max-width:720px){
  body:not(.start) #dock .home-link{font-size:0;gap:0;min-width:44px;width:44px}
  body:not(.start) #dock .home-link .ci-mark{width:30px;height:32px}
- body:not(.start) main:has(#detail:not([hidden])) #dock{grid-template-columns:44px minmax(0,1fr);gap:7px}
+ body:not(.start) #dock,body:not(.start) main:has(#detail:not([hidden])) #dock{grid-template-columns:44px minmax(0,1fr) max-content;gap:7px}
+ body:not(.start) .result-tools{display:flex;gap:0;font-size:14px}
 }
+/* The home field and surrounding content keep the same footprint while typing. */
+body.start .home-intro p{text-align:center;margin:6px 0 18px;color:var(--ci-ink-2)}
+body.start:has(#box.open) .examples{visibility:hidden}
+@media(max-width:540px){
+ body:not(.start) #box .bar{padding-inline:8px 2px;gap:0}
+ body:not(.start) #box .bar>svg{display:none}
+ body:not(.start) #box .bar button{width:44px;min-width:44px}
+ body:not(.start) #q{font-size:16px}
+}
+@media(max-height:500px){
+ body.start .home-intro p{margin:4px 0 8px}
+ body.start main{padding-top:0}
+}
+.noJS{padding:1rem;max-width:60ch;margin-inline:auto}
+.noJS a{text-decoration:underline}
+dialog{padding:0 22px 20px;overflow:auto;scroll-padding:72px 0 12px;overscroll-behavior:contain}
+dialog .row{position:sticky;top:0;background:var(--ci-paper);z-index:2;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:64px;border-bottom:1px solid var(--ci-hair)}
+dialog .row h2{margin:0;line-height:1.12;padding:8px 0}
+dialog .row .icon{width:44px;height:44px;min-width:44px;display:grid;place-items:center;flex:none}
+dialog .row .icon svg{width:20px;height:20px}
+dialog .row .icon:hover{background:var(--ci-mist)}
+dialog h3{margin-block:18px 8px;font-size:18px}
+dialog a:not(.packList a){text-decoration:underline}
+@media(max-width:420px),(max-height:500px){
+ dialog{padding-inline:14px;max-height:92svh;scroll-padding-top:60px}
+ dialog .row{min-height:52px}
+ dialog .row h2{font-size:21px}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog:not([data-navigate]):not([open]),dialog:not([data-navigate]):not([open])::backdrop{
+  transition:opacity var(--ci-dur-exit) var(--ci-ease-exit),display var(--ci-dur-exit) allow-discrete,overlay var(--ci-dur-exit) allow-discrete;
+  opacity:0;pointer-events:none
+ }
+}
+#panelBody>.packList:first-child{margin-top:-20px}
+#panelBody>.packList:first-child>a:first-child{border-top:0}
+dialog :is(summary,nav a){min-height:44px}
+dialog :is(#infoContent,#panelBody) p a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+dialog summary{padding-block:10px}

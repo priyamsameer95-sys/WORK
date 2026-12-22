@@ -170,7 +170,30 @@ def read_pages(dest):
         for line in stream:
             if line.startswith('"'):
                 yield json.loads(gzip.decompress(base64.b64decode(line.strip()[1:-2],validate=True)))
+def format_table(dest, count):
+    """Index reported formats without fetching datasets.js during API searches.
+
+    Keep the original strings in a dictionary. The browser uses the same
+    normalization for badges and filters. Zero means no declared format.
+    """
+    table = {'': 0}
+    codes = bytearray()
+    for page in read_pages(dest):
+        for row in page:
+            value = (row[5] or '') if len(row) > 5 else ''
+            index = table.setdefault(value, len(table))
+            codes.extend(index.to_bytes(2, 'little'))
+    if len(codes) != 2 * count:
+        raise ValueError('Format index and dataset positions diverged')
+    packed = gzip.compress(codes, compresslevel=6, mtime=0)
+    return dict(labels=list(table), codes=base64.b64encode(packed).decode())
+
 def build(dest,block,head,n,refresh=False,refresh_apis=False):
+    extension = _build(dest,block,head,n,refresh,refresh_apis)
+    extension['formats'] = format_table(dest, extension['stats']['added']['datasets'])
+    return extension
+
+def _build(dest,block,head,n,refresh=False,refresh_apis=False):
     file=dest/'expansion.json'
     if refresh or not file.exists():return collect(block,head,n,dest)
     result=json.loads(file.read_text())

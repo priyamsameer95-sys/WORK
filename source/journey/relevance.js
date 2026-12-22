@@ -88,7 +88,7 @@ function apiEvidence(i) {
   const secondary=cardIndex.geo.secondary.api[i]||[];
   const where=rankField([region,...secondary.map(j=>cardIndex.geo.names[j])].join(' '));
   const result={
-    id, access, region, where, metadata:topic==='data',
+    id, access, region, where, metadata:topic==='data'||/repository metadata|ListMetadataFormats/i.test(title+' '+original+' '+(intro||'')),
     named:[normalize(title),normalize(original)],
     title:rankField(title), original:rankField(original),
     provider:rankField(provider), text:rankField(summary+' '+(intro||'')),
@@ -128,14 +128,17 @@ function evidenceRank(e,intent,task) {
   }
   // A catalog pointer is less direct than an actual measurement unless the
   // query asks about the catalog itself.
-  const metadataPenalty=e.metadata&&!/\b(catalogs?|catalogue|metadata|directory|portals?|index)\b/.test(base)?1:0;
+  const metadataPenalty=e.metadata&&!/\b(catalogs?|catalogue|metadata|directory|portals?|index|repositories|repository|archives?|oai|pmh|listmetadataformats)\b/.test(base)?1:0;
   const contiguous=terms.length>1 && (e.title.includes(phrase)||e.original.includes(phrase));
   const tier=contiguous?6:terms.length===related?5:terms.length===covered?4:covered?3:2;
   const reason=region&&e.region&&terms.some(t=>rankField(e.region).includes(' '+t+' '))?'Covers '+e.region:
     contiguous?'Phrase in title':named===terms.length?'Title match':
     related===terms.length?'Topic match':covered===terms.length?'Description or provider match':'Related search terms';
   const starts=terms.length&&e.title.startsWith(phrase);
-  return [tier-metadataPenalty,region,covered,named,usable*4+Number(starts)*2+Number(described===terms.length),reason];
+  // For a one-word topic, prefer a cataloged subject over an incidental
+  // word in an institution's name. Exact IDs, names and tasks still lead.
+  const subject=terms.length===1&&e.topic.includes(phrase);
+  return [tier-metadataPenalty+(subject?0.25:0),region,covered,named,usable*4+Number(starts)*2+Number(described===terms.length),reason];
 }
 function searchReason(id,query,listing) {
   if(!query)return '';

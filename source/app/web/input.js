@@ -133,9 +133,25 @@ let selected = -1,
   current,
   consented = false,
   locked = false;
-function say(str) {
+let queuedAnnouncement, currentAnnouncement;
+function say(str, owner = '') {
   clearTimeout(announcer);
-  announcer = setTimeout(() => (el('announce').textContent = str), 150);
+  queuedAnnouncement = owner;
+  announcer = setTimeout(() => {
+    queuedAnnouncement = '';
+    currentAnnouncement = owner;
+    el('announce').textContent = str;
+  }, 150);
+}
+function clearSuggestionMessage() {
+  if (queuedAnnouncement === 'suggestions') {
+    clearTimeout(announcer);
+    queuedAnnouncement = '';
+  }
+  if (currentAnnouncement === 'suggestions') {
+    currentAnnouncement = '';
+    el('announce').textContent = '';
+  }
 }
 function placeholder() {
   q.placeholder = innerWidth < 380
@@ -156,20 +172,35 @@ window.addEventListener('resize', () => {
 });
 window.visualViewport?.addEventListener('resize', adjustHeight);
 window.visualViewport?.addEventListener('scroll', adjustHeight);
-let suggestionRevision = 0;
-function closeList() {
+let suggestionRevision = 0, dismissal;
+function endSuggestionSession() {
+  clearTimeout(dismissal);
+  dismissal = undefined;
+  for (const node of [panel, quickDock, searchHelp]) {
+    node.hidden = true;
+    node.innerHTML = '';
+    node.inert = false;
+  }
+  box.classList.remove('open');
+  box.classList.remove('leaving');
+}
+function resetChoices() {
   suggestionRevision++;
   clearTimeout(timer);
-  suggestions = [];
+  clearSuggestionMessage();
+  suggestions = quickOptions = [];
   selected = -1;
-  panel.hidden = true;
-  panel.innerHTML = '';
-  quickOptions = [];
-  quickDock.hidden = searchHelp.hidden = true;
-  quickDock.innerHTML = searchHelp.innerHTML = '';
-  box.classList.remove('open');
-  q.setAttribute('aria-expanded', 'false');
   q.removeAttribute('aria-activedescendant');
+}
+function closeList(animate = false) {
+  resetChoices();
+  q.setAttribute('aria-expanded', 'false');
+  if (animate && !panel.hidden && !dismissal && typeof matchMedia !== 'undefined' &&
+      matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+    for (const node of [panel, quickDock, searchHelp]) node.inert = true;
+    box.classList.add('leaving');
+    dismissal = setTimeout(endSuggestionSession, 150);
+  } else endSuggestionSession();
 }
 function addSuggestion(label, d, opts) {
   const s = normalize(label);
@@ -189,39 +220,54 @@ function filterShortcuts(group, rules, kind) {
   if (kind === 's' && !rules.length) offer('access', 'No API key', 'No key', 'get');
   if (kind === 'd') offer('access', 'Open access', 'Open access', 'get');
   if (kind === 's' && !scope.try && group.live)
-    actions.push({ label: 'Testable', tone: '', patch: { try: true } });
-  offer('type', 'CSV', 'CSV', 'post');
+    actions.push({ label: 'Can test here', tone: '', patch: { try: true } });
+  offer('type', 'CSV', 'CSV');
   offer('type', 'JSON', 'JSON');
   return actions;
+}
+function scopedHits(result) {
+  if (typeof scope === 'undefined') return result;
+  const allowed = scope.guides ? new Set(guideSelection('guides').filter(x => x.kind === 's').map(x => x.id)) : null;
+  return narrow('s', allowed ? result.ids.filter(id => allowed.has(id)) : result.ids, scope);
+}
+// Completions must lead to matches in the current scope. Dataset matches
+// arrive separately, after typing settles, without blocking the field.
+function completionAvailable(term) {
+  if (typeof scope !== 'undefined' && scope.tab === 'datasets') return false;
+  return scopedHits(lookup(term)).ids.length > 0;
 }
 function showSuggestions() {
   if (!ready) return;
   const typed = q.value.trim(),
     n = normalize(typed);
-  closeList();
-  if (!n || ime || document.activeElement !== q) return;
+  if (dismissal) endSuggestionSession();
+  resetChoices();
+  if (!n || ime || document.activeElement !== q) return closeList();
   const hits = lookup(typed, true),
     opts = [],
     recommended = [];
-  if (hits.correction) addSuggestion(hits.correction, null, recommended);
+  if (hits.correction && completionAvailable(hits.correction)) addSuggestion(hits.correction, null, recommended);
   if (!hits.rules.length) {
     for (const [str, text] of prompts) {
-      if (text !== n && text.startsWith(n) && lookup(str).items.length)
+      if (text !== n && text.startsWith(n) && completionAvailable(str))
         addSuggestion(str, null, recommended);
       if (recommended.length >= 2) break;
     }
   } else if (hits.items.length && !hits.correction && n.length > 4) {
     for (const [str, text] of prompts) {
-      if (text.startsWith(n) && lookup(str).items.length) addSuggestion(str, null, recommended);
+      if (text.startsWith(n) && completionAvailable(str)) addSuggestion(str, null, recommended);
       if (recommended.length === 1) break;
     }
+  }
+  if (!n && typeof scope !== 'undefined') {
+    for (let i=opts.length-1;i>=0;i--) if (!completionAvailable(opts[i].label)) opts.splice(i,1);
   }
   for (const s of recommended) addSuggestion(s.label, null, opts);
   // Even a term without completions can still be searched across the catalog.
   if (n && !opts.length) opts.push({label: typed, d: null, submit: true});
   // Avoid offering API shortcuts outside the selected result set.
   const showAPIs = typeof scope === 'undefined' || scope.tab !== 'datasets';
-  if (n.length >= 2 && typeof scope !== 'undefined' && typeof pilotGuides !== 'undefined' && !['apis','countries'].includes(scope.tab) && !scope.try) {
+  if (!hits.rules.length && n.length >= 2 && typeof scope !== 'undefined' && typeof pilotGuides !== 'undefined' && !['apis','countries'].includes(scope.tab) && !scope.try) {
     for (const g of Object.values(pilotGuides)) {
       if (g.kind !== 'dataset' || opts.length >= 3 || !narrow('d', [g.position], scope).ids.length) continue;
       const task = matchedTask('d:'+g.position, typed);
@@ -231,9 +277,11 @@ function showSuggestions() {
   }
   // Filter before truncation so a valid result beyond the first group can surface.
   const apiGroup = showAPIs && typeof scope !== 'undefined' && hits.ids
-    ? narrow('s', hits.ids, scope) : null;
+    ? scopedHits(lookup(typed)) : null;
   const quick = filterShortcuts(apiGroup, hits.rules, 's');
-  const possible = !showAPIs ? [] : apiGroup && hasFilters()
+  if (n.length >= 2 && typeof scope !== 'undefined' && scope.tab === 'all' && supportsFilters('d',scope))
+    quick.push({label:'Search datasets',tone:'',patch:{tab:'datasets'}});
+  const possible = !showAPIs ? [] : apiGroup
     ? Array.from(apiGroup.ids.slice(0,8), i => ({
         i, n:recordName(head[i]), host:head[i][3]||head[i][2]
       }))
@@ -247,7 +295,7 @@ function showSuggestions() {
       continue;
     addSuggestion(d.n, d, opts);
   }
-  if (n.length>=3 && typeof scope !== 'undefined' && scope.tab==='datasets' && !hits.rules.length) {
+  if (n.length>=3 && typeof scope !== 'undefined' && scope.tab==='datasets' && supportsFilters('d',scope)) {
     const revision = suggestionRevision;
     // Only search the full dataset index for an intentional, settled dataset query.
     timer=setTimeout(async()=>{
@@ -265,7 +313,7 @@ function showSuggestions() {
         records.forEach((result,index)=>{
           if(result.status==='fulfilled' && next.length<4){
             const row=result.value;
-            addSuggestion(row.service,{i:candidates[index],kind:'d',host:row.publisher||row.originName},next);
+            addSuggestion((typeof datasetTitle==='function' && datasetTitle(row)) || row.service,{i:candidates[index],kind:'d',host:row.publisher||row.originName},next);
           }
         });
         const datasetFilters=filterShortcuts(group,hits.rules,'d');
@@ -276,13 +324,13 @@ function showSuggestions() {
   renderSuggestions(opts,typed,n,quick);
 }
 function renderSuggestions(opts, typed, n, quick) {
-  const recent = n ? [] : recentTopics();
+  const recent = n ? [] : recentTopics().filter(completionAvailable);
   if (recent.length) {
     opts = [...recent.map(label => ({label, recent:true})),
       ...opts.filter(item => !recent.includes(item.label))].slice(0, 6);
     quick = [{label: 'Clear recent', clear: true, tone: ''}];
   }
-  if (!opts.length) return;
+  if (!opts.length) return closeList();
   suggestions = opts;
   quickOptions = quick;
   quickDock.hidden = !quick.length;
@@ -325,7 +373,7 @@ function renderSuggestions(opts, typed, n, quick) {
   q.setAttribute('aria-expanded', 'true');
   adjustHeight();
   say(opts.length + (opts.length === 1 ? ' suggestion.' : ' suggestions.') +
-    ' Use the arrow keys to choose or press Enter to search.' + (quick.length && !recent.length ? ' Tab for filters.' : ''));
+    ' Use the arrow keys to choose or press Enter to search.' + (quick.length && !recent.length ? ' Tab for filters.' : ''), 'suggestions');
 }
 function choose(i) {
   const s = suggestions[i];
@@ -352,10 +400,11 @@ function setOption(i) {
   } else q.removeAttribute('aria-activedescendant');
 }
 function changed() {
-  closeList();
   clear.hidden = !q.value;
-  if (!q.value.trim()) return;
-  if (!ime) timer = setTimeout(showSuggestions, 65);
+  if (!q.value.trim() || ime) return closeList();
+  if (!panel.hidden) return showSuggestions();
+  resetChoices();
+  timer = setTimeout(showSuggestions, 65);
 }
 q.addEventListener('compositionstart', () => {
   ime = true;
@@ -367,7 +416,7 @@ q.addEventListener('compositionend', () => {
 });
 q.addEventListener('input', changed);
 q.addEventListener('click', () => {
-  if (panel.hidden && !ime) showSuggestions(true);
+  if ((panel.hidden || dismissal) && !ime) showSuggestions(true);
 });
 q.addEventListener('keydown', (e) => {
   if (e.isComposing || ime) return;
@@ -381,15 +430,10 @@ q.addEventListener('keydown', (e) => {
     if (panel.hidden && active && active !== q.value) {
       q.value = active;
       clear.hidden = false;
-    } else closeList();
+    } else closeList(true);
     return;
   }
-  if (e.key === 'Tab' && !e.shiftKey && quickOptions.length) {
-    e.preventDefault();
-    setOption(-1);
-    quickDock.querySelector('button').focus();
-    return;
-  }
+  if (e.key === 'Tab') setOption(-1);
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
     e.preventDefault();
     if (panel.hidden) showSuggestions();
@@ -401,28 +445,28 @@ q.addEventListener('keydown', (e) => {
     if (selected < 0) rememberTopic(q.value);
     if (selected >= 0) choose(selected);
     else search(q.value);
-  } else if (['Tab', 'ArrowLeft', 'ArrowRight', 'End', 'Home'].includes(e.key)) closeList();
+  } else if (['ArrowLeft', 'ArrowRight', 'End', 'Home'].includes(e.key)) closeList();
 });
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!ime) rememberTopic(q.value);
   if (!ime) search(q.value);
 });
-q.addEventListener('blur', (e) => {
-  if (!locked && !quickDock.contains(e.relatedTarget)) closeList();
+// Moving between Search, Clear and shortcuts must keep the field anchored.
+form.addEventListener('focusout', e => {
+  if (!locked && !form.contains(e.relatedTarget)) closeList();
 });
-quickDock.addEventListener('mousedown', e => e.preventDefault());
-quickDock.addEventListener('focusout', (e) => {
-  if (!quickDock.hidden && e.relatedTarget !== q && !quickDock.contains(e.relatedTarget)) closeList();
+form.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) locked = true;
+});
+form.addEventListener('mousedown', e => {
+  if (e.target.closest('button')) e.preventDefault();
 });
 quickDock.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     e.preventDefault();
     q.focus();
-    closeList();
-  } else if (e.key === 'Tab' && e.shiftKey && e.target === quickDock.querySelector('button')) {
-    e.preventDefault();
-    q.focus();
+    closeList(true);
   }
 });
 quickDock.addEventListener('click', (e) => {

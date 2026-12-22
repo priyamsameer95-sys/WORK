@@ -16,7 +16,12 @@
 }
 #quickFilters [data-tone]{padding:4px 10px;background:var(--ci-mist)}
 #quickFilters [data-tone=get]{background:var(--ci-tint-get);color:var(--ci-signal-get)}
-#quickFilters [data-tone=post]{background:var(--ci-tint-post);color:var(--ci-signal-post)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes ci-suggest-exit{from{opacity:1}to{opacity:0}}
+ #box.open.leaving :is(#suggest,#quickFilters,#searchHelp){
+  pointer-events:none;animation:ci-suggest-exit var(--ci-dur-exit) var(--ci-ease-exit) forwards
+ }
+}
 #quickFilters button:hover span,#quickFilters button:active span{
  background:var(--ci-ink);color:var(--ci-paper)
 }

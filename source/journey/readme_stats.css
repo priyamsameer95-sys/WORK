@@ -34,7 +34,7 @@ main:has(#detail:not([hidden]) .statsGuide){--size:928px}
 #statsEditor{min-width:0;border-radius:0;border:1px solid var(--ci-hair);box-shadow:none;overflow:hidden;background:var(--ci-paper)}
 .sgCanvas{background-color:var(--subtle);background-image:radial-gradient(var(--ci-hair) .7px,transparent 1px);background-size:14px 14px;border-bottom:1px solid var(--edge);padding:12px 20px 18px}
 .sgBar{justify-content:space-between;font-size:13px;color:var(--quiet);line-height:1.45}
-.sgBar a,.sgReset{font-weight:550;color:var(--copy);min-height:28px}
+.sgBar a,.sgReset{font-weight:550;color:var(--copy);min-height:44px}
 .sgCanvas .sgBar>*{background:var(--subtle)}
 .sgOutput{display:flex;align-items:center;justify-content:center;min-height:203px;text-align:center;font-size:15px;color:var(--copy);line-height:1.5;text-wrap:balance}
 .sgOutput img{display:block;max-width:100%;height:auto;max-height:300px}
@@ -42,18 +42,18 @@ main:has(#detail:not([hidden]) .statsGuide){--size:928px}
 .sgFields{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:12px}
 .sgFields:has(input[name=repo]){grid-template-columns:1.05fr 1.45fr 1fr}
 .sgFields label{min-width:0;color:var(--copy);font-size:13px;font-weight:550;line-height:1.4}
-.sgFields input,.sgFields select{display:block;width:100%;height:40px;background:white;border:1px solid var(--ci-hair);border-radius:0;padding:0 10px;margin-top:5px;font:400 15px/1.2 var(--ci-body);color:var(--ink)}
+.sgFields input,.sgFields select{display:block;width:100%;min-height:44px;background:white;border:1px solid var(--ci-hair);border-radius:0;padding:0 10px;margin-top:5px;font:400 15px/1.2 var(--ci-body);color:var(--ink)}
 .sgFields select{cursor:pointer}
 .sgFields [aria-invalid=true]{border-color:var(--accent)}
 #statsIssue:not(:empty){font-size:13px;color:var(--accent);margin-top:8px}
 #statsEditor form .sgBar{margin-top:14px}
-.sgRun{justify-content:center;font-size:14px;padding:0 18px;min-width:144px;border-radius:0;height:39px;background:var(--ink);color:white;font-weight:560}
+.sgRun{justify-content:center;font-size:14px;padding:0 18px;min-width:144px;border-radius:0;min-height:44px;background:var(--ink);color:white;font-weight:560}
 .sgRun svg{height:13px;width:13px;fill:currentColor}
 .sgRun:hover{color:var(--ci-paper);background:var(--ci-ink-2)}
 .statsGuide button:disabled{opacity:.54;cursor:default}
 .sgEmbed{padding:10px 20px 18px;border-top:1px solid var(--edge);display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:9px}
 .sgEmbed [role=group]{display:flex;gap:18px}
-.sgEmbed button{color:var(--quiet);font-weight:550;font-size:13px;line-height:1.5;min-height:34px}
+.sgEmbed button{white-space:nowrap;color:var(--quiet);font-weight:550;font-size:13px;line-height:1.5;min-height:44px}
 .sgEmbed button[aria-pressed=true]{color:var(--ink);box-shadow:none}
 .sgEmbed button:hover,.sgEmbed .sgCopy{color:var(--accent)}
 .sgCopy svg{width:15px;height:15px}
@@ -114,3 +114,14 @@ main:has(#detail:not([hidden]) .statsGuide){--size:928px}
  .sgMeta a{display:none}
  .sgRef p a{font-size:12px}
 }
+
+.sgEmbed .sgCopy{min-width:104px;justify-content:center}
+@media(max-width:580px){
+  .sgEmbed{grid-template-columns:minmax(0,1fr)}
+  .sgEmbed [role=group]{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:0}
+  .sgEmbed [role=group] button{padding-inline:2px}
+  .sgEmbed .sgCopy{justify-self:start}
+}
+
+#statsEditor .sgBar [role=status]{overflow-wrap:anywhere;min-width:0}
+#statsEditor .sgBar{flex-wrap:wrap}

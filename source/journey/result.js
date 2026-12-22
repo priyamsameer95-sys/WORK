@@ -15,6 +15,29 @@ const resultIcon = k => '<svg class="rc-icon rc-'+k+'" viewBox="0 0 24 24" aria-
 const topicKeys = Object.keys(cardIndex.topics);
 let datasetSkin = atob(cardIndex.datasetCodes);
 const topicName = key => cardIndex.topics[key]?.[0] || 'Data catalogs';
+// Treat publisher-declared formats separately from the catalog delivery route.
+// Keep the selector usable even when a source invents a free-form file label.
+function reportedFormats(raw){
+  const known={
+    wms:'WMS',wfs:'WFS','ogc:wms':'WMS','ogc:wfs':'WFS','ogc:wcs':'WCS',wcs:'WCS',
+    'www:link-1.0-http--link':'Link','web page':'Web page','arcgis geoservices rest api':'ArcGIS REST',
+    'tsfile':'TSFile', 'agent-traces':'Agent traces',document:'Document',gml:'GML',gpkg:'GeoPackage',
+    csv:'CSV',tsv:'TSV',json:'JSON',jsonl:'JSONL',ndjson:'JSONL',geojson:'GeoJSON',
+    xml:'XML',xls:'XLS',xlsx:'XLSX',pdf:'PDF',zip:'ZIP',txt:'Text',text:'Text',html:'HTML',
+    parquet:'Parquet','optimized-parquet':'Parquet','vnd.apache.parquet':'Parquet',
+    arrow:'Arrow',shp:'Shapefile','esri shapefile':'Shapefile','esri shapefile (shp)':'Shapefile',
+    'mapinfo tab':'MapInfo TAB',kml:'KML',kmz:'KMZ',rdf:'RDF','rdf+xml':'RDF',
+    'ld+json':'JSON-LD',imagefolder:'Image folder',audiofolder:'Audio folder',webdataset:'WebDataset'
+  };
+  const names=[];
+  for(const token of (raw||'').split(/[,;]/)){
+    const key=token.trim().toLowerCase().replace(/^(application|text)\//,'');
+    if(!key || /^(inconnu|unknown|null|none|n\/a)$/.test(key))continue;
+    const label=Object.hasOwn(known,key)?known[key]:'Other format';
+    if(!names.includes(label))names.push(label);
+  }
+  return names;
+}
 const safeScene = (key,v) => topicKeys.includes(key) && Number.isInteger(v) && v>0 && v<5 ? key+'-'+v : 'data-1';
 const recordName = (row) => cardIndex.api[row[0]]?.[2] || row[1];
 // A credential label describes access only. It never establishes live availability.
@@ -43,11 +66,17 @@ function modelForDataset(r,index){
     'Indicator metadata':'Indicator metadata','MCP endpoint':'MCP endpoint'};
   const agency=r.publisher||r.originName;
   const details=[agency!==r.originName?r.originName:'',r.asof&&r.asof!=='0'?'Catalog date '+r.asof:''].filter(Boolean);
-  if(r.extension)return {id,index,type:'d',topic,variant,title:r.service,by:agency,region:r.area,icon:'dataset',
-    summary:[r.originName,r.key==='hub'?r.raw[7]?.replaceAll('_',' '):'',r.asof?'Updated '+r.asof:''].filter(Boolean).join(' · '),
-    access:'Check access',info:r.format?.split(',')[0]?.slice(0,20)||r.route_role,live:false};
-  return {id,index,type:'d',topic,variant,title:r.service,by:agency,region:r.area,icon:'dataset',
-    summary:(r.key.startsWith('sat-') && r.data)||details.join(' · ')||r.route_role||'Dataset reference',access:cardIndex.datasetAccess[r.access]||'Check access',
+  const title=(typeof datasetTitle==='function'&&datasetTitle(r))||r.service;
+  const summary=typeof datasetDescription==='function'&&datasetDescription(r);
+  if(r.extension){
+    const formats=reportedFormats(r.format);
+    const info=formats.length?formats.join(' · '):r.route_role;
+    return {id,index,type:'d',topic,variant,title,rawTitle:r.service,by:agency,region:r.area,icon:'dataset',
+      summary:summary||[r.originName,r.key==='hub'?r.raw[7]?.replaceAll('_',' '):'',r.asof?'Updated '+r.asof:''].filter(Boolean).join(' · '),
+      access:'Check access',info,live:false};
+  }
+  return {id,index,type:'d',topic,variant,title,rawTitle:r.service,by:agency,region:r.area,icon:'dataset',
+    summary:summary||(r.key.startsWith('sat-') && r.data)||details.join(' · ')||r.route_role||'Dataset reference',access:cardIndex.datasetAccess[r.access]||'Check access',
     info:descriptors[r.route_role]||(r.key.startsWith('sat-')?r.route_role:'Dataset'),live:false};
 }
 // Only use public GET presets from the tester. Neither a docs URL nor a
@@ -79,8 +108,8 @@ function ledgerMeta(m,copy){
   const notice=m.notice?'<span data-signal="'+(m.notice==='Unmaintained'?'del':'patch')+'">'+esc(m.notice)+'</span>':'';
   return notice+'<span class="rc-human" data-signal="'+signal+'">'+esc(m.access)+'</span>'+
     '<span class="rc-dev" data-signal="'+signal+'">'+esc(ledgerAccess(m.access))+'</span>'+
-    '<span class="rc-format"'+(failure?' data-signal="del"':/^CSV$/i.test(format)?' data-signal="post"':'')+'>'+esc(format)+'</span>'+
-    '<span class="rc-dev rc-machine">'+esc(dev)+'</span>';
+    '<span class="rc-format"'+(failure?' data-signal="del"':'')+'>'+esc(format)+'</span>'+
+    (m.type==='d'?'':'<span class="rc-dev rc-machine">'+esc(dev)+'</span>');
 }
 function cardMarkup(m,link='',ledger=false){
   const {id,index,type,topic,variant,title,by,region,summary,access,info,icon,live}=m;
@@ -90,7 +119,7 @@ function cardMarkup(m,link='',ledger=false){
   const attrs=link?'href="'+esc(link)+'"'+(link.startsWith('#')?' data-act="open:'+type+':'+index+'"':''):'type="button" data-act="open:'+type+':'+index+'"';
   const label=topicName(topic);
   // A short explanation is useful only when the matched task isn't obvious from the title.
-  const why=/^(Matched task · |Exact dataset ID|Exact API ID)/.test(m.reason||'')?m.reason:'';
+  const why=/^(Featured guide|Matched task · |Exact dataset ID|Exact API ID)/.test(m.reason||'')?m.reason:'';
   const kind=type==='d'?'Dataset':'API';
   const host=ledger && /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(by);
   const provider=host ? ({
@@ -98,7 +127,8 @@ function cardMarkup(m,link='',ledger=false){
     'data.gouv.fr':'Open Data France','geo.admin.ch':'Swiss Federal Geoportal',
     'datos.gob.es':'Open Data Spain','dados.gov.pt':'Open Data Portugal'
   })[by.toLowerCase()] : '';
-  const line=['<span class="rc-publisher'+(host&&!provider?' rc-dev':'')+'" title="'+esc(by)+'">'+resultIcon(icon)+'<span>'+esc(provider||by)+'</span></span>',
+  const source=provider||(host?'Source · '+by:by)||'Source unspecified';
+  const line=['<span class="rc-publisher" title="'+esc(by)+'">'+resultIcon(icon)+'<span>'+esc(source)+'</span></span>',
     region?'<span class="rc-region">'+esc(region)+'</span>':'',
     '<span class="rc-topic">'+esc(label)+'</span>'].filter(Boolean);
   const accessIcon=/^(No API key required|No key, |Keyless index)/i.test(access)?'unlocked':
@@ -109,7 +139,8 @@ function cardMarkup(m,link='',ledger=false){
   const copy=ledger && type==='s' && !!ledgerEndpoint(id);
   const transfer=copy?'<button type="button" class="rc-transfer" aria-describedby="'+ref+'-title">'+
     '<span class="rc-human">Copy endpoint</span><span class="rc-dev">Copy curl</span></button>':'';
-  const meta='<div class="rc-meta" id="'+ref+'-access">'+(ledger?ledgerMeta(m,copy):
+  const raw=ledger && type==='d'?'<span class="rc-dev rc-machine">'+esc(m.rawTitle&&m.rawTitle!==title?m.rawTitle+' · '+id:id)+'</span>':'';
+  const meta='<div class="rc-meta" id="'+ref+'-access">'+(ledger?ledgerMeta(m,copy)+raw:
     '<span data-signal="'+accessSignal(access)+'">'+resultIcon(accessIcon)+esc(access)+'</span><span>'+resultIcon(kindIcon)+esc(info)+'</span>')+'</div>';
   return '<article class="rc-card rc-'+asset+(live?' rc-playable':'')+'" data-scene="'+asset+'" data-topic="'+esc(topic)+'" data-listing="'+esc(id)+'">'+
     '<div class="rc-copy">'+

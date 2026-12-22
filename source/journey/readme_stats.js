@@ -96,9 +96,9 @@ function showReadmeStats(root,ctx,guide) {
   // Keep at most one successful preview per case, only for this visit.
   const received=[];
   const edits=ctx.options.map(p=>Object.fromEntries(p.fields.map(f=>[f.key,f.default])));
-  let mode=start.key==='pin'||/\b(website|html)\b/i.test(active)?'HTML':'Markdown',snippet=null,feedback;
+  let mode=start.key==='pin'||/\b(website|html)\b/i.test(active)?'HTML':'Markdown',snippet=null;
   function updateCode() {
-    clearTimeout(feedback);
+    resetCopy(copy);
     copy.disabled=!snippet;
     copy.querySelector('span').textContent='Copy';
     copy.setAttribute('aria-label','Copy '+mode);
@@ -113,8 +113,8 @@ function showReadmeStats(root,ctx,guide) {
     $('.sgEmbed p').innerHTML=esc(help)+(mode==='Markdown'&&ctx.i===0?' '+link('https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme','Set up a profile README'):'');
   }
   function display(label,message,src) {
-    state.textContent=label;
-    canvas.setAttribute('role',label==='Preview failed'?'alert':'group');
+    requestStatus(state,label,label==='Preview failed'?'del':label.startsWith('Live response')?'get':'');
+    canvas.setAttribute('role','group');
     canvas.replaceChildren();
     if(src){
       // Never inline a provider's SVG into the page.
@@ -125,8 +125,9 @@ function showReadmeStats(root,ctx,guide) {
     }else canvas.textContent=message;
   }
   function update() {
+    const wasRunning=!!ctx.controller;
     cancelTrial();
-    if(run&&run.disabled)run.innerHTML=icon('play')+'Preview card';
+    if(run)run.innerHTML=icon('play')+'Preview card';
     const plan=ctx.options[ctx.i],params=edits[ctx.i],data=new FormData(form);
     let warning='';
     for(const f of plan.fields){
@@ -148,9 +149,10 @@ function showReadmeStats(root,ctx,guide) {
     const sample=snippet&&examples.cards[snippet.URL];
     const last=received[ctx.i];
     if(last && last.url===snippet?.URL)display('Last preview · '+last.at,'',last.data);
-    else if(sample)display('Saved example · '+shortDay(examples.date),'',sample);
+    else if(sample)display('Saved example · Captured '+shortDay(examples.date),'',sample);
     else if(!snippet)display('Preview unavailable','Check the highlighted field below.');
     else display('Inputs changed',cardLive?'Select Preview card to see your changes.':'Select Open SVG to see your changes online.');
+    if(wasRunning)requestStatus(state,'Preview cancelled after edit. '+state.textContent);
   }
   function select(i) {
     ctx.i=i;
@@ -169,34 +171,26 @@ function showReadmeStats(root,ctx,guide) {
     received[ctx.i]=null;
     for(const f of ctx.options[ctx.i].fields)edits[ctx.i][f.key]=f.default;
     select(ctx.i);
+    form.querySelector('input,select')?.focus();
+    say('Example inputs restored.');
   };
   form.oninput=update;
-  copy.onclick=async()=>{
-    const value=code.textContent;
-    try {
-      await navigator.clipboard.writeText(value);
-      if(code.textContent!==value)return;
-      copy.querySelector('span').textContent='Copied';
-      say(mode+' copied');
-      clearTimeout(feedback);
-      feedback=setTimeout(()=>copy.querySelector('span').textContent='Copy',1600);
-    }catch{
-      if(!code.isConnected||code.textContent!==value)return;
-      const range=document.createRange();
-      range.selectNodeContents(code);
-      getSelection().removeAllRanges();getSelection().addRange(range);
-      copy.querySelector('span').textContent='Selected';
-      say('Text selected. Use your device’s Copy command.');
-    }
-  };
+  copy.onclick=()=>copyText(copy,code,copy.querySelector('span'));
   form.onsubmit=async event=>{
     event.preventDefault();
-    if(!cardLive||!snippet||ctx.controller)return;
+    if(!cardLive||!snippet)return;
+    if(ctx.controller){
+      cancelTrial();
+      run.innerHTML=icon('play')+'Preview card';
+      display('Preview cancelled','Your inputs are unchanged.');
+      return;
+    }
     const url=snippet.URL,controller=new AbortController();
     ctx.controller=controller;
     const current=()=>view===ctx&&ctx.controller===controller;
     const timer=setTimeout(()=>controller.abort(),16500);
-    run.disabled=true;run.textContent='Loading…';
+    const sent=new Date().toLocaleString();
+    run.textContent='Cancel preview';
     display('Loading preview','Requesting a card from the public service…');
     try{
       const response=typeof hostedIndex!=='undefined'&&hostedIndex?await hostedRead({url,format:'SVG'},controller.signal):await fetch('/api/try',{method:'POST',credentials:'omit',cache:'no-store',
@@ -207,8 +201,8 @@ function showReadmeStats(root,ctx,guide) {
       if(!response.ok||body.error||body.url!==url||!/^data:image\/svg\+xml;base64,[A-Za-z0-9+/]+=*$/.test(body.data))
         display('Preview failed',body.error||'The service did not return the requested card. Check your inputs or try again later.');
       else {
-        received[ctx.i]={url,data:body.data,at:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
-        display('Live response · HTTP '+body.http,'',body.data);
+        received[ctx.i]={url,data:body.data,at:'GET · '+sent};
+        display('Live response · HTTP '+body.http+' · GET · '+sent,'',body.data);
       }
     }catch(err){
       if(current())display('Preview failed',err.name==='AbortError'?'The service took too long to respond. Try again later.':typeof hostedIndex!=='undefined'&&hostedIndex?hostedError(err):'Could not reach the local tester. You can still open the SVG or copy the code.');

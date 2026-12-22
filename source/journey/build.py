@@ -29,7 +29,7 @@ def markup(shell, services, datasets):
     mark=(HERE/'mark.svg').read_text().strip()
     intro=intro.replace('@@MARK@@',mark)
     submit = navigation[navigation.index('<a href='):navigation.index('</a>')+4].replace('Submit an index','Submit')
-    shell = shell.replace('</form>', '</form>\n<nav class="result-tools" aria-label="Page tools">'+submit+'<button type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>',1)
+    shell = shell.replace('</form>', '</form>\n<nav class="result-tools" aria-label="Page tools">'+submit+'<button id="pageMenu" type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>',1)
     icon='data:image/svg+xml;base64,'+base64.b64encode(mark.encode()).decode()
     shell=swap(shell, '</title>', '</title>\n<link rel="icon" href="'+icon+'">')
     shell = swap(shell, '<h1>Find the right <em>API.</em></h1>', intro)
@@ -229,7 +229,7 @@ report['artwork']={f.stem:hashlib.sha256(f.read_bytes()).hexdigest() for f in so
 report['dataset_scope']='One byte for each dataset in the source snapshot, ordered by dataset ID.'
 report['reference_ids']=['water-004','api-0034','community-0','community-6','community-7']
 
-controller=(p/'readings.js').read_text()+'\n'+(p/'editor.js').read_text()+'\n'+(p/'direct.js').read_text()+'\n'+(p/'post_trial.js').read_text()+'\n'+(p/'preview.js').read_text()+'\n'+renderer(db)+'\n'+(p/'library.js').read_text()
+controller=(p/'readings.js').read_text()+'\n'+(p/'editor.js').read_text()+'\n'+(p/'direct.js').read_text()+'\n'+(p/'post_trial.js').read_text()+'\n'+(p/'preview.js').read_text()+'\n'+(p/'record_copy.js').read_text()+'\n'+renderer(db)+'\n'+(p/'library.js').read_text()
 # Keep the illustration archive out of normal searches. Only the library loads it.
 base_cards=(p/'result.css').read_text()
 artwork=css(True)[len(base_cards):]
@@ -252,7 +252,7 @@ for face in (p/'fonts').iterdir():
 for key in ('post_reads.py','request_rules.py','serve.py','test_serve.py'):
     copyfile(p/key,dest/key)
 (dest/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-(dest/'index.html').write_text(shell.replace('<main>','<noscript><style>body.start main{display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p></noscript><main>').replace('</head>','<link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>'))
+(dest/'index.html').write_text(shell.replace('<main>','<noscript><style>body.start :is(main,.home-footer,.home-nav){display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p><nav class="noJS" aria-label="Catalog resources"><a href="/directory/sources">Sources and coverage</a> · <a href="/catalog/index.json">Catalog manifest (JSON)</a> · <a href="/catalog/schema.json">Record schema (JSON)</a> · <a href="https://github.com/priyamsameer95-sys/WORK/issues/new">Submit on GitHub</a></nav></noscript><main>').replace('</head>','<link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>'))
 (dest/'preview.js').write_text(client(True))
 (dest/'preview.css').write_text(style)
 library_doc=shell.split('</head>')[0].replace('href="/preview.css"','href="preview.css"')+'''</head><body><script src="preview.js"></script><script>
@@ -292,7 +292,7 @@ if not portable:
       'explore.js','test_explore.py','test_json_default.py','guide_excerpts.json','popularity.js','popularity.py','test_popularity.py','github_map.json','github_signals.json','github_signals.py',
       'dataset_signals.py','dataset_signals.json','test_dataset_signals.py','package_map.json','package_signals.py',
       'package_signals.json','test_package_signals.py','french_signals.py','french_signals.json','test_french_signals.py','facets.js','browse.js','browse.css','test_browse.py','geography.py','test_geography.py','test_design.rb','landscape.py','labels.py','classify.py','scenes.py','card_parts.py','aquifer.svg','topics.json','overrides.json',
-      'audit_inputs.py','editor.js','direct.js','request_rules.py','tester.py','community_routes.py','registry_routes.py','directory_routes.py',
+      'audit_inputs.py','record_copy.js','test_editor_repair.py','test_ui_release.py','test_library.cjs','editor.js','direct.js','request_rules.py','tester.py','community_routes.py','registry_routes.py','directory_routes.py',
       'test_tester.py','test_community_routes.py','test_registry_routes.py','test_directory_routes.py',
       'approved-routes.json','result.css','result.js','preview.js','readings.js','test_readings.cjs','preview.css','library.css','library.js','test_serve.py','serve.py',
       'Maharashtra.json','Karnataka.json','Tamil Nadu.json','Gujarat.json','test_cards.py','render_test.cjs','reference.json']:

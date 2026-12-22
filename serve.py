@@ -16,7 +16,7 @@ import threading
 import time
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qsl, unquote, urlsplit
+from urllib.parse import parse_qsl, quote, unquote, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent
 FILES = {
@@ -229,7 +229,7 @@ def decode(code, body, fmt='json', accept_mislabelled=False):
     return http, value
 
 
-def preview(url, plan=None):
+def preview(url, plan=None, *, preserve_json=False):
     plan=plan or {}
     host = check_url(url)
     fmt=plan.get('format','json')
@@ -247,6 +247,15 @@ def preview(url, plan=None):
         # Keep the strict JSON parser and never pass HTML through to the client.
         http, data = decode(*results,fmt,accept_mislabelled=host in (
             'search.worldbank.org','automationexercise.com','estadisticas.bcrp.gob.pe'))
+        if preserve_json and fmt == 'json':
+            # decode() validated the payload above. Keep the exact numeric tokens
+            # and spacing for the editor, without serializing the response twice.
+            source = results[1].rpartition(b'\n')[0]
+            try:
+                raw = source.decode(json.detect_encoding(source))
+            except UnicodeError:
+                raise Problem(502, 'The provider returned unreadable JSON.', http)
+            return {'http': http, 'rawJSON': raw, 'url': url}
         return {'http': http, 'data': data, 'url': url}
 
 
@@ -382,7 +391,7 @@ def pilot_search(catalog, query):
 _GUIDE_STYLE = """
 <style>
 @font-face{font-family:Inter;src:url('/fonts/inter.woff2') format('woff2');font-weight:400 600;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('/fonts/space-grotesk.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/space-grotesk.woff2') format('woff2');font-weight:300 700;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('/fonts/jetbrains-mono.woff2') format('woff2');font-weight:400;font-display:swap}
 :root{
   --ci-paper:#FFFFFF;--ci-mist:#F3F5F7;--ci-ink:#0B0D10;--ci-ink-2:#2C323B;--ci-mute:#48505B;--ci-hair:#D8DDE3;
@@ -390,23 +399,31 @@ _GUIDE_STYLE = """
   font:16px/1.62 Inter,system-ui,sans-serif;background:var(--ci-paper);color:var(--ci-ink-2)
 }
 *{box-sizing:border-box}
-body{max-width:50rem;margin:0 auto;padding:1rem clamp(1rem,4vw,2rem) 4rem;overflow-wrap:anywhere}
+body{margin:0;padding-bottom:4rem;overflow-wrap:anywhere}
+header,main,footer{width:min(90%,1200px);margin-inline:auto}
+main{margin-block:20px 40px}
+main>*{max-width:50rem}
+main>article,main>.tools{max-width:100%}
+main p{max-width:72ch}
+.skip{position:absolute;left:-400px;padding:12px;background:white;z-index:1}.skip:focus{left:12px}
 header,.meta,.tools,footer{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem}
-header{border-bottom:1px solid var(--ci-hair);padding-block-end:1rem;justify-content:space-between}
+header{min-height:92px;gap:8px 24px;border-bottom:1px solid var(--ci-hair);padding-block:18px;justify-content:space-between}
+header nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px}
+header nav a{min-width:44px;text-decoration:none}
 a,button,summary{color:var(--ci-ink);min-height:var(--ci-tap-min);font-weight:500;cursor:pointer}
 a{display:inline-flex;align-items:center;max-width:100%;text-underline-offset:.2em;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--ci-ink);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--ci-ink);outline-offset:3px}
 a:hover,summary:hover{background:var(--ci-mist);text-decoration:underline}
 a:active,summary:active{background:var(--ci-hair)}
 .brand,h1,h2,h3{color:var(--ci-ink);font:600 1.25rem/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.028em;text-wrap:pretty}
-.brand{gap:.65em;white-space:nowrap;text-decoration:none}
-.brand svg{flex:none;width:1.48em;height:auto;fill:currentColor}
+.brand{gap:.45em;font:700 clamp(16px,1.5vw,22px) 'Space Grotesk',Inter,sans-serif;letter-spacing:-.035em;text-decoration:none}
+.brand svg{flex:none;width:1.5em;height:auto;fill:currentColor}
 :dir(rtl) .brand svg{transform:scaleX(-1)}
-h1{font-size:clamp(2.25rem,5vw,3.375rem);line-height:1.08;margin:clamp(1.5rem,4vw,2.75rem) 0 .8rem}
-h2{font-size:clamp(1.5rem,3vw,2rem);margin:1.5rem 0 .5rem}
+h1{font-size:clamp(30px,4vw,40px);margin:26px 0 18px;text-wrap:balance;line-height:1.12;max-width:38ch;font-weight:650}
+h2{font-size:24px;margin:1.5rem 0 .5rem}
 h3,article h2{font-size:1.375rem;margin:0}
 p{margin:.35rem 0 .8rem}
-small,.meta,.tools,footer,header{font-size:.875rem;color:var(--ci-mute)}
+small,.meta,.tools,footer{font-size:.875rem;color:var(--ci-mute)}
 .tools{margin:.55rem 0;font-variant-numeric:tabular-nums}
 .tools span{margin-inline-end:auto}
 .meta{gap:.45rem .85rem}
@@ -438,6 +455,15 @@ table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:t
 th,td{text-align:start;vertical-align:top;padding:.55rem .7rem;overflow-wrap:normal;border-bottom:1px solid var(--ci-hair)}
 summary{padding:.6rem 0}
 footer{margin-top:1.25rem}
+@media(max-width:840px){
+ header,main,footer{width:calc(100% - 40px)}
+ header{padding-block:12px;min-height:80px}
+}
+@media(max-width:650px){
+ main{margin-block:16px 40px}
+ header,header nav{gap:0 14px}header nav{font-size:14px}
+}
+@media(max-width:540px){header,main,footer{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:no-preference){
   a,button,summary,article{transition:background-color 120ms cubic-bezier(.2,0,0,1)}
   @keyframes resolve{from{opacity:.55;transform:translateY(3px)}}
@@ -450,6 +476,9 @@ _GUIDE_BRAND = """<a class="brand" href="/" aria-label="Common Indices interacti
 <rect x="0" y="5" width="21" height="5"/><rect x="7" y="15.5" width="20" height="5"/>
 <rect x="13" y="26" width="21" height="5"/><rect x="16" y="2" width="2" height="32"/>
 </svg>Common Indices</a>"""
+_GUIDE_HEADER = f"""<a class="skip" href="#content">Skip to content</a>
+<header>{_GUIDE_BRAND}<nav aria-label="Main"><a href="/items">Guides</a><a href="/">Search</a></nav></header>
+<main id="content" tabindex="-1">"""
 
 
 def guide_meta(item):
@@ -477,7 +506,7 @@ def sample_html(sample, anchor, excerpts=None):
     if sample.get('captured'):
         evidence.append('Saved '+text(sample['captured']))
     if source.startswith('https://'):
-        evidence.append(f'<a href="{text(source)}" rel="noreferrer">Sample source</a>')
+        evidence.append(f'<a href="{text(source)}" aria-label="Sample source · {caption}" rel="noreferrer">Sample source</a>')
     if sample['kind']=='number':
         value=text(sample['value'])
         if sample.get('unit'):
@@ -492,8 +521,9 @@ def sample_html(sample, anchor, excerpts=None):
     excerpt=(excerpts or {}).get(sample.get('request'))
     if excerpt:
         original=text(json.dumps(excerpt['data'],indent=2,ensure_ascii=False))
-        content=(f'<p>Saved JSON excerpt · {text(excerpt["captured"])}</p><pre aria-label="Saved JSON" tabindex="0">{original}</pre>'
-                 f'<details><summary>Show summary</summary>{content}</details>')
+        content=(f'<p id="{anchor}-format">Saved JSON excerpt · {text(excerpt["captured"])}</p>'
+                 f'<pre role="region" aria-labelledby="{anchor}-label {anchor}-format" tabindex="0">{original}</pre>'
+                 f'<details><summary aria-label="Show summary · {caption}">Show summary</summary>{content}</details>')
     return (f'<figure id="{anchor}"><figcaption id="{anchor}-label">{caption}</figcaption>'
             f'{content}<small>{" · ".join(evidence)}</small></figure>')
 
@@ -502,6 +532,7 @@ def pilot_html(item):
     """A script-free landing page with deterministic links to both richer views."""
     esc=html.escape
     title=esc(item['title'])
+    origin=quote(item['canonicalUrl'],safe='')
     excerpts=item.get('responseExcerpts')
     example=sample_html(item.get('sample'),'guide-example',excerpts)
     tasks=''
@@ -511,18 +542,20 @@ def pilot_html(item):
             sample='<small><a href="#guide-example">View the guide example</a></small>'
         name=esc(task['name'])
         tasks+=(f'<section><h3>{name}</h3><p>{esc(task["benefit"])}</p>'
-                f'{sample}<p>{esc(task["next"])}</p><a href="{esc(task["interactiveUrl"])}" '
+                f'{sample}<p>{esc(task["next"])}</p><a href="{esc(task["interactiveUrl"])}&amp;from={origin}" '
                 f'aria-label="Open this task · {name}">Open this task →</a></section>')
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Common Indices</title>
 <link rel="canonical" href="{esc(item['canonicalUrl'])}">
 <link rel="alternate" type="application/json" href="{esc(item['metadataUrl'])}">
 {_GUIDE_STYLE}</head><body>
-<header>{_GUIDE_BRAND}<a href="/items">← Reviewed guides</a></header>
-<main><h1>{title}</h1>{guide_meta(item)}
+{_GUIDE_HEADER}
+<nav class="tools" aria-label="Breadcrumb"><a href="/items">← Reviewed guides</a></nav>
+<h1>{title}</h1>{guide_meta(item)}
 <h2>{esc(item['outcome'])}</h2><p>{esc(item['audience'])}</p><p>{esc(item['caveat'])}</p>
-<div class="tools"><a class="primary" href="{esc(item['interactiveUrl'])}">Open interactive guide (JavaScript) →</a>
+<div class="tools"><a class="primary" href="{esc(item['interactiveUrl'])}&amp;from={origin}">Open interactive guide (JavaScript) →</a>
 <a href="{esc(item['source'])}" rel="noreferrer">Source</a>
 <a href="{esc(item['metadataUrl'])}">JSON metadata</a></div>
 {example}<h2>What you can do</h2>{tasks}</main>
@@ -539,19 +572,21 @@ def guide_directory(catalog,query):
         record=catalog["items"][item["stableId"]]
         rows.append(f'<article><h2><a href="{esc(item["canonicalUrl"])}">{esc(item["title"])}</a></h2>'
                     f'<p>{esc(item["outcome"])}</p>{guide_meta(record)}</article>')
+    reset='<a href="/items">Show all</a>' if len(rows)<listing["catalogSize"] else ''
     results="".join(rows) or "<p>No matching guide. Try another topic or search the full catalog.</p>"
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reviewed guides · Common Indices</title>
 <link rel="alternate" type="application/json" href="/api/v1/items">
 {_GUIDE_STYLE}</head><body>
-<header>{_GUIDE_BRAND}<a href="/">Search the full catalog →</a></header>
-<main><h1>Reviewed guides</h1>
+{_GUIDE_HEADER}
+<h1>Reviewed guides</h1>
 <form role="search" action="/items" method="get"><label for="q">Find a guide by name or task</label>
 <div class="search"><input id="q" type="search" name="q" maxlength="256" value="{esc(q)}"
 placeholder="What data do you need today?"><button type="submit">Search</button></div></form>
 <div class="tools"><span>Showing {len(rows)} of {listing["catalogSize"]} guides</span>
-<a href="/items">Show all</a><a href="/api/v1/items">JSON catalog</a></div>
+{reset}<a href="/api/v1/items">JSON catalog</a></div>
 {results}</main></body></html>'''.encode()
 
 
@@ -651,7 +686,8 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError, RecursionError, OSError):
                 raise Problem(400, 'Send a valid JSON selection.')
             url,plan = choose_plan(self.server.routes, selection)
-            self.send_json(200, preview(url,plan))
+            self.send_json(200, preview(url, plan,
+                                        preserve_json=self.headers.get('X-Preview-JSON') == 'raw'))
         except Problem as e:
             self.send_json(e.status, {'error': str(e), 'http': e.http}, e.retry)
 

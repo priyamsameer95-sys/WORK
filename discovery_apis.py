@@ -117,11 +117,20 @@ def _operation(row, record, sample):
             record["exampleUrl"] = url
             # The preview has its own field constraints, separate from provider requirements.
             if sample.get("url") == url and sample.get("fields"):
+                path = [unquote(x) for x in urlsplit(url).path.strip("/").split("/")]
+                query = dict(parse_qsl(urlsplit(url).query, keep_blank_values=True))
                 include = ("label", "type", "min", "max", "values", "optional")
                 controls = []
                 for field in sample["fields"]:
                     control = {k: field[k] for k in include if k in field}
                     control["name"] = field["key"]
+                    # Only copy values from the already-public example. Never expose private
+                    # defaults, request headers or values from a different preset.
+                    index = field.get("path")
+                    if isinstance(index, int) and 0 <= index < len(path):
+                        control["exampleValue"] = path[index]
+                    elif field["key"] in query:
+                        control["exampleValue"] = query[field["key"]]
                     text = json.dumps(control, ensure_ascii=False)
                     if not (_UNSAFE.search(field["key"]) or _SECRET.search(text)
                             or _EMAIL.search(text) or "://" in text):

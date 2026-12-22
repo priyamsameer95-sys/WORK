@@ -1,6 +1,6 @@
 // Independent of the Rust relevance cache. Positions refer to one frozen snapshot.
 const modes = {all:'All', apis:'APIs', datasets:'Datasets', countries:'Countries', explore:'Explore'};
-const facetLabels = {country:'Country', topic:'Topic', type:'Type', access:'Access'};
+const facetLabels = {country:'Country', topic:'Topic', type:'Format', access:'Access'};
 const facetKeys = Object.keys(facetLabels);
 const freshScope = () => ({tab:'all',guides:false,country:'',topic:'',type:'',access:'',try:false,literal:false});
 let scope = freshScope(), facets;
@@ -61,6 +61,18 @@ function makeFacets() {
     d.type.fill(code('type',listingType(role)),start,end);
     start=end;
   }
+  // Store only the extra choices for multi-format records. One result still
+  // occupies a single position, including when a format is listed twice.
+  const formatTable=cardIndex.fileFormats;
+  if(formatTable){
+    const {offset,codes,labels}=formatTable;
+    const groups=labels.map(value=>reportedFormats(value).map(name=>code('type',name)));
+    d.formats={offset,codes,groups};
+    for(let i=0;i<codes.length;i++){
+      const formats=groups[codes[i]];
+      if(formats.length)d.type[offset+i]=formats[0];
+    }
+  }
   return {values,s,d};
 }
 
@@ -74,10 +86,12 @@ function narrow(kind, ids, state) {
   let n=0,live=0;
   for (let i=0;i<ids.length;i++) {
     const id=ids[i], region=table.country[id], extra=table.extra.get(id);
+    const formats=table.formats;
+    const types=formats&&id>=formats.offset?formats.groups[formats.codes[id-formats.offset]]:null;
     let miss=0;
     if(country>=0 && country!==region && !extra?.includes(country)) miss|=1;
     if(topic>=0 && topic!==table.topic[id]) miss|=2;
-    if(type>=0 && type!==table.type[id]) miss|=4;
+    if(type>=0 && type!==table.type[id] && !types?.includes(type)) miss|=4;
     if(access>=0 && access!==table.access[id]) miss|=8;
     const canRun=kind==='s' && table.live[id];
     if(!miss && canRun) live++;
@@ -88,8 +102,26 @@ function narrow(kind, ids, state) {
       if(extra) for(const other of extra) totals.country[other]++;
     }
     if(!(miss & ~2)) totals.topic[table.topic[id]]++;
-    if(!(miss & ~4)) totals.type[table.type[id]]++;
+    if(!(miss & ~4)) {
+      totals.type[table.type[id]]++;
+      if(types)for(let j=1;j<types.length;j++)totals.type[types[j]]++;
+    }
     if(!(miss & ~8)) totals.access[table.access[id]]++;
   }
   return {ids:matches.subarray(0,n), totals, live};
+}
+
+// An incompatible filter remains visible and removable when switching views.
+// A provider may declare more than one file format on one dataset.
+function supportsFilters(kind,state){
+  if(kind==='d'&&state.try)return false;
+  const table=facets[kind];
+  for(const key of ['access','type']){
+    if(!state[key])continue;
+    const code=facets.values[key].indexOf(state[key]);
+    if(table[key].includes(code))continue;
+    if(key==='type'&&table.formats?.groups.some(group=>group.includes(code)))continue;
+    return false;
+  }
+  return true;
 }

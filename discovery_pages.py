@@ -4,7 +4,8 @@ import html
 import json
 import re
 import unicodedata
-from urllib.parse import urlsplit
+from collections import Counter
+from urllib.parse import quote, urlsplit
 
 SITE = "https://commonindices.com"
 BRAND = "Common Indices"
@@ -47,11 +48,39 @@ def stable_key(record):
     return slug(key)[:53].rstrip("-") + "-" + hashlib.sha256(key.encode()).hexdigest()[:12]
 
 
-def link(url, text, cls=""):
+_HANGUL_SYLLABLES = r"[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7ff]"
+_HANGUL = re.compile(_HANGUL_SYLLABLES)
+_KO_RUN = re.compile(rf"{_HANGUL_SYLLABLES}+(?:[ ,·._-]+{_HANGUL_SYLLABLES}+)*")
+
+
+def prose(text):
+    """Keep surrounding English and literal identifiers in their original language."""
+    return _KO_RUN.sub(lambda m: '<span lang="ko">'+m[0]+'</span>', esc(text))
+
+
+def label_text(value):
+    raw = str(value)
+    if not _HANGUL.search(raw):
+        return "", esc(raw)
+    if any(ch.isalpha() and not _HANGUL.fullmatch(ch) for ch in raw):
+        return "", prose(raw)
+    return ' lang="ko"', esc(raw)
+
+
+def link(url, text, cls="", *, note=None):
     if not (url.startswith("/") and not url.startswith("//") or
             url.startswith(("https://","http://")) and urlsplit(url).hostname):
         return esc(text)
-    return '<a href="'+esc(url)+'"'+(' class="'+cls+'"' if cls else "")+'>'+esc(text)+'</a>'
+    attrs=' class="'+cls+'"' if cls else ''
+    lang, body = label_text(text)
+    if note is None:
+        return '<a href="'+esc(url)+'"'+attrs+lang+'>'+body+'</a>'
+    title=f'<span class="row-title" dir="auto"{lang}>{body}</span>'
+    hint = ""
+    if note:
+        lang, body = label_text(note)
+        hint = f'<span class="row-note" dir="auto"{lang}>{body}</span>'
+    return f'<a href="{esc(url)}"{attrs}>{title}{hint}</a>'
 
 
 def breadcrumbs(path, title, parent):
@@ -167,7 +196,7 @@ def guide(doc, item):
         entity["provider"]={"@type":"Person","name":item["provider"]}
     body = enhance(doc,item["canonicalUrl"],item["title"],desc,entity=entity,
                    alternate=item["metadataUrl"],parent=("Reviewed guides","/items"))
-    return body.replace("</footer>",' · <a href="/directory">Directory</a> · <a href="/directory/guides">Compare sources</a></footer>')
+    return body.replace("</footer>",'<a href="/directory">Directory</a><a href="/directory/guides">Compare sources</a></footer>')
 
 
 def listing(rows):
@@ -180,17 +209,18 @@ def directory_page(path,title,summary,content, *, parent=None, **opts):
     trail = breadcrumbs(path,title,parent)[:-1]
     meta = head(path,title,summary,parent=parent,**opts)
     nav = ' <span aria-hidden="true">/</span> '.join(link(url,name) for name,url in trail)
+    title_lang, title_body = label_text(title)
     return f"""<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="same-origin">
 {meta}
 <link rel="stylesheet" href="/directory.css"></head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="/"><img src="/mark.svg" width="28" height="30" alt="">{BRAND}</a>
 <nav aria-label="Main"><a href="/items">Guides</a><a href="/">Search</a></nav></header>
-<main id="content">
+<main id="content" tabindex="-1">
 <nav aria-label="Breadcrumb">{nav}</nav>
-<h1 dir="auto">{esc(title)}</h1><p class="summary" dir="auto">{esc(summary)}</p>
+<h1 dir="auto"{title_lang}>{title_body}</h1><p class="summary" dir="auto">{prose(summary)}</p>
 {content}
 </main>
 <footer><nav aria-label="More"><a href="/directory">Directory</a><a href="/directory/sources">Sources and coverage</a>
@@ -198,56 +228,169 @@ def directory_page(path,title,summary,content, *, parent=None, **opts):
 </body></html>""".encode()
 
 
-def section(title,content):
-    return f"\n<section>\n<h2>{esc(title)}</h2>\n{content}\n</section>\n" if content else ""
+def section(title,content,anchor=""):
+    attrs = f' id="{esc(anchor)}" tabindex="-1"' if anchor else ""
+    return f"\n<section>\n<h2{attrs}>{esc(title)}</h2>\n{content}\n</section>\n" if content else ""
 
 
 def links(rows):
     return '<ul class="rows">\n'+"".join(
-        f'<li>{link(path,title)}<span dir="auto">{esc(note)}</span></li>\n'
+        '<li>'+link(path,title,"row",note=note or "")+'</li>\n'
         for title,path,note in rows)+'</ul>' if rows else ""
 
 
-def record_links(records):
-    return links([(x["title"],x["path"],clip(x.get("provider") or x["description"],85)) for x in records])
+def record_links(records, context=None):
+    """Name each link independently, including collisions across API and dataset sections."""
+    group = context or records
+    titles = Counter(r["title"].casefold() for r in group)
+    providers = Counter((r["title"].casefold(),r.get("provider")) for r in group)
+    kinds = Counter((r["title"].casefold(),r.get("provider"),r["kind"]) for r in group)
+    rows = []
+    for r in records:
+        title, provider = r["title"], r.get("provider")
+        key = title.casefold()
+        note = clip(provider or r["description"],85)
+        if titles[key]>1:
+            if provider and provider.casefold() not in key:
+                title+=" · "+provider
+            if providers[key,provider]>1 or not provider:
+                title+=" · "+("API" if r["kind"]=="api" else "Dataset")
+            if kinds[key,provider,r["kind"]]>1:
+                title+=" · "+r["id"]
+            note=""
+        elif provider and provider.casefold() in key:
+            note=""
+        rows.append((title,r["path"],note))
+    return links(rows)
+
+
+def preview_fields(controls):
+    def field(control):
+        label = control.get("label") or control["name"]
+        term = esc(label)
+        if label != control["name"]:
+            term += '<code>'+esc(control["name"])+'</code>'
+        facts = []
+        if "exampleValue" in control:
+            value = esc(control["exampleValue"])
+            facts.append('Example <code>'+value+'</code>' if value else 'Empty in the example')
+        else:
+            facts.append('Omitted in the example')
+        if "min" in control and "max" in control:
+            facts.append(f'Range {esc(control["min"])} to {esc(control["max"])}')
+        elif "min" in control:
+            facts.append('Minimum '+esc(control["min"]))
+        elif "max" in control:
+            facts.append('Maximum '+esc(control["max"]))
+        if control.get("values"):
+            facts.append('Options '+', '.join('<code>'+esc(x)+'</code>' for x in control["values"]))
+        return '<dt>'+term+'</dt><dd>'+' · '.join(facts)+'</dd>'
+    required = [x for x in controls if not x.get("optional")]
+    optional = [x for x in controls if x.get("optional")]
+    body = '<p class="note">These limits apply to the interactive preview. The provider may accept other values.</p>'
+    if required:
+        body+='<h3>Required for this preview</h3><dl>'+''.join(map(field,required))+'</dl>'
+    if optional:
+        body+=f'<details><summary>Optional inputs ({len(optional)})</summary><dl>'+''.join(map(field,optional))+'</dl></details>'
+    return body
+
+
+def request_details(r):
+    content = ""
+    example = r.get("exampleUrl")
+    endpoint = r.get("endpoint")
+    if endpoint:
+        if example:
+            # Retain query order, repeated parameters and empty values verbatim.
+            content+=section("Example request", "<pre><code>"+esc(example)+"</code></pre>"
+                             '<p class="note">This is a saved URL. Check the provider for current availability.</p>')
+        else:
+            content+=section("Base endpoint", "<pre><code>"+esc(endpoint)+"</code></pre>"
+                             '<p class="note">No public example is listed. Check the provider for a complete request.</p>')
+    elif r["kind"]=="api":
+        content+=section("Request",'<p>No public example is listed. See the source for request details.</p>')
+    controls = r.get("previewControls",[])
+    for key,title in (("parameters","Inputs"),("outputs","Output fields")):
+        body = ""
+        names = r.get(key,[])
+        if key=="parameters" and controls:
+            body+=preview_fields(controls)
+            used = {x["name"] for x in controls}
+            names = [name for name in names if name not in used]
+            if names:
+                body+='<h3>Other documented fields</h3>'
+        note=r.get("inputNotes" if key=="parameters" else "outputNotes")
+        if note:
+            body+='<p>'+prose(note)+'</p>'
+        if names:
+            body+='<ul class="fields">'+''.join('<li><code>'+esc(x)+'</code></li>' for x in names[:40])+'</ul>'
+        if len(names)>40 or r.get(key+"Truncated"):
+            body+='<p>See the source for the complete list.</p>'
+        content+=section(title,body)
+    return content
+
+
+def specifications(r):
+    urls = list(dict.fromkeys(r.get("specifications") or [r.get("specification")]))
+    result = {}
+    for i,url in enumerate(filter(None,urls),1):
+        name = "Specification"
+        if len(urls)>1:
+            path = urlsplit(url).path.rstrip("/")
+            version = re.search(r"[-/](v[0-9]+)$",path)
+            if path.startswith("/auth/"):
+                name="Authentication specification"
+            elif path.startswith("/cat/"):
+                name="Catalog specification"
+            elif version:
+                name="Specification "+version[1]
+            else:
+                name="Specification "+str(i)
+        result[url]=name
+    return result
 
 
 def record_page(r, related, topic_url):
     dataset = r["kind"]=="dataset"
     group = ("Datasets",DIRECTORY+"/datasets") if dataset else ("APIs",DIRECTORY+"/apis")
-    actions = [link(r["interactiveUrl"],"Open interactive details →","primary")]
+    destination=r["interactiveUrl"].removeprefix(SITE)+"&from="+quote(r["path"],safe="")
+    label="Edit preview inputs →" if r.get("previewControls") else "Open interactive details →"
+    actions = [link(destination,label,"primary")]
+    refs=specifications(r)
     if r.get("source"):
-        actions.append(link(r["source"],"View original source"))
+        actions.append(link(r["source"],refs.pop(r["source"],"View original source")))
     actions.append(link(r["metadataPath"],"JSON metadata"))
-    content = '<div class="actions">'+"".join(actions)+'</div>'
+    content='<div class="actions">'+"".join(actions)+'</div>'
     fields = [("Published by","provider"),("Catalog","catalog"),("Topic","topic"),
               ("Catalog region" if dataset else "Coverage","country"),("Access","access"),
               ("Format","format"),("Method","method"),("Source identifier","identifier"),
               ("Reported license","license"),("Source record date","date"),("Update frequency","frequency"),
               ("Catalog snapshot","snapshot")]
-    content+='<dl>'+''.join('<dt>'+label+'</dt><dd dir="auto">'+esc(r[k])+'</dd>'
-                         for label,k in fields if r.get(k))+'</dl>'
+    content+='<dl>'
+    for label,key in fields:
+        value=r.get(key)
+        if key in ("access","format") and value in (None,"","Check access","Other or unconfirmed"):
+            value="Check with the provider"
+        if not value:
+            continue
+        if key=="frequency":
+            value={"수시":"As needed","연간":"Annually"}.get(value,value)
+        lang, body = ("", esc(value)) if key=="identifier" else label_text(value)
+        content+=f'<dt>{label}</dt><dd dir="auto"{lang}>{body}</dd>'
+    content+='</dl>'
     if r.get("usage") and r["usage"] != r["description"]:
-        content+=section("How to use it",'<p>'+esc(r["usage"])+'</p>')
+        content+=section("How to use it",'<p>'+prose(r["usage"])+'</p>')
     if r.get("caveat"):
-        content+=section("Before you start",'<p>'+esc(r["caveat"])+'</p>')
-    if r.get("endpoint"):
-        content+=section("Endpoint","<pre><code>"+esc(r["endpoint"])+"</code></pre>")
-    for k,title in (("parameters","Inputs"),("outputs","Output fields")):
-        note=r.get("inputNotes" if k=="parameters" else "outputNotes")
-        if note:
-            content+=section(title,"<p>"+esc(note)+"</p>")
-        if r.get(k):
-            content+=section(title if not note else "Field names","<ul class=\"fields\">"+"".join(
-                "<li><code>"+esc(x)+"</code></li>" for x in r[k][:40])+"</ul>"+
-                ("<p>See the source for the complete list.</p>" if len(r[k])>40 or r.get(k+"Truncated") else ""))
-    more = [link(r[k],name) for k,name in (("specification","Specification"),("provenance","Catalog reference"))
-            if r.get(k) and r[k]!=r.get("source")]
-    content+=section("References"," · ".join(more))
+        content+=section("Before you start",'<p>'+prose(r["caveat"])+'</p>')
+    content+=request_details(r)
+    if r.get("provenance") and r["provenance"]!=r.get("source"):
+        refs.setdefault(r["provenance"],"Catalog reference")
+    if refs:
+        content+=section("References",'<div class="actions">'+''.join(link(url,name) for url,name in refs.items())+'</div>')
     content+='<p class="note">Check the provider’s current terms before use. Access requirements can change.</p>'
     content+=section("Related sources", record_links(related))
     if topic_url:
-        content+=link(topic_url,"Explore "+r["topic"])
+        content+='<div class="actions">'+link(topic_url,"Explore "+r["topic"])+'</div>'
     label = "dataset" if dataset else "API"
     title = r["title"]
     if label.casefold() not in title.casefold().split():

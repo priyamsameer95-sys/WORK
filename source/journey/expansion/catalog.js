@@ -16,7 +16,19 @@ function serviceAuth(auth) {
   return auth?'Registration required':'Check access';
 }
 async function extendCatalog(fn) {
-  additionalServices=await unpackJSON(extension.services);
+  const [services, encoded] = await Promise.all([
+    unpackJSON(extension.services),
+    extension.formats ? inflate(extension.formats.codes) : null
+  ]);
+  additionalServices=services;
+  if(encoded){
+    const bytes = new DataView(encoded);
+    const n = extension.stats.added.datasets;
+    if(bytes.byteLength!==n*2)throw Error('Dataset format index length mismatch');
+    const codes = new Uint16Array(n);
+    for(let i=0;i<n;i++)codes[i]=bytes.getUint16(i*2,true);
+    cardIndex.fileFormats={offset:coreCounts.datasets,codes,labels:extension.formats.labels};
+  }
   const country=[...bytes(cardIndex.geo.api)];
   const terms=additionalServices.map((r,i)=>{
     const row=addServiceCard(r,i), access=row[4], about=row[6];
@@ -62,10 +74,11 @@ function loadPages() {
       if(location.protocol==='file:'&&!tag.src.includes('/Common-Indices/datasets.js')){
         tag.src=new URL('Common-Indices/datasets.js',location.href).href;return;
       }
+      tag.remove();
       reject(Error('Keep datasets.js with this edition of Common Indices.'));
     };
     document.head.append(tag);
-  });
+  }).catch(error=>{pagesReady=undefined;throw error});
   return pagesReady;
 }
 async function readPage(chunk,expected){
@@ -82,7 +95,11 @@ async function additionalDataset(id){
   const cacheKey='extra'+index;
   if(!cache.has(cacheKey)) {
     if(cache.size>=36)cache.delete(cache.keys().next().value);
-    cache.set(cacheKey,readPage(pages[index],extension.checksums[index]));
+    const read=readPage(pages[index],extension.checksums[index]).catch(error=>{
+      if(cache.get(cacheKey)===read)cache.delete(cacheKey);
+      throw error;
+    });
+    cache.set(cacheKey,read);
   }
   const row=(await cache.get(cacheKey))[n%extension.size];
   const [,key,area,snapshot]=datasetGroup(id);
@@ -139,11 +156,11 @@ function extensionDetails(r,prepared=false) {
   const sourceLink=source!==r.docs_url&&source!==r.spec?out(source,data?'Source metadata':'Source reference'):'';
   detail.innerHTML='<div class="above">'+action('back','← Back to results','back')+'</div>'+
     '<header class="identity rc-'+safeScene(model.topic,model.variant)+'"><div class="byline">'+
-    resultIcon(model.icon)+esc(r.publisher)+(data?' · Dataset':' · API')+'</div><h1>'+esc(r.service)+'</h1>'+
-    para(text)+'<div class="identityLine">'+meta.map(line).join('')+'</div></header>'+
+    resultIcon(model.icon)+esc(r.publisher)+(data?' · Dataset':' · API')+'</div><h1>'+esc(data?model.title:r.service)+'</h1>'+
+    para((data&&typeof datasetDescription==='function'&&datasetDescription(r))||text)+'<div class="identityLine">'+meta.map(line).join('')+'</div></header>'+
     '<section class="accessPath"><h2>'+(data?'Find files and access terms':prepared?'Provider documentation':r.lane==='asia'?'Find the endpoint':'Check access')+'</h2>'+para(notes)+links+'</section>'+
-    (data?sect('Dataset record',facts([['Identifier',r.code],['Catalog',r.originName],['Last modified',r.asof||'Not supplied'],
-      ['License',r.licence||'Check the source terms'],['Format',r.format],
+    (data?sect('Dataset record',facts([['Identifier',r.code],...(model.title!==r.service?[['Original title',r.service]]:[]),['Catalog',r.originName],['Last modified',r.asof||'Not supplied'],
+      ['Source format',r.format],
       ...(hub?[['Modality',r.raw[6]],['Task',r.raw[7]],['Language',r.raw[8]],['Size range',r.raw[9]],['Reported downloads at import',count(r.raw[10])]]:
         [['Update frequency',r.raw[6]]])])):
       sect('Access',facts([['Authentication',r.auth||'Check provider requirements'],['Method',r.method||'See individual operations in the documentation'],
@@ -151,7 +168,7 @@ function extensionDetails(r,prepared=false) {
           ['License',r.license||'Provider terms apply']])+(!prepared&&example?code((r.method?r.method+' ':'')+example):''))+
         field('Inputs',r.inputs)+field('Outputs',r.outputs))+
     sect('Source',facts([['Reference',r.id],['Catalog snapshot',r.snapshot||r.updated],
-        ['Coverage',r.area],['Topic',topicName(model.topic)],...(r.verification?[['At import',r.verification]]:[])])+sourceLink+
+        [data?'Catalog region':'Coverage',r.area],['Topic',topicName(model.topic)],...(r.verification?[['At import',r.verification]]:[])])+sourceLink+
         (r.lane==='global_v3'?para('Portal metadata adapted from the Dateno Data Portals Registry under CC BY 4.0. Coverage refers to the institution’s location.')+out('https://github.com/datenoio/dataportals-registry','Dateno registry')+' '+out('https://creativecommons.org/licenses/by/4.0/','Metadata license'):'')+
         (doi?para('Metadata adapted from Google AI, Dataset Search metadata for datasets, CC BY 4.0. The original dataset has its own terms.')+out('https://creativecommons.org/licenses/by/4.0/','Metadata license'):''));
 }

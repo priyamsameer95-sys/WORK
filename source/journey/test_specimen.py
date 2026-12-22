@@ -7,7 +7,7 @@ import unittest
 class SpecimenTest(unittest.TestCase):
     def test_facts_cannot_invent_status_or_access(self):
         js = Path(__file__).with_name("specimen.js").read_text()
-        program = js + r"""
+        program = Path(__file__).with_name("record_copy.js").read_text() + js + r"""
 const assert=require('node:assert/strict');
 const href=s=>/^https:\/\//.test(s||'')?s:'';
 const shortDay=day=>day;

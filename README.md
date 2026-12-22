@@ -6,9 +6,9 @@ Find public APIs and datasets by topic, place or provider. Search 11,840 API lis
 
 > **Project status** — We’re working on v2 Alpha. The first alpha covered about 10% of what we want to build.
 
-[Search](http://localhost:8766/) · [Try Indian APIs](http://localhost:8766/#tab=apis&country=India&try=1) · [Satellite results](http://localhost:8766/#q=satellite) · [Card library](http://localhost:8766/?library=cards) · [Artwork](http://localhost:8766/?library=art)
+[Search](https://commonindices.com/) · [Try Indian APIs](https://commonindices.com/#tab=apis&country=India&try=1) · [Satellite results](https://commonindices.com/#q=satellite) · [Card library](https://commonindices.com/?library=cards) · [Artwork](https://commonindices.com/?library=art)
 
-[Keyless API coverage](Keyless-coverage.csv) · [Coverage and duplicate checks](Catalog-coverage.md) · [All searchable API listings](Searchable-APIs.csv.gz) · [Archived references](http://localhost:8766/?library=cards&archive=1)
+[Keyless API coverage](Keyless-coverage.csv) · [Coverage and duplicate checks](Catalog-coverage.md) · [All searchable API listings](Searchable-APIs.csv.gz) · [Archived references](https://commonindices.com/?library=cards&archive=1)
 
 ## Live site
 
@@ -30,6 +30,15 @@ Vercel runs `python3 -B publish.py` to generate `dist/`. The browser loads catal
 The root sitemap index is advertised in `robots.txt`. Track submitted versus indexed pages, impressions, clicks and search terms by page group in Search Console. Keep repetitive templates out of sitemaps. An import date is insufficient evidence for a page modification date.
 
 ## Run the application
+
+For the same browser request restrictions and directory links as the hosted site, run the following commands from the repository root.
+
+```sh
+python3 -B publish.py
+python3 -B preview_site.py --port 8777
+```
+
+Open [the local site](http://localhost:8777/). This builds the static files on disk and serves them on loopback. It does not deploy. Rebuild the interactive edition first when changing source templates. The hosted test count excludes unsupported browser presets, even if they work through the local relay. Use the request test in `source/journey/test_ui_release.py` to compare the browser's runnable set to the visible filters. Run `node test_library.cjs` in that folder to check library navigation.
 
 Use Python 3.9 or newer and the system curl at `/usr/bin/curl`. From the folder containing `serve.py`, run the local preview.
 

@@ -24,6 +24,20 @@ function topicVignette(term) {
   if(!match)return '';
   return '<span class="ci-vignette" aria-hidden="true" style="background-image:url(&quot;'+topicArt[match[1]]+'&quot;)"></span>';
 }
+function indexCoverage(){
+  if(!ready)return '<p>'+(indexFailed?'The search index could not load. Use the catalog links below.':'Loading the search index…')+'</p>';
+  const total=(k,label)=>'<a href="#tab='+label.toLowerCase()+'">'+count(facets[k].ids.length)+' '+label+'</a>';
+  return '<p>'+total('s','APIs')+' and '+total('d','datasets')+' in this index.</p>'+
+    (cardLive?'<p><a href="#tab=apis&amp;try=1">'+count(facets.s.ids.filter(i=>facets.s.live[i]).length)+' APIs you can test here</a> have prepared requests. A provider may still decline a request.</p>':'');
+}
+function refreshCoverage(){
+  document.querySelectorAll('[data-coverage]').forEach(node=>{node.innerHTML=indexCoverage()});
+}
+function coveragePanel(){
+  return '<div role="status" data-coverage>'+indexCoverage()+'</div>'+
+    (cardLive?'<p><a href="/items">Reviewed guides</a> · <a href="/api/v1/items">Guide list (JSON)</a>'+
+      (hostedIndex?' · <a href="/directory">Full directory</a>':'')+'</p>':'');
+}
 (function(){
   const dialog=el('homePanel'),title=el('panelTitle'),body=el('panelBody');
   const visit=(link,label,summary='')=>'<a href="'+esc(link)+'"><span>'+esc(label)+(summary?'<small>'+esc(summary)+'</small>':'')+'</span><span aria-hidden="true">→</span></a>';
@@ -32,7 +46,7 @@ function topicVignette(term) {
     let html='';
     if(key==='packs'){
       title.textContent='Browse packs';
-      html='<div class="packList">'+visit('#tab=explore','Explore all topics','APIs and datasets from around the world')+
+      html='<div class="packList">'+visit('#tab=explore','Explore the catalog','APIs and datasets from around the world')+
         visit('#tab=explore&guides=1','Reviewed guides','Worked examples with inputs and output')+
         visit('#tab=all&country=India','India','Public data and APIs covering India')+
         visit('#q=weather+no+key','Weather without a key')+
@@ -41,14 +55,15 @@ function topicVignette(term) {
         visit('#q=satellite+imagery','Satellite imagery')+'</div>';
     }else if(key==='schema'){
       title.textContent='Open schema';
-      html='<p>Each reviewed guide has a stable ID. Use it to connect a source to the tasks, inputs and examples in its guide.</p>'+
-        '<dl class="schemaList"><dt>stableId, kind</dt><dd>Record ID and type</dd><dt>provider, source</dt><dd>Who publishes the data and where to verify it</dd><dt>access, coverage</dt><dd>Conditions and reach</dd><dt>tasks, operations</dt><dd>Examples, request parameters and outputs</dd></dl>'+
-        (cardLive?'<div class="packList">'+visit('/api/v1/items','Browse the JSON catalog')+visit('/api/v1/items/community-0','Open the Open-Meteo record')+'</div>':'<p>The standalone file includes examples. Full metadata is available on the website.</p>');
+      html=(hostedIndex?'<h3>Full catalog</h3><div class="packList">'+
+        visit('/catalog/index.json','Catalog manifest · JSON','Counts and links to the API and dataset files')+
+        visit('/catalog/schema.json','Record schema · JSON','Field definitions for bulk records')+
+        visit('/openapi.json','Interface description · OpenAPI JSON','Paths and response formats')+'</div>':'')+
+        '<h3>Reviewed guides</h3><p>Use each stable ID to connect a provider to tasks, inputs and examples.</p>'+
+        (cardLive?'<div class="packList">'+visit('/api/v1/items','Reviewed guide list · JSON')+visit('/api/v1/items/community-0','Open-Meteo · Example guide in JSON')+'</div>':'<p>See the website for the full schema and guide records.</p>');
     }else if(key==='status'){
-      title.textContent='Index status';
-      html='<p>'+(!ready?'Search is starting.':count(facets.s.ids.length)+' APIs and '+count(facets.d.ids.length)+' datasets are indexed.')+'</p>'+
-        (ready&&cardLive?'<p>'+count(facets.s.ids.filter(i=>facets.s.live[i]).length)+' API listings have prepared requests. A provider may still limit requests or block browser access.</p>':'')+
-        '<p>Saved samples show earlier results. Only a new request can confirm how a provider responds right now.</p>';
+      title.textContent='Index coverage';
+      html=coveragePanel()+'<p>These counts describe the catalog. Only a new request can confirm whether a provider is responding now.</p>';
     }else if(key==='privacy'){
       title.textContent='Privacy';
       html='<p>Search runs in your browser. Your query appears in the page address, so it may be visible in browser history and links you share.</p>'+
@@ -56,17 +71,38 @@ function topicVignette(term) {
         '<p>Running a request shares its inputs with the provider. Avoid entering personal data, passwords or secret keys. External links open services with their own privacy policies.</p>';
     }else if(key==='menu'){
       title.textContent='Common Indices';
-      html='<div class="packList">'+visit('#','Home')+visit('#tab=apis','APIs')+visit('#tab=datasets','Datasets')+visit('#tab=countries','Countries')+visit('#tab=explore','Explore')+visit('#tab=explore&guides=1','Reviewed guides')+'</div>';
+      const submit=document.querySelector('.home-nav a');
+      html='<div class="packList">'+visit('#','Home','Start over with an empty search')+
+        visit(tabURL('apis'),'APIs')+visit(tabURL('datasets'),'Datasets')+visit(tabURL('countries'),'Countries')+
+        visit(tabURL('explore'),'Explore')+visit(tabURL('explore',true),'Reviewed guides')+
+        (submit?visit(submit.href,'Submit an index on GitHub'):'')+'</div>';
     }else return;
     body.innerHTML=html;
+    dialog.removeAttribute('data-navigate');
     dialog.showModal();
+    dialog.scrollTop=0;
   }
   document.addEventListener('click',event=>{
     const btn=event.target.closest('[data-home-panel]');
     if(btn)openPanel(btn.dataset.homePanel);
   });
-  dialog.addEventListener('click',event=>{
-    if(event.target.closest('a'))dialog.close();
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('dialog a[href]');
+    if(!link||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const panel=link.closest('dialog');
+    panel.setAttribute('data-navigate','');
+    panel.close();
+    if(link.hash&&link.pathname===location.pathname&&link.origin===location.origin){
+      if(!detail.hidden)rememberDetail(el('pageMenu'));
+      else remember();
+    }
+    if(link.getAttribute('href')==='#'){
+      event.preventDefault();
+      reset(!event.detail||!matchMedia('(pointer:coarse)').matches);
+    }else if(link.hash && link.href===location.href){
+      event.preventDefault();
+      navigate();
+    }
   });
-  window.addEventListener('popstate',()=>{if(dialog.open)dialog.close()});
+  window.addEventListener('popstate',()=>document.querySelectorAll('dialog[open]').forEach(panel=>panel.close()));
 })();

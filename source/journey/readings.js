@@ -49,6 +49,20 @@ function satelliteTable(id,payload){
      hint:'Each row is a scene. Open JSON for the asset links. The scene list contains no pixel measurements.'};
 }
 
+// Preserve full text and Unicode code points without depending on hover.
+function tableValue(value,limit=320){
+  const text=String(value);
+  if(text.length<=limit)return esc(text);
+  let preview='',n=0;
+  for(const ch of text){
+    if(n++===limit)break;
+    preview+=ch;
+  }
+  if(preview===text)return esc(text);
+  return '<details class="longValue"><summary>'+esc(preview)+'… <span>Full value</span></summary>'+
+    code(text,'Copy value')+'</details>';
+}
+
 // Read a small rectangular preview. Leave non-tabular and irregular files
 // available in their original form. Never interpret an exported cell as HTML.
 function csvPreview(data){
@@ -78,8 +92,8 @@ function csvPreview(data){
     }else cell+=ch;
   }
   if(quoted||!sample.length)return {};
-  const names=sample.shift().slice(0,5).map(v=>esc(v.slice(0,90)));
-  const table='<div class="liveGrid"><table><thead><tr>'+names.map(v=>'<th scope="col">'+v+'</th>').join('')+
-    '</tr></thead><tbody>'+sample.map(r=>'<tr>'+names.map((k,i)=>'<td data-label="'+k+'">'+esc(r[i].slice(0,320))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const names=sample.shift().slice(0,5);
+  const table='<div class="liveGrid"><table><thead><tr>'+names.map(v=>'<th scope="col">'+tableValue(v,90)+'</th>').join('')+
+    '</tr></thead><tbody>'+sample.map(r=>'<tr>'+names.map((k,i)=>'<td data-label="'+esc(k)+'">'+tableValue(r[i])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   return {n:n-1,html:table+'<p class="readingNote">Preview of the first '+sample.length+' rows and '+names.length+' fields. Open CSV for the full response.</p>'};
 }

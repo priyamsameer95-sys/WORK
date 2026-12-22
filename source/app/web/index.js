@@ -101,6 +101,8 @@ function prepare(raw) {
     .replace(/\bno auth\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  // A query made entirely of context words still carries meaning.
+  if (!term && base) term = base;
   const corrected = term
     .replace(/\binda\b/g, 'india')
     .replace(/\b(?:watre|waterr|watr|waetr|wtaer)\b/g, 'water')
@@ -110,7 +112,7 @@ function prepare(raw) {
     .replace(/\b(?:groudwater|groundwatre)\b/g, 'groundwater')
     .replace(/\bpopulaton\b/g, 'population');
   const literal =
-    /^(?:[A-Z\d]{2,6}|[\w]{1,9}(?:\.[\w]{1,12}){2,})$/.test(raw.trim()) && corrected === term;
+    /^(?:[\w]{1,9}(?:\.[\w]{1,12}){2,})$/.test(raw.trim()) && corrected === term;
   return {
     base,
     term,
@@ -152,6 +154,19 @@ function failWorker() {
   callbacks.clear();
 }
 let corePackFetch;
+function retryDatasetSources(){
+  if(!datasetsOK){
+    worker?.terminate();
+    background = worker = corePackFetch = undefined;
+    if(packed.files?.datasets)delete packed.datasets;
+    datasetsOK=true;
+  }
+  if(packError){
+    metadataWorker?.terminate();
+    metadataWorker=pagesReady=undefined;
+    packError=false;
+  }
+}
 async function coreLookup(pair) {
   if (!packed.datasets && packed.files?.datasets){
     try {

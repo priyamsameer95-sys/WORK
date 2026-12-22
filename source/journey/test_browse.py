@@ -167,6 +167,23 @@ assert.equal(openMeteo.sdk.source,'openmeteo');
 assert.equal(records['s'+byID.get('community-41')],undefined);
 """)
 
+    def test_multiformat_membership_and_compatibility(self):
+        self.check_js("""
+const offset=stats.datasets-3;
+cardIndex.fileFormats={offset,codes:[1,2,3],labels:['','CSV,csv,application/json','GeoJSON','json']};
+facets=makeFacets();
+assert.deepEqual(reportedFormats('csv,CSV,application/json'),['CSV','JSON']);
+assert.deepEqual(reportedFormats(''),[]);
+const candidates=[offset,offset+1,offset+2];
+const json=narrow('d',candidates,{...freshScope(),type:'JSON'});
+assert.deepEqual(ids(json),[offset,offset+2]);
+assert.deepEqual(ids(narrow('d',candidates,{...freshScope(),type:'CSV'})),[offset]);
+assert.equal(json.totals.type[facets.values.type.indexOf('CSV')],1);
+assert.equal(json.totals.type[facets.values.type.indexOf('JSON')],2);
+assert.ok(!supportsFilters('d',{...freshScope(),try:true}));
+assert.ok(supportsFilters('d',{...freshScope(),access:'No API key'}));
+""")
+
     def test_route_roundtrip_and_invalid_parameters(self):
         self.check_js("""
 const q='भूजल & water + #1';
@@ -194,7 +211,7 @@ assert.equal(routeURL('water'),'#q=water');
 assert.deepEqual(readScope(new URLSearchParams('tab=__proto__&country=Atlantis&topic=0&access=bad')),
                  freshScope());
 assert.deepEqual(readScope(new URLSearchParams('tab=datasets&try=1')),
-                 {...freshScope(),tab:'datasets'});
+                 {...freshScope(),tab:'datasets',try:true});
 """)
 
 

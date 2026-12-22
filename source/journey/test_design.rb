@@ -17,8 +17,15 @@ end
 t.fetch("components").each do |name,props|
  lo,hi=%w[textColor backgroundColor].map{|tag|lum(t.dig(*props[tag][1..-2].split('.')))}.sort
  ratio=(hi+0.05)/(lo+0.05)
- raise name if ratio<4.5
+ raise name if ratio<7.5
  puts "#{name} contrast #{ratio.round(2)}"
+end
+# Surface pairs that can appear outside named components.
+[ %w[ink paper], %w[body paper], %w[mute paper], %w[body mist], %w[ink mist] ].each do |fg,bg|
+ lo,hi=[fg,bg].map { |key| lum(t.fetch('colors').fetch(key)) }.sort
+ ratio=(hi+0.05)/(lo+0.05)
+ raise "#{fg} on #{bg}" if ratio < 7.5
+ puts "#{fg} / #{bg} contrast #{ratio.round(3)}"
 end
 raise if body.scan(/^## /).size!=10
 puts 'Design references and sections OK'

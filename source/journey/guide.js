@@ -43,7 +43,8 @@ function guideSample(g,task){
     <button type="button" data-example="json" aria-pressed="true">JSON</button>
     <button type="button" data-example="summary" aria-pressed="false">${alt}</button></div>`:'';
   const excerpt=raw?`<div class="exampleJson" data-output="json">${code(JSON.stringify(raw.data,null,2),'Copy JSON')}</div>`:'';
-  const when=raw?shortDay(raw.captured):date;
+  const when=[raw?.captured?'Captured '+shortDay(raw.captured):s.kind==='fields'?'':'Capture date unavailable',
+    date?(s.kind==='fields'?'':'Observed ')+date:''].filter(Boolean).join(' · ');
   return `<figure class="pilotSample">
     <div class="sgBar"><span data-example-date>${stamp}${when?' · '+esc(when):''}</span>${out(s.source||g.source,'Source')}</div>
     ${formats}${excerpt}<div data-output="summary" ${raw?'hidden':''}>${content}</div>
@@ -51,15 +52,27 @@ function guideSample(g,task){
   </figure>`;
 }
 function attachGuideExport(utilities,r,g,currentTask){
-  const save=document.createElement('button');
+  const save=document.createElement('button'),scope=document.createElement('small');
   save.type='button';save.textContent='Save guide';
+  scope.id='guideExportScope';
+  scope.textContent='Includes the selected task’s original example. Your edits stay out of the file.';
+  save.setAttribute('aria-describedby',scope.id);
   save.onclick=()=>{
-    const selected=currentTask()||g.tasks[0];
-    downloadGuide({...r,service:g.title,service_id:g.stableId,publisher:g.provider,
-      data:g.outcome,notes:[g.caveat,selected.name,selected.next].join('\n'),
+    const selected=currentTask()||g.tasks[0],sample=selected.sample||g.sample||{
+      kind:'preset',request:g.operations?.find(op=>op.operationId===selected.operationId)?.endpoint,
+      caption:'Public preset',url:plans[g.stableId]?.[selected.preset]?.url
+    };
+    const example=sample.kind==='fields'?'Field definitions':sample.kind==='number'?'Saved reading':'Saved example';
+    // Only include published fields. The active editor may have a different preset or private edits.
+    downloadGuide({service:g.title,service_id:g.stableId,publisher:g.provider,
+      access:g.access?.label,licence:g.access?.licence,limits:g.access?.limits,
+      data:g.outcome,notes:[g.caveat,selected.name,selected.benefit,selected.next,
+        'Original task example · excludes your edits',sample.request,sample.caption,example,
+        sample.kind==='preset'?sample.url:sample.kind==='number'?[sample.value,sample.unit].join(' '):JSON.stringify({columns:sample.columns,rows:sample.rows},null,2),
+        sample.observed].filter(Boolean).join('\n'),
       uses:g.tasks.map(t=>t.name+' — '+t.benefit),docs_url:g.source});
   };
-  utilities.prepend(save);
+  utilities.prepend(save,scope);
 }
 function showTaskGuide(root,ctx,g){
   const {r}=ctx,dataset=g.kind==='dataset';
@@ -78,7 +91,7 @@ function showTaskGuide(root,ctx,g){
         <h2>What you can do</h2>
         <div>${g.tasks.map((t,i)=>`<button type="button" aria-controls="taskNext" data-task="${i}">
           <span class="taskDot" aria-hidden="true"></span><span><b>${esc(t.name)}</b><small>${esc(t.benefit)}</small></span></button>`).join('')}</div>
-        <div class="guideAction"></div>
+        <p class="taskBenefit"></p><div class="guideAction"></div>
       </section>
       <section class="taskCard">
         <div class="taskPreview"></div>
@@ -94,12 +107,6 @@ function showTaskGuide(root,ctx,g){
   if(trial){
     slot.hidden=true;
     slot.append(trial);
-    // Keep the URL readily available with code without crowding the input panel.
-    const url=trial.querySelector('#sampleURL');
-    const fold=document.createElement('details');
-    fold.className='guideRequest';
-    fold.innerHTML=`<summary>Request URL ${svg('down')}</summary>`;
-    fold.append(url);trial.querySelector('#tryForm').before(fold);
   }
   // Reuse the product's provider references, per-parameter help and
   // permission flows. Moving the nodes retains event handlers and focus.
@@ -121,8 +128,19 @@ function showTaskGuide(root,ctx,g){
   const actionArea=host.querySelector('.guideAction');
   const utilities=host.querySelector('.guideLinks')||host.querySelector('.refTop');
   attachGuideExport(utilities,r,g,()=>g.tasks[tasks.findIndex(b=>b.getAttribute('aria-pressed')==='true')]);
+  // Keep private edits in this visit only. A result belongs to the exact
+  // inputs and task which produced it, never to a different task's preset.
+  const drafts=new Map();
+  let current=null;
   function select(task,first){
+    if(task===current)return;
+    if(trial&&current){
+      const {i,displayValues,response,responseFormat,centreFilter}=ctx;
+      drafts.set(current,{i,displayValues,response,responseFormat,centreFilter});
+    }
+    current=task;
     const index=g.tasks.indexOf(task);
+    host.querySelector('.taskBenefit').textContent=task.benefit;
     tasks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
     rememberTask(task);
     const example=host.querySelector('.taskPreview');
@@ -131,25 +149,29 @@ function showTaskGuide(root,ctx,g){
       box.tabIndex=0;box.setAttribute('role','region');
       box.setAttribute('aria-label',box.matches('pre')?'Saved JSON excerpt':'Example values');
     });
-    const stamp=example.querySelector('[data-example-date]'),original=stamp.textContent;
-    const sample=task.sample||g.sample;
     for(const button of example.querySelectorAll('[data-example]'))button.onclick=()=>{
       const format=button.dataset.example;
       for(const b of example.querySelectorAll('[data-example]'))b.setAttribute('aria-pressed',String(b===button));
       for(const box of example.querySelectorAll('[data-output]'))box.hidden=box.dataset.output!==format;
-      stamp.textContent=format==='json'?original:'Saved example · '+sample.observed;
     };
     host.querySelector('#taskNext').textContent=task.next;
     if(trial){
       const label=task.action||g.action;
-      if(!first||task.params) {
-        ctx.pickExample?.(first?ctx.i:task.preset,task.params||{});
+      const saved=drafts.get(task),cancelled=!!ctx.controller;
+      const preset=saved?.i??(first?ctx.i:(task.preset??ctx.i));
+      ctx.pickExample?.(preset,task.params||{},saved?.displayValues);
+      if(saved){
+        ctx.response=saved.response;
+        ctx.responseFormat=saved.responseFormat;
+        ctx.centreFilter=saved.centreFilter;
+        paintResponse(cancelled?'Previous request cancelled when switching tasks. ':'');
       }
+      if(cancelled&&slot.hidden)say('Previous request cancelled when switching tasks.');
       actionArea.innerHTML=`<button type="button" class="run" aria-expanded="${!slot.hidden}" aria-controls="trial">${slot.hidden?esc(label):'Hide inputs'} ${svg('down')}</button>`;
       const toggle=actionArea.querySelector('button');
       toggle.onclick=()=>{
         slot.hidden=!slot.hidden;
-        if(slot.hidden&&ctx.controller){cancelTrial();ctx.response={cancelled:true};paintResponse();}
+        if(slot.hidden&&ctx.controller)say('Request still running. Show the inputs to see the result or cancel.');
         toggle.setAttribute('aria-expanded',String(!slot.hidden));
         toggle.innerHTML=(slot.hidden?esc(label):'Hide inputs')+svg('down');
         if(!slot.hidden){
@@ -161,8 +183,10 @@ function showTaskGuide(root,ctx,g){
     }else{
       const file=dataset&&task.key==='find'&&g.sample.request;
       const url=file||r.signup_url||g.source;
-      const label=file?g.action:dataset?(index?'Download guide':'Dataset guide'):g.action;
+      const access=dataset&&task.key==='access';
+      const label=file?'Open file metadata':access?'Open MOSDAC access instructions':dataset?'Dataset guide':g.action;
       actionArea.innerHTML=`<a class="run" target="_blank" rel="noopener noreferrer" href="${esc(href(url)||g.source)}">${esc(label)} ${svg('external')}</a>`;
+      if(access)actionArea.insertAdjacentHTML('beforeend','<p class="small">MOSDAC approval is required to download files.</p>');
     }
   }
   tasks.forEach((b,i)=>b.onclick=()=>select(g.tasks[i],false));

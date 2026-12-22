@@ -54,7 +54,7 @@ function postTrial(help, r) {
     '<button class="link" type="reset" hidden>Reset inputs</button></div></form>' +
     '<div class="requestNote">This read-only POST goes directly from your browser to ' +
     esc(host) + '.</div><details><summary>Request body</summary><div></div></details>' +
-    '<div role="status" class="directStatus"></div><div class="part jsonView"></div>';
+    '<div role="status" aria-atomic="true" class="directStatus"></div><div class="part jsonView"></div>';
   help.after(panel);
   const form = panel.querySelector('form');
   const grid = form.querySelector('.paramGrid');
@@ -82,8 +82,9 @@ function postTrial(help, r) {
     if (controls.some(c => !c.allowed.includes(c.select.value))) return null;
     return JSON.stringify(plan.body(...controls.map(c => c.select.value)), null, 2);
   }
-  function refresh() {
+  function refresh(message='') {
     if (ctx !== view) return;
+    if(ctx.controller&&!message)message='Request cancelled because the inputs changed. ';
     cancelTrial();
     const json = body();
     button.textContent = 'Run POST';
@@ -91,51 +92,56 @@ function postTrial(help, r) {
     reset.hidden = controls.every(c => c.select.value === c.allowed[0]);
     request.innerHTML = json ? code(json, 'Copy request body') : '';
     output.replaceChildren();
-    status.textContent = json ? '' : 'Select one of the provided choices.';
+    requestStatus(status,message+(json?'Ready to send a POST request.':'Select one of the provided choices.'),json?'':'del');
   }
-  form.onchange = refresh;
+  form.onchange = () => refresh();
   form.onreset = event => {
     event.preventDefault();
     controls.forEach(c => {c.select.value = c.allowed[0]});
-    refresh();
+    refresh((ctx.controller?'Request cancelled. ':'')+'Inputs restored. ');
+    controls[0].select.focus();
   };
   refresh();
   form.onsubmit = async event => {
     event.preventDefault();
     if (ctx !== view) return;
     if (ctx.controller) {
-      refresh();
-      status.textContent = 'Request cancelled.';
+      refresh('Request cancelled. ');
       return;
     }
     const json = body();
     if (!json) return refresh();
+    const headers = {'Content-Type':'application/json', ...plan.headers};
     const controller = new AbortController();
     ctx.controller = controller;
     const current = () => view === ctx && ctx.controller === controller;
     const timer = setTimeout(() => controller.abort(), 15000);
     button.textContent = 'Cancel request';
     output.replaceChildren();
-    status.textContent = 'Waiting for ' + host + '…';
+    const sent=new Date().toLocaleString();
+    requestStatus(status,'Waiting for ' + host + '…');
     try {
       const response = await fetch(plan.url, {
         method:'POST', mode:'cors', credentials:'omit', redirect:'error',
         referrerPolicy:'no-referrer', cache:'no-store', signal:controller.signal,
-        headers:{'Content-Type':'application/json', ...plan.headers}, body:json
+        headers, body:json
       });
       if (!current()) return;
       if (!response.ok) throw new Error('Provider returned HTTP ' + response.status + '.');
-      const text = await directData(response);
+      const wire={}, text = await directData(response,wire);
       if (!current()) return;
       const data = JSON.parse(text);
-      status.textContent = data?.errors?.length ? 'The provider returned query errors.' :
-        'Live response · HTTP ' + response.status;
+      requestStatus(status,data?.errors?.length ? 'The provider returned query errors.' :
+        'Live response · HTTP ' + response.status+' · POST · '+sent,data?.errors?.length?'del':'get');
       output.innerHTML = code(text, 'Copy response');
+      if(wire.rawJSON)output.querySelector('pre').copySource=wire.rawJSON;
     } catch (err) {
       if (!current()) return;
-      status.textContent = err.name === 'AbortError' ? 'Request timed out.' :
+      requestStatus(status,err.name === 'AbortError' ? 'Request timed out.' :
         err instanceof TypeError ? 'The browser could not read the response. Check the network and provider CORS policy.' :
-        err instanceof SyntaxError ? 'The provider did not return JSON.' : err.message;
+        err instanceof SyntaxError ? 'The provider did not return JSON.' : err.message,'del');
+      output.innerHTML = '<div class="tryError"><div class="sub">'+
+        providerRecovery({url:plan.url, method:'POST', headers, body:json},r)+'</div></div>';
     } finally {
       clearTimeout(timer);
       if (current()) {ctx.controller = null; button.textContent = 'Run POST'}

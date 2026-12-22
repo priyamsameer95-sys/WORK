@@ -70,6 +70,12 @@ class Tester(unittest.TestCase):
                         alt={'date':'2022-02-28','month':'2023-02','country':'IND;BRA','iso':'FR',
                              'range':'2022-01-01T00:00:00Z/2022-01-02T00:00:00Z','bbox':'1,2,3,4',
                              'text':"L'eau à दिल्ली" if 'path' not in f else 'abc'}.get(kind,'abc')
+                    # Keep this URL encoding comparison distinct from invalid range tests.
+                    if kind=='date':
+                        for pair in p.get('dateRanges',[]):
+                            if f['key'] in (pair['start'],pair['end']):
+                                partner=pair['end'] if f['key']==pair['start'] else pair['start']
+                                alt=next(field['default'] for field in p['fields'] if field['key']==partner)
                     add({f['key']:alt})
         cases.extend([['community-0',0,{'latitude':'0','longitude':'-77.28','hourly':'cloud_cover','timezone':'Europe/London'},
                       render(self.plans['community-0'][0],{'latitude':'0','longitude':'-77.28','hourly':'cloud_cover','timezone':'Europe/London'})]])

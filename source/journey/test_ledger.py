@@ -101,6 +101,31 @@ assert.equal(results.dataset.lens,'everyone');
 assert.equal(spoken.length,2);
 """)
 
+    def test_lens_change_invalidates_pending_copy(self):
+        self.run_js("""
+const spoken=[];
+const say=message=>spoken.push(message);
+const ledgerEndpoint=()=> 'https://example.org/data';
+const card={dataset:{listing:'sample'},querySelector:()=>null};
+const button={isConnected:true,closest:()=>card,setAttribute(){this.copied=true},
+  removeAttribute(){this.copied=false}};
+results.dataset={};
+results.querySelectorAll=selector=>selector==='.rc-transfer'?[button]:[];
+let finish;
+Object.defineProperty(globalThis,'navigator',{value:{clipboard:{
+  writeText:()=>new Promise(resolve=>finish=resolve)
+}},configurable:true});
+(async()=>{
+  const pending=copyLedgerRequest(button);
+  applyLens('dev');
+  applyLens('everyone');
+  finish();
+  await pending;
+  assert.equal(button.copied,false);
+  assert.equal(spoken.length,2);
+})().catch(error=>{console.error(error);process.exitCode=1});
+""")
+
     def test_copy_only_for_documented_public_get_examples(self):
         source=Path(__file__).with_name("result.js").read_text(encoding="utf-8")
         app=(Path(__file__).parent.parent/"app/web/app.js").read_text(encoding="utf-8")
@@ -121,4 +146,66 @@ for (const patch of [{method:'POST'},{headers:{Authorization:'required'}},{body:
 plans.sample[0]=ok;
 cardIndex.api.sample[6]='Check access';
 assert.equal(ledgerEndpoint('sample'),'');
+""")
+
+    def test_partial_page_retries_first_failed_record_in_place(self):
+        self.run_js("""
+const spoken=[], targets={};
+const el=id=>targets[id];
+const say=msg=>spoken.push(msg), count=String;
+let html='',fail=true;
+renderCard=async(kind,id)=>{if(fail&&id===18)throw Error('broken page');return '<p>'+id+'</p>'};
+const holder={outerHTML:''};
+targets.datasetResults={insertAdjacentHTML:(where,text)=>{html+=text}};
+const button={setAttribute(){},removeAttribute(){},getAttribute(){},isConnected:true,closest:()=>holder};
+targets['more-d']=document.activeElement=button;
+targets['hit-d19']=row();
+targets['hit-d18']=row();
+matches={d:{ids:[17,18,19,20]}};
+shown={d:1};
+(async()=>{
+  await addPage('d',2,paintNumber,true);
+  assert.equal(focused,targets['hit-d19']);
+  assert.match(html,/data-act="retryRow:d18"/);
+  assert.match(spoken[0],/^1 more result\. 1 failed/);
+  assert.equal(shown.d,3);
+  assert.equal(button.hidden,false);
+  fail=false;
+  targets['retry-d18']=button;
+  await retryRecord('d18');
+  assert.equal(focused,targets['hit-d18']);
+  assert.equal(holder.outerHTML,'<p>18</p>');
+  assert.equal(shown.d,3);
+})().catch(e=>{console.error(e);process.exitCode=1});
+""")
+
+    def test_scope_aware_menu_and_filter_visibility(self):
+        self.run_js("""
+const active='water';
+const scope={tab:'apis',country:'India',guides:false,try:true,access:'No API key'};
+const facetKeys=['country','topic','access','type'];
+assert.equal(tabURL('explore',true),'#q=water&tab=explore&country=India&access=No+API+key&guides=1&try=1');
+assert.equal(scope.tab,'apis');
+const current={rules:[]},cardLive=true;
+const facetLabels={country:'Country',access:'Access',type:'Format',topic:'Topic'};
+const facets={values:{country:['India'],topic:['Water'],access:['No API key'],type:['JSON']}};
+const none={ids:[],totals:{country:[0],topic:[0],access:[0],type:[0]}};
+const esc=String,count=String,svg=()=>'',action=(k,label)=>label;
+results.dataset={};
+const filters=filterMarkup({s:none,d:none});
+assert.match(filters,/aria-controls="facetPanel"/);
+assert.match(filters,/Remove Country · India/);
+assert.match(filters,/Clear filters/);
+assert.doesNotMatch(filters,/disabled|f-topic|f-type/);
+const controls={};
+const el=id=>controls[id];
+controls.facetPanel={};
+controls.activeFilters={};
+controls.extraFilters={setAttribute(){},focus(){focused=this}};
+showFilterPanel(true);
+assert.equal(controls.facetPanel.hidden,false);
+assert.equal(controls.activeFilters.hidden,true);
+showFilterPanel(false);
+assert.equal(focused,controls.extraFilters);
+assert.equal(controls.facetPanel.hidden,true);
 """)

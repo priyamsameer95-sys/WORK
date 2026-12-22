@@ -152,7 +152,10 @@ def feeds(catalog, expected):
             "outputsTruncated":{"type":"boolean"},
             "previewControls":{"type":"array","description":"Editable preview controls, not the full provider contract.",
                                "items":{"type":"object","properties":{"name":{"type":"string"},
-                                        "label":{"type":"string"},"type":{"type":"string"},"optional":{"type":"boolean"}}}}
+                                        "label":{"type":"string"},"type":{"type":"string"},"optional":{"type":"boolean"},
+                                        "exampleValue":{"type":"string","description":"Value in the public example URL."},
+                                        "min":{"type":"number"},"max":{"type":"number"},
+                                        "values":{"type":"array","items":{"type":"string"}}}}}
         }})
     return records,manifest
 
