@@ -1,0 +1,4 @@
+{
+  "buildCommand": "mkdir -p dist && cp Common-Indices-MVP.html dist/index.html && cp preview.css preview.js dist/",
+  "outputDirectory": "dist"
+}
