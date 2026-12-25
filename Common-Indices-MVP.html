@@ -2456,6 +2456,8 @@ body:not(.start) main:has(#detail:not([hidden])){--size:min(1320px,91.6vw)}
 #detail .flFacts .flLabel svg{width:13px;height:13px;stroke-width:1.25}
 #detail .flFacts strong{font:600 14px/1.45 var(--ci-body);max-width:100%}
 #detail .flFacts .flOpen strong{color:var(--ci-signal-get)}
+#detail .flFacts .flFactsToggle{display:none}
+#detail .trialMobileInputs{display:none}
 #detail .flInfo,#detail .flNotice{padding:14px;background:var(--ci-mist);font:400 14px/1.55 var(--ci-body);color:var(--ci-ink-2)}
 #detail .flSheet .flPanel h2{font:600 23px/1.3 var(--ci-display);letter-spacing:-.035em;margin:0 0 14px}
 #detail .flSheet .flPanel h3{font:600 19px/1.3 var(--ci-display);letter-spacing:-.025em;margin:0 0 9px}
@@ -2591,6 +2593,24 @@ body:not(.start) main:has(#detail:not([hidden])){--size:min(1320px,91.6vw)}
 @media(max-width:360px){
  #detail .flNav .back{font-size:12px}
  #detail .flSwitch{max-width:55%;font-size:13px}
+}
+@media(max-width:600px){
+ #detail .flSheet.flWeather .flFacts{grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0}
+ #detail .flSheet.flWeather .flFacts>button:first-child{min-height:44px;flex-direction:row;align-items:center;gap:8px;padding:0}
+ #detail .flSheet.flWeather .flFacts>.flFactsToggle{display:flex;min-height:44px;flex-direction:row;align-items:center;justify-content:flex-end;padding:0;border:0;font:500 14px/1.4 var(--ci-body);text-decoration:underline;text-underline-offset:4px}
+ #detail .flSheet.flWeather .flFacts>.flFactSecondary{border:0;padding:8px 10px 8px 0;min-height:54px}
+ #detail .flSheet.flWeather .flFacts[data-collapsed=true]>.flFactSecondary{display:none}
+ #detail .flSheet.flWeather .flContext{min-height:36px}
+ #detail .flSheet.flWeather header.specTitle{gap:10px;padding-bottom:10px}
+ #detail .flSheet.flWeather header.specTitle h1{font-size:30px}
+ #detail .flSheet.flWeather .flPanel{padding-top:8px}
+ #detail .flSheet.flWeather .flTop{margin-bottom:4px}
+ #detail .flSheet.flWeather .flTop h2{font-size:19px}
+ #detail .flSheet.flWeather .flMetric{margin-top:8px}
+ #detail .flSheet.flWeather .trialMobileInputs{display:block}
+ #detail .flSheet.flWeather .trialMobileInputs p{margin:10px 0 0;font:400 14px/1.5 var(--ci-body);color:var(--ci-ink-2)}
+ #detail .flSheet.flWeather .trialMobileInputs button{min-height:44px;padding:0;border:0;background:transparent;color:var(--ci-ink);font:500 14px/1.4 var(--ci-body);text-decoration:underline;text-underline-offset:4px}
+ #detail .flSheet.flWeather #tryForm[data-mobile-inputs-collapsed=true] :is(#trialFields,#advancedParams){display:none}
 }
 
 #detail .flProcess{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:0}
@@ -2877,10 +2897,8 @@ body:not(.start) main:has(#detail:not([hidden])){--size:min(1320px,91.6vw)}
 .rc-weather-4{--scene:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMTQ0IiBmaWxsPSJub25lIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9IndlYXRoZXIzX3doaXRlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNDIiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0id2VhdGhlcjNfYWlyIiB4Mj0iMCUiIHkyPSIxMDAlIj48c3RvcCBzdG9wLWNvbG9yPSIjNjM4YWJiIi8+PHN0b3Agb2Zmc2V0PSIuNjQiIHN0b3AtY29sb3I9IiNiMGNkZTkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjE0NCIgcng9IjAiIGZpbGw9InVybCgjd2VhdGhlcjNfYWlyKSIvPjxwYXRoIGQ9Ik0wIDEwNFY2MVE0NCAzNyAxMDUgNzRUMjEwIDYxUTIzNyA0OCAyNTYgNTdWMTEwWiIgZmlsbD0iI2FlYzdkOSIvPjxwYXRoIGQ9Ik0wIDExMFY4NlE1OCA0NSAxMjcgNzFUMjI1IDcwUTI0OCA1NyAyNTYgNThWMTA2WiIgZmlsbD0iIzdiYTJiYSIvPjxwYXRoIGQ9Ik0wIDg2UTU1IDcxIDE1OCA4NlEyMDAgOTEgMjU2IDc2VjEyN0gwWiIgZmlsbD0iIzQ0ODk5OCIvPjxwYXRoIGQ9Ik0wIDg0UTUxIDc5IDE0NyA5MFEyMTEgOTggMjU2IDg3VjE0NEgwWiIgZmlsbD0iIzcyYjU5ZCIvPjxwYXRoIGQ9Ik0wIDEwNlE4MyA4OCAxNDcgMTA3VDI1NiA5MlYxNDRIMFoiIGZpbGw9IiMzOTgzOGIiLz48cGF0aCBkPSJNMCAxMjhRMTMyIDEyOCAyNTYgMTA3VjE0NEgwWiIgZmlsbD0iIzI3NjM3MiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg0IDEyMykgc2NhbGUoMC45Nykgcm90YXRlKDApIj48cGF0aCBkPSJNLTEgMHYtNmgtMTFsNy0xMmgtNGw2LTEyaC00TDAtNDVsNyAxNUg0bDYgMTJINkwxMi02SDFWMFoiIGZpbGw9IiMxNTU1NTIiLz48cGF0aCBmaWxsPSIjMDEyZjM2IiBvcGFjaXR5PSIuMTkiIGQ9Ik0wLTQ0bDcgMTRINGw2IDEySDZMMTItNkgwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NSAxMTgpIHNjYWxlKDEuNCkgcm90YXRlKDApIj48cGF0aCBkPSJNLTEgMHYtNmgtMTFsNy0xMmgtNGw2LTEyaC00TDAtNDVsNyAxNUg0bDYgMTJINkwxMi02SDFWMFoiIGZpbGw9IiMwZDQ4NDkiLz48cGF0aCBmaWxsPSIjMDEyZjM2IiBvcGFjaXR5PSIuMTkiIGQ9Ik0wLTQ0bDcgMTRINGw2IDEySDZMMTItNkgwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDYgMTE4KSBzY2FsZSgxLjE4KSByb3RhdGUoMCkiPjxwYXRoIGQ9Ik0tMSAwdi02aC0xMWw3LTEyaC00bDYtMTJoLTRMMC00NWw3IDE1SDRsNiAxMkg2TDEyLTZIMVYwWiIgZmlsbD0iIzE1NTU1MiIvPjxwYXRoIGZpbGw9IiMwMTJmMzYiIG9wYWNpdHk9Ii4xOSIgZD0iTTAtNDRsNyAxNEg0bDYgMTJINkwxMi02SDBaIi8+PC9nPjxjaXJjbGUgY3g9IjE4NyIgY3k9IjM5IiByPSIyNyIgZmlsbD0iI2ZmZjBiMyIvPjxjaXJjbGUgY3g9IjE5OSIgY3k9IjMxIiByPSIyMyIgZmlsbD0iIzk0YjZkNyIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1NiA3MSkgc2NhbGUoMC44KSByb3RhdGUoMCkiPjxwYXRoIGQ9Ik0tMzUgMEMtNTYtNC01MS0zMy0zMC0zMUMtMjYtNDYtMTItNDgtNS00NEM1LTcwIDQ4LTU2IDQyLTI0QzYzLTIxIDYxLTEgNDUgMFoiIGZpbGw9IiNkYmU2ZWUiLz48cGF0aCBkPSJNLTQyLTRRLTMyLTE0LTE5LTEwUS0xMi0yNCAwLTE2UTktMjcgMjMtMTdRMzEtMjMgNDEtMTZRNTMtMTcgNTUtOVE1NSAwIDQ0IDBILTM0US0zOSAwLTQyLTRaIiBmaWxsPSIjYWJiZGQyIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwOCAyMikgc2NhbGUoMC42KSByb3RhdGUoMCkiPjxwYXRoIGQ9Ik0wLTdWN00tNi0zIDYgM00tNiAzIDYtMyIgc3Ryb2tlPSIjZmZmZmZmIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi42Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzNyA0Nikgc2NhbGUoMC43KSByb3RhdGUoMCkiPjxwYXRoIGQ9Ik0wLTdWN00tNi0zIDYgM00tNiAzIDYtMyIgc3Ryb2tlPSIjZmZmZmZmIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi42Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1OCAxOCkgc2NhbGUoMC42KSByb3RhdGUoMCkiPjxwYXRoIGQ9Ik0wLTdWN00tNi0zIDYgM00tNiAzIDYtMyIgc3Ryb2tlPSIjZmZmZmZmIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi42Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExOCA5Mikgc2NhbGUoMC43KSByb3RhdGUoMCkiPjxwYXRoIGQ9Ik0wLTdWN00tNi0zIDYgM00tNiAzIDYtMyIgc3Ryb2tlPSIjZmZmZmZmIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi42Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NSA4OSkgc2NhbGUoMSkgcm90YXRlKDApIj48cGF0aCBkPSJNMC03VjdNLTYtMyA2IDNNLTYgMyA2LTMiIHN0cm9rZT0iI2ZmZmZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTQgMTAyKSBzY2FsZSgwLjcpIHJvdGF0ZSgwKSI+PHBhdGggZD0iTTAtN1Y3TS02LTMgNiAzTS02IDMgNi0zIiBzdHJva2U9IiNmZmZmZmYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA2IDcwKSBzY2FsZSgwLjYpIHJvdGF0ZSgwKSI+PHBhdGggZD0iTTAtN1Y3TS02LTMgNiAzTS02IDMgNi0zIiBzdHJva2U9IiNmZmZmZmYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48L2c+PHBhdGggZD0iTTg4IDE0NFExNDMgMTMyIDE4NyAxMjZUMjU2IDk4VjE0NFoiIGZpbGw9IiNlYmY0ZTgiLz48cGF0aCBkPSJNMCAxMDBRODIgMTEyIDEyNSAxNDRIMFpNMTcwIDE0NFEyMjcgMTI5IDI1NiAxMTJWMTQ0WiIgZmlsbD0iIzFkNDE2MCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyMSAxNDYpIHNjYWxlKDAuODUpIHJvdGF0ZSgwKSI+PHBhdGggZD0iTS02IDBRLTEwLTEwLTE3LTE0US03LTEyLTMtNlEtNy0xOC0zLTI3UTMtMTMgMS03UTctMjAgMTYtMjBMNi01UTEzLTEwIDE4LTlMOSAwWiIgZmlsbD0iIzdkYWViMCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OSAxNDYpIHNjYWxlKDEpIHJvdGF0ZSgwKSI+PHBhdGggZD0iTS02IDBRLTEwLTEwLTE3LTE0US03LTEyLTMtNlEtNy0xOC0zLTI3UTMtMTMgMS03UTctMjAgMTYtMjBMNi01UTEzLTEwIDE4LTlMOSAwWiIgZmlsbD0iIzE1NTU1MiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzggMTQzKSBzY2FsZSgxLjI4KSByb3RhdGUoMCkiPjxwYXRoIGQ9Ik0tNiAwUS0xMC0xMC0xNy0xNFEtNy0xMi0zLTZRLTctMTgtMy0yN1EzLTEzIDEtN1E3LTIwIDE2LTIwTDYtNVExMy0xMCAxOC05TDkgMFoiIGZpbGw9IiMwZDQ4NDkiLz48L2c+PHJlY3Qgd2lkdGg9IjI1NiIgaGVpZ2h0PSIxNDQiIGZpbGw9InVybCgjd2VhdGhlcjNfd2hpdGUpIi8+PC9zdmc+")}</style>
 </head>
 <body class="start">
-<nav class="home-nav" aria-label="Index tools">
-  <button type="button" data-home-panel="packs" aria-haspopup="dialog">Browse packs</button>
-  <button type="button" data-home-panel="schema" aria-haspopup="dialog">Open schema</button>
-  <a href="https://github.com/priyamsameer95-sys/WORK/issues/new?title=Suggest%20an%20index&amp;body=Name%20of%20API%20or%20dataset%3A%20%0AProvider%20and%20public%20URL%3A%20%0AWhat%20it%20helps%20people%20do%3A%20%0AAccess%20requirements%3A%20" rel="noreferrer" title="Draft a suggestion on GitHub">Submit an index<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<nav class="home-nav" aria-label="Contributions">
+  <a href="https://github.com/priyamsameer95-sys/WORK/issues/new?title=Suggest%20an%20index&amp;body=Name%20of%20API%20or%20dataset%3A%20%0AProvider%20and%20public%20URL%3A%20%0AWhat%20it%20helps%20people%20do%3A%20%0AAccess%20requirements%3A%20" rel="noreferrer" title="Suggest an API or dataset on GitHub">Contribute<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </nav>
 <main>
 <div id="dock">
@@ -2923,7 +2941,7 @@ body:not(.start) main:has(#detail:not([hidden])){--size:min(1320px,91.6vw)}
   <button type="button" data-query="groundwater in India">Groundwater in India</button>
 </div>
 
-<nav class="result-tools" aria-label="Page tools"><a href="https://github.com/priyamsameer95-sys/WORK/issues/new?title=Suggest%20an%20index&amp;body=Name%20of%20API%20or%20dataset%3A%20%0AProvider%20and%20public%20URL%3A%20%0AWhat%20it%20helps%20people%20do%3A%20%0AAccess%20requirements%3A%20" rel="noreferrer" title="Draft a suggestion on GitHub">Submit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="pageMenu" type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>
+<nav class="result-tools" aria-label="Page tools"><a href="https://github.com/priyamsameer95-sys/WORK/issues/new?title=Suggest%20an%20index&amp;body=Name%20of%20API%20or%20dataset%3A%20%0AProvider%20and%20public%20URL%3A%20%0AWhat%20it%20helps%20people%20do%3A%20%0AAccess%20requirements%3A%20" rel="noreferrer" title="Suggest an API or dataset on GitHub">Contribute<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="pageMenu" type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>
 </div>
 <div id="announce" role="status" class="sr" aria-live="polite" aria-atomic="true"></div>
 <section id="results" aria-label="Search results" tabindex="-1" hidden></section>
@@ -3182,13 +3200,25 @@ function createTrial(area){
   const caption=provider==='in-reclaim-cpi'?'Request':r.variants?'State':provider==='community-0'?'Starting city':provider==='community-1'?'Starting country':provider==='sat-firms'?'Feed':'Example';
   area.innerHTML='<div class="trialHead"><h2>'+(!cardLive?'Saved example':r.family==='dataset'?'Try this dataset':'Try this API')+'</h2><button id="viewCode" type="button" aria-expanded="false" aria-controls="develop">'+svg('source')+'<span>Get code</span></button></div>'+
     '<div id="sampleURL" class="endpoint"></div>'+
-    '<form id="tryForm" autocomplete="off" novalidate><div id="trialFields" class="paramGrid">'+
+    '<form id="tryForm" autocomplete="off" novalidate>'+
+    (cardLive&&provider==='community-0'?'<div class="trialMobileInputs"><p id="trialInputSummary"></p><button type="button" id="trialInputToggle" aria-expanded="false" aria-controls="trialFields advancedParams">Edit inputs</button></div>':'')+
+    '<div id="trialFields" class="paramGrid">'+
     (pick?'<div class="picker"><label for="region">'+caption+'</label><select id="region">'+labels.map(v=>'<option '+(v===chosen().label?'selected ':'')+'value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></div>':'')+
     '</div><div id="advancedParams"></div><div id="inputError" role="status"></div>'+
     '<div class="tryActions"><button class="run" type="submit" id="goLive"></button><button class="link" id="resetParams" type="button" hidden>Reset inputs</button></div></form>'+
     '<div class="requestNote"></div><div id="trialStatus" role="status" aria-atomic="true"></div><div id="develop" class="part" hidden></div><div id="responsePanel"></div>';
   const form=el('tryForm'),grid=el('trialFields'),button=el('goLive'),reset=el('resetParams');
   const codeButton=el('viewCode');
+  const inputToggle=cardLive&&provider==='community-0'?el('trialInputToggle'):null;
+  function showMobileInputs(show){
+    form.dataset.mobileInputsCollapsed=String(!show);
+    inputToggle.setAttribute('aria-expanded',String(show));
+    inputToggle.textContent=show?'Hide inputs':'Edit inputs';
+  }
+  if(inputToggle){
+    showMobileInputs(false);
+    inputToggle.onclick=()=>showMobileInputs(inputToggle.getAttribute('aria-expanded')==='false');
+  }
   codeButton.onclick=()=>{
     const code=el('develop');
     code.hidden=!code.hidden;
@@ -3232,7 +3262,12 @@ function createTrial(area){
         const link=document.createElement('button');
         link.type='button';link.className='link';link.textContent=label;
         link.setAttribute('aria-label',label+' · '+msg);
-        link.onclick=()=>{const fold=input.closest('details');if(fold)fold.open=true;input.focus()};
+        link.onclick=()=>{
+          if(inputToggle&&form.dataset.mobileInputsCollapsed==='true')showMobileInputs(true);
+          const fold=input.closest('details');
+          if(fold)fold.open=true;
+          input.focus();
+        };
         summary.append(link);
       }
     }else if(url.length>4096)summary.textContent='Shorten the request to fit the preview limit.';
@@ -3244,6 +3279,16 @@ function createTrial(area){
     view.customized=custom;
     button.disabled=view.invalid;
     reset.hidden=!view.invalid&&!edited;
+    if(inputToggle){
+      const field=key=>opt.fields.find(f=>f.key===key);
+      const city=values.latitude===field('latitude')?.default&&values.longitude===field('longitude')?.default?opt.label:'';
+      const location=city||[values.latitude,values.longitude].filter(Boolean).join(', ');
+      const weather=inputs.find(input=>opt.fields[+input.dataset.field].key==='hourly');
+      const variable=weather?.selectedOptions?.[0]?.textContent||values.hourly;
+      const duration=values.forecast_hours?values.forecast_hours+' '+(values.forecast_hours==='1'?'hour':'hours'):'';
+      el('trialInputSummary').textContent=[location,variable,duration,values.timezone].filter(Boolean).join(' · ');
+      if(view.invalid)showMobileInputs(true);
+    }
     syncCode();paintResponse((cancelled?'Request cancelled because the inputs changed. ':'')+message);
     if(el('liveParams'))syncReference();
   }
@@ -5476,9 +5521,15 @@ function mountDetailFlow(x){
       tabs[id].setAttribute('aria-selected',String(active));
     }
     if(jump){
-      const target=panels[key].querySelector('input:not([type=hidden]):not(:disabled),select:not(:disabled),#goLive:not([hidden])')||panels[key];
+      const compactRequest=r.service_id==='community-0'&&key==='request'&&matchMedia('(max-width:600px)').matches;
+      const invalid=compactRequest&&panels[key].querySelector('[aria-invalid=true]');
+      const collapsedInputs=invalid&&panels[key].querySelector('#trialInputToggle[aria-expanded="false"]');
+      if(collapsedInputs)collapsedInputs.click();
+      const target=invalid||(compactRequest&&panels[key].querySelector('#goLive:not([hidden]):not(:disabled)'))||
+        panels[key].querySelector('input:not([type=hidden]):not(:disabled),select:not(:disabled),#goLive:not([hidden])')||panels[key];
       target.focus({preventScroll:true});
-      panels[key].scrollIntoView({block:'nearest'});
+      if(invalid)invalid.scrollIntoView({block:'center'});
+      else panels[key].scrollIntoView({block:compactRequest?'start':'nearest'});
     }
   }
   steps.forEach(([key,label],i)=>{
@@ -5509,6 +5560,7 @@ function mountDetailFlow(x){
     panels[key]=panel;
   });
   sheet.classList.add('flSheet');
+  if(r.service_id==='community-0')sheet.classList.add('flWeather');
   const main=flowNode('div','flMain');
   context.className='flContext';
   context.innerHTML=(dataset?resultIcon('dataset'):svg('source'))+(dataset?'Dataset':typeof publicEntry==='function'&&publicEntry(r)?.kind==='restricted'?'Access reference':'API')+' <span>/</span> '+esc(topicName(model.topic))+
@@ -5763,6 +5815,7 @@ function flowFacts(x){
   const info=flowNode('div','flInfo');
   info.hidden=true;
   info.id='flInfo';
+  const factButtons=[];
   fields.forEach(([label,value,why],i)=>{
     const b=flowNode('button','',`<span class="flLabel">${esc(label)} <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5v2"/></svg></span><strong>${i===0&&access==='No API key required'?resultIcon('unlocked'):''}${esc(value||'Unconfirmed')}</strong>`);
     b.type='button';
@@ -5771,12 +5824,36 @@ function flowFacts(x){
     b.setAttribute('aria-controls',info.id);
     b.onclick=()=>{
       const open=b.getAttribute('aria-expanded')==='false';
-      for(const other of row.children)other.setAttribute('aria-expanded',String(open&&other===b));
+      for(const other of factButtons)other.setAttribute('aria-expanded',String(open&&other===b));
       info.textContent=why;
       info.hidden=!open;
     };
+    factButtons.push(b);
     row.append(b);
   });
+  if(r.service_id==='community-0'){
+    const extra=factButtons.slice(1);
+    extra.forEach((button,index)=>{
+      button.classList.add('flFactSecondary');
+      button.id='flFact-'+index;
+    });
+    const more=flowNode('button','flFactsToggle','More facts');
+    more.type='button';
+    more.setAttribute('aria-expanded','false');
+    more.setAttribute('aria-controls',extra.map(button=>button.id).join(' '));
+    row.dataset.collapsed='true';
+    more.onclick=()=>{
+      const expanded=more.getAttribute('aria-expanded')==='false';
+      more.setAttribute('aria-expanded',String(expanded));
+      more.textContent=expanded?'Fewer facts':'More facts';
+      row.dataset.collapsed=String(!expanded);
+      if(!expanded){
+        for(const button of factButtons)button.setAttribute('aria-expanded','false');
+        info.hidden=true;
+      }
+    };
+    row.insertBefore(more,extra[0]);
+  }
   return [row,info];
 }
 function flowRequest(p,target){
@@ -10473,25 +10550,7 @@ function coveragePanel(){
   function openPanel(key){
     closeList();
     let html='';
-    if(key==='packs'){
-      title.textContent='Browse packs';
-      html='<div class="packList">'+visit('#tab=explore','Explore the catalog','APIs and datasets from around the world')+
-        visit('#tab=explore&guides=1','Reviewed guides','Worked examples with inputs and output')+
-        visit('#tab=all&country=India','India','Public data and APIs covering India')+
-        visit('#q=public+sources','India and the Nordics','APIs, datasets and provider access guides')+
-        visit('#q=weather+no+key','Weather without a key')+
-        visit('#q=exchange+rates','Exchange rates')+
-        visit('#q=public+transport','Public transport')+
-        visit('#q=satellite+imagery','Satellite imagery')+'</div>';
-    }else if(key==='schema'){
-      title.textContent='Open schema';
-      html=(hostedIndex?'<h3>Full catalog</h3><div class="packList">'+
-        visit('/catalog/index.json','Catalog manifest · JSON','Counts and links to the API and dataset files')+
-        visit('/catalog/schema.json','Record schema · JSON','Field definitions for bulk records')+
-        visit('/openapi.json','Interface description · OpenAPI JSON','Paths and response formats')+'</div>':'')+
-        '<h3>Reviewed guides</h3><p>Use each stable ID to connect a provider to tasks, inputs and examples.</p>'+
-        (cardLive?'<div class="packList">'+visit('/api/v1/items','Reviewed guide list · JSON')+visit('/api/v1/items/community-0','Open-Meteo · Example guide in JSON')+'</div>':'<p>See the website for the full schema and guide records.</p>');
-    }else if(key==='status'){
+    if(key==='status'){
       title.textContent='Index coverage';
       html=coveragePanel()+'<p>These counts describe the catalog. Only a new request can confirm whether a provider is responding now.</p>';
     }else if(key==='privacy'){
@@ -10501,11 +10560,11 @@ function coveragePanel(){
         '<p>Running a request shares its inputs with the provider. Avoid entering personal data, passwords or secret keys. External links open services with their own privacy policies.</p>';
     }else if(key==='menu'){
       title.textContent='Common Indices';
-      const submit=document.querySelector('.home-nav a');
+      const contribution=document.querySelector('.home-nav a');
       html='<div class="packList">'+visit('#','Home','Start over with an empty search')+
         visit(tabURL('apis'),'APIs')+visit(tabURL('datasets'),'Datasets')+visit(tabURL('countries'),'Countries')+
         visit(tabURL('explore'),'Explore')+visit(tabURL('explore',true),'Reviewed guides')+
-        (submit?visit(submit.href,'Submit an index on GitHub'):'')+'</div>';
+        (contribution?visit(contribution.href,'Contribute on GitHub'):'')+'</div>';
     }else return;
     body.innerHTML=html;
     dialog.removeAttribute('data-navigate');

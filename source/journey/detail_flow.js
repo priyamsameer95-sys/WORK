@@ -34,9 +34,15 @@ function mountDetailFlow(x){
       tabs[id].setAttribute('aria-selected',String(active));
     }
     if(jump){
-      const target=panels[key].querySelector('input:not([type=hidden]):not(:disabled),select:not(:disabled),#goLive:not([hidden])')||panels[key];
+      const compactRequest=r.service_id==='community-0'&&key==='request'&&matchMedia('(max-width:600px)').matches;
+      const invalid=compactRequest&&panels[key].querySelector('[aria-invalid=true]');
+      const collapsedInputs=invalid&&panels[key].querySelector('#trialInputToggle[aria-expanded="false"]');
+      if(collapsedInputs)collapsedInputs.click();
+      const target=invalid||(compactRequest&&panels[key].querySelector('#goLive:not([hidden]):not(:disabled)'))||
+        panels[key].querySelector('input:not([type=hidden]):not(:disabled),select:not(:disabled),#goLive:not([hidden])')||panels[key];
       target.focus({preventScroll:true});
-      panels[key].scrollIntoView({block:'nearest'});
+      if(invalid)invalid.scrollIntoView({block:'center'});
+      else panels[key].scrollIntoView({block:compactRequest?'start':'nearest'});
     }
   }
   steps.forEach(([key,label],i)=>{
@@ -67,6 +73,7 @@ function mountDetailFlow(x){
     panels[key]=panel;
   });
   sheet.classList.add('flSheet');
+  if(r.service_id==='community-0')sheet.classList.add('flWeather');
   const main=flowNode('div','flMain');
   context.className='flContext';
   context.innerHTML=(dataset?resultIcon('dataset'):svg('source'))+(dataset?'Dataset':typeof publicEntry==='function'&&publicEntry(r)?.kind==='restricted'?'Access reference':'API')+' <span>/</span> '+esc(topicName(model.topic))+
@@ -321,6 +328,7 @@ function flowFacts(x){
   const info=flowNode('div','flInfo');
   info.hidden=true;
   info.id='flInfo';
+  const factButtons=[];
   fields.forEach(([label,value,why],i)=>{
     const b=flowNode('button','',`<span class="flLabel">${esc(label)} <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5v2"/></svg></span><strong>${i===0&&access==='No API key required'?resultIcon('unlocked'):''}${esc(value||'Unconfirmed')}</strong>`);
     b.type='button';
@@ -329,12 +337,36 @@ function flowFacts(x){
     b.setAttribute('aria-controls',info.id);
     b.onclick=()=>{
       const open=b.getAttribute('aria-expanded')==='false';
-      for(const other of row.children)other.setAttribute('aria-expanded',String(open&&other===b));
+      for(const other of factButtons)other.setAttribute('aria-expanded',String(open&&other===b));
       info.textContent=why;
       info.hidden=!open;
     };
+    factButtons.push(b);
     row.append(b);
   });
+  if(r.service_id==='community-0'){
+    const extra=factButtons.slice(1);
+    extra.forEach((button,index)=>{
+      button.classList.add('flFactSecondary');
+      button.id='flFact-'+index;
+    });
+    const more=flowNode('button','flFactsToggle','More facts');
+    more.type='button';
+    more.setAttribute('aria-expanded','false');
+    more.setAttribute('aria-controls',extra.map(button=>button.id).join(' '));
+    row.dataset.collapsed='true';
+    more.onclick=()=>{
+      const expanded=more.getAttribute('aria-expanded')==='false';
+      more.setAttribute('aria-expanded',String(expanded));
+      more.textContent=expanded?'Fewer facts':'More facts';
+      row.dataset.collapsed=String(!expanded);
+      if(!expanded){
+        for(const button of factButtons)button.setAttribute('aria-expanded','false');
+        info.hidden=true;
+      }
+    };
+    row.insertBefore(more,extra[0]);
+  }
   return [row,info];
 }
 function flowRequest(p,target){

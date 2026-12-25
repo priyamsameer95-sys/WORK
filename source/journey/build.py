@@ -28,8 +28,8 @@ def markup(shell, services, datasets):
     shell = swap(shell, '</main>', '</main>\n'+utilities.strip())
     mark=(HERE/'mark.svg').read_text().strip()
     intro=intro.replace('@@MARK@@',mark)
-    submit = navigation[navigation.index('<a href='):navigation.index('</a>')+4].replace('Submit an index','Submit')
-    shell = shell.replace('</form>', '</form>\n<nav class="result-tools" aria-label="Page tools">'+submit+'<button id="pageMenu" type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>',1)
+    contribution = navigation[navigation.index('<a href='):navigation.index('</a>')+4]
+    shell = shell.replace('</form>', '</form>\n<nav class="result-tools" aria-label="Page tools">'+contribution+'<button id="pageMenu" type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>',1)
     icon='data:image/svg+xml;base64,'+base64.b64encode(mark.encode()).decode()
     shell=swap(shell, '</title>', '</title>\n<link rel="icon" href="'+icon+'">')
     shell = swap(shell, '<h1>Find the right <em>API.</em></h1>', intro)
@@ -296,7 +296,7 @@ for face in (p/'fonts').iterdir():
 for key in ('post_reads.py','request_rules.py','serve.py','test_serve.py'):
     copyfile(p/key,dest/key)
 (dest/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-(dest/'index.html').write_text(shell.replace('<main>','<noscript><style>body.start :is(main,.home-footer,.home-nav){display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p><nav class="noJS" aria-label="Catalog resources"><a href="/directory/sources">Sources and coverage</a> · <a href="/catalog/index.json">Catalog manifest (JSON)</a> · <a href="/catalog/schema.json">Record schema (JSON)</a> · <a href="https://github.com/priyamsameer95-sys/WORK/issues/new">Submit on GitHub</a></nav></noscript><main>').replace('</head>','<link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>'))
+(dest/'index.html').write_text(shell.replace('<main>','<noscript><style>body.start :is(main,.home-footer,.home-nav){display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p><nav class="noJS" aria-label="Catalog resources"><a href="/directory/sources">Sources and coverage</a> · <a href="/catalog/index.json">Catalog manifest (JSON)</a> · <a href="/catalog/schema.json">Record schema (JSON)</a> · <a href="https://github.com/priyamsameer95-sys/WORK/issues/new">Contribute on GitHub</a></nav></noscript><main>').replace('</head>','<link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>'))
 (dest/'preview.js').write_text(client(True).rstrip()+'\n')
 (dest/'preview.css').write_text(style.rstrip()+'\n')
 library_doc=shell.split('</head>')[0].replace('href="/preview.css"','href="preview.css"')+'''</head><body><script src="preview.js"></script><script>

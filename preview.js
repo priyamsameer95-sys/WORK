@@ -221,13 +221,25 @@ function createTrial(area){
   const caption=provider==='in-reclaim-cpi'?'Request':r.variants?'State':provider==='community-0'?'Starting city':provider==='community-1'?'Starting country':provider==='sat-firms'?'Feed':'Example';
   area.innerHTML='<div class="trialHead"><h2>'+(!cardLive?'Saved example':r.family==='dataset'?'Try this dataset':'Try this API')+'</h2><button id="viewCode" type="button" aria-expanded="false" aria-controls="develop">'+svg('source')+'<span>Get code</span></button></div>'+
     '<div id="sampleURL" class="endpoint"></div>'+
-    '<form id="tryForm" autocomplete="off" novalidate><div id="trialFields" class="paramGrid">'+
+    '<form id="tryForm" autocomplete="off" novalidate>'+
+    (cardLive&&provider==='community-0'?'<div class="trialMobileInputs"><p id="trialInputSummary"></p><button type="button" id="trialInputToggle" aria-expanded="false" aria-controls="trialFields advancedParams">Edit inputs</button></div>':'')+
+    '<div id="trialFields" class="paramGrid">'+
     (pick?'<div class="picker"><label for="region">'+caption+'</label><select id="region">'+labels.map(v=>'<option '+(v===chosen().label?'selected ':'')+'value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></div>':'')+
     '</div><div id="advancedParams"></div><div id="inputError" role="status"></div>'+
     '<div class="tryActions"><button class="run" type="submit" id="goLive"></button><button class="link" id="resetParams" type="button" hidden>Reset inputs</button></div></form>'+
     '<div class="requestNote"></div><div id="trialStatus" role="status" aria-atomic="true"></div><div id="develop" class="part" hidden></div><div id="responsePanel"></div>';
   const form=el('tryForm'),grid=el('trialFields'),button=el('goLive'),reset=el('resetParams');
   const codeButton=el('viewCode');
+  const inputToggle=cardLive&&provider==='community-0'?el('trialInputToggle'):null;
+  function showMobileInputs(show){
+    form.dataset.mobileInputsCollapsed=String(!show);
+    inputToggle.setAttribute('aria-expanded',String(show));
+    inputToggle.textContent=show?'Hide inputs':'Edit inputs';
+  }
+  if(inputToggle){
+    showMobileInputs(false);
+    inputToggle.onclick=()=>showMobileInputs(inputToggle.getAttribute('aria-expanded')==='false');
+  }
   codeButton.onclick=()=>{
     const code=el('develop');
     code.hidden=!code.hidden;
@@ -271,7 +283,12 @@ function createTrial(area){
         const link=document.createElement('button');
         link.type='button';link.className='link';link.textContent=label;
         link.setAttribute('aria-label',label+' · '+msg);
-        link.onclick=()=>{const fold=input.closest('details');if(fold)fold.open=true;input.focus()};
+        link.onclick=()=>{
+          if(inputToggle&&form.dataset.mobileInputsCollapsed==='true')showMobileInputs(true);
+          const fold=input.closest('details');
+          if(fold)fold.open=true;
+          input.focus();
+        };
         summary.append(link);
       }
     }else if(url.length>4096)summary.textContent='Shorten the request to fit the preview limit.';
@@ -283,6 +300,16 @@ function createTrial(area){
     view.customized=custom;
     button.disabled=view.invalid;
     reset.hidden=!view.invalid&&!edited;
+    if(inputToggle){
+      const field=key=>opt.fields.find(f=>f.key===key);
+      const city=values.latitude===field('latitude')?.default&&values.longitude===field('longitude')?.default?opt.label:'';
+      const location=city||[values.latitude,values.longitude].filter(Boolean).join(', ');
+      const weather=inputs.find(input=>opt.fields[+input.dataset.field].key==='hourly');
+      const variable=weather?.selectedOptions?.[0]?.textContent||values.hourly;
+      const duration=values.forecast_hours?values.forecast_hours+' '+(values.forecast_hours==='1'?'hour':'hours'):'';
+      el('trialInputSummary').textContent=[location,variable,duration,values.timezone].filter(Boolean).join(' · ');
+      if(view.invalid)showMobileInputs(true);
+    }
     syncCode();paintResponse((cancelled?'Request cancelled because the inputs changed. ':'')+message);
     if(el('liveParams'))syncReference();
   }
@@ -2515,9 +2542,15 @@ function mountDetailFlow(x){
       tabs[id].setAttribute('aria-selected',String(active));
     }
     if(jump){
-      const target=panels[key].querySelector('input:not([type=hidden]):not(:disabled),select:not(:disabled),#goLive:not([hidden])')||panels[key];
+      const compactRequest=r.service_id==='community-0'&&key==='request'&&matchMedia('(max-width:600px)').matches;
+      const invalid=compactRequest&&panels[key].querySelector('[aria-invalid=true]');
+      const collapsedInputs=invalid&&panels[key].querySelector('#trialInputToggle[aria-expanded="false"]');
+      if(collapsedInputs)collapsedInputs.click();
+      const target=invalid||(compactRequest&&panels[key].querySelector('#goLive:not([hidden]):not(:disabled)'))||
+        panels[key].querySelector('input:not([type=hidden]):not(:disabled),select:not(:disabled),#goLive:not([hidden])')||panels[key];
       target.focus({preventScroll:true});
-      panels[key].scrollIntoView({block:'nearest'});
+      if(invalid)invalid.scrollIntoView({block:'center'});
+      else panels[key].scrollIntoView({block:compactRequest?'start':'nearest'});
     }
   }
   steps.forEach(([key,label],i)=>{
@@ -2548,6 +2581,7 @@ function mountDetailFlow(x){
     panels[key]=panel;
   });
   sheet.classList.add('flSheet');
+  if(r.service_id==='community-0')sheet.classList.add('flWeather');
   const main=flowNode('div','flMain');
   context.className='flContext';
   context.innerHTML=(dataset?resultIcon('dataset'):svg('source'))+(dataset?'Dataset':typeof publicEntry==='function'&&publicEntry(r)?.kind==='restricted'?'Access reference':'API')+' <span>/</span> '+esc(topicName(model.topic))+
@@ -2802,6 +2836,7 @@ function flowFacts(x){
   const info=flowNode('div','flInfo');
   info.hidden=true;
   info.id='flInfo';
+  const factButtons=[];
   fields.forEach(([label,value,why],i)=>{
     const b=flowNode('button','',`<span class="flLabel">${esc(label)} <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5v2"/></svg></span><strong>${i===0&&access==='No API key required'?resultIcon('unlocked'):''}${esc(value||'Unconfirmed')}</strong>`);
     b.type='button';
@@ -2810,12 +2845,36 @@ function flowFacts(x){
     b.setAttribute('aria-controls',info.id);
     b.onclick=()=>{
       const open=b.getAttribute('aria-expanded')==='false';
-      for(const other of row.children)other.setAttribute('aria-expanded',String(open&&other===b));
+      for(const other of factButtons)other.setAttribute('aria-expanded',String(open&&other===b));
       info.textContent=why;
       info.hidden=!open;
     };
+    factButtons.push(b);
     row.append(b);
   });
+  if(r.service_id==='community-0'){
+    const extra=factButtons.slice(1);
+    extra.forEach((button,index)=>{
+      button.classList.add('flFactSecondary');
+      button.id='flFact-'+index;
+    });
+    const more=flowNode('button','flFactsToggle','More facts');
+    more.type='button';
+    more.setAttribute('aria-expanded','false');
+    more.setAttribute('aria-controls',extra.map(button=>button.id).join(' '));
+    row.dataset.collapsed='true';
+    more.onclick=()=>{
+      const expanded=more.getAttribute('aria-expanded')==='false';
+      more.setAttribute('aria-expanded',String(expanded));
+      more.textContent=expanded?'Fewer facts':'More facts';
+      row.dataset.collapsed=String(!expanded);
+      if(!expanded){
+        for(const button of factButtons)button.setAttribute('aria-expanded','false');
+        info.hidden=true;
+      }
+    };
+    row.insertBefore(more,extra[0]);
+  }
   return [row,info];
 }
 function flowRequest(p,target){

@@ -27,6 +27,8 @@
 #detail .flFacts .flLabel svg{width:13px;height:13px;stroke-width:1.25}
 #detail .flFacts strong{font:600 14px/1.45 var(--ci-body);max-width:100%}
 #detail .flFacts .flOpen strong{color:var(--ci-signal-get)}
+#detail .flFacts .flFactsToggle{display:none}
+#detail .trialMobileInputs{display:none}
 #detail .flInfo,#detail .flNotice{padding:14px;background:var(--ci-mist);font:400 14px/1.55 var(--ci-body);color:var(--ci-ink-2)}
 #detail .flSheet .flPanel h2{font:600 23px/1.3 var(--ci-display);letter-spacing:-.035em;margin:0 0 14px}
 #detail .flSheet .flPanel h3{font:600 19px/1.3 var(--ci-display);letter-spacing:-.025em;margin:0 0 9px}
@@ -162,6 +164,24 @@
 @media(max-width:360px){
  #detail .flNav .back{font-size:12px}
  #detail .flSwitch{max-width:55%;font-size:13px}
+}
+@media(max-width:600px){
+ #detail .flSheet.flWeather .flFacts{grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0}
+ #detail .flSheet.flWeather .flFacts>button:first-child{min-height:44px;flex-direction:row;align-items:center;gap:8px;padding:0}
+ #detail .flSheet.flWeather .flFacts>.flFactsToggle{display:flex;min-height:44px;flex-direction:row;align-items:center;justify-content:flex-end;padding:0;border:0;font:500 14px/1.4 var(--ci-body);text-decoration:underline;text-underline-offset:4px}
+ #detail .flSheet.flWeather .flFacts>.flFactSecondary{border:0;padding:8px 10px 8px 0;min-height:54px}
+ #detail .flSheet.flWeather .flFacts[data-collapsed=true]>.flFactSecondary{display:none}
+ #detail .flSheet.flWeather .flContext{min-height:36px}
+ #detail .flSheet.flWeather header.specTitle{gap:10px;padding-bottom:10px}
+ #detail .flSheet.flWeather header.specTitle h1{font-size:30px}
+ #detail .flSheet.flWeather .flPanel{padding-top:8px}
+ #detail .flSheet.flWeather .flTop{margin-bottom:4px}
+ #detail .flSheet.flWeather .flTop h2{font-size:19px}
+ #detail .flSheet.flWeather .flMetric{margin-top:8px}
+ #detail .flSheet.flWeather .trialMobileInputs{display:block}
+ #detail .flSheet.flWeather .trialMobileInputs p{margin:10px 0 0;font:400 14px/1.5 var(--ci-body);color:var(--ci-ink-2)}
+ #detail .flSheet.flWeather .trialMobileInputs button{min-height:44px;padding:0;border:0;background:transparent;color:var(--ci-ink);font:500 14px/1.4 var(--ci-body);text-decoration:underline;text-underline-offset:4px}
+ #detail .flSheet.flWeather #tryForm[data-mobile-inputs-collapsed=true] :is(#trialFields,#advancedParams){display:none}
 }
 
 #detail .flProcess{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:0}

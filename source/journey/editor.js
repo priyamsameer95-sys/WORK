@@ -120,13 +120,25 @@ function createTrial(area){
   const caption=provider==='in-reclaim-cpi'?'Request':r.variants?'State':provider==='community-0'?'Starting city':provider==='community-1'?'Starting country':provider==='sat-firms'?'Feed':'Example';
   area.innerHTML='<div class="trialHead"><h2>'+(!cardLive?'Saved example':r.family==='dataset'?'Try this dataset':'Try this API')+'</h2><button id="viewCode" type="button" aria-expanded="false" aria-controls="develop">'+svg('source')+'<span>Get code</span></button></div>'+
     '<div id="sampleURL" class="endpoint"></div>'+
-    '<form id="tryForm" autocomplete="off" novalidate><div id="trialFields" class="paramGrid">'+
+    '<form id="tryForm" autocomplete="off" novalidate>'+
+    (cardLive&&provider==='community-0'?'<div class="trialMobileInputs"><p id="trialInputSummary"></p><button type="button" id="trialInputToggle" aria-expanded="false" aria-controls="trialFields advancedParams">Edit inputs</button></div>':'')+
+    '<div id="trialFields" class="paramGrid">'+
     (pick?'<div class="picker"><label for="region">'+caption+'</label><select id="region">'+labels.map(v=>'<option '+(v===chosen().label?'selected ':'')+'value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></div>':'')+
     '</div><div id="advancedParams"></div><div id="inputError" role="status"></div>'+
     '<div class="tryActions"><button class="run" type="submit" id="goLive"></button><button class="link" id="resetParams" type="button" hidden>Reset inputs</button></div></form>'+
     '<div class="requestNote"></div><div id="trialStatus" role="status" aria-atomic="true"></div><div id="develop" class="part" hidden></div><div id="responsePanel"></div>';
   const form=el('tryForm'),grid=el('trialFields'),button=el('goLive'),reset=el('resetParams');
   const codeButton=el('viewCode');
+  const inputToggle=cardLive&&provider==='community-0'?el('trialInputToggle'):null;
+  function showMobileInputs(show){
+    form.dataset.mobileInputsCollapsed=String(!show);
+    inputToggle.setAttribute('aria-expanded',String(show));
+    inputToggle.textContent=show?'Hide inputs':'Edit inputs';
+  }
+  if(inputToggle){
+    showMobileInputs(false);
+    inputToggle.onclick=()=>showMobileInputs(inputToggle.getAttribute('aria-expanded')==='false');
+  }
   codeButton.onclick=()=>{
     const code=el('develop');
     code.hidden=!code.hidden;
@@ -170,7 +182,12 @@ function createTrial(area){
         const link=document.createElement('button');
         link.type='button';link.className='link';link.textContent=label;
         link.setAttribute('aria-label',label+' · '+msg);
-        link.onclick=()=>{const fold=input.closest('details');if(fold)fold.open=true;input.focus()};
+        link.onclick=()=>{
+          if(inputToggle&&form.dataset.mobileInputsCollapsed==='true')showMobileInputs(true);
+          const fold=input.closest('details');
+          if(fold)fold.open=true;
+          input.focus();
+        };
         summary.append(link);
       }
     }else if(url.length>4096)summary.textContent='Shorten the request to fit the preview limit.';
@@ -182,6 +199,16 @@ function createTrial(area){
     view.customized=custom;
     button.disabled=view.invalid;
     reset.hidden=!view.invalid&&!edited;
+    if(inputToggle){
+      const field=key=>opt.fields.find(f=>f.key===key);
+      const city=values.latitude===field('latitude')?.default&&values.longitude===field('longitude')?.default?opt.label:'';
+      const location=city||[values.latitude,values.longitude].filter(Boolean).join(', ');
+      const weather=inputs.find(input=>opt.fields[+input.dataset.field].key==='hourly');
+      const variable=weather?.selectedOptions?.[0]?.textContent||values.hourly;
+      const duration=values.forecast_hours?values.forecast_hours+' '+(values.forecast_hours==='1'?'hour':'hours'):'';
+      el('trialInputSummary').textContent=[location,variable,duration,values.timezone].filter(Boolean).join(' · ');
+      if(view.invalid)showMobileInputs(true);
+    }
     syncCode();paintResponse((cancelled?'Request cancelled because the inputs changed. ':'')+message);
     if(el('liveParams'))syncReference();
   }

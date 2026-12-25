@@ -16,7 +16,10 @@ controller=(dest/'preview.js').read_text()
 examples=re.findall(r'data-query="([^"]+)"',page)
 assert len(set(examples))==4
 assert 'id="quickFilters"' in page and 'id="searchHelp"' in page
-assert 'aria-keyshortcuts="/"' in page and 'Browse packs' in page
+assert 'aria-keyshortcuts="/"' in page
+home_nav=re.search(r'<nav class="home-nav"[^>]*>(.*?)</nav>',page,re.S).group(1)
+assert home_nav.count('<a ') == 1 and '<button' not in home_nav and '>Contribute<svg' in home_nav
+assert 'Browse packs' not in page and 'Open schema' not in page
 styles=(dest/'preview.css').read_text()
 assert 'home-art' not in page+styles and page.count('class="ci-mark"')==2
 assert 'prefers-reduced-motion:reduce' in styles and 'ci-arrive' in styles

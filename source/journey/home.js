@@ -44,25 +44,7 @@ function coveragePanel(){
   function openPanel(key){
     closeList();
     let html='';
-    if(key==='packs'){
-      title.textContent='Browse packs';
-      html='<div class="packList">'+visit('#tab=explore','Explore the catalog','APIs and datasets from around the world')+
-        visit('#tab=explore&guides=1','Reviewed guides','Worked examples with inputs and output')+
-        visit('#tab=all&country=India','India','Public data and APIs covering India')+
-        visit('#q=public+sources','India and the Nordics','APIs, datasets and provider access guides')+
-        visit('#q=weather+no+key','Weather without a key')+
-        visit('#q=exchange+rates','Exchange rates')+
-        visit('#q=public+transport','Public transport')+
-        visit('#q=satellite+imagery','Satellite imagery')+'</div>';
-    }else if(key==='schema'){
-      title.textContent='Open schema';
-      html=(hostedIndex?'<h3>Full catalog</h3><div class="packList">'+
-        visit('/catalog/index.json','Catalog manifest · JSON','Counts and links to the API and dataset files')+
-        visit('/catalog/schema.json','Record schema · JSON','Field definitions for bulk records')+
-        visit('/openapi.json','Interface description · OpenAPI JSON','Paths and response formats')+'</div>':'')+
-        '<h3>Reviewed guides</h3><p>Use each stable ID to connect a provider to tasks, inputs and examples.</p>'+
-        (cardLive?'<div class="packList">'+visit('/api/v1/items','Reviewed guide list · JSON')+visit('/api/v1/items/community-0','Open-Meteo · Example guide in JSON')+'</div>':'<p>See the website for the full schema and guide records.</p>');
-    }else if(key==='status'){
+    if(key==='status'){
       title.textContent='Index coverage';
       html=coveragePanel()+'<p>These counts describe the catalog. Only a new request can confirm whether a provider is responding now.</p>';
     }else if(key==='privacy'){
@@ -72,11 +54,11 @@ function coveragePanel(){
         '<p>Running a request shares its inputs with the provider. Avoid entering personal data, passwords or secret keys. External links open services with their own privacy policies.</p>';
     }else if(key==='menu'){
       title.textContent='Common Indices';
-      const submit=document.querySelector('.home-nav a');
+      const contribution=document.querySelector('.home-nav a');
       html='<div class="packList">'+visit('#','Home','Start over with an empty search')+
         visit(tabURL('apis'),'APIs')+visit(tabURL('datasets'),'Datasets')+visit(tabURL('countries'),'Countries')+
         visit(tabURL('explore'),'Explore')+visit(tabURL('explore',true),'Reviewed guides')+
-        (submit?visit(submit.href,'Submit an index on GitHub'):'')+'</div>';
+        (contribution?visit(contribution.href,'Contribute on GitHub'):'')+'</div>';
     }else return;
     body.innerHTML=html;
     dialog.removeAttribute('data-navigate');
