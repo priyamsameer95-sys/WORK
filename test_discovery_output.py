@@ -8,6 +8,7 @@ from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
@@ -295,6 +296,17 @@ class PublishedDiscovery(unittest.TestCase):
         self.assertEqual(resolve("/" + token).read_bytes(), ("google-site-verification: " + token).encode())
         robots = resolve("/robots.txt").read_text(encoding="utf-8")
         self.assertIn("Sitemap: " + SITE + "/sitemap.xml", robots.splitlines())
+        rules = RobotFileParser()
+        rules.parse(robots.splitlines())
+        agents = ("Google-Extended", "Googlebot", "OAI-SearchBot", "ChatGPT-User",
+                  "ClaudeBot", "PerplexityBot", "OtherCrawler")
+        for agent in agents:
+            with self.subTest(agent=agent):
+                self.assertTrue(rules.can_fetch(agent, SITE + "/"))
+                self.assertTrue(rules.can_fetch(agent, SITE + "/directory/apis/community-1868"))
+        for agent in ("Google-Extended", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot"):
+            self.assertIn("User-agent: " + agent + "\nAllow: /", robots)
+        self.assertNotRegex(robots, r"(?im)^\s*disallow\s*:")
 
 
 if __name__ == "__main__":

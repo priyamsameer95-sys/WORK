@@ -232,7 +232,15 @@ def generate(catalog,license_text,serve):
     yield "attribution.txt",license_text
     yield "directory.css",ROOT/"directory.css"
     yield "mark.svg",ROOT/"source/journey/mark.svg"
-    yield "robots.txt",("User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n").encode()
+    yield "robots.txt",(
+        "User-agent: *\nAllow: /\n\n"
+        "User-agent: Google-Extended\nAllow: /\n\n"
+        "User-agent: OAI-SearchBot\nAllow: /\n\n"
+        "User-agent: ChatGPT-User\nAllow: /\n\n"
+        "User-agent: ClaudeBot\nAllow: /\n\n"
+        "User-agent: PerplexityBot\nAllow: /\n\n"
+        "Sitemap: "+SITE+"/sitemap.xml\n"
+    ).encode()
     questions=json.loads((ROOT/"discovery_guides.json").read_bytes())
     expected=json.loads((ROOT/"report.json").read_bytes())
     records,manifest=yield from feeds(catalog,expected)
