@@ -4,6 +4,7 @@ import json
 import base64
 import gzip
 import shutil
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 import serve
@@ -30,6 +31,24 @@ def compile_site():
         path = "records/" + hashlib.sha256(raw).hexdigest() + ".txt"
         refs[key] = "/" + path
         yield path, raw
+    datasets = ROOT/"datasets.js"
+    dataset_version = hashlib.sha256(datasets.read_bytes()).hexdigest()
+    refs["extendedDatasets"] = f"/records/{dataset_version}.js"
+    refs["extendedDatasetPrefix"] = "/records/"
+    yield refs["extendedDatasets"].lstrip("/"),datasets
+    checksums = json.loads((ROOT/"expansion.json").read_bytes())["checksums"]
+    page = 0
+    with datasets.open("rb") as stream:
+        for line in stream:
+            if not line.startswith(b'"'):
+                continue
+            content = line.strip()[1:-2]
+            if page>=len(checksums) or hashlib.sha256(content).hexdigest()!=checksums[page]:
+                raise ValueError("Dataset detail shard does not match the manifest")
+            yield f"records/{checksums[page]}.txt",content
+            page+=1
+    if page!=len(checksums):
+        raise ValueError("Incomplete dataset detail shards")
     packed["files"] = refs
     shell = shell.replace("@@PACK@@", json.dumps(packed, separators=(",", ":")).replace("<", "\\u003c"))
     shell = shell.replace('<html lang="en">', '<html lang="en" data-hosted>', 1)
@@ -71,13 +90,25 @@ def compile_site():
 
 
 def write_site():
-    for name, source in compile_site():
-        target=OUT/name
-        target.parent.mkdir(exist_ok=True,parents=True)
-        if isinstance(source,Path):
-            shutil.copyfile(source,target)
-        else:
-            target.write_bytes(source)
+    # Assemble a complete release before replacing the previous generated output.
+    with TemporaryDirectory(prefix=".ci-build-",dir=ROOT) as work:
+        fresh=Path(work)/"dist"
+        backup=Path(work)/"previous"
+        for name, source in compile_site():
+            target=fresh/name
+            target.parent.mkdir(exist_ok=True,parents=True)
+            if isinstance(source,Path):
+                shutil.copyfile(source,target)
+            else:
+                target.write_bytes(source)
+        if OUT.exists():
+            OUT.rename(backup)
+        try:
+            fresh.rename(OUT)
+        except OSError:
+            if backup.exists():
+                backup.rename(OUT)
+            raise
     print("Published the interactive edition to dist")
 
 

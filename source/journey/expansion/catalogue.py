@@ -4,6 +4,7 @@ from pathlib import Path
 import base64, gzip, hashlib, json, re, unicodedata, shutil
 from urllib.parse import urlsplit, unquote
 from classify import TOPICS, infer
+from .dataset_review import load_alias_review, reconcile_aliases
 HERE=Path(__file__).resolve().parent
 STORE=HERE/'batches'
 BATCH=4096
@@ -16,14 +17,15 @@ def identity(s):
     return norm(re.sub(r'\b(?:open\s*api|rest|api|v\d+(?:\.\d+)*)\b',' ',s or '',flags=re.I))
 def cleanurl(url):
     if not url:return ''
-    u=urlsplit(url)
+    try:u=urlsplit(url)
+    except ValueError:return ''
     if u.scheme not in ('https','http') or not u.hostname or u.username or u.password:return ''
     path=re.sub('/+','/',unquote(u.path)).rstrip('/')
     return u.hostname.lower().removeprefix('www.')+path+('#'+u.fragment if u.fragment else '')
 def digest(v):return hashlib.blake2b(v.encode(),digest_size=16).digest()
 def enough(path,delta=0):
     if shutil.disk_usage(path).free-delta<115*1024**2:raise RuntimeError('Insufficient free storage for atomic catalog replacement')
-def apis(block,head):
+def apis(block,head,record=None):
     seen={}; hidden={}; counts=Counter(); extras=[]; reject=Counter()
     # Shared manuals and API gateways are not unique service identities.
     def duplicate(key,provider,name,docs,url):
@@ -45,61 +47,134 @@ def apis(block,head):
     for i,r in enumerate(core):
         sid=r['service_id']
         if sid in previous_aliases:
-            hidden[i]=previous_aliases[sid];continue
+            hidden[i]=previous_aliases[sid]
+            if record:record('api','original',sid,'alias',target=hidden[i])
+            continue
         if (r.get('source_key')=='hub' or sid=='community-1530'
             or r['service'].startswith('Open Government,')
             or (r.get('source_key')=='fr' and '/api/v1/datasets/' in (r.get('url') or ''))):
-            hidden[i]='directory or dataset route';continue
+            hidden[i]='directory or dataset route'
+            if record:record('api','original',sid,'excluded',reason=hidden[i])
+            continue
         if not any((r.get(k) or '').startswith('https://') for k in ('docs_url','registry_url','source_url')):
-            hidden[i]='no HTTPS documentation';continue
+            hidden[i]='no HTTPS documentation'
+            if record:record('api','original',sid,'excluded',reason=hidden[i])
+            continue
         dup=duplicate(r['service_id'],r.get('publisher'),r['service'],docs(r),r.get('url'))
         if dup is not None:hidden[i]=dup
+        if record:
+            if dup is None:record('api','original',sid,'accepted')
+            else:record('api','original',sid,'alias',target=dup)
     manual=HERE/'excluded.json'
     excluded=json.loads(manual.read_text()) if manual.exists() else {}
     for f in sorted(HERE.glob('*.jsonl.gz'),key=lambda f:('_v3.' in f.name,f.name)):
         lane=f.name.split('.')[0]
-        if lane=='guru':continue # Archived commercial and incomplete references, staged only.
-        for raw in gzip.open(f):
-            r=json.loads(raw)
-            if r['id'] in excluded:
-                reject['overlaps identified in review']+=1;continue
-            if (not all(isinstance(r.get(k),str) and r[k].strip() for k in
-                  ('id','name','docs','provider','source','description','inputs','outputs'))
-                or any(not v.startswith('https://') or not cleanurl(v) for v in
-                    [r[k] for k in ('docs','source','spec','url') if r.get(k)])):
-                reject['incomplete']+=1;continue
-            duplicate_of=duplicate(r['id'],r['provider'],r['name'],r['docs'],r.get('url'))
-            if duplicate_of is not None:
-                reject['duplicate']+=1;continue
-            topic=r.get('topic','')
-            r['label']=topic if topic in TOPICS else (infer(topic)[0] or infer(r['name'])[0] or ('government' if lane=='asia' else 'data'))
-            r['lane']=lane
-            extras.append(r);counts[lane]+=1
+        if lane=='guru' and not record:continue
+        with gzip.open(f) as stream:
+            for raw in stream:
+                r=json.loads(raw)
+                if lane=='guru':
+                    record('api',lane,r.get('id'),'skipped',reason='Archived API Guru batch')
+                    continue
+                if r.get('id') in excluded:
+                    reject['overlaps identified in review']+=1
+                    if record:record('api',lane,r.get('id'),'rejected',reason='overlaps identified in review')
+                    continue
+                if (not all(isinstance(r.get(k),str) and r[k].strip() for k in
+                      ('id','name','docs','provider','source','description','inputs','outputs'))
+                    or any(not isinstance(v,str) or not v.startswith('https://') or not cleanurl(v) for v in
+                        [r[k] for k in ('docs','source','spec','url') if r.get(k)])):
+                    reject['incomplete']+=1
+                    if record:record('api',lane,r.get('id'),'rejected',reason='incomplete')
+                    continue
+                duplicate_of=duplicate(r['id'],r['provider'],r['name'],r['docs'],r.get('url'))
+                if duplicate_of is not None:
+                    reject['duplicate']+=1
+                    if record:record('api',lane,r['id'],'alias',target=duplicate_of)
+                    continue
+                topic=r.get('topic','')
+                r['label']=topic if topic in TOPICS else (infer(topic)[0] or infer(r['name'])[0] or ('government' if lane=='asia' else 'data'))
+                r['lane']=lane
+                extras.append(r);counts[lane]+=1
+                if record:record('api',lane,r['id'],'accepted')
     return extras,hidden,dict(counts),dict(reject)
-def groups():
-    excluded=json.loads((HERE/'intake.json').read_text())
-    for f in sorted(STORE.glob('*.gz'),key=lambda f:(f.name.startswith('hub.'),f.name)):
-        if f.name.startswith('research.'):continue
-        if excluded.get(f.name,{}).get('selected') is False:continue
-        source,place,date,rows,*_=json.load(gzip.open(f))
-        yield source,place,date,rows
+def groups(store=None, manifest=None, record=None, exact=False):
+    store=STORE if store is None else store
+    manifest=json.loads((HERE/'intake.json').read_text()) if manifest is None else manifest
+    if exact:
+        missing=[name for name, batch in manifest.items() if batch['selected'] and not (store/name).is_file()]
+        if missing:
+            raise ValueError(f'Exact dataset replay needs {len(missing)} missing selected batches')
+    for f in sorted(store.glob('*.gz'),key=lambda f:(f.name.startswith('hub.'),f.name)):
+        info=manifest.get(f.name)
+        if exact and info is None:continue
+        skipped=f.name.startswith('research.') or info is not None and not info['selected']
+        if skipped and not record:continue
+        if exact and hashlib.sha256(f.read_bytes()).hexdigest()!=info['sha256']:
+            raise ValueError('Dataset batch digest mismatch: '+f.name)
+        with gzip.open(f) as stream:
+            source,place,date,rows,*_=json.load(stream)
+        if exact and (len(rows)!=info['records'] or date!=info['snapshot']):
+            raise ValueError('Dataset batch count or snapshot mismatch: '+f.name)
+        if skipped:
+            for row in rows:
+                record('dataset',source,row[0],'skipped',reason='Unselected batch',batch=f.name)
+            continue
+        yield source,place,date,rows,f.name
 def key_title(name):
     return norm(re.sub(r'(?i)(?:[ ._-]+v(?:ersion)?[._-]?\d+(?:\.\d+)*)$','',name))
-def collect(block,head,n,dest,dry=False):
-    extras,hidden,api_counts,declined=apis(block,head)
-    ids=set(); titles=set(); seen_native={};removed={}; reject=Counter()
+def dataset_identity(catalog,native_id):
+    """Use the provider namespace and native identifier for both input tiers."""
+    key=unicodedata.normalize('NFC',native_id.strip())
+    # DOI identifiers are case-insensitive. Other providers own their ID syntax.
+    if catalog=='archive':key=key.casefold()
+    return digest(js([catalog,key]))
+
+_SUSPECT_REPO=re.compile(
+    r'(?:nsfw|porn|leaked|leaks?|adultcontent|18plus|xxx|hentai|erotic|explicit|nudes|onlyfans|stealer|passwords?|breached|doxxing|sexting|credential|malware|exploits?)'
+    r'|\.(?:csv|zip|parquet|jsonl?|txt|wav|py|pdf|jpg|png|mp4|mp3|gz)$',re.I)
+_THIN_REPO=re.compile(r'(?:^|[-_.])(?:autotrain|test\d*|my[-_]?dataset|split[-_]?\d+|shard[-_]?\d+|chunk[-_]?\d+|part[-_]?\d+|generation[-_]?\d+)(?:$|[-_.])',re.I)
+_LOW_INFO_REPO=re.compile(r'(?:^|[._-])(?:tmp|testing|mydataset|nsfw|testdataset|untitled|dummy|placeholder|empty)(?:[._-]|$)',re.I)
+
+def dataset_rejection(catalog,row):
+    if not isinstance(row,(list,tuple)) or len(row)<4 or any(not isinstance(v,str) for v in row[:4]):
+        return 'incomplete'
+    key,title,_,provider=row[:4]
+    if not key.strip() or not title.strip() or not provider.strip() and catalog in ('archive','fr','kr','hub'):
+        return 'incomplete'
+    if catalog=='archive' and key.casefold().startswith('10.5061/dryad.') and key.count('/')>1:
+        return 'file DOI'
+    if catalog=='fr' and (len(row)<9 or not isinstance(row[8],str) or not row[8].strip()):
+        return 'incomplete'
+    if catalog=='kr' and (len(row)<8 or not isinstance(row[7],str)):
+        return 'incomplete'
+    if catalog=='hub':
+        if len(row)<11 or type(row[-1]) is not int:
+            return 'incomplete'
+        if _SUSPECT_REPO.search(key):return 'unsuitable name or file'
+        if not (row[5] or row[6]) or _THIN_REPO.search(title):return 'thin record or subset'
+        if row[-1]<=0 or _LOW_INFO_REPO.search(title):return 'low information'
+    return None
+
+def collect(block,head,n,dest,dry=False,*,record=None,source_groups=None,review=None):
+    extras,hidden,api_counts,declined=apis(block,head,record)
+    ids={}; titles=set(); removed={}; reject=Counter(); title_reviews=Counter()
+    decisions,alias_counts=load_alias_review(block,n) if review is None else review
     # Original hash links keep resolving even for entries hidden from discovery.
     for i in range(0,n,384):
         for j,r in enumerate(block('d'+str(i//384))):
-            ref=(r[0],r[1])
+            source,sid,title=r[:3]
+            position=i+j
+            ref=dataset_identity(source,sid)
             if ref in ids:raise ValueError('Core identity conflict')
-            ids.add(ref)
-            name=key_title(r[2]); titles.add(digest(name))
-            marker=digest(js([r[0],name,norm(r[4])]))
-            if marker in seen_native and name:
-                removed[i+j]=seen_native[marker]
-            else:seen_native[marker]=i+j
-    del seen_native
+            ids[ref]=position
+            titles.add(digest(key_title(title)))
+            decision=decisions.get(position)
+            if decision and not decision[1]:removed[position]=decision[0]
+            if record:
+                if position in removed:
+                    record('dataset',source,sid,'held for review',position=position,targetPosition=removed[position],reason=decision[2])
+                else:record('dataset',source,sid,'accepted',position=position)
     target=dest/'datasets.js'; tmp=target.with_suffix('.js.part')
     summary=Counter(); offsets=[]; labels=bytearray(); rows=[]; chunks=[]
     names=list(TOPICS)
@@ -115,43 +190,47 @@ def collect(block,head,n,dest,dry=False):
     import io
     with (nullcontext(io.StringIO()) if dry else tmp.open('w',encoding='ascii')) as handle:
         handle.write('globalThis.ciPages=[\n')
-        for key,place,date,source in groups():
+        for key,place,date,source,batch in groups(record=record) if source_groups is None else source_groups:
+            before=len(labels)
             for raw in source:
-                k,title,modified,org=raw[:4]
-                if not k or not title or not org and key in ('archive','fr','kr','hub'):
-                    reject['incomplete']+=1;continue
-                if key=='archive' and k.startswith('10.5061/dryad.') and k.count('/')>1:
-                    reject['file DOI']+=1;continue
-                if key=='hub':
-                    if re.search(r'(?i)(?:nsfw|porn|leaked|leaks?|adultcontent|18plus|xxx|hentai|erotic|explicit|nudes|onlyfans|stealer|passwords?|breached|doxxing|sexting|credential|malware|exploits?)',k) or re.search(r'(?i)\.(?:csv|zip|parquet|jsonl?|txt|wav|py|pdf|jpg|jpg|png|mp4|mp3|gz)$',k):
-                        reject['unsuitable name or file']+=1;continue
-                    # Repositories sometimes include multiple mirrors of the same upstream dataset.
-                    if not (raw[5] or raw[6]) or re.search(r'(?i)(?:^|[-_.])(?:autotrain|test\d*|my[-_]?dataset|split[-_]?\d+|shard[-_]?\d+|chunk[-_]?\d+|part[-_]?\d+|generation[-_]?\d+)(?:$|[-_.])',title):
-                        reject['thin record or subset']+=1;continue
-                    if raw[-1]<=0 or re.search(r'(?i)(?:^|[._-])(?:tmp|testing|mydataset|nsfw|testdataset|untitled|dummy|placeholder|empty)(?:[._-]|$)',title):
-                        reject['low information']+=1;continue
-                origin=key if key in ('archive','fr','kr','hub') else 'eu'
-                ref=digest(origin+':'+re.sub(r'~~\d+$','',k).casefold())
+                reason=dataset_rejection(key,raw)
+                if reason:
+                    reject[reason]+=1
+                    if record:
+                        identifier=raw[0] if isinstance(raw,(tuple,list)) and raw and isinstance(raw[0],str) else None
+                        record('dataset',key,identifier,'rejected',reason=reason,batch=batch)
+                    continue
+                k,title,_,org=raw[:4]
+                ref=dataset_identity(key,k)
                 if ref in ids:
-                    reject['duplicate identifier']+=1;continue
+                    reject['duplicate identifier']+=1
+                    if record:
+                        target=ids[ref]
+                        record('dataset',key,k,'alias',targetPosition=removed.get(target,target),batch=batch,reason='duplicate identifier')
+                    continue
                 name=key_title(title)
                 mark=digest(name)
-                if len(name)<4 or mark in titles:
-                    reject['duplicate or ambiguous title']+=1;continue
-                ids.add(ref);titles.add(mark)
-                if not org:raw[3]=key+' · data.europa.eu'
+                title_reason='short title' if len(name)<4 else 'shared title' if mark in titles else None
+                if title_reason:title_reviews[title_reason]+=1
+                position=n+len(labels)
+                ids[ref]=position
+                titles.add(mark)
+                if not org.strip():raw=[*raw[:3],key+' · data.europa.eu',*raw[4:]]
                 topic='data' if dry else (infer(raw[7])[0] if key=='kr' else None) or infer(title.replace('_',' '))[0] or (
                     'science' if key=='archive' else 'ai' if key=='hub' else 'data')
                 labels.append(names.index(topic)*4+(len(labels)%4))
                 summary[key]+=1;rows.append(raw)
+                if record:record('dataset',key,k,'accepted',position=position,titleReview=title_reason,batch=batch)
                 if len(rows)==BATCH:flush(handle)
-            if offsets and offsets[-1][1:]==[key,place,date]:offsets.pop()
-            offsets.append([n+len(labels),key,place,date])
+            if len(labels)>before:
+                if offsets and offsets[-1][1:]==[key,place,date]:offsets.pop()
+                offsets.append([n+len(labels),key,place,date])
         flush(handle); handle.write('];\n')
     stats=dict(apis=len(head)-len(hidden)+len(extras),datasets=n-len(removed)+len(labels),
                 original=dict(apis=len(head),datasets=n),added=dict(apis=len(extras),datasets=len(labels)),
                 excluded=dict(coreAPIs=len(hidden),coreDatasets=len(removed),apiCandidates=declined,datasetCandidates=dict(reject)),
-                apiSources=api_counts,datasetSources=dict(summary),pages=len(chunks),
+                apiSources=api_counts,datasetSources=dict(summary),datasetTitleReview=dict(title_reviews),
+                datasetAliasReview=alias_counts,pages=len(chunks),
                 datasetPackBytes=0 if dry else tmp.stat().st_size,scope='Searchable listings. Prepared tester coverage and measured popularity remain scoped to the original edition.')
     if dry:return dict(stats=stats)
     if stats['apis']<10000 or stats['datasets']<1000000:
@@ -199,12 +278,15 @@ def build(dest,block,head,n,refresh=False,refresh_apis=False):
 def _build(dest,block,head,n,refresh=False,refresh_apis=False,dry=False):
     file=dest/'expansion.json'
     if refresh or not file.exists():return collect(block,head,n,dest,dry=dry)
-    result=json.loads(file.read_text())
+    previous=file.read_text()
+    result=json.loads(previous)
     if (dest/'datasets.js').stat().st_size!=result['stats']['datasetPackBytes'] or result['stats']['original']!={'apis':len(head),'datasets':n}:
         raise RuntimeError('Expansion mismatch. Rebuild from harvested inputs with --refresh')
+    decisions,counts=load_alias_review(block,n)
+    reconciled=reconcile_aliases(result,decisions,counts)
     if refresh_apis:
         # An API-only refresh leaves the dataset pack and every published deep link intact.
-        from public_sources import MERGED
+        from public_sources import HELD, MERGED
         current=json.loads(gzip.decompress(base64.b64decode(result['services'])))
         rows,hidden,counts,rejected=apis(block,head)
         available={r['id']:r for r in rows}
@@ -215,6 +297,8 @@ def _build(dest,block,head,n,refresh=False,refresh_apis=False,dry=False):
         for i,h in enumerate(head):
             if h[0] in MERGED and str(i) in retired:
                 expected[str(i)]=MERGED[h[0]]
+            if h[0] in HELD:
+                expected[str(i)]='held'
         if expected!=retired:
             raise ValueError('Legacy alias changes require review')
         ordered=[]
@@ -238,10 +322,12 @@ def _build(dest,block,head,n,refresh=False,refresh_apis=False,dry=False):
         stats['added']['apis']=len(ordered)
         stats['excluded']['coreAPIs']=len(retired)
         stats['excluded']['apiCandidates']=rejected
-        if dry or js(result)==file.read_text():return result
-        enough(dest,len(js(result)))
+    if (reconciled or refresh_apis) and not dry:
+        encoded=js(result)
+        if encoded==previous:return result
+        enough(dest,len(encoded))
         tmp=file.with_suffix('.json.part')
-        tmp.write_text(js(result))
+        tmp.write_text(encoded)
         tmp.replace(file)
     return result
 if __name__=='__main__':

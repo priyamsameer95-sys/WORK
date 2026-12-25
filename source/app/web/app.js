@@ -141,7 +141,9 @@ function rememberDetail(trigger){
 }
 function sourcePath(){
   const path=new URLSearchParams(location.hash.slice(1)).get('from')||'';
-  return /^\/(?:directory\/(?:apis|datasets)|items)\/[a-zA-Z0-9_:-]+$/.test(path)?path:'';
+  const match=/^\/(?:directory\/(?:apis|datasets)|items)\/[a-zA-Z0-9_:-]+$/.exec(path)||
+    /^\/record\/(?:api|dataset)\/[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/.exec(path);
+  return match?.[0]===path?path:'';
 }
 function returnFromDetail(){
   if(history.state?.nested)return history.back();
@@ -152,8 +154,11 @@ function returnFromDetail(){
 }
 function labelBack(){
   const back=detail.querySelector('[data-act="back"]');
-  if(back)back.textContent=history.state?.nested?'← Back':libraryReturn()?'← Back to library':
-    sourcePath()?'← Back to '+(sourcePath().startsWith('/items/')?'guide':'directory'):
+  if(!back)return;
+  const path=sourcePath();
+  const source=path.startsWith('/items/')?'guide':path.startsWith('/record/')?'record':'directory';
+  back.textContent=history.state?.nested?'← Back':libraryReturn()?'← Back to library':
+    path?'← Back to '+source:
     history.state?.parent?'← Back to results':active?'← View search results':'Browse all sources';
 }
 async function openPage(kind, id, restore = false, trigger = document.activeElement) {
@@ -272,7 +277,7 @@ async function about() {
   el('infoContent').innerHTML =
     '<p>Common Indices helps you find public APIs and datasets. Each provider sets its own access rules.</p>'+
     coveragePanel()+
-    '<details><summary>Sources and verification</summary><p>Search runs locally. The Korean public register supplies field labels across operations. Verify exact parameters with each provider.</p>'+
+    '<details><summary>Sources and verification</summary><p>Keyword search runs in your browser. The Korean public register supplies field labels across operations. Verify exact parameters with each provider.</p>'+
     '<p>Expanded records come from public government registers, the European data portal, research archives and public Hugging Face repositories. The research archive uses a 2020 snapshot. Dataset availability, licensing and access can change. Similar names and mirrors can survive automated duplicate checks.</p>'+
     out('https://www.kaggle.com/datasets/googleai/dataset-search-metadata-for-datasets','Google AI · Dataset Search metadata (adapted, CC BY 4.0)')+
     '<p>The original catalog includes 923 specifications, ' +

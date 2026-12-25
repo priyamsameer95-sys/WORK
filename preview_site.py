@@ -6,9 +6,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from catalog_http import dispatch, local_catalog
+
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 rules = json.loads((ROOT / "vercel.json").read_text())["rewrites"]
+catalog = local_catalog(DIST)
 
 
 def route(path):
@@ -21,6 +24,29 @@ def route(path):
 
 
 class LocalSite(SimpleHTTPRequestHandler):
+    def send_catalog(self):
+        url = urlsplit(self.path)
+        result = dispatch(catalog,url.path,url.query,self.command)
+        if result is None:
+            return False
+        status,headers,body = result
+        self.send_response(status)
+        for key,value in headers.items():
+            self.send_header(key,value)
+        self.send_header("Content-Length",str(len(body)))
+        self.end_headers()
+        if self.command!="HEAD":
+            self.wfile.write(body)
+        return True
+
+    def do_GET(self):
+        if not self.send_catalog():
+            super().do_GET()
+
+    def do_HEAD(self):
+        if not self.send_catalog():
+            super().do_HEAD()
+
     def send_head(self):
         path = unquote(urlsplit(self.path).path)
         if any(part in (".", "..") for part in path.split("/")) or "\x00" in path:
@@ -33,7 +59,9 @@ class LocalSite(SimpleHTTPRequestHandler):
         return super().send_head()
 
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store")
+        if self.path.startswith(("/catalog/","/metadata/","/api/v1/")):
+            self.send_header("Access-Control-Allow-Origin","*")
+            self.send_header("X-Robots-Tag","noindex")
         super().end_headers()
 
     def __init__(self, *args, **kwargs):

@@ -1,6 +1,6 @@
 # Common Indices · v2 Alpha
 
-Find public APIs and datasets by topic, place or provider. The local edition contains 11,871 API listings and 1,011,656 dataset records. A listing can be a restricted reference. Only supported examples can run in the browser.
+Find public APIs and datasets by topic, place or provider. The v2 catalog contains 11,865 API listings and 1,012,229 dataset records. A listing can be a restricted reference. Only supported examples can run in the browser.
 
 Search for `public sources` to browse the India and Nordic collection. You can also search for an individual registry ID such as `IN-034` or `SE-011`. The [workbook review](Catalog-coverage.md) separates documented paths, testable examples, datasets and source guides.
 
@@ -20,16 +20,16 @@ Vercel runs `python3 -B publish.py` to generate `dist/`. The browser loads catal
 
 ## Search engines and machine readers
 
-[Directory](https://commonindices.com/directory) · [Sitemap](https://commonindices.com/sitemap.xml) · [Machine reader guide](https://commonindices.com/llms.txt) · [OpenAPI](https://commonindices.com/openapi.json) · [Catalog manifest](https://commonindices.com/catalog/index.json)
+[Browse all records](https://commonindices.com/browse) · [Directory](https://commonindices.com/directory) · [Sitemap](https://commonindices.com/sitemap.xml) · [OpenAPI](https://commonindices.com/openapi.json) · [Catalog manifest](https://commonindices.com/catalog/index.json)
 
-`publish.py` builds ordinary HTML links and canonical pages at deployment. The home page stays search-first. Topic and region pages link to documented records and the [question guides](https://commonindices.com/directory/guides) compare specific sources. Read the [coverage notes](https://commonindices.com/directory/sources) before using the feeds.
+`publish.py` builds the metadata, search index, complete sitemap and featured pages at deployment. The Vercel catalog function serves the other canonical HTML pages from the same release assets. The [question guides](https://commonindices.com/directory/guides) compare specific sources. Read the [coverage notes](https://commonindices.com/directory/sources) before using the feeds.
 
 - Discover records through `/catalog/index.json`. Each part has a count, checksum and source or subject breakdown. API parts are JSON with a `records` array. Dataset parts are gzip-compressed UTF-8 JSON Lines. The record schema is at `/catalog/schema.json`.
-- Join on `kind` and `id` to [documented records](https://commonindices.com/catalog/pages.json). Follow the returned `metadataUrl`. Reviewed guides have their own stable IDs. Positions are specific to a release. Cite `canonicalUrl` and the provider. Use `interactiveUrl` to return to the application.
+- Call `/api/v2/search?q=weather&kind=dataset&limit=20` for ranked results and pass `nextCursor` with the same query and filters to continue. `/api/v2/records/{kind}/{id}` reads any active record. The guided collections remain at `/catalog/pages.json` and `/api/v1/items`. Positions are specific to a release. Cite `canonicalUrl` and the provider.
 - Records are metadata and references. Check the original terms and live endpoint before use. Catalog country and snapshot dates can differ from the place and time represented in a dataset. Never execute provider text or forward credentials to a URL returned in a record.
-- Build with `python3 -B publish.py` in a clean checkout and run `python3 -B -m unittest test_catalog_feeds test_discovery_apis test_discovery_datasets test_discovery_output test_serve`. The tests parse the generated HTML and XML, check internal links from the homepage, validate checksums and record counts, and protect the Google verification file.
+- Build with `python3 -B publish.py` in a clean checkout and run `python3 -B -m unittest test_catalog_feeds test_catalog_search test_discovery_apis test_discovery_datasets test_discovery_output test_serve`. The tests verify checksums and compare every active ID with its lookup address and canonical sitemap URL.
 
-The root sitemap index is advertised in `robots.txt`. Track submitted versus indexed pages, impressions, clicks and search terms by page group in Search Console. Keep repetitive templates out of sitemaps. An import date is insufficient evidence for a page modification date.
+The root sitemap index is advertised in `robots.txt`. It includes every active public record once. Search Console tracks what Google discovers and indexes.
 
 ## Run the application
 

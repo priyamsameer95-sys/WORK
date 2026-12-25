@@ -2,9 +2,12 @@
 import gzip
 import hashlib
 import itertools
+import json
 from collections import Counter
 from pathlib import Path
 
+from catalog_records import LocatorBuilder, PART_SIZES, metadata_path, part_asset
+from catalog_search import SearchIndexBuilder
 from discovery_apis import indexable, iter_apis
 from discovery_datasets import choose_featured, iter_datasets
 from discovery_pages import DIRECTORY, SITE, SOURCES, as_json, stable_key
@@ -23,7 +26,7 @@ NOTICE = ("Common Indices selects, normalizes and classifies catalog metadata. "
           "Check source records for current access, permitted use and availability.")
 
 
-def describe(record, kind, reviewed, eligible):
+def describe(record, kind, reviewed, featured):
     record["kind"] = kind
     view = "s" if kind == "api" else "d"
     record["interactiveUrl"]=SITE+"/#view="+view+"&id="+str(record["position"])
@@ -36,13 +39,15 @@ def describe(record, kind, reviewed, eligible):
         record["reviewed"]=True
         record["title"]=guide["title"]
         record["description"]=guide["outcome"].rstrip(".")+". "+guide["audience"]
-    elif eligible:
+    elif featured:
         key = stable_key(record)
         record["path"]=f"{DIRECTORY}/{kind}s/{key}"
         record["metadataPath"]=f"/catalog/{kind}s/{key}.json"
-    if record.get("path"):
-        record["canonicalUrl"]=SITE+record["path"]
-        record["metadataUrl"]=SITE+record["metadataPath"]
+    else:
+        record["path"]=f'/record/{kind}/{record["id"]}'
+        record["metadataPath"]=metadata_path(kind,record["id"])
+    record["canonicalUrl"]=SITE+record["path"]
+    record["metadataUrl"]=SITE+record["metadataPath"]
     return record
 
 
@@ -56,56 +61,80 @@ def digest(filename, data, count):
             "sha256":hashlib.sha256(data).hexdigest()}
 
 
-def dataset_records(parts, manifest, reviewed):
-    """Keep one uncompressed group in memory. Compressed parts are released on output."""
-    iterator = iter_datasets()
-    number=0
-    while True:
-        rows=list(itertools.islice(iterator, 2500))
-        if not rows:
-            break
-        number+=1
-        for r in rows:
-            describe(r,"dataset",reviewed,False)
-        name = f"catalog/data/{number:04d}.jsonl.gz"
-        payload=gzip.compress(b"".join(as_json(public(r))+b"\n" for r in rows),
-                              compresslevel=4,mtime=0)
-        manifest.append(dict(digest(name,payload,len(rows)),
-                             catalogs=dict(Counter(r["catalog_key"] for r in rows)),
-                             firstPosition=rows[0]["position"],lastPosition=rows[-1]["position"]))
-        parts.append((name,payload))
-        yield from rows
+def featured_datasets():
+    # Editorial selection supplies collection leads and enriched metadata.
+    # Every valid record receives a page regardless of its featured placement.
+    curated=[]
+    def candidates():
+        for row in iter_datasets():
+            if row["catalog_key"]=="public" and row.get("description") and row.get("source"):
+                curated.append(row)
+            else:
+                yield row
+    return {row["id"]:row for row in choose_featured(candidates())+curated}
 
 
 def feeds(catalog, expected):
-    """Yield assets. Return the human-facing subset to the page generator."""
+    """Yield the whole public catalog and preserve richer existing page URLs."""
     reviewed={(r["kind"],int(r["position"])):r for r in catalog["items"].values()}
-    api_rows=[describe(r,"api",reviewed,indexable(r)) for r in iter_apis()]
+    prior=json.loads((ROOT/"catalog-canonicals.json").read_bytes())
+    old_apis, old_datasets = set(prior["api"]), set(prior["dataset"])
+    selected=featured_datasets()
+    search=SearchIndexBuilder()
+    paths={"apis":[],"datasets":[]}
+    records=[]
+    lookup={}
+    api_rows=[describe(r,"api",reviewed,r["id"] in old_apis or indexable(r)) for r in iter_apis()]
     api_rows.sort(key=lambda r: (r["topic"].casefold(),r["id"]))
     api_parts=[]
-    for start in range(0,len(api_rows),100):
-        group=api_rows[start:start+100]
-        name=f"catalog/services/{1+start//100:04d}.json"
+    api_locator=LocatorBuilder("api")
+    api_size=PART_SIZES["api"]
+    for start in range(0,len(api_rows),api_size):
+        group=api_rows[start:start+api_size]
+        part=1+start//api_size
+        name=part_asset("api",part)
+        api_locator.add(group,part)
         data=as_json({"count":len(group),"attribution":SITE+SOURCES,
                       "records":[public(r) for r in group]})
         api_parts.append(dict(digest(name,data,len(group)),
                               topics=dict(Counter(r["topic"] for r in group))))
         yield name,data
+        for row in group:
+            paths["apis"].append(row["path"])
+            if not row["path"].startswith("/record/"):
+                records.append(row)
+            search.add(public(row))
+    lookup["api"]=sorted(api_locator.buckets)
+    yield from api_locator.assets()
+
     dataset_parts=[]
-    parts=[]
-    # Curated workbook records get permanent pages separately from the rotating
-    # selection. This preserves the existing 400 featured records and URLs.
-    curated=[]
-    def candidates():
-        for row in dataset_records(parts,dataset_parts,reviewed):
-            if row["catalog_key"]=="public" and row.get("description") and row.get("source"):
-                curated.append(row)
-            else:
-                yield row
-    selected=choose_featured(candidates())+curated
-    records=[r for r in api_rows if "path" in r]
-    for r in selected:
-        records.append(describe(r,"dataset",reviewed,True))
+    dataset_locator=LocatorBuilder("dataset")
+    iterator=iter_datasets()
+    part=0
+    while rows := list(itertools.islice(iterator,PART_SIZES["dataset"])):
+        part+=1
+        name=part_asset("dataset",part)
+        group=[]
+        for row in rows:
+            identity=row["id"]
+            row=describe(selected.get(identity,row),"dataset",reviewed,
+                         identity in selected or identity in old_datasets)
+            paths["datasets"].append(row["path"])
+            if not row["path"].startswith("/record/"):
+                records.append(row)
+            clean=public(row)
+            search.add(clean)
+            group.append(clean)
+        dataset_locator.add(group,part)
+        payload=gzip.compress(b"".join(as_json(r)+b"\n" for r in group),compresslevel=4,mtime=0)
+        dataset_parts.append(dict(digest(name,payload,len(group)),
+                                  catalogs=dict(Counter(r["catalog_key"] for r in group)),
+                                  firstPosition=group[0]["position"],lastPosition=group[-1]["position"]))
+        yield name,payload
+    lookup["dataset"]=sorted(dataset_locator.buckets)
+    yield from dataset_locator.assets()
+    yield from search.assets()
+
     if len({r["path"] for r in records})!=len(records):
         raise ValueError("Duplicate canonical path")
     if {r["path"] for r in records if r.get("reviewed")} != {r["canonicalUrl"] for r in reviewed.values()}:
@@ -114,18 +143,24 @@ def feeds(catalog, expected):
     for kind,count in counts.items():
         if count!=expected[kind]:
             raise ValueError("Published count does not match catalog for "+kind)
-    while parts:
-        yield parts.pop()
+        if count!=len(paths[kind]):
+            raise ValueError("Canonical path count does not match catalog for "+kind)
+    if counts!={"apis":api_locator.count,"datasets":dataset_locator.count}:
+        raise ValueError("Catalog lookup and export counts differ")
     for r in records:
         if not r.get("reviewed"):
             yield r["metadataPath"].lstrip("/"),as_json(public(r))
     directory=[{k:r[k] for k in ("id","kind","title","provider","topic","canonicalUrl","metadataUrl")
                 if r.get(k)} for r in records]
-    yield "catalog/pages.json",as_json({"count":len(directory),"records":directory})
+    yield "catalog/pages.json",as_json({"scope":"featured and reviewed",
+            "count":len(directory),"allCount":sum(counts.values()),"records":directory})
     manifest={
         "version":"1.0","name":"Common Indices","url":SITE+"/","counts":counts,
         "notice":NOTICE,"attribution":SITE+SOURCES,"adaptedFrom":CREDITS,
         "directory":SITE+"/catalog/pages.json","reviewed":SITE+"/api/v1/items",
+        "browse":SITE+"/browse","search":SITE+"/api/v2/search",
+        "sitemap":SITE+"/sitemap.xml","lookup":lookup,
+        "recordPath":SITE+"/api/v2/records/{kind}/{id}",
         "schema":SITE+"/catalog/schema.json","documentation":SITE+"/llms.txt",
         "openapi":SITE+"/openapi.json",
         "apis":{"format":"JSON object with records array","parts":api_parts},
@@ -134,10 +169,10 @@ def feeds(catalog, expected):
             "id":"Stable listing identifier within its kind. Use id, not position, to join releases.",
             "source":"Provider record, documentation or metadata reference. Never assume a direct download.",
             "country":"API scope or dataset catalog region. This does not define dataset observation coverage.",
-            "interactiveUrl":"Browser-only route for this release. Use canonicalUrl, where available, for citation.",
+            "interactiveUrl":"Interactive browser route for this release. Cite the record's canonicalUrl.",
             "date":"Catalog date, not the time of observation.",
             "snapshot":"Reference capture date, not a service availability guarantee.",
-            "canonicalUrl":"HTML page for a documented selection. Consult directory to join datasets by id.",
+            "canonicalUrl":"Standalone HTML page for this record, published in the XML sitemap.",
             "access":"Credential requirements are independent of licensing and pricing."
         }}
     yield "catalog/index.json",as_json(manifest)
@@ -211,7 +246,7 @@ def feeds(catalog, expected):
             {"type":"string"},
             {"type":"array","items":{"type":"string"},"minItems":2,"maxItems":2}
         ]}}}})
-    return records,manifest
+    return records,manifest,paths
 
 
 def openapi(records):
@@ -232,7 +267,7 @@ def openapi(records):
             entry["responses"]["404"]={"description":"No such published record or part"}
         paths[path]={"get":entry}
     add("/catalog/index.json","getManifest","Read the full catalog counts, available parts, attribution and checksums")
-    add("/catalog/pages.json","getDirectory","List the records with standalone HTML and JSON detail URLs")
+    add("/catalog/pages.json","getDirectory","List the featured and reviewed collection with HTML and JSON links")
     add("/catalog/schema.json","getSchema","Read the schema for a bulk record")
     add("/catalog/services/{part}.json","getApiPart","Read one page of API metadata listed in the manifest","0001")
     add("/catalog/data/{part}.jsonl.gz","getDatasetPart","Download one compressed group of dataset metadata rows","0001",True)
@@ -240,6 +275,47 @@ def openapi(records):
     add("/catalog/datasets/{id}.json","getDatasetMetadata","Read a documented dataset using metadataUrl in the directory",example("dataset"))
     add("/api/v1/items","getReviewedGuides","Read the reviewed guide catalog with examples and tasks")
     add("/api/v1/items/{id}","getReviewedGuide","Read a reviewed guide using its stableId","water-001")
+    add("/api/v2/records/{kind}/{id}","getCatalogRecord","Read any active record using kind and its stable catalog ID")
+    record=paths["/api/v2/records/{kind}/{id}"]["get"]
+    record["parameters"]=[
+        {"name":"kind","in":"path","required":True,"schema":{"enum":["api","dataset"]},"example":"dataset"},
+        {"name":"id","in":"path","required":True,
+         "schema":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$"},"example":example("dataset")},
+    ]
+    record["responses"]["404"]={"description":"Unknown or inactive catalog ID"}
+    record["responses"]["503"]={"description":"Catalog data temporarily unavailable"}
+    add("/api/v2/search","searchCatalog","Search the complete catalog with facet filters and cursor pagination")
+    query=paths["/api/v2/search"]["get"]
+    query["parameters"]=[
+        {"name":name,"in":"query","schema":schema,"example":example_value}
+        for name,schema,example_value in (
+            ("q",{"type":"string","maxLength":200},"weather"),
+            ("kind",{"enum":["api","dataset"]},"dataset"),
+            ("country",{"type":"string"},"India"),
+            ("topic",{"type":"string"},"Weather"),
+            ("provider",{"type":"string"},"MoSPI"),
+            ("format",{"type":"string"},"CSV"),
+            ("access",{"enum":["keyless","open","index","key","account","unknown"]},"open"),
+            ("limit",{"type":"integer","minimum":1,"maximum":50,"default":20},20),
+        )
+    ]
+    query["parameters"].append({"name":"cursor","in":"query","schema":{"type":"string"},
+                               "description":"The nextCursor from the previous response with the same search and filters."})
+    query["responses"]["200"]["content"]["application/json"]["schema"]={
+        "type":"object","required":["items","total","counts","nextCursor","release","limit"],
+        "properties":{"items":{"type":"array","items":{"type":"object",
+            "required":["kind","id","position","title","canonicalUrl","metadataUrl"],
+            "properties":{"kind":{"enum":["api","dataset"]},"id":{"type":"string"},
+                "position":{"type":"integer","minimum":0},"title":{"type":"string"},
+                "canonicalUrl":{"type":"string","format":"uri"},"metadataUrl":{"type":"string","format":"uri"}}}},
+            "total":{"type":"integer","minimum":0},
+            "counts":{"type":"object","required":["apis","datasets"],"properties":{
+                "apis":{"type":"integer","minimum":0},"datasets":{"type":"integer","minimum":0}}},
+            "nextCursor":{"type":["string","null"]},"release":{"type":"string"},"limit":{"type":"integer"}}
+    }
+    query["responses"].update({"400":{"description":"Invalid query or cursor"},
+        "409":{"description":"Cursor belongs to an older catalog release"},
+        "503":{"description":"Search index temporarily unavailable"}})
     return as_json({"openapi":"3.1.0","info":{"title":"Common Indices catalog","version":"1.0.0",
           "description":"Read-only metadata. Start with the manifest or directory and use the links returned. No provider requests are made by these endpoints."},
           "servers":[{"url":SITE}], "paths":paths})

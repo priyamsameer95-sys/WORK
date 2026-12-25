@@ -1,7 +1,8 @@
 """Verify the shipped extension pack without network calls. Optionally stream rows as JSONL."""
 import base64,gzip,hashlib,json,sys,collections
 from card_parts import dest,catalog
-from .catalogue import read_pages,key_title,norm,digest,cleanurl
+from .catalogue import read_pages,dataset_identity,norm,cleanurl
+from .dataset_review import load_alias_review
 def decode(s):return json.loads(gzip.decompress(base64.b64decode(s,validate=True)))
 def verify():
     meta=json.loads((dest/'expansion.json').read_text())
@@ -53,19 +54,15 @@ def verify():
             withheld.add(sid)
         elif ' ' not in key:assert key in api_ids,key
     assert withheld==HELD
-    seen.clear()
-    base_names=set()
+    aliases, alias_counts=load_alias_review(block,base['datasets'])
+    assert hidden['d']=={str(pos):target for pos,(target,restore,_) in aliases.items() if not restore}
+    assert stats['datasetAliasReview']==alias_counts
     for i in range(0,base['datasets'],384):
         for j,r in enumerate(block('d'+str(i//384))):
             if str(i+j) in hidden['d']:continue
-            key=digest(str((r[0],r[1])))
+            key=dataset_identity(r[0],r[1])
             assert key not in ids and r[1] and r[2]
             ids.add(key)
-            t=key_title(r[2])
-            k=digest(str((r[0],t,norm(r[4]))))
-            assert not t or k not in base_names,(r[0],r[1])
-            base_names.add(k);seen.add(digest(t))
-    del base_names
     n=0;g=0
     hashes=[]
     with (dest/'datasets.js').open() as stream:
@@ -79,13 +76,12 @@ def verify():
             _,source,area,snap=meta['groups'][g]
             key,title,when,org=row[:4]
             assert key and title and org and area and snap
-            identity=digest(source+':'+key.casefold())
-            label=digest(key_title(title))
-            assert identity not in ids and label not in seen,(source,key,title)
+            identity=dataset_identity(source,key)
+            assert identity not in ids,(source,key,title)
             if source=='archive':assert not (key.startswith('10.5061/dryad.') and key.count('/')>1)
             if source=='fr':assert row[8]
             if source=='hub':assert row[5] or row[6]
-            seen.add(label);ids.add(identity)
+            ids.add(identity)
             stats_by_source[source]+=1
             if '--rows' in sys.argv:print(json.dumps([source,area,snap,*row],ensure_ascii=False))
             n+=1

@@ -1,7 +1,33 @@
 {
   "buildCommand": "python3 -B publish.py",
   "outputDirectory": "dist",
+  "functions": {
+    "api/catalog.py": {
+      "excludeFiles": "{dist/**,artwork/**,fonts/**,source/**,.git/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py}",
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
+    {
+      "source": "/record/:kind/:id",
+      "destination": "/api/catalog?_route=page&_kind=:kind&_record=:id"
+    },
+    {
+      "source": "/browse",
+      "destination": "/api/catalog?_route=browse"
+    },
+    {
+      "source": "/browse/:kind/:page",
+      "destination": "/api/catalog?_route=browse&_kind=:kind&_record=:page"
+    },
+    {
+      "source": "/api/v2/records/:kind/:id",
+      "destination": "/api/catalog?_route=metadata&_kind=:kind&_record=:id"
+    },
+    {
+      "source": "/api/v2/search",
+      "destination": "/api/catalog?_route=search"
+    },
     {
       "source": "/api/v1/items",
       "destination": "/metadata/index.json"

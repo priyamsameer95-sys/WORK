@@ -5,7 +5,10 @@ import json
 from pathlib import Path
 import unittest
 from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 
+from catalog_http import dispatch, local_catalog
+from catalog_records import locator_asset, locator_bucket
 from discovery_pages import SITE, head
 
 OUT = Path(__file__).resolve().parent / "dist"
@@ -23,6 +26,27 @@ class DiscoveryHead(unittest.TestCase):
 
 @unittest.skipUnless((OUT/"catalog/index.json").exists(),"Run python3 -B publish.py first")
 class FeedTests(unittest.TestCase):
+    def listing_urls(self):
+        root=ET.parse(OUT/"sitemap.xml")
+        urls={"api":set(),"dataset":set()}
+        for child in root.findall(".//{*}loc"):
+            path=OUT/urlsplit(child.text).path[1:]
+            kind=path.name.split("-")[1]
+            if kind not in ("apis","datasets"):
+                continue
+            payload=path.read_bytes()
+            if path.suffix==".gz":
+                payload=gzip.decompress(payload)
+            self.assertLess(len(payload),50*1024*1024)
+            entries=ET.fromstring(payload).findall(".//{*}loc")
+            self.assertGreater(len(entries),0)
+            self.assertLessEqual(len(entries),50000)
+            group=urls[kind[:-1]]
+            for entry in entries:
+                self.assertNotIn(entry.text,group)
+                group.add(entry.text)
+        return urls
+
     def test_feeds(self):
         data=json.loads((OUT/"catalog/index.json").read_bytes())
         pages=json.loads((OUT/"catalog/pages.json").read_bytes())
@@ -30,11 +54,20 @@ class FeedTests(unittest.TestCase):
         by_key={(item["kind"],item["id"]):item for item in pages["records"]}
         self.assertEqual(pages["count"],len(by_key))
         stats=json.loads((OUT.parent/"report.json").read_bytes())
+        urls=self.listing_urls()
+        self.assertEqual(pages["allCount"],sum(data["counts"].values()))
         for kind in ("api","dataset"):
             group=kind+"s"
             total=0
             ids=set()
-            for info in data[group]["parts"]:
+            addresses={}
+            for bucket in data["lookup"][kind]:
+                for line in gzip.decompress((OUT/locator_asset(kind,bucket)).read_bytes()).decode().splitlines():
+                    identity,part,offset=line.split("\t")
+                    self.assertNotIn(identity,addresses)
+                    self.assertEqual(locator_bucket(kind,identity),bucket)
+                    addresses[identity]=(int(part),int(offset))
+            for part,info in enumerate(data[group]["parts"],1):
                 self.assertTrue(info["url"].startswith(SITE+"/catalog/"))
                 file=OUT/urlsplit(info["url"]).path[1:]
                 payload=file.read_bytes()
@@ -45,7 +78,7 @@ class FeedTests(unittest.TestCase):
                 else:
                     records=[json.loads(line) for line in gzip.decompress(payload).splitlines()]
                 self.assertEqual(info["count"],len(records))
-                for r in records:
+                for offset,r in enumerate(records):
                     if not all(r.get(key) for key in ("id","title","source")) or r["kind"]!=kind:
                         self.fail("Missing required identity")
                     if not schema["properties"].keys() >= r.keys():
@@ -53,6 +86,8 @@ class FeedTests(unittest.TestCase):
                     if not r["source"].startswith("https://") or "localhost:" in r["interactiveUrl"]:
                         self.fail("Bad external URL at "+r["id"])
                     ids.add(r["id"])
+                    self.assertEqual(addresses.pop(r["id"]),(part,offset))
+                    urls[kind].remove(r["canonicalUrl"])
                     entry=by_key.pop((kind,r["id"]),None)
                     if entry:
                         url=entry["metadataUrl"]
@@ -64,18 +99,28 @@ class FeedTests(unittest.TestCase):
                         self.assertEqual(m["kind"],kind)
                         self.assertEqual(m["title"],entry["title"])
                         self.assertTrue(r["interactiveUrl"].endswith(m["interactiveUrl"]))
+                    else:
+                        self.assertEqual(r["canonicalUrl"],f'{SITE}/record/{kind}/{r["id"]}')
+                        self.assertEqual(r["metadataUrl"],f'{SITE}/api/v2/records/{kind}/{r["id"]}')
                 total+=len(records)
             self.assertEqual(stats[group],total)
             self.assertEqual(data["counts"][group],len(ids))
             self.assertEqual(total,len(ids))
+            self.assertFalse(addresses)
+            self.assertFalse(urls[kind])
         self.assertFalse(by_key)
 
     def test_openapi_examples(self):
         spec=json.loads((OUT/"openapi.json").read_bytes())
+        catalog=local_catalog(OUT)
         for path,operations in spec["paths"].items():
             self.assertEqual(list(operations),["get"])
             for field in operations["get"].get("parameters",[]):
-                path=path.replace("{"+field["name"]+"}",field["example"])
+                if field["in"]=="path":
+                    path=path.replace("{"+field["name"]+"}",str(field["example"]))
+            if path.startswith("/api/v2/"):
+                self.assertEqual(dispatch(catalog,path)[0],200,path)
+                continue
             if path.startswith("/api/v1/items"):
                 path="/metadata/"+("index" if path=="/api/v1/items" else path.split("/")[-1])+".json"
             self.assertTrue((OUT/path[1:]).is_file(),path)

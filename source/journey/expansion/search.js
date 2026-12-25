@@ -5,6 +5,23 @@ function datasetTerms(query) {
   const omit=/^(?:apis?|the|of|in|for|and|a|to|datasets?|data|all|show|me|public)$/;
   return [...new Set(query.split(' ').filter(w=>w&&!omit.test(w)).slice(0,20))];
 }
+function datasetKeyless(access) {
+  return ['No API key required','No API key','No key, header required','Open access'].includes(access);
+}
+function datasetKeylessFlags(delivery,offset,length) {
+  const allowed=new Uint8Array(length);
+  let start=0;
+  for(const [end,access] of delivery){
+    if(end>offset&&datasetKeyless(access))
+      allowed.fill(1,Math.max(0,start-offset),Math.min(length,end-offset));
+    if(end>=offset+length)break;
+    start=end;
+  }
+  return allowed;
+}
+function datasetAccessMatches(id,flags) {
+  return !(flags&1)||datasetKeyless(facets.values.access[facets.d.access[id]]);
+}
 function scoredDatasets(ids,rows,offset,query) {
   const terms=datasetTerms(query);
   const words=terms.map(t=>' '+t+' ');
@@ -35,7 +52,7 @@ function scoredDatasets(ids,rows,offset,query) {
 
 // The original Rust index is already normalized. Read just the ID and title
 // from the same inflated bytes once, without retaining a second full TSV.
-async function coreDatasetIndex(binary,source) {
+async function coreDatasetIndex(binary,source,delivery) {
   const data=await inflate(source);
   const find=await engine(binary,data,1);
   const block=new Uint8Array(data),decoder=new TextDecoder(),rows=[];
@@ -47,12 +64,17 @@ async function coreDatasetIndex(binary,source) {
     if(end<0)break;
     start=end+1;
   }
-  return (query,flags)=>scoredDatasets(find(query,flags),rows,0,query);
+  const allowed=datasetKeylessFlags(delivery,0,rows.length);
+  return (query,flags)=>{
+    let ids=find(query,flags&~1);
+    if(flags&1)ids=ids.filter(id=>allowed[id]);
+    return scoredDatasets(ids,rows,0,query);
+  };
 }
 
 // Build the additional text index lazily on first dataset search.
 async function metadataIndex(pages,manifest) {
-  const {offset,groups,checksums}=manifest;
+  const {offset,groups,checksums,delivery}=manifest;
   const rows=[];
   let group=0;
   for(let i=0;i<pages.length;i++){
@@ -69,13 +91,14 @@ async function metadataIndex(pages,manifest) {
     pages[i]=null;
   }
   if(rows.length!==manifest.count)throw Error('Incorrect dataset count');
+  const allowed=datasetKeylessFlags(delivery,offset,rows.length);
   return function(query,flags) {
-    if(flags&1)return scoredDatasets([],rows,offset,query);
     const terms=datasetTerms(query);
     const alternatives={water:['groundwater','hydrology','eau'],rainfall:['precipitation'],india:['indian','भारत'],groundwater:['aquifer','भूजल'],'पानी':['water','groundwater'],'जल':['water','groundwater']};
     const keys=terms.map(t=>[t,...(flags&4?[]:alternatives[t]||[])].map(v=>' '+v+' '));
     const hits=[];
     for(let i=0;i<rows.length;i++){
+      if(flags&1&&!allowed[i])continue;
       const line=rows[i];
       let j=0;
       for(;j<keys.length;j++) {
@@ -93,12 +116,12 @@ async function metadataIndex(pages,manifest) {
 
 // Generated function declarations must be self-contained in both worker scopes.
 function datasetWorkerProgram(core) {
-  const common=[bytes,inflate,datasetTerms,scoredDatasets];
+  const common=[bytes,inflate,datasetTerms,datasetKeyless,datasetKeylessFlags,scoredDatasets];
   const specific=core?[engine,coreDatasetIndex]:
     ['const normalize='+normalize.toString()+';', 'const unpackJSON='+unpackJSON.toString()+';',readPage,metadataIndex];
   return [...common,...specific].map(String).join('\n')+
     '\nlet boot;onmessage=async({data:m})=>{try{'+
-    (core?'if(m.binary){boot=coreDatasetIndex(m.binary,m.source);return}':'if(m.pages){boot=metadataIndex(m.pages,m.manifest);return}')+
+    (core?'if(m.binary){boot=coreDatasetIndex(m.binary,m.source,m.delivery);return}':'if(m.pages){boot=metadataIndex(m.pages,m.manifest);return}')+
     'const run=await boot,result=run(m.query,m.flags);postMessage({n:m.n,result},[result.ids.buffer,result.scores.buffer])}catch(e){postMessage({error:true})}}';
 }
 let metadataWorker,metadataCount=0,metadataPending=new Map(),packError=false;
@@ -118,12 +141,12 @@ function startMetadataWorker(pages) {
     metadataPending.get(data.n)?.(data.result);
     metadataPending.delete(data.n);
   };
-  w.postMessage({pages,manifest:{groups:extension.groups,checksums:extension.checksums,
+  w.postMessage({pages,manifest:{groups:extension.groups,checksums:extension.checksums,delivery:cardIndex.delivery,
      offset:coreCounts.datasets,count:extension.stats.added.datasets}});
   return w;
 }
 async function searchMetadata(pair){
-  if(packError||pair.flags&1)return null;
+  if(packError)return null;
   try{
     const pages=await loadPages();
     if(!metadataWorker)metadataWorker=startMetadataWorker(pages);
@@ -138,10 +161,10 @@ function mergeDatasetHits(left,right,pair) {
   // Exact code and title matches outrank even an explicit task match.
   const a=left?.ids||[],b=right?.ids||[],tasks=[];
   const query=pair.base||pair.query;
-  if(!(pair.flags&1))for(const [key] of reviewedTasks()){
+  for(const [key] of reviewedTasks()){
     if(!key.startsWith('d:'))continue;
     const id=Number(key.slice(2));
-    if(!Number.isInteger(id)||id<0||id>=stats.datasets||hiddenData.has(id))continue;
+    if(!Number.isInteger(id)||id<0||id>=stats.datasets||hiddenData.has(id)||!datasetAccessMatches(id,pair.flags))continue;
     if(id<coreCounts.datasets?!datasetsOK:packError)continue;
     const g=pilotGuides[key];
     if(query&&(query===normalize(g.stableId)||query===normalize(g.title)))tasks.unshift(id);
@@ -167,7 +190,32 @@ function mergeDatasetHits(left,right,pair) {
   if(!inserted){ids.set(tasks,n);n+=tasks.length}
   return ids.subarray(0,n);
 }
+async function publishedDataset(id) {
+  const response=await fetch('/api/v2/records/dataset/'+id,{
+    signal:AbortSignal.timeout(12000),headers:{Accept:'application/json'},
+  });
+  if(response.status===404)return null;
+  if(!response.ok)throw Error('Unable to check the dataset ID');
+  const record=await response.json();
+  if(record.id!==id||record.kind!=='dataset'||!Number.isInteger(record.position)||
+    record.position<0||record.position>=stats.datasets||hiddenData.has(record.position))
+    throw Error('Dataset ID lookup returned a different catalog revision');
+  return record;
+}
 async function datasetLookup(pair){
-  const [old,extra]=await Promise.all([coreLookup(pair),searchMetadata(pair)]);
-  return mergeDatasetHits(old,extra,pair);
+  const unavailable=[];
+  if(typeof hostedIndex!=='undefined'&&hostedIndex&&/^[a-f0-9]{24}$/.test(pair.query)){
+    try {
+      const record=await publishedDataset(pair.query);
+      if(record)return {ids:datasetAccessMatches(record.position,pair.flags)?Uint32Array.of(record.position):
+        new Uint32Array(),unavailable,exact:record.position};
+    }catch{unavailable.push('Published dataset IDs');}
+  }
+  const settled=await Promise.allSettled([coreLookup(pair),searchMetadata(pair)]);
+  const hits=settled.map((source,i)=>{
+    if(source.status==='fulfilled'&&source.value!==null)return source.value;
+    unavailable.push(i===0?'Original dataset index':'Supplemental dataset index');
+    return null;
+  });
+  return {ids:mergeDatasetHits(...hits,pair),unavailable};
 }

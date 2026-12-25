@@ -11,7 +11,7 @@ function readScope(params) {
   if(params.get('tab')==='popular')state.tab='explore';
   state.guides=state.tab==='explore' && (params.get('guides')==='1'||params.get('metric')==='guides');
   state.literal=params.has('literal');
-  state.try=cardLive && params.has('try');
+  state.try=cardLive && state.tab!=='datasets' && params.has('try');
   return state;
 }
 function routeURL(term,kind='',id='',state=scope) {
@@ -20,7 +20,7 @@ function routeURL(term,kind='',id='',state=scope) {
   if(state.tab!=='all'||!term) params.set('tab',state.tab);
   for(const key of facetKeys) if(state[key]) params.set(key,state[key]);
   if(state.tab==='explore'&&state.guides)params.set('guides','1');
-  if(state.try) params.set('try','1');
+  if(state.try&&state.tab!=='datasets') params.set('try','1');
   if(state.literal) params.set('literal','1');
   if(kind) { params.set('view',kind); params.set('id',id); }
   return '#'+params;
@@ -47,9 +47,13 @@ function search(raw,strict=false,options={}) {
   options.place=options.restore ? history.state?.place || '' :
     active===term ? el('findPlace')?.value || '' : '';
   if(scope.tab!=='explore')scope.guides=false;
+  if(scope.tab==='datasets')scope.try=false;
   if(!options.restore) history.pushState({search:true},'',routeURL(term));
-  else if(!history.state?.search||new URLSearchParams(location.hash.slice(1)).get('tab')==='popular')
-    history.replaceState({...history.state,search:true},'',routeURL(term));
+  else {
+    const params=new URLSearchParams(location.hash.slice(1));
+    if(!history.state?.search||params.get('tab')==='popular'||scope.tab==='datasets'&&params.has('try'))
+      history.replaceState({...history.state,search:true},'',routeURL(term));
+  }
   active=term;
   shown=options.restore && history.state?.shown ? {...history.state.shown} : {};
   q.removeAttribute('aria-describedby');
@@ -63,7 +67,7 @@ function search(raw,strict=false,options={}) {
   document.title=(term||(scope.guides?'Reviewed guides':modes[scope.tab]))+' · '+productTitle;
   if(!options.restore) window.scrollTo(0,0);
 
-  // A tab or filter change reuses both Rust lookups, including a worker in flight.
+  // A tab or filter change reuses catalog lookups, including workers in flight.
   const key=JSON.stringify([term,strict]);
   if(lookupCache?.key!==key) {
     current=term?lookup(term,false,strict):{ids:facets.s.ids,tokens:[],rules:[]};
@@ -73,12 +77,16 @@ function search(raw,strict=false,options={}) {
   const cache=lookupCache;
   const needsDatasets=scope.tab!=='apis' && !scope.try;
   if(needsDatasets && !cache.ids && !cache.loading){
-    cache.loading=datasetLookup(current)
-      .then(ids=>{
-        const extra=typeof publicData==='function'&&extension.publicItems?publicData(term,true):[];
+    const pair=current;
+    cache.loading=datasetLookup(pair)
+      .then(({ids,unavailable,exact})=>{
+        const extra=typeof publicData==='function'&&extension.publicItems?
+          publicData(pair.base||term,true).filter(id=>datasetAccessMatches(id,pair.flags)):[];
         cache.ids=extra.length?Uint32Array.from(new Set([...extra,...ids])):ids;
+        cache.unavailable=unavailable;
+        cache.exact=exact;
       })
-      .catch(()=>{cache.failed=true;cache.ids=[]});
+      .catch(()=>{cache.unavailable=['Dataset search'];cache.ids=[]});
   }
   // The API view has no dependency on the dataset worker. In All,
   // merge late rows without disturbing the mounted API links.
@@ -257,7 +265,8 @@ function groupMarkup(kind,preview) {
   const total=explore?matches.p.length:matches[kind].ids.length;
   if(!total) return '';
   const name=api?(typeof publicQuery==='function'&&publicQuery(active)&&matches.s.ids.some(i=>extension.publicItems[head[i][0]]?.kind==='restricted')?'APIs and access references':'APIs'):'Datasets', mode=api?'apis':'datasets';
-  const title=preview?`<div class="group-title"><h2>${name}</h2>${total>3?action('tab:'+mode,'View all '+count(total)+' →'):''}</div>`:'';
+  const link=!api&&lookupCache?.unavailable?.length?'View dataset results →':'View all '+count(total)+' →';
+  const title=preview?`<div class="group-title"><h2>${name}</h2>${total>3?action('tab:'+mode,link):''}</div>`:'';
   const id=explore?'exploreResults':api?'apiResults':'datasetResults';
   return `<section>${title}<div class="listing-grid" id="${id}"></div>${preview?'':`<button type="button" class="more" id="more-${kind}" data-act="more:${kind}" hidden>More ${explore?(scope.guides?'guides':'results'):api?'APIs':'datasets'} ${svg('down')}</button>`}</section>`;
 }
@@ -284,7 +293,8 @@ function renderCard(kind,id) {
       model.reference=true;
       model.notice='Access reference · No public endpoint';
     }
-    const reason=active && !scope.literal ? searchReason(key,active,model) : '';
+    const reason=kind==='d'&&lookupCache?.exact===id?'Exact dataset ID':
+      active && !scope.literal ? searchReason(key,active,model) : '';
     if(reason && reason!==model.summary && reason!==model.title)model.reason=reason;
     if(matches.lead?.has(kind+id))model.reason='Featured guide';
     return cardMarkup(model,routeURL(active,kind,id),true);
@@ -403,6 +413,11 @@ function emptyResults(a,d) {
   return '<div class="empty"><h2>No matching '+(scope.guides?'guides':dataset?'datasets':api?'APIs':'results')+'</h2><p>'+
     message+'</p><div class="sub">'+action('edit','Edit search')+alternative+request+'</div></div>';
 }
+function datasetCount(n,pending,failed) {
+  if(pending)return 'Checking datasets…';
+  if(failed)return n?'At least '+amount(n,'d'):'Dataset search incomplete';
+  return amount(n,'d');
+}
 async function paintResults(v,options) {
   const {pending,needsDatasets,late}=options;
   const paint=++paintNumber;
@@ -424,8 +439,9 @@ async function paintResults(v,options) {
   }
   const a=matches.s.ids.length, d=matches.d.ids.length;
   const preview=tab==='all' && a>0 && needsDatasets;
-  const failed=needsDatasets&&active&&!pending&&(!datasetsOK||packError||lookupCache.failed);
-  const datasetSummary=pending?'Checking datasets…':failed&&!d?'Datasets unavailable':amount(d,'d');
+  const unavailable=needsDatasets&&!pending?lookupCache.unavailable||[]:[];
+  const failed=unavailable.length>0;
+  const datasetSummary=datasetCount(d,pending,failed);
   const refs=typeof extension!=='undefined'&&extension.publicItems?
     Object.values(extension.publicItems).filter(v=>v.existing&&v.kind==='restricted'&&matches.s.ids.includes(byID.get(v.id))).length:0;
   const apiSummary=refs?[a>refs?amount(a-refs,'s'):'',count(refs)+' access reference'+(refs===1?'':'s')].filter(Boolean).join(' · '):amount(a,'s');
@@ -454,7 +470,8 @@ async function paintResults(v,options) {
   const correction=current.correction?'<p class="break">Including <strong>'+esc(current.correction.replace(/\bindia\b/g,'India'))+'</strong> · '+action('strict','Search as typed')+'</p>':'';
   const sourceNote=scope.country && tab!=='countries' && tab!=='apis' && d?
     '<p class="scope-note">Country uses the dataset’s source catalog. Individual records can cover other places.</p>':'';
-  const failure=failed?'<div class="partial" role="alert">Some dataset sources could not be searched. '+action('retryDatasets','Retry datasets')+'</div>':'';
+  const failure=failed?'<div class="partial" role="alert">'+esc(unavailable.join(' and '))+
+    (unavailable.length===1?' was':' were')+' unavailable. '+action('retryDatasets','Retry datasets')+'</div>':'';
   const external=active && (tab==='datasets'?
     out('https://datasetsearch.research.google.com/search?query='+encodeURIComponent(active),'Find more datasets on Google'):
     out('https://github.com/search?type=repositories&q='+encodeURIComponent(active+' API'),'Search GitHub repositories'));

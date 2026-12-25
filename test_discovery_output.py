@@ -11,6 +11,8 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
+from catalog_http import dispatch, local_catalog
+
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 SITE = "https://commonindices.com"
@@ -89,6 +91,7 @@ class PublishedDiscovery(unittest.TestCase):
     def setUpClass(cls):
         resolve.cache_clear()
         cls.urls = {}
+        cls.catalog=local_catalog(DIST)
         files = set()
         root = ET.parse(resolve("/sitemap.xml")).getroot()
         if root.tag != NS + "sitemapindex" or not len(root):
@@ -96,12 +99,25 @@ class PublishedDiscovery(unittest.TestCase):
         for item in root:
             loc = item.findtext(NS + "loc")
             path = cls.public_path(loc)
+            # The complete dynamic catalog is checked against every bulk row in
+            # test_catalog_feeds. This suite checks the curated HTML and links.
+            if path.endswith(".gz"):
+                continue
             urls = ET.parse(resolve(path)).getroot()
             if urls.tag != NS + "urlset" or not 1 <= len(urls) <= 50000:
                 raise ValueError("Invalid sitemap: " + loc)
             for entry in urls:
                 url = entry.findtext(NS + "loc")
-                file = resolve(cls.public_path(url))
+                target = cls.public_path(url)
+                if target.startswith("/record/"):
+                    continue
+                if target=="/browse":
+                    status,_,body=dispatch(cls.catalog,target)
+                    if status!=200 or url in cls.urls:
+                        raise ValueError("Invalid full catalog navigation")
+                    cls.urls[url]=Document(body.decode())
+                    continue
+                file = resolve(target)
                 if url in cls.urls or file in files or file.suffix != ".html":
                     raise ValueError("Duplicate or non-HTML sitemap target: " + url)
                 files.add(file)
@@ -192,6 +208,12 @@ class PublishedDiscovery(unittest.TestCase):
                 if dest.hostname != "commonindices.com":
                     continue
                 self.assertEqual(dest.scheme, "https", (url, href))
+                if dest.path.startswith(("/browse/","/api/v2/")):
+                    self.assertEqual(dispatch(self.catalog,dest.path,dest.query)[0],200,dest.path)
+                    continue
+                if dest.path=="/browse":
+                    edges[url].add(SITE+"/browse")
+                    continue
                 try:
                     target = resolve(dest.path or "/")
                 except ValueError as err:

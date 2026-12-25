@@ -1,4 +1,4 @@
-"""Public search discovery assets. All routes are fixed at build time."""
+"""Build public collections and the complete sitemap for a catalog release."""
 from collections import Counter, defaultdict
 from pathlib import Path
 import base64
@@ -24,6 +24,8 @@ def maps(groups):
         paths=sorted(paths)
         for index in range(0,len(paths),10000):
             name=f"sitemap-{group}-{1+index//10000}.xml"
+            if index:
+                name+=".gz"
             children.append(SITE+"/"+name)
             parts=[]
             for path in paths[index:index+10000]:
@@ -32,7 +34,8 @@ def maps(groups):
                 seen.add(path)
                 parts.append(f"<url><loc>{esc(SITE+path)}</loc></url>")
             text = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="'+NS+'">\n'
-            yield name,(text+"\n".join(parts)+"\n</urlset>\n").encode()
+            payload=(text+"\n".join(parts)+"\n</urlset>\n").encode()
+            yield name,gzip.compress(payload,compresslevel=5,mtime=0) if index else payload
     root = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="'+NS+'">\n'
     root += "".join("<sitemap><loc>"+esc(loc)+"</loc></sitemap>\n" for loc in children)
     yield "sitemap.xml",(root+"</sitemapindex>\n").encode()
@@ -103,8 +106,9 @@ def hubs(records,topics,regions,ambiguous_titles):
         msg=("Check authentication, requests and response fields before choosing a provider." if kind=="api"
              else "Compare publishers, update information, formats and source links.")
         yield path,collection(path,name+" by topic",
-            f"Browse {count:,} selected {name if kind=='api' else 'datasets'} by subject. "+msg,
-            overview(topics,"topic","topics",kind))
+            f"Browse {count:,} featured {name if kind=='api' else 'datasets'} by subject. "+msg,
+            overview(topics,"topic","topics",kind),
+            extra='<div class="actions">'+link(f"/browse/{kind}/1","Browse all "+name,"primary")+'</div>')
     for route,groups,field,title,summary in (
         ("topics",topics,"topic","APIs and datasets by topic",
          "Compare documented services and datasets that answer related questions."),
@@ -141,8 +145,8 @@ def source_page(manifest,records):
     body=section("What’s in the index",
         f'<p>Search covers {c["apis"]:,} API listings and {c["datasets"]:,} dataset records. '
         'These counts include reference pages, feeds and protocols. A listing does not guarantee live access.</p>'
-        f'<p>{len(records):,} records have standalone pages with a named source and supporting details. '
-        'Repeated catalog templates and sparse references stay in the full search and metadata feeds.</p>'
+        f'<p>All {c["apis"]+c["datasets"]:,} active records have standalone source pages. '
+        f'{len(records):,} featured and reviewed pages also appear in the guided collections.</p>'
         '<p>Reviewed guides include saved examples. A live result reflects a single provider request. '
         'A source record date can differ from the observation date.</p>')
     body+=section("Metadata sources and attribution",
@@ -159,7 +163,9 @@ def source_page(manifest,records):
         links([("Full catalog manifest",MANIFEST,"Part URLs, counts and checksums"),
                ("Record schema","/catalog/schema.json","JSON Schema"),
                ("Read-only endpoints","/openapi.json","OpenAPI 3.1"),
-               ("Documented pages","/catalog/pages.json","HTML pages and metadata URLs"),
+               ("Browse all records","/browse","Standalone catalog pages"),
+               ("Featured and reviewed pages","/catalog/pages.json","HTML pages and metadata URLs for the guided collections"),
+               ("Search endpoint","/api/v2/search","Paginated JSON search of the full catalog"),
                ("Machine reading guide","/llms.txt","Plain text")]))
     return directory_page(SOURCES,"Sources and coverage",
         "Common Indices helps people find public APIs and datasets. Providers host the services and data. We organize their metadata and write guides.",body)
@@ -194,10 +200,12 @@ def machine_guide(items,questions,manifest):
         "", "## Entry points","",
         f"- [Browse by topic]({SITE}/directory/topics)",
         f"- [Browse by region]({SITE}/directory/countries)",
+        f"- [Browse all records]({SITE}/browse)",
         f"- [Coverage, attribution and terms]({SITE}{SOURCES})",
         f"- [XML sitemap]({SITE}/sitemap.xml)",
         f"- [Reviewed guides and tasks, JSON]({SITE}/api/v1/items)",
-        f"- [Documented records with canonical URLs, JSON]({SITE}/catalog/pages.json)",
+        f"- [Featured and reviewed pages, JSON]({SITE}/catalog/pages.json)",
+        f"- [Search all records, paginated JSON]({SITE}/api/v2/search)",
         f"- [Full metadata manifest]({SITE}{MANIFEST})",
         f"- [OpenAPI description]({SITE}/openapi.json)",
         f"- [Bulk record schema]({SITE}/catalog/schema.json)","",
@@ -205,7 +213,7 @@ def machine_guide(items,questions,manifest):
         "Select apis.parts by topic or datasets.parts by catalog. Each part has an absolute URL, "
         "a record count and a SHA-256 of the published bytes. API parts contain a JSON records array. "
         "Decompress dataset parts as gzip, then parse one JSON object per line. Cache parts by checksum. "
-        "Join to /catalog/pages.json using kind and id. Position is specific to the current catalog.",
+        "Each bulk record has an HTML canonical URL and a JSON metadata URL. Position is specific to the current catalog.",
         "", "Cite canonicalUrl where available and preserve the original source URL and provider name. "
         "Use interactiveUrl only to open the app. Reviewed guide URLs beginning with / are relative to "+SITE+". "
         "A saved example is not a live reading. A no-key service may have quotas or restrictions. "
@@ -243,10 +251,10 @@ def generate(catalog,license_text,serve):
     ).encode()
     questions=json.loads((ROOT/"discovery_guides.json").read_bytes())
     expected=json.loads((ROOT/"report.json").read_bytes())
-    records,manifest=yield from feeds(catalog,expected)
+    records,manifest,paths=yield from feeds(catalog,expected)
     yield "openapi.json",openapi(records)
     yield from machine_guide(items,questions,manifest)
-    groups={"pages":["/","/items",DIRECTORY,SOURCES],"apis":[],"datasets":[]}
+    groups={"pages":["/","/items",DIRECTORY,SOURCES,"/browse"],**paths}
     # Existing guide IDs are permanent. Never create a competing record URL.
     for key, item in items.items():
         if not all(ch.isalnum() or ch in "_:-" for ch in key):
@@ -268,7 +276,6 @@ def generate(catalog,license_text,serve):
     ambiguous_titles={key for key,kinds in title_kinds.items() if len(kinds)>1}
     descriptions=Counter(clip(r["description"],185) for r in records if not r.get("reviewed"))
     for r in records:
-        groups[r["kind"]+"s"].append(r["path"])
         if r.get("reviewed"):
             continue
         key=slug(r["topic"])
@@ -286,7 +293,8 @@ def generate(catalog,license_text,serve):
             groups["pages"].append(path)
             yield page_file(path),body
     yield page_file(SOURCES),source_page(manifest,records)
-    links_main=[("Compare sources",QUESTIONS,"Choose a source for a specific question"),
+    links_main=[("Browse all records","/browse","Open every API listing and dataset in the index"),
+                ("Compare sources",QUESTIONS,"Choose a source for a specific question"),
                 ("Reviewed guides","/items","Examples, requests and conditions"),
                 ("Topics",DIRECTORY+"/topics","Browse by subject"),
                 ("Countries and regions",DIRECTORY+"/countries","Browse by place"),

@@ -67,7 +67,7 @@ function coveragePanel(){
       html=coveragePanel()+'<p>These counts describe the catalog. Only a new request can confirm whether a provider is responding now.</p>';
     }else if(key==='privacy'){
       title.textContent='Privacy';
-      html='<p>Search runs in your browser. Your query appears in the page address, so it may be visible in browser history and links you share.</p>'+
+      html='<p>Keyword search runs in your browser. Exact Common Indices dataset IDs are checked against our catalog. Your query appears in the page address and may be visible in browser history and links you share.</p>'+
         '<p>Recent suggestions use a short list of recognized topics stored on this device. You can clear them from the search menu.</p>'+
         '<p>Running a request shares its inputs with the provider. Avoid entering personal data, passwords or secret keys. External links open services with their own privacy policies.</p>';
     }else if(key==='menu'){

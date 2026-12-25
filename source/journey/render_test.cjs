@@ -157,7 +157,8 @@ async function main() {
   const extra=compileFunction([escSource,renderer,extSource,
     'const cache=new Map(); pagesReady=Promise.resolve(pages); datasetSkin+=atob(extension.labels);',
     'return {modelForApi,modelForDataset,addServiceCard,additionalDataset};'
-  ].join('\n'),['extension','cardIndex','pages','plans','inflate'])(extension,db,pages,JSON.parse(read(dest,'requests.json')),async encoded=>gunzipSync(Buffer.from(encoded,'base64')));
+  ].join('\n'),['extension','cardIndex','pages','plans','inflate','packed'])(
+    extension,db,pages,JSON.parse(read(dest,'requests.json')),async encoded=>gunzipSync(Buffer.from(encoded,'base64')),packed);
   const additions=JSON.parse(gunzipSync(Buffer.from(extension.services,'base64')));
   for(let i=0;i<additions.length;i++){
     const row=extra.addServiceCard(additions[i],i);

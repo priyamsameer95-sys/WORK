@@ -36,7 +36,7 @@ def collect(maximum):
     csv.field_size_limit(16000000)
     src=csv.reader(lines())
     assert next(src)[7]=='doi'
-    group=[]; stats=collections.Counter(); n=0;tags=set();ids=set()
+    group=[]; stats=collections.Counter(); n=0;ids=set()
     for j,row in enumerate(src,1):
         if j%100000==0:print(j,n,stats.most_common(4))
         if len(row)<15:continue
@@ -46,16 +46,14 @@ def collect(maximum):
         if not re.fullmatch(r'10\.\d{4,9}/[a-z0-9_:.+;/()~-]{2,190}',doi):continue
         name=' '.join(title.split())
         if not 12<=len(name)<=470 or '...' in name or name.lower().startswith(('supplementary file','supplementary figure','untitled','supplementary material','additional file','table ','figure ','supplementary table','supplemental material','supplemental file','supplementary data ')):continue
-        root=re.sub(r'(?:\.v\d+|/v\d+|\.s\d+|(?:\.t|\.g)\d{3})$','',doi)
-        if root in ids:continue
-        label=re.sub(r'[\W_]+','',name.casefold())
-        if len(label)<10 or label in tags:continue
+        # DOI suffixes can identify independent versions or deposits.
+        if doi in ids:continue
         provider=' '.join(provider.split())[:130]
         if provider.startswith(('name:', 'url:')):provider=''
         if not provider and '://' in link:
             host=urlsplit(link).hostname or ''
             if host not in ('doi.org','dx.doi.org'):provider=host
-        ids.add(root);tags.add(label);stats[doi.split('/')[0]]+=1
+        ids.add(doi);stats[doi.split('/')[0]]+=1
         group.append([doi,name,modified[:10],provider]);n+=1
         if len(group)==10000:
             if shutil.disk_usage(OUT).free < 155*1024*1024:print('reserve');break

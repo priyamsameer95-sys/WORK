@@ -13,6 +13,7 @@ import mmap
 import re
 from collections import defaultdict
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
@@ -87,6 +88,12 @@ def _record(key, code, title, provider, source, pos, catalog, region, topic, whe
     return result
 
 
+@lru_cache(maxsize=1)
+def act_metadata():
+    path = ROOT/"source/journey/expansion/dataset-alias-review.json"
+    return json.loads(path.read_bytes())["actEvidence"]
+
+
 def _core(row, pos, catalog, topic, access):
     key, code, title, category, provider, when, text, auth, method, role, url, src, license_, _ = row
     if key == "ogd":
@@ -132,6 +139,10 @@ def _core(row, pos, catalog, topic, access):
         out["description"] = f'{out.get("category", "Eurostat")}. Eurostat lists {text.split(" · ", 1)[1]} for this series.'
     elif text:
         out["notes"] = _clean(text)
+    if key=="act" and (evidence := act_metadata().get(code)):
+        start,end = evidence["period"]
+        out["title"] = evidence["title"]
+        out["notes"] = f"Published coverage period {start} to {end}. See the provider record for details."
     return out
 
 
@@ -161,6 +172,7 @@ def _extra(row, pos, group, topic):
         src = "https://data.europa.eu/data/datasets/" + quote(code, safe="")
     out = _record(key, code, title, provider, src, pos, catalog, region, topic, when)
     out["snapshot"] = snapshot
+    out["access"] = "Keyless index" if key == "hub" else "Check access"
     if key in ("fr", "kr", "hub"):
         if row[4] and row[4].lower() not in ("license not specified", "unknown", "other"):
             out["license"] = _clean(row[4])

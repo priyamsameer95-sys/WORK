@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "apis": 11865,
-  "datasets": 1011656,
+  "datasets": 1012229,
   "live": 2795,
   "presets": 2879,
   "label_sources": {
@@ -280,11 +280,11 @@
   },
   "activeMeasurements": {
     "apis": 440,
-    "datasets": 337
+    "datasets": 380
   },
   "expansion": {
     "apis": 11865,
-    "datasets": 1011656,
+    "datasets": 1012229,
     "original": {
       "apis": 4656,
       "datasets": 210042
@@ -295,7 +295,7 @@
     },
     "excluded": {
       "coreAPIs": 938,
-      "coreDatasets": 676,
+      "coreDatasets": 103,
       "apiCandidates": {},
       "datasetCandidates": {
         "duplicate or ambiguous title": 93976,
@@ -339,7 +339,11 @@
     },
     "pages": 196,
     "datasetPackBytes": 38274556,
-    "scope": "Searchable API listings, including references. A prepared request is not proof of uptime."
+    "scope": "Searchable API listings, including references. A prepared request is not proof of uptime.",
+    "datasetAliasReview": {
+      "restored": 573,
+      "pending": 103
+    }
   },
   "availableTesterListings": 2134,
   "tester": {

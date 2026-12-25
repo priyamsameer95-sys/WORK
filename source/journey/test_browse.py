@@ -27,10 +27,13 @@ class BrowseTests(unittest.TestCase):
             + section(ctl, "const cardLive=", "\n")
             + section(ctl, "const cardIndex=", "const safeScene")
             + section(shell, "const modes =", "function remember()")
+            + section(shell, "function amount(", "function countryMarkup(")
             + section(shell, "function discoverOrder(", "async function paintResults(")
             + section(shell, "function browseAction(", "\n}")
             + "}\n"
             + """
+const count=String;
+let active='';
 (async () => {
   head = await unpack('head');
   byID = new Map(head.map(([id],i) => [id,i]));
@@ -211,7 +214,19 @@ assert.equal(routeURL('water'),'#q=water');
 assert.deepEqual(readScope(new URLSearchParams('tab=__proto__&country=Atlantis&topic=0&access=bad')),
                  freshScope());
 assert.deepEqual(readScope(new URLSearchParams('tab=datasets&try=1')),
-                 {...freshScope(),tab:'datasets',try:true});
+                 {...freshScope(),tab:'datasets'});
+scope={...freshScope(),tab:'apis',try:true,country:'New Zealand'};
+assert.equal(tabURL('datasets'),'#tab=datasets&country=New+Zealand');
+assert.equal(tabURL('apis'),'#tab=apis&country=New+Zealand&try=1');
+""")
+
+    def test_dataset_result_count_distinguishes_incomplete_search(self):
+        self.check_js("""
+assert.equal(datasetCount(3,true,false),'Checking datasets…');
+assert.equal(datasetCount(3,false,true),'At least 3 datasets');
+assert.equal(datasetCount(0,false,true),'Dataset search incomplete');
+assert.equal(datasetCount(0,false,false),'0 datasets');
+assert.equal(datasetCount(1,false,false),'1 dataset');
 """)
 
 

@@ -145,12 +145,22 @@ const location={origin:'http://localhost:8777',assign(url){this.next=url}};
 let destination='';
 const document={referrer:''},history={state:{},length:2,back(){destination='parent'}};
 const goBack=()=>destination='browse';
-for(const val of ['//evil.invalid','/directory/apis/../etc','/items/a/b','/items/%2F','https://other.invalid']){
+const back={},detail={querySelector:()=>back},libraryReturn=()=>'',active='';
+for(const val of ['//evil.invalid','/directory/apis/../etc','/items/a/b','/items/%2F','https://other.invalid',
+  '/record/api/../elsewhere','/record/api/%2Foutside','/record/api/a/b','/record/dataset/a?from=b',
+  '/record/api/a#fragment','/record/api/a\n','/record/api/a\\outside','/record/x/a']){
   location.hash='#from='+encodeURIComponent(val);
   assert.equal(sourcePath(),'');
+  returnFromDetail();
+  assert.equal(destination,'browse');
 }
-for(const path of ['/directory/apis/api-0001','/items/community-0','/directory/datasets/ogd-abc']){
+for(const [path,label] of [
+  ['/directory/apis/api-0001','directory'],['/items/community-0','guide'],['/directory/datasets/ogd-abc','directory'],
+  ['/record/api/weather.provider.v2','record'],['/record/dataset/6609437bb958c37011684ca8','record'],
+]){
   location.hash='#from='+encodeURIComponent(path);
+  labelBack();
+  assert.equal(back.textContent,'← Back to '+label);
   document.referrer='';
   returnFromDetail();
   assert.equal(location.next,path);
@@ -159,4 +169,11 @@ for(const path of ['/directory/apis/api-0001','/items/community-0','/directory/d
   returnFromDetail();
   assert.equal(destination,'parent');
 }
+history.state={nested:true};
+document.referrer='';
+destination='';
+labelBack();
+returnFromDetail();
+assert.equal(back.textContent,'← Back');
+assert.equal(destination,'parent');
 """)

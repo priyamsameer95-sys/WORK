@@ -1,6 +1,6 @@
 # Common Indices · v2 Alpha catalog coverage
 
-**11,871 API listings and 1,011,656 dataset records** are searchable in the local review build of 23 December 2026 in India. The published site may run an earlier build. Search runs locally. Opening external references and sending requests can contact providers.
+The release catalog contains **11,865 API listings and 1,012,229 dataset records**. Opening external references and sending requests can contact providers.
 
 [API export](Searchable-APIs.csv.gz) · [Build report](report.json) · [Source audit](source/journey/expansion/review.md) · [Earlier intake log](source/journey/expansion/intake.json)
 
@@ -8,8 +8,8 @@
 
 | Record type | Original snapshot | Hidden from search | Additions | Searchable |
 | --- | ---: | ---: | ---: | ---: |
-| APIs, feeds and protocol references | 4,656 | 932 | 8,147 | 11,871 |
-| Dataset records | 210,042 | 676 | 802,290 | 1,011,656 |
+| APIs, feeds and protocol references | 4,656 | 938 | 8,147 | 11,865 |
+| Dataset records | 210,042 | 103 | 802,290 | 1,012,229 |
 
 The counts refer to metadata records. Common Indices hosts guides and references. Providers host the underlying services and data. A listing alone establishes neither free access nor permission to reuse content. The catalog includes dated contracts, partner-only services and references with unknown current availability.
 
@@ -101,9 +101,9 @@ Repository entries include machine learning datasets. They account for about 47%
 ## Duplicate checks and limits
 
 - The API pass checks stable IDs, normalized provider and product names, documentation identifiers and specific request URLs. Shared manuals and base gateways can cover independent contracts. An [alias map](source/journey/expansion/aliases.json) resolves known overlaps. The archive preserves original positions and old links.
-- Original datasets use catalog identity plus normalized publisher and title for duplicate review. The bulk import checked source identifiers and normalized titles across the collection. The six workbook additions were reviewed separately against titles and source addresses. The importer folds Unicode, punctuation and common version suffixes. It retains one representative per matched title. Distinct datasets sharing a title can be excluded. Different titles for the same content can survive. Content equality would require separate evidence from the providers.
+- Dataset ingestion uses the same catalog namespace and provider identifier for original and supplemental inputs. It preserves provider version IDs and tracks short or shared titles as review signals. The [legacy alias review](source/journey/expansion/dataset-alias-review.json) restored 573 entries at their original positions. The restored entries include 43 distinct published ACT periods, 153 datasets with separate provider endpoints, 209 current WHO indicator codes, and 168 data.gov.in resources from separate collections. A further 103 legacy aliases remain suppressed, including archived records and possible mirrors. The underlying 196 compressed pages and their checksums are unchanged.
 - In the earlier dataset import, 195,742 of 998,026 staged candidates were excluded, leaving 802,284 accepted records before the six new India records. This includes 93,976 duplicate or ambiguous titles, 41,010 Dryad file DOIs, 58,219 thin records or subsets, 1,387 unsuitable names or filenames, and 1,150 low-information records. Additional filtering took place before staging. The research archive selection excludes general journal article records and retains selected research repositories. The process does not certify every record as current or independently reusable.
-- All 196 compressed dataset pages passed SHA-256 verification in this build. Streaming the catalog yielded 1,011,656 dataset rows with a nonempty reference on every row. Link structure checks do not test remote uptime.
+- Verification covered 196 compressed dataset pages and 1,012,229 unique active dataset identities. These counts describe catalog metadata. Providers control continued availability and reuse of the underlying data.
 
 ## Rebuild and inspect
 
@@ -113,6 +113,7 @@ From `source/journey`, the following commands use the packaged snapshot without 
 
 ```sh
 python3 -B -m expansion.verify
+python3 -B -m expansion.reconcile
 python3 -B -m expansion.export
 python3 -B -m expansion.keyless_report
 python3 -B evidence_report.py
@@ -123,4 +124,6 @@ python3 -B -m unittest discover
 To stream the full dataset catalog as CSV, run `python3 -B -m expansion.export --datasets` and direct the output to a destination with enough space. The stored release uses compressed pages in place of a second full CSV. `expansion.json` stores the supplemental API records, grouping, topic labels, page hashes and suppressed IDs. `report.json` records searchable totals. The legacy label and popularity breakdowns describe the original snapshot. The tester object records both the full register and active coverage. The `expansion` section and `availableTesterListings` describe the searchable edition.
 
 Source collectors and editorial records are in [expansion](source/journey/expansion/). The [intake log](source/journey/expansion/intake.json) identifies temporary staging batches by hash, count and source date. The release keeps the accepted records and omits temporary batches. The [workbook import](source/journey/public_sources.py) applies the reviewed entries and prepared requests separately. Regular builds read the packaged files. For a fresh harvest use a separate staging copy with sufficient disk space, review the sources and input manifests, and use `build.py --refresh --offline` only after rebuilding the staging directory. Fresh provider data can reorder appended positions. Compare IDs with the previous edition before publishing new links. A partial or rate-limited harvest must be reviewed separately. No remote release is performed by the build.
+
+Use `python3 -B -m expansion.reconcile --batches /path/to/archived/batches --replay --ledger /path/to/dispositions.jsonl` to re-evaluate the exact historical inputs without publishing or changing the catalog. Replay checks the archived bytes and reports accepted records, title review signals, duplicate identifiers and validation rejections. The release retains the manifests for 114 selected batches and 998,026 dataset candidates. All 114 selected historical batch files are currently unavailable in this checkout, so the 93,976 historical title rejections can be counted from the manifest and build report. An exact record-level recovery requires those archived batches.
 

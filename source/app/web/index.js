@@ -150,7 +150,8 @@ function lookup(s, typing = false, strict = false) {
 let background;
 function failWorker() {
   datasetsOK = false;
-  for (const resolve of callbacks.values()) resolve([]);
+  worker?.terminate();
+  for (const resolve of callbacks.values()) resolve(null);
   callbacks.clear();
 }
 let corePackFetch;
@@ -172,9 +173,9 @@ async function coreLookup(pair) {
     try {
       corePackFetch ||= fetch(packed.files.datasets).then(r=>{if(!r.ok)throw Error('Missing dataset index');return r.text()});
       packed.datasets=await corePackFetch;
-    } catch { failWorker(); return []; }
+    } catch { failWorker(); return null; }
   }
-  if (!datasetsOK) return Promise.resolve([]);
+  if (!datasetsOK) return null;
   if (!background) {
     const script = datasetWorkerProgram(true);
     try {
@@ -188,17 +189,21 @@ async function coreLookup(pair) {
         callbacks.get(n)?.(result);
         callbacks.delete(n);
       };
-      worker.postMessage({ binary: packed.engine, source: packed.datasets });
+      worker.postMessage({ binary: packed.engine, source: packed.datasets, delivery: cardIndex.delivery });
       background = true;
     } catch (e) {
       failWorker();
-      return Promise.resolve([]);
+      return null;
     }
   }
   return new Promise((resolve) => {
     const n = ++serial;
     callbacks.set(n, resolve);
-    worker.postMessage({ n, query: pair.query, flags: pair.flags });
+    try {
+      worker.postMessage({ n, query: pair.query, flags: pair.flags });
+    } catch {
+      failWorker();
+    }
   });
 }
 const srec = async (i) => typeof coreCounts!=='undefined'&&i>=coreCounts.apis?additionalService(i):(await unpack('s' + Math.floor(i / 32)))[i % 32];

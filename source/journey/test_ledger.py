@@ -209,3 +209,33 @@ showFilterPanel(false);
 assert.equal(focused,controls.extraFilters);
 assert.equal(controls.facetPanel.hidden,true);
 """)
+
+    def test_switching_to_datasets_removes_the_tester_filter(self):
+        self.run_js("""
+const modes={all:'All',apis:'APIs',datasets:'Datasets'};
+const facetKeys=['country','topic','access','type'];
+let scope={tab:'apis',country:'India',guides:false,try:true}, active='', ready=true, routeVersion=0;
+const q={value:'',removeAttribute(){},blur(){}}, clear={}, detail={}, productTitle='Catalog';
+const noop=()=>{};
+const cancelTrial=noop, closeList=noop, placeholder=noop, scrollY=0;
+const location={hash:'#tab=apis&country=India&try=1'};
+const history={state:{search:true,focused:''},replaceState(state,unused,url){this.state=state;if(url)location.hash=url},
+  pushState(state,unused,url){this.state=state;location.hash=url}};
+const window={scrollTo(){}};
+const el=()=>null;
+document.activeElement={};
+document.body={classList:{remove(){}}};
+const facets={s:{ids:[0]},d:{ids:[1,2,3]}};
+let painted;
+paintResults=(version,options)=>painted=options;
+switchTab('datasets');
+assert.equal(scope.try,false);
+assert.equal(location.hash,'#tab=datasets&country=India');
+assert.equal(painted.needsDatasets,true);
+assert.deepEqual(lookupCache.ids,[1,2,3]);
+scope={...scope,try:true};
+location.hash='#tab=datasets&country=India&try=1';
+search('',false,{browse:true,restore:true});
+assert.equal(location.hash,'#tab=datasets&country=India');
+assert.equal(painted.needsDatasets,true);
+""")

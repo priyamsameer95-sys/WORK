@@ -1,0 +1,469 @@
+"""Release-built catalog search shared by localhost and the hosted API.
+
+Only matching posting lists and result pages are opened by a search request.
+The immutable asset namespace binds every cursor to one build of the index.
+"""
+from array import array
+from base64 import b64decode, b64encode, urlsafe_b64encode
+from bisect import bisect_left, bisect_right
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+from hashlib import blake2b, sha256
+from heapq import merge
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import sys
+from tempfile import TemporaryDirectory
+import unicodedata
+from urllib.parse import parse_qsl
+
+
+MANIFEST = "catalog/search/index.json"
+VERSION = 2
+ROW_BLOCK = 1024
+TERM_BUCKETS = 512
+MAX_QUERY_BYTES = 4096
+MAX_ASSET_TEXT = 32 * 1024 * 1024
+SUMMARY_FIELDS = (
+    "id", "position", "title", "provider", "topic", "country", "format",
+    "access", "canonicalUrl", "metadataUrl", "identifier",
+)
+TEXT_FIELDS = (
+    "id", "identifier", "provider", "catalog", "country", "topic", "category",
+    "tags", "description", "tasks", "format", "protocol", "parameters", "outputs",
+    "usage", "inputNotes", "outputNotes", "modality", "language", "task",
+    "license", "frequency",
+)
+FACETS = ("country", "topic", "provider", "format", "access")
+KINDS = ("api", "dataset")
+STOP_WORDS = frozenset(
+    "a an and api apis are at by can dataset datasets for from how in is of on or the to use using with".split()
+)
+NO_KEY = re.compile(r"\b(?:no (?:api )?keys?(?: required)?|without (?:an? )?(?:api )?keys?|keyless(?![ -]index\b))\b",
+                    re.I)
+DATASET_ID = re.compile(r"[0-9a-f]{24}", re.I)
+API_ID = re.compile(r"[a-z0-9_][a-z0-9_.:-]{1,94}", re.I)
+FORMAT_DELIMITER = re.compile(r"\s*(?:[,;+|/]|\band\b)\s*", re.I)
+ASCII_WORD = re.compile(r"[a-z0-9]+")
+ACCESS = {
+    "no api key required": "keyless",
+    "no api key": "keyless",
+    "no key": "keyless",
+    "no key header required": "keyless",
+    "open access": "open",
+    "keyless index": "index",
+    "keyless index only": "index",
+    "api key": "key",
+    "api key required": "key",
+    "api key for records": "key",
+    "api key required for live searches": "key",
+    "api key and client id for an approved partner with citizen consent": "key",
+    "free api key": "key",
+    "free api key required": "key",
+    "free api key in ocp apim subscription key header": "key",
+    "user id and api key required": "key",
+    "registered email and api key": "key",
+    "api token in the token request header": "key",
+    "shared key": "key",
+    "account required": "account",
+    "provider account required": "account",
+    "provider token required": "account",
+    "provider access token required": "account",
+    "bearer token required": "account",
+    "account and bearer token required": "account",
+    "registered client required": "account",
+    "registration required": "account",
+    "oauth required": "account",
+    "oauth 2 0 client credentials required": "account",
+    "account or oauth": "account",
+    "other or unconfirmed": "unknown",
+    "check access": "unknown",
+}
+
+
+class SearchError(Exception):
+    def __init__(self, status, message):
+        super().__init__(message)
+        self.status = status
+
+
+def _json(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+def _tokens(text):
+    if text.isascii():
+        yield from ASCII_WORD.findall(text.lower())
+        return
+    normalized = unicodedata.normalize("NFKD", text).casefold()
+    word = []
+    for char in normalized:
+        category = unicodedata.category(char)
+        if category.startswith("M"):
+            # Latin accents fold. Keep script-specific marks such as Devanagari
+            # vowels as characters within a searchable word.
+            if "\u0300" <= char <= "\u036f":
+                continue
+            if word:
+                word.append(char)
+        elif char.isalnum():
+            word.append(char)
+        elif word:
+            yield "".join(word)
+            word.clear()
+    if word:
+        yield "".join(word)
+
+
+def _fold(text):
+    return " ".join(_tokens(text))
+
+
+def _strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for element in value:
+            if isinstance(element, str):
+                yield element
+
+
+def _facet_keys(row):
+    for field in FACETS:
+        value = row.get(field) or ""
+        if field == "access":
+            yield "f:access:" + ACCESS.get(_fold(value), "unknown")
+        elif value:
+            yield f"f:{field}:" + _fold(value)
+            if field == "format":
+                for part in FORMAT_DELIMITER.split(value):
+                    if part != value and part:
+                        yield "f:format:" + _fold(part)
+
+
+def _index_keys(row):
+    title = {word for word in _tokens(row["title"]) if len(word) <= 100}
+    terms = title.copy()
+    for field in TEXT_FIELDS:
+        for value in _strings(row.get(field)):
+            terms.update(word for word in _tokens(value[:1024]) if len(word) <= 100)
+    date = row.get("date")
+    if isinstance(date, str) and re.match(r"\d{4}-\d{2}-\d{2}$", date):
+        terms.add(date[:4])
+    return sorted(
+        {"t:" + word for word in title}
+        | {"w:" + word for word in terms - title}
+        | set(_facet_keys(row))
+    )
+
+
+def _bucket(key):
+    code = int.from_bytes(blake2b(key.encode(), digest_size=2).digest(), "big") % TERM_BUCKETS
+    return f"{code:03x}"
+
+
+class SearchIndexBuilder:
+    """Add all API rows before dataset rows. Consume assets once after the last row."""
+
+    def __init__(self):
+        self.counts = {"api": 0, "dataset": 0}
+        self._rows = []
+        self._blocks = 0
+        self._postings = defaultdict(lambda: array("I"))
+        self._digest = sha256(f"common-indices-search-{VERSION}\n".encode())
+        self._directory = TemporaryDirectory(prefix="ci-search-")
+        self._finished = False
+
+    def add(self, row):
+        kind = row.get("kind")
+        if self._finished or kind not in KINDS or kind == "api" and self.counts["dataset"]:
+            raise ValueError("Add each API before the first dataset, before emitting assets.")
+        if not all(row.get(key) for key in ("id", "title", "canonicalUrl", "metadataUrl")):
+            raise ValueError("Search rows require stable IDs and both publication URLs.")
+        position = self.counts["api"] + self.counts["dataset"]
+        summary = tuple(row.get(key) for key in SUMMARY_FIELDS)
+        keys = _index_keys(row)
+        for key in keys:
+            self._postings[key].append(position)
+        self._digest.update(_json((kind, summary, keys)))
+        self.counts[kind] += 1
+        self._rows.append(summary)
+        if len(self._rows) == ROW_BLOCK:
+            self._write_rows()
+
+    def _write_rows(self):
+        block = Path(self._directory.name) / f"{self._blocks:05d}.json.gz"
+        block.write_bytes(gzip.compress(_json(self._rows), compresslevel=4, mtime=0))
+        self._blocks += 1
+        self._rows.clear()
+
+    def assets(self):
+        if self._finished:
+            raise ValueError("Search assets can only be emitted once.")
+        self._finished = True
+        try:
+            if self._rows:
+                self._write_rows()
+            release = self._digest.hexdigest()[:24]
+            prefix = f"catalog/search/v{VERSION}-{release}"
+            buckets = defaultdict(list)
+            for key in self._postings:
+                buckets[_bucket(key)].append(key)
+            for bucket, keys in sorted(buckets.items()):
+                encoded = {}
+                for key in sorted(keys):
+                    positions = self._postings.pop(key)
+                    if sys.byteorder != "little":
+                        positions.byteswap()
+                    encoded[key] = b64encode(positions.tobytes()).decode("ascii")
+                yield f"{prefix}/terms/{bucket}.json.gz", gzip.compress(
+                    _json(encoded), compresslevel=4, mtime=0
+                )
+            for number in range(self._blocks):
+                block = f"{number:05d}.json.gz"
+                yield f"{prefix}/rows/{block}", (Path(self._directory.name) / block).read_bytes()
+            yield MANIFEST, _json({
+                "version": VERSION, "release": release, "api": self.counts["api"],
+                "dataset": self.counts["dataset"], "termBuckets": sorted(buckets),
+                "rowBlock": ROW_BLOCK,
+            })
+        finally:
+            self._directory.cleanup()
+
+
+def _asset(read_asset, name, compressed=False):
+    try:
+        data = read_asset(name)
+        if compressed:
+            with gzip.GzipFile(fileobj=BytesIO(data)) as stream:
+                data = stream.read(MAX_ASSET_TEXT + 1)
+        if len(data) > MAX_ASSET_TEXT:
+            raise ValueError("Asset exceeds the search response limit")
+        return json.loads(data)
+    except (OSError, EOFError, ValueError, TypeError, KeyError) as error:
+        raise SearchError(503, "The catalog index is temporarily unavailable.") from error
+
+
+def _query(query_string):
+    if len(query_string) > MAX_QUERY_BYTES:
+        raise SearchError(400, "The search query is too long.")
+    try:
+        pairs = parse_qsl(query_string, keep_blank_values=True, strict_parsing=True, max_num_fields=9,
+                          errors="strict") if query_string else []
+    except ValueError as error:
+        raise SearchError(400, "Invalid catalog search parameters.") from error
+    args = dict(pairs)
+    allowed = set(FACETS) | {"q", "kind", "limit", "cursor"}
+    if len(args) != len(pairs) or set(args) - allowed:
+        raise SearchError(400, "Unknown or repeated catalog search parameter.")
+    kind = args.get("kind", "").casefold()
+    limit = args.get("limit", "20")
+    q = args.get("q", "").strip()
+    if (kind and kind not in KINDS) or len(q) > 200 or not re.fullmatch(r"[0-9]{1,2}", limit):
+        raise SearchError(400, "Use kind=api or kind=dataset, q up to 200 characters and limit 1–50.")
+    limit = int(limit)
+    if not 1 <= limit <= 50:
+        raise SearchError(400, "The page limit must be between 1 and 50.")
+    filters = {}
+    for key in FACETS:
+        if key not in args:
+            continue
+        value = _fold(args[key])
+        if not value or len(value) > 120:
+            raise SearchError(400, f"Invalid {key} filter.")
+        if key == "access":
+            value = ACCESS.get(value, value)
+            if value not in ("keyless", "open", "index", "key", "account", "unknown"):
+                raise SearchError(400, "Unknown catalog access filter.")
+        filters[key] = value
+    no_key = bool(NO_KEY.search(q))
+    terms = tuple(dict.fromkeys(_tokens(NO_KEY.sub(" ", q))))
+    if len(terms) > 1:
+        terms = tuple(word for word in terms if word not in STOP_WORDS) or terms
+    if len(terms) > 12:
+        raise SearchError(400, "Use up to 12 search terms.")
+    if q and not terms and not no_key:
+        raise SearchError(400, "Use letters or digits in a search query.")
+    signature = sha256(_json((kind, _fold(q), terms, filters))).hexdigest()[:24]
+    return q, terms, no_key, kind, filters, limit, args.get("cursor"), signature
+
+
+def _cursor(value, release, signature):
+    if value is None:
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9_-]{10,160}", value):
+        raise SearchError(400, "Invalid catalog search cursor.")
+    try:
+        data = json.loads(b64decode(value + "=" * (-len(value) % 4), altchars=b"-_", validate=True))
+        version, scope, group, row = data
+        if not isinstance(version, str) or not isinstance(scope, str):
+            raise ValueError
+        if type(group) is not int or group not in (0, 1) or type(row) is not int or row < 0:
+            raise ValueError
+    except (ValueError, TypeError, UnicodeDecodeError) as error:
+        raise SearchError(400, "Invalid catalog search cursor.") from error
+    if version != release:
+        raise SearchError(409, "The catalog changed. Restart this search without its previous cursor.")
+    if scope != signature:
+        raise SearchError(400, "Use a cursor with the same search and filters.")
+    return group, row
+
+
+def _parallel(function, keys):
+    keys = tuple(dict.fromkeys(keys))
+    if len(keys) < 2:
+        return {key: function(key) for key in keys}
+    with ThreadPoolExecutor(max_workers=min(len(keys), 8)) as executor:
+        return dict(zip(keys, executor.map(function, keys)))
+
+
+def _load_postings(read_asset, prefix, available, keys):
+    grouped = defaultdict(list)
+    for key in keys:
+        bucket = _bucket(key)
+        if bucket in available:
+            grouped[bucket].append(key)
+
+    def read(bucket):
+        data = _asset(read_asset, f"{prefix}/terms/{bucket}.json.gz", compressed=True)
+        rows = {}
+        for key in grouped[bucket]:
+            encoded = data.get(key)
+            if encoded:
+                items = array("I")
+                items.frombytes(b64decode(encoded))
+                if sys.byteorder != "little":
+                    items.byteswap()
+                rows[key] = items
+        return rows
+
+    return {key: values for bucket in _parallel(read, grouped).values() for key, values in bucket.items()}
+
+
+def _overlap(lists, start, end):
+    if not lists:
+        return range(start, end)
+    bounded = [rows[bisect_left(rows, start):bisect_left(rows, end)] for rows in lists]
+    bounded.sort(key=len)
+    result = bounded[0]
+    for other in bounded[1:]:
+        if not result:
+            break
+        values = array("I")
+        lower = 0
+        for row in result:
+            lower = bisect_left(other, row, lower)
+            if lower == len(other):
+                break
+            if other[lower] == row:
+                values.append(row)
+                lower += 1
+        result = values
+    return result
+
+
+def _page(groups, after, limit):
+    if after:
+        group, row = after
+        offset = bisect_left(groups[group], row)
+        if offset >= len(groups[group]) or groups[group][offset] != row:
+            raise SearchError(400, "This cursor does not reference a matching catalog record.")
+        offset += 1
+    else:
+        group, offset = 0, 0
+    selected = []
+    for i in range(group, len(groups)):
+        take = limit - len(selected)
+        for row in groups[i][offset:offset + take]:
+            selected.append((i, row))
+        if len(selected) == limit:
+            return selected, offset + take < len(groups[i]) or any(groups[i + 1:])
+        offset = 0
+    return selected, False
+
+
+def _result_row(summary, kind):
+    return {"kind": kind, **{field: value for field, value in zip(SUMMARY_FIELDS, summary)
+                             if value is not None and value != ""}}
+
+
+def search(query_string, read_asset, resolve=None):
+    """Return JSON-ready results over one release's metadata index.
+
+    read_asset(relative_path) returns raw asset bytes and may run concurrently.
+    resolve(kind, stable_id) optionally returns one public record for an ID.
+    """
+    q, terms, no_key, kind, filters, limit, cursor, signature = _query(query_string)
+    manifest = _asset(read_asset, MANIFEST)
+    release = manifest["release"]
+    if manifest["version"] != VERSION or not re.fullmatch(r"[0-9a-f]{24}", release):
+        raise SearchError(503, "The catalog index formats do not match.")
+    after = _cursor(cursor, release, signature)
+    n_api = manifest["api"]
+    n_dataset = manifest["dataset"]
+    start = n_api if kind == "dataset" else 0
+    end = n_api if kind == "api" else n_api + n_dataset
+    prefix = f"catalog/search/v{VERSION}-{release}"
+    filters_keys = [f"f:{key}:{value}" for key, value in filters.items()]
+    output = {"items": [], "total": 0, "counts": {"apis": 0, "datasets": 0}, "nextCursor": None,
+              "release": release, "limit": limit}
+
+    direct_kind = None
+    if kind != "api" and DATASET_ID.fullmatch(q):
+        direct_kind = "dataset"
+    elif kind != "dataset" and "-" in q and API_ID.fullmatch(q):
+        direct_kind = "api"
+    direct = resolve(direct_kind, q if direct_kind == "api" else q.lower()) if resolve and direct_kind else None
+    if direct:
+        if after:
+            raise SearchError(400, "Exact record lookups have only one page.")
+        facets = set(_facet_keys(direct))
+        if set(filters_keys) <= facets and (not no_key or {"f:access:keyless", "f:access:open"} & facets):
+            summary = tuple(direct.get(key) for key in SUMMARY_FIELDS)
+            output["items"] = [_result_row(summary, direct_kind)]
+            output["total"] = 1
+            output["counts"][direct_kind + "s"] = 1
+        return output
+
+    words = ["w:" + term for term in terms]
+    titles = ["t:" + term for term in terms]
+    keyless = ["f:access:keyless", "f:access:open"] if no_key else []
+    postings = _load_postings(read_asset, prefix, set(manifest["termBuckets"]),
+                              words + titles + filters_keys + keyless)
+    required = [postings.get(key, ()) for key in filters_keys]
+    for word_key, title_key in zip(words, titles):
+        word_rows, title_rows = postings.get(word_key, ()), postings.get(title_key, ())
+        # Title and secondary postings are disjoint, so their ordered union has
+        # each matching record once while keeping a separate title ranking tier.
+        rows = array("I", merge(word_rows, title_rows)) if word_rows and title_rows else word_rows or title_rows
+        required.append(rows)
+    if no_key:
+        required.append(array("I", merge(*(postings.get(key, ()) for key in keyless))))
+    matching = _overlap(required, start, end)
+    total = len(matching)
+    api_count = bisect_left(matching, n_api)
+    output.update(total=total, counts={"apis": api_count, "datasets": total - api_count})
+    if terms:
+        title_hits = _overlap([matching, *(postings.get(key, ()) for key in titles)], start, end)
+        if 0 < len(title_hits) < total:
+            skip = set(title_hits)
+            other_hits = array("I", (row for row in matching if row not in skip))
+        else:
+            other_hits = matching if not title_hits else ()
+        groups = (title_hits, other_hits)
+    else:
+        groups = (matching, ())
+    selected, more = _page(groups, after, limit)
+    block_size = manifest["rowBlock"]
+    blocks = _parallel(
+        lambda number: _asset(read_asset, f"{prefix}/rows/{number:05d}.json.gz", compressed=True),
+        (row // block_size for _, row in selected),
+    )
+    output["items"] = [_result_row(blocks[row // block_size][row % block_size],
+                                   "api" if row < n_api else "dataset") for _, row in selected]
+    if more:
+        output["nextCursor"] = urlsafe_b64encode(_json((release, signature, *selected[-1]))).decode().rstrip("=")
+    return output

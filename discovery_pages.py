@@ -415,6 +415,15 @@ def specifications(r):
 
 def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_description=None):
     dataset = r["kind"]=="dataset"
+    if not r.get("description"):
+        kind_label = "Dataset" if dataset else "API reference"
+        summary = f'{kind_label} from {r["provider"]}'
+        if r.get("catalog") and r["catalog"] != r["provider"]:
+            summary += f' in {r["catalog"]}'
+        summary += "."
+        if r.get("identifier"):
+            summary += f' Source identifier {r["identifier"]}.'
+        r = dict(r, description=summary)
     group = ("Datasets",DIRECTORY+"/datasets") if dataset else ("APIs",DIRECTORY+"/apis")
     destination=r["interactiveUrl"].removeprefix(SITE)+"&from="+quote(r["path"],safe="")
     label="Edit preview inputs →" if r.get("previewControls") else "Open interactive details →"
@@ -428,7 +437,8 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
               ("Catalog region" if dataset else "Coverage","country"),("Access","access"),
               ("Format","format"),("Method","method"),("Source identifier","identifier"),
               ("Reported license","license"),("Source record date","date"),("Update frequency","frequency"),
-              ("Catalog snapshot","snapshot")]
+              ("Catalog snapshot","snapshot"),("Subject terms","tags"),
+              ("Language","language"),("Dataset size","size"),("Dataset task","task")]
     content+='<dl>'
     for label,key in fields:
         value=r.get(key)
@@ -441,6 +451,11 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
         lang, body = ("", esc(value)) if key=="identifier" else label_text(value)
         content+=f'<dt>{label}</dt><dd dir="auto"{lang}>{body}</dd>'
     content+='</dl>'
+    if dataset and r.get("notes") and r["notes"] != r["description"]:
+        content+=section("Source notes",'<p>'+prose(r["notes"])+'</p>')
+    if r.get("catalog_key")=="hub":
+        content+=section("Repository access",'<p>The catalog recorded a publicly listed repository. '
+                         'Check the source for access and reuse terms for individual files.</p>')
     if r.get("usage") and r["usage"] != r["description"]:
         content+=section("How to use it",'<p>'+prose(r["usage"])+'</p>')
     if r.get("caveat"):

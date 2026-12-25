@@ -74,7 +74,7 @@ function modelForDataset(r,index){
     const info=formats.length?formats.join(' · '):r.route_role;
     return {id,index,type:'d',topic,variant,title,rawTitle:r.service,by:agency,region:r.area,icon:'dataset',
       summary:(r.key==='public'&&r.raw[7])||summary||[r.originName,r.key==='hub'?r.raw[7]?.replaceAll('_',' '):'',r.asof?'Updated '+r.asof:''].filter(Boolean).join(' · '),
-      access:r.key==='public'?r.access:'Check access',info,live:false};
+      access:r.access||'Check access',info,live:false};
   }
   return {id,index,type:'d',topic,variant,title,rawTitle:r.service,by:agency,region:r.area,icon:'dataset',
     summary:summary||(r.key.startsWith('sat-') && r.data)||details.join(' · ')||r.route_role||'Dataset reference',access:cardIndex.datasetAccess[r.access]||'Check access',

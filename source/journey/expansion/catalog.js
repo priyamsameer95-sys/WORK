@@ -4,6 +4,10 @@ const hiddenAPIs=new Set(Object.keys(extension.suppressed.s).map(Number));
 const hiddenData=new Set(Object.keys(extension.suppressed.d).map(Number));
 let additionalServices=[], pagesReady;
 const unpackJSON=async b=>JSON.parse(new TextDecoder().decode(await inflate(b)));
+function supplementalDatasetAccess(key,file){
+  if(key==='hub')return 'Keyless index'; // The source snapshot contains public, ungated repositories.
+  return file?.access||'Check access';
+}
 function regionIndex(label) {
   const regions=cardIndex.geo.names;
   const i=regions.indexOf(label);
@@ -71,7 +75,7 @@ async function extendCatalog(fn) {
   for (const [end,key,area] of extension.groups) {
     cardIndex.geo.datasets.push([end,regionIndex(area)]);
     const file=key==='public'&&Object.values(extension.publicItems||{}).find(r=>r.datasetPosition===end-1);
-    cardIndex.delivery.push([end,file?.access||'Check access',key==='archive'?'DOI metadata':'Catalog metadata']);
+    cardIndex.delivery.push([end,supplementalDatasetAccess(key,file),key==='archive'?'DOI metadata':'Catalog metadata']);
   }
   stats.datasets=coreCounts.datasets+extension.stats.added.datasets;
   stats.services=head.length;
@@ -83,7 +87,7 @@ function datasetGroup(id) {
 function loadPages() {
   if(!pagesReady)pagesReady=new Promise((resolve,reject)=>{
     const tag=document.createElement('script');
-    tag.src=new URL('datasets.js',location.href).href;
+    tag.src=new URL(packed.files?.extendedDatasets||'datasets.js',location.href).href;
     tag.onload=()=>{
       tag.remove();
       if(globalThis.ciPages?.length===extension.checksums.length)resolve(globalThis.ciPages);
@@ -110,11 +114,16 @@ async function readPage(chunk,expected){
 }
 async function additionalDataset(id){
   const n=id-coreCounts.datasets,index=Math.floor(n/extension.size);
-  const pages=await loadPages();
   const cacheKey='extra'+index;
   if(!cache.has(cacheKey)) {
     if(cache.size>=36)cache.delete(cache.keys().next().value);
-    const read=readPage(pages[index],extension.checksums[index]).catch(error=>{
+    const checksum=extension.checksums[index];
+    const prefix=packed.files?.extendedDatasetPrefix;
+    const data=prefix?fetch(prefix+checksum+'.txt').then(response=>{
+      if(!response.ok)throw Error('Unable to load this dataset shard.');
+      return response.text();
+    }):loadPages().then(pages=>pages[index]);
+    const read=data.then(chunk=>readPage(chunk,checksum)).catch(error=>{
       if(cache.get(cacheKey)===read)cache.delete(cacheKey);
       throw error;
     });
@@ -150,7 +159,7 @@ async function additionalDataset(id){
   }
   return {extension:true,family:'dataset',datasetID:id,key,code,service,area,publisher,
     raw:row,originName:origin,asof,snapshot,licence,format,docs_url:docs,source_url:source,
-    access:key==='public'?row[9]:'Check access',route_role:key==='archive'?'DOI metadata':'Catalog metadata'};
+    access:supplementalDatasetAccess(key,key==='public'?{access:row[9]}:null),route_role:key==='archive'?'DOI metadata':'Catalog metadata'};
 }
 function additionalService(i){
   const r=additionalServices[i-coreCounts.apis];
