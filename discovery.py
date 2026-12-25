@@ -95,7 +95,7 @@ def search_link(field,label,facets):
     return link("/#q="+quote(label,safe=""),"Search the full index for the words “"+label+"” →","primary")
 
 
-def hubs(records,topics,regions):
+def hubs(records,topics,regions,ambiguous_titles):
     facets = search_facets()
     for kind,name in (("api","APIs"),("dataset","Datasets")):
         path=DIRECTORY+"/"+kind+"s"
@@ -130,8 +130,8 @@ def hubs(records,topics,regions):
                     count=len(rows)
                     entries+=f'<a href="#{anchor}">{count:,} {name}{"s" if count!=1 else ""}</a>'
             entries+='</nav>'
-            entries+=section("APIs",record_links(apis,group),"apis")
-            entries+=section("Datasets",record_links(datasets,group),"datasets")
+            entries+=section("APIs",record_links(apis,group,ambiguous_titles),"apis")
+            entries+=section("Datasets",record_links(datasets,group,ambiguous_titles),"datasets")
             yield path,directory_page(path,heading,desc,entries,parent=(title,parent),collection=True,
                                      entity=listing([(r["title"],r["path"]) for r in apis+datasets]))
 
@@ -254,6 +254,11 @@ def generate(catalog,license_text,serve):
     yield "guide/index.html",doc.encode()
     topics=group_records(records,"topic")
     regions={k:v for k,v in group_records(records,"country").items() if len(v)>=4 and k!="global"}
+    title_kinds=defaultdict(set)
+    for r in records:
+        title_kinds[(r["title"].casefold(),(r.get("provider") or "").casefold())].add(r["kind"])
+    ambiguous_titles={key for key,kinds in title_kinds.items() if len(kinds)>1}
+    descriptions=Counter(clip(r["description"],185) for r in records if not r.get("reviewed"))
     for r in records:
         groups[r["kind"]+"s"].append(r["path"])
         if r.get("reviewed"):
@@ -262,8 +267,13 @@ def generate(catalog,license_text,serve):
         related=[p for p in topics.get(key,()) if p["path"]!=r["path"]]
         related.sort(key=lambda p:(p["country"]!=r["country"],not p.get("reviewed"),p["kind"]!=r["kind"]))
         topic_url=DIRECTORY+"/topics/"+key if key in topics else None
-        yield page_file(r["path"]),record_page(r,related[:3],topic_url)
-    for pages in (hubs(records,topics,regions),comparisons(questions,items)):
+        meta_description=None
+        if descriptions[clip(r["description"],185)]>1:
+            kind="API" if r["kind"]=="api" else "Dataset"
+            meta_description=f'{r["title"]} — {kind}. {r["description"]}'
+        yield page_file(r["path"]),record_page(r,related[:3],topic_url,
+            ambiguous_titles=ambiguous_titles,meta_description=meta_description)
+    for pages in (hubs(records,topics,regions,ambiguous_titles),comparisons(questions,items)):
         for path,body in pages:
             groups["pages"].append(path)
             yield page_file(path),body

@@ -66,7 +66,7 @@ class DirectoryTests(unittest.TestCase):
         ko = record_links([dict(pages[0],title="한국어")])
         self.assertIn('lang="ko">한국어</span>',ko)
         self.assertEqual(ko.count("<a "),1)
-        self.assertRegex(ko,r'<a [^>]*><span class="row-title".*?</span><span class="row-note".*?</span></a>')
+        self.assertRegex(ko,r'<a [^>]*><span class="row-title".*?</span>\s+<span class="row-note".*?</span></a>')
         mixed = record_links([dict(pages[0],title="비짓제주 (VISIT JEJU)",provider="제주관광공사")])
         self.assertIn('<span class="row-title" dir="auto"><span lang="ko">비짓제주</span> (VISIT JEJU)</span>', mixed)
         self.assertIn('<span class="row-note" dir="auto" lang="ko">제주관광공사</span>', mixed)

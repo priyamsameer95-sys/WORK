@@ -216,6 +216,7 @@ def iter_apis():
     evidence_dir = ROOT / "source/journey/evidence"
     checks = json.loads((evidence_dir / "followup.json").read_bytes())["checks"]
     revision = json.loads((evidence_dir / "second.json").read_bytes())
+    production_reviewed = json.loads((evidence_dir / "production-reviewed.json").read_bytes())
     checks.update(revision["checks"])
     samples = json.loads((ROOT / "requests.json").read_bytes())
     encoded = json.loads((ROOT / "expansion.json").read_bytes())["services"]
@@ -243,7 +244,7 @@ def iter_apis():
             result["previewCheck"] = {"result": check["demo"], "date": check["date"]}
             if check.get("fields"):
                 result["previewCheck"]["observedFields"] = check["fields"]
-        proof = revision["proof"].get(key)
+        proof = production_reviewed.get(key) or revision["proof"].get(key)
         if proof and proof.get("operations") and _link(proof["url"]):
             result["documentedOperations"] = {"source": proof["url"], "operations": proof["operations"]}
         yield result

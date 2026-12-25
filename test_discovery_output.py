@@ -142,6 +142,46 @@ class PublishedDiscovery(unittest.TestCase):
                 self.assertEqual([n["url"] for n in pages], [url])
                 self.assertTrue(pages[0]["description"].strip())
 
+    def test_colliding_api_and_dataset_descriptions_are_distinct(self):
+        pairs = [
+            ("/directory/apis/api-0004", "/directory/datasets/e8aad11c0b9a711273c89d9c"),
+            ("/directory/apis/api-0019", "/directory/datasets/8bda4b87f13faaab8163f80d"),
+            ("/directory/datasets/07548863eb5c44849179f852", "/directory/datasets/9f2b18ea393af5defffb9b36"),
+        ]
+        for left, right in pairs:
+            with self.subTest(left=left, right=right):
+                left_page, right_page = self.urls[SITE+left], self.urls[SITE+right]
+                self.assertNotEqual(left_page.descriptions, right_page.descriptions)
+                self.assertTrue(left_page.descriptions[0])
+                self.assertTrue(right_page.descriptions[0])
+
+    def test_documented_api_operations_are_visible_in_static_html(self):
+        source = resolve("/directory/apis/community-1868").read_text(encoding="utf-8")
+        self.assertIn("Documented operations", source)
+        self.assertIn("GET /v1/search", source)
+        self.assertIn("GET /v1/substances/de/1085", source)
+        self.assertIn("GET /v1/crops/fr/Vigne", source)
+        self.assertIn("GET /v1/changes", source)
+        self.assertIn("https://cropauth-api.axolo6.workers.dev/", source)
+        self.assertNotIn("No public example is listed", source)
+        noaa = resolve("/directory/apis/community-2731").read_text(encoding="utf-8")
+        self.assertIn("GET /api/prod/datagetter", noaa)
+
+    def test_cross_page_api_and_dataset_links_name_the_type(self):
+        cases = [
+            ("/directory/topics/business", "/directory/datasets/e8aad11c0b9a711273c89d9c", "Dataset"),
+            ("/directory/apis/api-0019", "/directory/apis/api-0066", "API"),
+            ("/directory/apis/api-0024", "/directory/apis/api-0003", "API"),
+        ]
+        for page, target, label in cases:
+            with self.subTest(page=page, target=target):
+                source = resolve(page).read_text(encoding="utf-8")
+                match = re.search(r'<a href="'+re.escape(target)+r'"[^>]*>(.*?)</a>', source, re.S)
+                self.assertIsNotNone(match)
+                text = html.unescape(re.sub(r"<[^>]+>", "", match[1]))
+                self.assertIn(" · "+label, text)
+                self.assertIn(label+" MoSPI", text)
+
     def test_internal_links_and_reachability(self):
         edges = {}
         for url, page in self.urls.items():
@@ -209,7 +249,7 @@ class PublishedDiscovery(unittest.TestCase):
                 source = resolve(path).read_text(encoding="utf-8")
                 if path.startswith(("/directory/topics/", "/directory/countries/")):
                     spans = re.findall(
-                        r'<span class="row-title" [^>]*>(.*?)(?:</span><span class="row-note"|</span></a>)',
+                        r'<span class="row-title" [^>]*>(.*?)(?:</span>\s*<span class="row-note"|</span></a>)',
                         source,
                     )
                     titles = [html.unescape(re.sub(r"<[^>]+>", "", content)) for content in spans]

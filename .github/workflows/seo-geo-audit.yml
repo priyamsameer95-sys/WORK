@@ -1,0 +1,27 @@
+name: Dual SEO and GEO Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: GEO Optimizer Audit
+        uses: Auriti-Labs/geo-optimizer-skill@v4.34.1
+        with:
+          url: https://commonindices.com/
+          version: 4.34.1
+      - name: Full-site SEO Audit
+        if: ${{ !cancelled() }}
+        uses: nurkamol/seo-audit@v1.42.1
+        with:
+          url: https://commonindices.com/
+          limit: "2500"

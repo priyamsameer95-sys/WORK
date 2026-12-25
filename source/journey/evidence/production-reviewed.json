@@ -1,0 +1,30 @@
+{
+  "community-1868": {
+    "url": "https://cropauth-api.axolo6.workers.dev/",
+    "checked": "2026-12-25",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/search",
+        "title": "Search products, substances or crops",
+        "inputs": ["q", "country", "type"]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/substances/de/1085",
+        "title": "Find an active substance and products containing it"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/crops/fr/Vigne",
+        "title": "Find products usable on a crop"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/changes",
+        "title": "Read the change feed",
+        "inputs": ["country", "since", "product", "entity", "table", "op"]
+      }
+    ]
+  }
+}

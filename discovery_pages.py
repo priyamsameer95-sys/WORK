@@ -79,7 +79,7 @@ def link(url, text, cls="", *, note=None):
     hint = ""
     if note:
         lang, body = label_text(note)
-        hint = f'<span class="row-note" dir="auto"{lang}>{body}</span>'
+        hint = f' <span class="row-note" dir="auto"{lang}>{body}</span>'
     return f'<a href="{esc(url)}"{attrs}>{title}{hint}</a>'
 
 
@@ -95,7 +95,8 @@ def breadcrumbs(path, title, parent):
 
 
 def head(path, title, summary, *, entity=None, parent=None, alternate=None,
-         website=False, collection=False, article=False, page_title=None):
+         website=False, collection=False, article=False, page_title=None,
+         meta_description=None):
     url = SITE+path
     kind = "CollectionPage" if collection else "WebPage"
     graph = [{"@type":"Organization","@id":SITE+"/#organization","name":BRAND,
@@ -118,7 +119,7 @@ def head(path, title, summary, *, entity=None, parent=None, alternate=None,
     schema = compact({"@context":"https://schema.org","@graph":graph}).replace(
         "<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     title_tag = title if website else (page_title or title)+" · "+BRAND
-    desc = clip(summary,185)
+    desc = clip(meta_description if meta_description is not None else summary,185)
     tags = [
         f"<title>{esc(title_tag)}</title>",
         f'<meta name="description" content="{esc(desc)}">',
@@ -239,7 +240,7 @@ def links(rows):
         for title,path,note in rows)+'</ul>' if rows else ""
 
 
-def record_links(records, context=None):
+def record_links(records, context=None, ambiguous_titles=frozenset()):
     """Name each link independently, including collisions across API and dataset sections."""
     group = context or records
     titles = Counter(r["title"].casefold() for r in group)
@@ -249,17 +250,21 @@ def record_links(records, context=None):
     for r in records:
         title, provider = r["title"], r.get("provider")
         key = title.casefold()
+        kind_shown = False
         note = clip(provider or r["description"],85)
         if titles[key]>1:
             if provider and provider.casefold() not in key:
                 title+=" · "+provider
             if providers[key,provider]>1 or not provider:
                 title+=" · "+("API" if r["kind"]=="api" else "Dataset")
+                kind_shown = True
             if kinds[key,provider,r["kind"]]>1:
                 title+=" · "+r["id"]
             note=""
         elif provider and provider.casefold() in key:
             note=""
+        if (key,(provider or "").casefold()) in ambiguous_titles and not kind_shown:
+            title+=" · "+("API" if r["kind"]=="api" else "Dataset")
         rows.append((title,r["path"],note))
     return links(rows)
 
@@ -295,10 +300,63 @@ def preview_fields(controls):
     return body
 
 
+def documented_operations(r):
+    """Show sourced operation summaries without making requests or inventing examples."""
+    evidence = r.get("documentedOperations") or {}
+    operations = [(op, evidence.get("source")) for op in evidence.get("operations", [])]
+    operations += [(op, op.get("url")) for op in r.get("providerOperations", []) if isinstance(op, dict)]
+    rows, sources, seen = [], {}, set()
+
+    def names(values):
+        if not isinstance(values, list):
+            return []
+        result = []
+        for value in values:
+            if isinstance(value, dict):
+                value = value.get("name")
+            elif isinstance(value, list):
+                value = value[0] if value else None
+            if isinstance(value, str) and 0 < len(value) <= 96 and not re.search(r"[<>\r\n]", value):
+                result.append(value)
+        return list(dict.fromkeys(result))[:20]
+
+    for operation, source in operations:
+        if not isinstance(operation, dict) or not isinstance(source, str):
+            continue
+        method = operation.get("method", "")
+        path = operation.get("route") or operation.get("path") or ""
+        if (not isinstance(method, str)
+                or method not in {"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"}
+                or not isinstance(path, str) or not path.startswith("/") or path.startswith("//")
+                or len(path) > 600 or re.search(r"[?\r\n<>]", path)):
+            continue
+        if not (source.startswith("https://") and urlsplit(source).hostname):
+            continue
+        key = (method, path, source)
+        if key in seen:
+            continue
+        seen.add(key)
+        title = operation.get("title")
+        detail = ' — '+prose(title) if isinstance(title, str) and title else ""
+        for field, label in (("inputs", "Inputs"), ("outputs", "Output fields")):
+            fields = names(operation.get(field))
+            if fields:
+                detail += '<br>'+label+': '+', '.join('<code>'+esc(name)+'</code>' for name in fields)
+        rows.append('<li><code>'+esc(method+' '+path)+'</code>'+detail+'</li>')
+        sources[source] = "Provider documentation"
+    if not rows:
+        return ""
+    body = '<p class="note">From provider documentation. Check the source for current access and complete requests.</p>'
+    body += '<ul class="fields">'+''.join(rows)+'</ul>'
+    body += '<p>'+(' · '.join(link(url, name) for url, name in sources.items()))+'</p>'
+    return section("Documented operations", body)
+
+
 def request_details(r):
     content = ""
     example = r.get("exampleUrl")
     endpoint = r.get("endpoint")
+    operations = documented_operations(r)
     if endpoint:
         if example:
             # Retain query order, repeated parameters and empty values verbatim.
@@ -311,8 +369,9 @@ def request_details(r):
         content+=section("Endpoint template", "<pre><code>"+esc(r["endpointTemplate"])+"</code></pre>")
     elif r.get("listingType")=="Access reference":
         content+=section("Access reference","<p>Follow the provider’s participation process. No public request is available here.</p>")
-    elif r["kind"]=="api":
+    elif r["kind"]=="api" and not operations:
         content+=section("Request",'<p>No public example is listed. See the source for request details.</p>')
+    content += operations
     controls = r.get("previewControls",[])
     for key,title in (("parameters","Inputs"),("outputs","Output fields")):
         body = ""
@@ -354,7 +413,7 @@ def specifications(r):
     return result
 
 
-def record_page(r, related, topic_url):
+def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_description=None):
     dataset = r["kind"]=="dataset"
     group = ("Datasets",DIRECTORY+"/datasets") if dataset else ("APIs",DIRECTORY+"/apis")
     destination=r["interactiveUrl"].removeprefix(SITE)+"&from="+quote(r["path"],safe="")
@@ -401,7 +460,7 @@ def record_page(r, related, topic_url):
     if refs:
         content+=section("References",'<div class="actions">'+''.join(link(url,name) for url,name in refs.items())+'</div>')
     content+='<p class="note">Check the provider’s current terms before use. Access requirements can change.</p>'
-    content+=section("Related sources", record_links(related))
+    content+=section("Related sources", record_links(related, ambiguous_titles=ambiguous_titles))
     if topic_url:
         content+='<div class="actions">'+link(topic_url,"Explore "+r["topic"])+'</div>'
     label = "dataset" if dataset else "API"
@@ -411,4 +470,5 @@ def record_page(r, related, topic_url):
     if r["provider"] and r["provider"].casefold() not in title.casefold() and len(title)<70:
         title+=" · "+clip(r["provider"],48)
     return directory_page(r["path"],r["title"],r["description"],content,parent=group,page_title=title,
-                          entity=details_entity(r),alternate=r["metadataPath"])
+                          entity=details_entity(r),alternate=r["metadataPath"],
+                          meta_description=meta_description)
