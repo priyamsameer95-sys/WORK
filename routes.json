@@ -5,9 +5,6 @@
   "api-0002": [
     "https://api.mospi.gov.in/api/nss-77/getNss77Records?indicator_code=16&limit=1"
   ],
-  "api-0003": [
-    "https://api.mospi.gov.in/api/aishe/getAisheRecords?indicator_code=4&limit=1"
-  ],
   "api-0004": [
     "https://api.mospi.gov.in/api/asi/getASIData?classification_year=2008&limit=1"
   ],
@@ -80,9 +77,6 @@
   "api-0027": [
     "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=4&limit=1"
   ],
-  "api-0028": [
-    "https://api.mospi.gov.in/api/udise/getUdiseRecords?indicator_code=1&limit=1"
-  ],
   "api-0029": [
     "https://api.mospi.gov.in/api/nss-73/getNss73Records?indicator_code=1&limit=20"
   ],
@@ -97,9 +91,6 @@
   ],
   "api-0087": [
     "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=EN&time=2019"
-  ],
-  "api-0089": [
-    "https://data.europa.eu/api/hub/search/search?filter=dataset&limit=2&q=water"
   ],
   "api-0090": [
     "https://geo.api.gouv.fr/communes?codePostal=75001&fields=nom,code,population"
@@ -336,13 +327,13 @@
     "https://opendataapi.dmi.dk/v2/lightningdata/collections/observation/items?limit=5"
   ],
   "api-0119": [
-    "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items?limit=5"
+    "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items?parameterId=temp_dry&limit=1&sortorder=observed,DESC"
   ],
   "api-0120": [
     "https://opendataapi.dmi.dk/v2/oceanObs/collections/observation/items?limit=5"
   ],
   "api-0121": [
-    "https://api.statbank.dk/v1/tables?lang=en&format=JSON"
+    "https://api.statbank.dk/v1/data/FOLK1A/JSONSTAT?lang=en&Tid=2024K1&OMR%C3%85DE=000"
   ],
   "api-0122": [
     "https://webgate.ec.europa.eu/ecfin/redisstat/api/dissemination/sdmx/2.1/dataflow/ECFIN/all/latest?detail=allstubs"
@@ -428,7 +419,7 @@
     "https://noise.discomap.eea.europa.eu/arcgis/rest/services/Noise/NoiseGrid_Dyna_LAEA/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=1&f=json"
   ],
   "api-0158": [
-    "https://data.europa.eu/sparql?query=ASK%20%7B%3Fs%20%3Fp%20%3Fo%7D"
+    "https://data.europa.eu/sparql?query=SELECT%20%3Fdataset%20WHERE%20%7B%3Fdataset%20a%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23Dataset%3E%7D%20LIMIT%202&format=application%2Fsparql-results%2Bjson"
   ],
   "api-0159": [
     "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9&page=1"
@@ -446,7 +437,7 @@
     "https://tie.digitraffic.fi/api/traffic-message/v1/locations"
   ],
   "api-0164": [
-    "https://opendata.fmi.fi/wfs?service=WFS&request=GetCapabilities&version=2.0.0"
+    "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Asimple&place=Helsinki&parameters=t2m&timestep=60&starttime=2026-06-01T08%3A00%3A00Z&endtime=2026-06-01T10%3A00%3A00Z"
   ],
   "api-0165": [
     "https://avoindata.prh.fi/opendata-registerednotices-api/v3/0112038-9"
@@ -590,9 +581,6 @@
   "api-0215": [
     "https://makstat.stat.gov.mk/PXWeb/api/v1/en"
   ],
-  "api-0216": [
-    "https://data.brreg.no/enhetsregisteret/api/enheter?size=3&page=0"
-  ],
   "api-0220": [
     "https://data.norges-bank.no/api/data/EXR/B.USD.NOK.SP?format=csv&startPeriod=2023-05-15&endPeriod=2024-05-15&locale=no"
   ],
@@ -670,7 +658,7 @@
     "https://api.riksbank.se/swestr/v1/latest/SWESTR"
   ],
   "api-0255": [
-    "https://statistikdatabasen.scb.se/api/v2/tables?lang=en&pageNumber=1&pageSize=3"
+    "https://statistikdatabasen.scb.se/api/v2/tables?lang=en&query=education&pageNumber=1&pageSize=3"
   ],
   "api-0256": [
     "https://ld.admin.ch/query?query=SELECT%20%2A%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D%20LIMIT%201"
@@ -710,6 +698,9 @@
   ],
   "api-0269": [
     "https://digi.vatlib.it/iiif/MSS_Vat.gr.38/manifest.json"
+  ],
+  "api-0319": [
+    "https://admin.dataportal.se/sparql?query=SELECT%20%3Fservice%20WHERE%20%7B%3Fservice%20a%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23DataService%3E%7D%20LIMIT%202"
   ],
   "api-0324": [
     "https://api.tfl.gov.uk/Line/Mode/tube/Status"
@@ -3603,9 +3594,6 @@
   "community-21": [
     "https://catfact.ninja/facts?limit=3"
   ],
-  "community-24": [
-    "https://dog-api.kinduff.com/api/facts?number=3"
-  ],
   "community-26": [
     "https://dog.ceo/api/breeds/image/random/3"
   ],
@@ -3633,20 +3621,17 @@
   "community-39": [
     "https://randomfox.ca/floof/"
   ],
-  "community-41": [
-    "https://shibe.online/api/shibes?count=3&urls=true&httpsUrls=true"
-  ],
   "community-45": [
     "https://anibg.com/api/v1/search?q=night+classroom"
-  ],
-  "community-54": [
-    "https://api.jikan.moe/v4/anime?q=space&sfw=true&limit=3"
   ],
   "community-63": [
     "https://ghibliapi.vercel.app/films?limit=3"
   ],
   "community-87": [
     "https://api.artic.edu/api/v1/artworks/search?q=water&limit=5"
+  ],
+  "community-94": [
+    "https://dummyimage.com/320x160/000/fff.png"
   ],
   "community-96": [
     "https://emojihub.yurace.pro/api/random"
@@ -3774,6 +3759,12 @@
   "community-370": [
     "https://api.coinpaprika.com/v1/tickers/btc-bitcoin?quotes=USD"
   ],
+  "community-380": [
+    "https://cryptocurrency.cv/api/news"
+  ],
+  "community-389": [
+    "https://dudelytics.com/data/dpmi/current.json"
+  ],
   "community-396": [
     "https://api.gemini.com/v1/pubticker/btcusd"
   ],
@@ -3813,6 +3804,9 @@
   "community-493": [
     "https://www.purgomalum.com/service/json?text=hello"
   ],
+  "community-509": [
+    "https://24pullrequests.com/pull_requests/meta.json"
+  ],
   "community-523": [
     "https://api.apis.guru/v2/providers.json"
   ],
@@ -3827,6 +3821,9 @@
   ],
   "community-565": [
     "https://status.digitalocean.com/api/v2/status.json"
+  ],
+  "community-567": [
+    "https://discordtimestampgen.com/api/timestamp?datetime=2025-12-25T09%3A00%3A00-05%3A00&format=F"
   ],
   "community-573": [
     "https://api.duckduckgo.com/?q=astronomy&format=json&no_html=1&no_redirect=1"
@@ -3894,6 +3891,9 @@
   "community-938": [
     "https://api.cosmyday.com/search-location?q=New%20York"
   ],
+  "community-941": [
+    "https://www.giggletime.app/embed/today?lang=en"
+  ],
   "community-944": [
     "https://v2.jokeapi.dev/joke/Programming?safe-mode&amount=2"
   ],
@@ -3942,6 +3942,9 @@
   "community-1041": [
     "https://financeclearly.com/api/uk-tax-rates.json"
   ],
+  "community-1049": [
+    "https://futuresclock.com/data/contracts.json"
+  ],
   "community-1051": [
     "https://api.goldprice.dev/v1/prices?symbol=XAU-USD-SPOT"
   ],
@@ -3955,7 +3958,7 @@
     "https://numbers.sg/api/v1/sora.csv?from=2026-01-01"
   ],
   "community-1096": [
-    "https://ifsc.razorpay.com/YESB0DNB002"
+    "https://ifsc.razorpay.com/HDFC0CAGSBK"
   ],
   "community-1143": [
     "https://dailyfoodrecalls.com/api/recalls-latest.json"
@@ -3984,17 +3987,23 @@
   "community-1165": [
     "https://shelfdays.nuttakul-sv.workers.dev/v1/random?category=7"
   ],
-  "community-1181": [
-    "https://www.amiiboapi.com/api/amiibo/?name=mario"
+  "community-1178": [
+    "https://whiskyhunter.net/api/auctions_data/"
   ],
   "community-1184": [
     "https://api.astroworldmc.com/api/v1/mobs?search=creeper"
+  ],
+  "community-1191": [
+    "https://cagepixel.com/api/daily.json"
   ],
   "community-1194": [
     "https://www.cheapshark.com/api/1.0/games?title=portal&limit=3"
   ],
   "community-1195": [
     "https://api.chess.com/pub/puzzle"
+  ],
+  "community-1196": [
+    "https://api.chucknorris.io/jokes/categories"
   ],
   "community-1205": [
     "https://digimon-api.vercel.app/api/digimon/name/agumon"
@@ -4050,17 +4059,26 @@
   "community-1281": [
     "https://api.scryfall.com/cards/named?fuzzy=lightning%20bolt"
   ],
+  "community-1286": [
+    "https://www.sudoku100.com/sudoku-img?width=320&format=png"
+  ],
   "community-1292": [
     "https://api.tcgdex.net/v2/en/cards?name=Pikachu"
   ],
   "community-1301": [
     "https://valorant-api.com/v1/maps?language=en-US"
   ],
+  "community-1307": [
+    "https://worththerip.com/ev-snapshot.json"
+  ],
   "community-1308": [
     "https://xkcd.com/614/info.0.json"
   ],
   "community-1309": [
     "https://db.ygoprodeck.com/api/v7/cardinfo.php?num=5&offset=0"
+  ],
+  "community-1310": [
+    "https://zenlesscodes.com/api/codes"
   ],
   "community-1317": [
     "https://data.geopf.fr/geocodage/search?q=Paris&limit=5"
@@ -4118,6 +4136,9 @@
   ],
   "community-1442": [
     "https://api.bnm.gov.my/public/exchange-rate/USD"
+  ],
+  "community-1444": [
+    "https://jaydemks.github.io/bidledger/api/c/ITA.json"
   ],
   "community-1445": [
     "https://www.boe.es/datosabiertos/api/boe/sumario/20250102"
@@ -4185,6 +4206,9 @@
   "community-1502": [
     "https://data.ibb.gov.tr/api/3/action/package_search?q=su&rows=3"
   ],
+  "community-1503": [
+    "https://keyset.cloud/kurtaxe/v1/binz.json"
+  ],
   "community-1511": [
     "https://api.us.socrata.com/api/catalog/v1?domains=www.data.act.gov.au&q=water&limit=5"
   ],
@@ -4249,7 +4273,7 @@
     "https://yiminshuju.com/paiqi.json"
   ],
   "community-1594": [
-    "https://api.covidtracking.com/v2/us/current.json"
+    "https://api.covidtracking.com/v2/us/daily/2021-01-02.json"
   ],
   "community-1599": [
     "https://data.covid19india.org/csv/latest/case_time_series.csv"
@@ -4278,6 +4302,15 @@
   "community-1673": [
     "https://jobsbylevel.com/api/v1/jobs?query=machine%20learning&ai_level_min=3&remote=1"
   ],
+  "community-1686": [
+    "https://tryhired.co/api/v1/careers/search?q=nurse"
+  ],
+  "community-1739": [
+    "https://bytebrujo.github.io/modelfax/data/anthropic.json"
+  ],
+  "community-1782": [
+    "https://binaryjazz.us/wp-json/genrenator/v1/genre/3"
+  ],
   "community-1784": [
     "https://itunes.apple.com/search?term=jazz&media=music&limit=5"
   ],
@@ -4289,6 +4322,9 @@
   ],
   "community-1797": [
     "https://openguitarchords.com/data/chords.json"
+  ],
+  "community-1798": [
+    "https://openwhyd.org/hot?format=json&limit=3"
   ],
   "community-1801": [
     "https://all.api.radio-browser.info/json/stations/search?name=jazz&order=clickcount&reverse=true&limit=2"
@@ -4316,6 +4352,9 @@
   ],
   "community-1899": [
     "https://mostexpensivewatches.net/api/brands/rolex?limit=8"
+  ],
+  "community-1901": [
+    "https://api.namedesk.app/v1/stats/tlds/com/months?limit=3"
   ],
   "community-1903": [
     "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2022&limit=5"
@@ -4358,6 +4397,9 @@
   "community-1983": [
     "https://icanhazdadjoke.com/search?term=water&limit=3"
   ],
+  "community-1985": [
+    "https://api.kanye.rest/"
+  ],
   "community-1989": [
     "https://positivequotation.com/api/v1/quotes"
   ],
@@ -4370,6 +4412,9 @@
   "community-2036": [
     "https://picsum.photos/v2/list?page=1&limit=5"
   ],
+  "community-2044": [
+    "https://narkis.ai/api/profile-photo-specs"
+  ],
   "community-2067": [
     "https://export.arxiv.org/api/query?search_query=all:astronomy&max_results=3"
   ],
@@ -4377,7 +4422,7 @@
     "https://cosmodex.nuttakul-sv.workers.dev/v1/comets?limit=3"
   ],
   "community-2076": [
-    "https://api.datacite.org/dois?query=astronomy&page%5Bsize%5D=3"
+    "https://api.datacite.org/dois?query=astronomy&page%5Bsize%5D=1"
   ],
   "community-2078": [
     "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=water&format=json&pageSize=5"
@@ -4453,6 +4498,9 @@
   ],
   "community-2336": [
     "https://api.citybik.es/v2/networks?fields=id,name,location"
+  ],
+  "community-2338": [
+    "https://clutchledger.com/data/tonight.json"
   ],
   "community-2361": [
     "https://statsapi.mlb.com/api/v1/teams?sportId=1&season=2024"
@@ -4558,9 +4606,6 @@
   ],
   "community-2627": [
     "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/toyota?format=json"
-  ],
-  "community-2637": [
-    "https://cars.limoja.ai/api/search?q=BMW&limit=1"
   ],
   "community-2639": [
     "https://anapioficeandfire.com/api/books?pageSize=5&page=1"
@@ -7220,9 +7265,6 @@
   "world-v3-afd7b17e616b2a": [
     "https://scholarworks.uaeu.ac.ae/do/oai/?verb=ListMetadataFormats"
   ],
-  "world-v3-b00f1b9bf19e74": [
-    "https://dataverse.no/api/search?q=%2A&type=dataset&per_page=1&start=0"
-  ],
   "world-v3-b041f7c51cf0ce": [
     "https://niigata-u.repo.nii.ac.jp/oai?verb=ListMetadataFormats"
   ],
@@ -8386,5 +8428,44 @@
   ],
   "in-public-rto-directory": [
     "https://rto-directory-api.vercel.app/v1/rto/states/MH?plate_only=true&limit=3"
+  ],
+  "public-dk-002": [
+    "https://admin.opendata.dk/api/3/action/package_search?q=cykel&rows=1&fl=title,name"
+  ],
+  "public-fi-006": [
+    "https://api.finto.fi/rest/v1/yso/search?query=koulu*&lang=fi&maxhits=2"
+  ],
+  "public-fi-008-2": [
+    "https://api.hankeikkuna.fi/api/v2/teemat"
+  ],
+  "public-fi-010": [
+    "https://opintopolku.fi/konfo-backend/external/search/koulutukset?keyword=matematiikka&size=1&lng=fi"
+  ],
+  "public-in-010-2": [
+    "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=IN&page%5Bnumber%5D=1&page%5Bsize%5D=1"
+  ],
+  "public-in-034": [
+    "https://indiandataproject.org/data/budget/2025-26/summary.json"
+  ],
+  "public-no-005-1": [
+    "https://data.udir.no/kl06/v201906/laereplaner-lk20/NOR01-06"
+  ],
+  "public-se-003": [
+    "https://api.skolverket.se/syllabus/v1/subjects/GRGRMAT01"
+  ],
+  "public-se-005": [
+    "https://api.skolverket.se/planned-educations/v4/compact-education-events?page=0&size=2"
+  ],
+  "public-se-007": [
+    "https://api.researchdata.se/oai-pmh?verb=ListMetadataFormats"
+  ],
+  "public-se-010-1": [
+    "https://jobsearch.api.jobtechdev.se/search?q=systemutvecklare&limit=0"
+  ],
+  "public-se-010-2": [
+    "https://links.api.jobtechdev.se/joblinks?q=systemutvecklare&limit=0"
+  ],
+  "public-se-011": [
+    "https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/16/lat/58/data.json?timeseries=3&parameters=air_temperature,wind_speed"
   ]
 }

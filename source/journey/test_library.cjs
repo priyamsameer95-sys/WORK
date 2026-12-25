@@ -19,7 +19,7 @@ for(const [name] of illustrations){
     assert.deepEqual(Array.from(lookup(normalize(name+suffix))),[name]);
   }
 }
-const rows=Array.from({length:44},(_,index)=>({
+const rows=Array.from({length:45},(_,index)=>({
   id:'api-'+index,index,title:'Book '+index,by:'Museum',topic:'art',variant:1,
   access:'No API key required'
 }));
@@ -42,7 +42,7 @@ function launch(search,entry){
   };
   vm.runInNewContext(library+';showLibrary("/",false)',{
     location,history,document,window,URLSearchParams,cardIndex,normalize,
-    hiddenAPIs:new Set([42,43]),topicKeys:['art','weather'],topicName:k=>k,
+    extension:{suppressed:{s:{42:"alias",43:"alias",44:"held"}}},hiddenAPIs:new Set([42,43,44]),topicKeys:['art','weather'],topicName:k=>k,
     modelForApi:(_,i)=>rows[i],safeScene:(k,v)=>k+'-'+v,esc:String,resultIcon:()=>'',cardMarkup:()=>'<a></a>'
   });
   controls.bookGrid.children=[];

@@ -16,7 +16,7 @@ function showLibrary(home, localServer) {
   const rows=Object.entries(cardIndex.api).map(([id,record],i)=>{
     const m=modelForApi([id],i,localServer),asset=safeScene(m.topic,m.variant);
     return {m,asset,words:normalize([id,asset+".svg",m.title,m.by,m.region,m.summary,m.access,m.info,topicName(m.topic)].join(' '))};
-  }).filter(r=>typeof hiddenAPIs==='undefined'||archive===hiddenAPIs.has(r.m.index));
+  }).filter(r=>typeof hiddenAPIs==='undefined'||(archive===hiddenAPIs.has(r.m.index)&&extension.suppressed.s[r.m.index]!=='held'));
   const artwork=new Map();
   for(const key of topicKeys)for(const v of [1,2,3,4])artwork.set(safeScene(key,v),{key,v,total:0});
   for(const {asset} of rows)artwork.get(asset).total++;

@@ -70,11 +70,6 @@ from merge import merge
 import satellite
 original=catalog()
 packed=merge(original,satellite.services,satellite.datasets)
-packed_bytes=json.dumps(packed,ensure_ascii=False,separators=(',',':')).encode()
-if packed!=original and '--offline' not in __import__('sys').argv:
-    raise SystemExit('Source records changed. Use build.py --offline to update the shared Rust index.')
-assert b'</script' not in packed_bytes.lower()
-del original
 def block(k):return json.loads(gzip.decompress(base64.b64decode(packed[k])))
 def js(x):return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 head=block('head')
@@ -132,12 +127,51 @@ for start in range(0,len(head),32):
         choices[sid]=cfg
 
 assert set(routes)==set(approved), 'A reviewed request is no longer eligible'
-from expansion.catalogue import build as build_extension, enough
+from expansion.catalogue import _build as build_extension, format_table, enough
+import public_sources
 extension=build_extension(dest,block,head,statistics['datasets'],'--refresh' in __import__('sys').argv,'--refresh-apis' in __import__('sys').argv)
+public_items=public_sources.sync(extension,head)
+extension['formats']=format_table(dest,extension['stats']['added']['datasets'])
+extension['publicItems']={r['id']:r for r in public_items}
+extension['regional']=public_sources.listing_updates()
+review_checks=json.loads((p/'evidence'/'followup.json').read_text())['checks']
+revision=json.loads((p/'evidence'/'second.json').read_text())
+review_checks.update(revision['checks'])
+extension['localOnly']=sorted(key for key,check in review_checks.items() if check['demo']=='server')
+extension['unavailableDefaults']=sorted(key for key,check in review_checks.items() if check['demo']=='failed')
+request_updates={key:extension['regional'][key] for key in revision['proof'] if key in extension['regional']}
 additional=json.loads(gzip.decompress(base64.b64decode(extension['services'])))
 from tester import compile_requests
+# Sweden's catalog also exposes a reviewed GET query, independent of
+# the original POST reference. Persist its access on the same stable ID.
+from merge import _store
+for row in public_items:
+    if row['id']=='api-0319':
+        i=next(i for i,h in enumerate(head) if h[0]==row['id'])
+        name='s'+str(i//32)
+        batch=block(name)
+        assert row['access']=='No API key required' and row['operations'][0]['method']=='GET' and row['check']['valid']
+        batch[i%32].update(access='No key',method='GET',url=row['checkedURL'],docs_url=row['url'])
+        _store(packed,name,batch)
+        head[i][4]='No key'
+        head[i][9]='GET'
+        _store(packed,'head',head)
 gaps={}
-coverage=compile_requests(block,head,choices,dest,gaps,additional,extension["suppressed"]["s"])
+coverage=compile_requests(block,head,choices,dest,gaps,additional,extension["suppressed"]["s"],
+                          updates=request_updates)
+from expansion.export import export_operations
+export_operations(public_sources.export(extension,block,public_items))
+from pack_evidence import pack as pack_evidence, inventory
+evidence_keys=[row[0] for row in head]+[r['id'] for r in additional]
+if set(evidence_keys[i] for i in range(len(evidence_keys)) if str(i) not in extension['suppressed']['s'] and i not in extension['suppressed']['s'])!={r['id'] for r in inventory()}:
+    raise ValueError('Evidence must cover exactly the searchable catalog.')
+evidence_report=pack_evidence(packed,evidence_keys)
+extension['coverageNotes']=evidence_report.pop('coverageNotes')
+if packed!=original and '--offline' not in __import__('sys').argv:
+    raise SystemExit('Catalog or evidence changed. Use build.py --offline to update the shared index.')
+packed_bytes=json.dumps(packed,ensure_ascii=False,separators=(',',':')).encode()
+assert b'</script' not in packed_bytes.lower()
+del original
 routes={sid:[v['url'] for v in group] for sid,group in choices.items()}
 (dest/'routes.json').write_text(json.dumps(routes,indent=2))
 print(len(routes),'listings,',sum(map(len,routes.values())),'preset requests')
@@ -165,9 +199,10 @@ shell=markup(shell,total['apis'],total['datasets'])
 index=(web/'index.js').read_text().replace('n: head[i][1],',"n: head[i][0]==='water-004' ? physName : recordName(head[i]),")
 index=index.replace('  const items = Array.from(ids.slice(0, 8)',"""  if (!typing && !strict) ids=withTopicMatches(ids,query,flags);
   if(typeof rankAPIHits==='function') ids=rankAPIHits(ids,query,flags,s);
+  if(typeof publicMatches==='function') ids=publicMatches(ids,a.term,flags);
   if(flags&1) ids=ids.filter(i=>cardIndex.api[head[i][0]][6]!=='Check access');
   const items = Array.from(ids.slice(0, 8)""")
-extra_js='const pilotGuides=@@PILOTS@@;\nconst extension='+js(extension)+';\n'+(p/'relevance.js').read_text()+'\n'+(p/'expansion/catalog.js').read_text()+'\n'+(p/'expansion/search.js').read_text()
+extra_js='const pilotGuides=@@PILOTS@@;\nconst extension='+js(extension)+';\n'+(p/'relevance.js').read_text()+'\n'+(p/'expansion/catalog.js').read_text()+'\n'+(p/'public_search.js').read_text()+'\n'+(p/'expansion/search.js').read_text()
 library(dest/'artwork')
 # Inline only the small set of header scenes. The image library stays on demand.
 topics = re.findall(r"""/,'([a-z]+)'\]""",(p/'home.js').read_text())
@@ -224,6 +259,7 @@ with (dest/'Satellite.csv').open('w',encoding='utf-8-sig',newline='') as f:
 report['asset_count']=len(db['topics'])*4
 import readme_stats
 report['edits']=len(set(json.loads((p/'overrides.json').read_text()))|{readme_stats.ID})
+report['detail_evidence']=evidence_report
 report['rust_snapshot_sha256']=hashlib.sha256(packed_bytes).hexdigest()
 report['artwork']={f.stem:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted((dest/'artwork').glob('*.svg'))}
 report['dataset_scope']='One byte for each dataset in the source snapshot, ordered by dataset ID.'
@@ -237,13 +273,21 @@ artwork=css(True)[len(base_cards):]
 style=base_cards+'\n'+(p/'preview.css').read_text()+'\n'+(p/'library.css').read_text()+'\n'+home_css()
 controller+='\nconst readmeStatsGuide='+js(readme_stats.load_guide(choices))+';\n'+(p/'readme_stats.js').read_text()
 controller+='\n'+(p/'guide.js').read_text()+'\n'+(p/'specimen.js').read_text()
+controller+='\nconst detailProfiles='+js(json.loads((p/'detail_profiles.json').read_text()))+';\n'+'\n'.join((p/name).read_text() for name in ('detail_flow.js','detail_charts.js','detail_visuals.js','evidence_ui.js','public_cards.js'))
 style+='\n'+(p/'readme_stats.css').read_text()+'\n'+(p/'guide.css').read_text()+'\n'+(p/'system.css').read_text()
 style='@layer layout {\n'+style+'\n}\n'+(p/'register.css').read_text()
-for surface in ('frontdoor','autocomplete','ledger','specimen'):
+for surface in ('frontdoor','autocomplete','ledger','specimen','detail_flow','evidence_ui','public_cards'):
     style+='\n'+(p/(surface+'.css')).read_text()
 assert '</script' not in controller.lower() and '</style' not in style.lower()
 # A standalone file has no request handler. It must not advertise live execution.
-def client(live):return 'const cardLive='+('true' if live else 'false')+';\n'+controller
+def client(live):
+    # Load the two public-domain works only on the museum page. Embed them
+    # when exporting the standalone file so it remains entirely offline.
+    code=controller
+    if not live:
+        for image in (p/'artwork_samples').glob('*.jpg'):
+            code=code.replace('/illustrations/'+image.name,'data:image/jpeg;base64,'+base64.b64encode(image.read_bytes()).decode())
+    return 'const cardLive='+('true' if live else 'false')+';\n'+code
 from shutil import copyfile
 (dest/'fonts').mkdir(exist_ok=True)
 for face in (p/'fonts').iterdir():
@@ -253,8 +297,8 @@ for key in ('post_reads.py','request_rules.py','serve.py','test_serve.py'):
     copyfile(p/key,dest/key)
 (dest/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 (dest/'index.html').write_text(shell.replace('<main>','<noscript><style>body.start :is(main,.home-footer,.home-nav){display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p><nav class="noJS" aria-label="Catalog resources"><a href="/directory/sources">Sources and coverage</a> · <a href="/catalog/index.json">Catalog manifest (JSON)</a> · <a href="/catalog/schema.json">Record schema (JSON)</a> · <a href="https://github.com/priyamsameer95-sys/WORK/issues/new">Submit on GitHub</a></nav></noscript><main>').replace('</head>','<link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>'))
-(dest/'preview.js').write_text(client(True))
-(dest/'preview.css').write_text(style)
+(dest/'preview.js').write_text(client(True).rstrip()+'\n')
+(dest/'preview.css').write_text(style.rstrip()+'\n')
 library_doc=shell.split('</head>')[0].replace('href="/preview.css"','href="preview.css"')+'''</head><body><script src="preview.js"></script><script>
 '''+input_js.split('const paths =')[0]+'''
 const normalize=s=>String(s).normalize("NFKD").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
@@ -279,6 +323,9 @@ if not portable:
     # Ship the generators alongside the generated catalog.
     for name in ['journey','app/web','app/build','app/src']:
         (dest/'source'/name).mkdir(exist_ok=True,parents=True)
+    (dest/'source/journey/artwork_samples').mkdir(exist_ok=True)
+    for image in (p/'artwork_samples').glob('*.jpg'):
+        copyfile(image,dest/'source/journey/artwork_samples'/image.name)
     (dest/'source/journey/art').mkdir(exist_ok=True)
     (dest/'source/journey/samples').mkdir(exist_ok=True)
     (dest/'source/journey/fonts').mkdir(exist_ok=True)
@@ -286,7 +333,13 @@ if not portable:
         if face.is_file() and face.suffix in ('.woff2','.txt','.md'):
             copyfile(face,dest/'source/journey/fonts'/face.name)
     for sample in (p/'samples').glob('*.json'):copyfile(sample,dest/'source/journey/samples'/sample.name)
-    for a in ['relevance.js','test_relevance.py','pilot_catalog.py','test_pilot_catalog.py','pilot_guides.json','test_pilot_content.py','guide.js','guide.css','system.css','register.css','home.js','frontdoor.css','autocomplete.css','ledger.css','specimen.js','specimen.css','test_specimen.py','test_autocomplete.py','test_ledger.py','test_brand.py','test_spreadsheet.py','test_guides.py',
+    (dest/'source/journey/evidence').mkdir(exist_ok=True)
+    for src in (p/'evidence').iterdir():
+        if src.is_file() and src.suffix in ('.py','.json','.tsv','.md','.html'):copyfile(src,dest/'source/journey/evidence'/src.name)
+    (dest/'source/journey/intake').mkdir(exist_ok=True)
+    for src in (p/'intake').iterdir():
+        if src.is_file() and src.suffix in ('.json','.html','.md'):copyfile(src,dest/'source/journey/intake'/src.name)
+    for a in ['public_sources.py','public_search.js','public_cards.css','public_cards.js','public_report.py','check_public.py','test_public_sources.py','pack_evidence.py' ,'evidence_ui.js','evidence_ui.css','test_evidence.py','evidence_test.js','evidence_test.py','evidence_report.py','relevance.js','test_relevance.py','pilot_catalog.py','test_pilot_catalog.py','pilot_guides.json','test_pilot_content.py','guide.js','guide.css','system.css','register.css','home.js','frontdoor.css','autocomplete.css','ledger.css','specimen.js','specimen.css','detail_charts.js','detail_visuals.js','detail_flow.js','detail_flow.css','detail_profiles.json','test_detail_flow.py','test_specimen.py','test_autocomplete.py','test_ledger.py','test_brand.py','test_spreadsheet.py','test_guides.py',
       'readme_stats.py','readme_stats.json','readme_stats_samples.json','readme_stats.js','readme_stats.css','test_readme_stats.py',
       'build.py','offline_pack.py','post_reads.py','post_trial.js','DESIGN.md','merge.py','test_merge.py','test_home.py','test_search.py','satellite.py','satellite-links.json','test_satellite.py','home.css','home.html','examples.html','mark.svg',
       'explore.js','test_explore.py','test_json_default.py','guide_excerpts.json','popularity.js','popularity.py','test_popularity.py','github_map.json','github_signals.json','github_signals.py',

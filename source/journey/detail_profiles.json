@@ -1,0 +1,695 @@
+{
+  "community-0": {
+    "summary": "Get hourly temperatures for a location to plan an outdoor event.",
+    "forecast": {
+      "latitude": 28.576448,
+      "longitude": 77.18678,
+      "generationtime_ms": 0.035643577575683594,
+      "utc_offset_seconds": 19800,
+      "timezone": "Asia/Kolkata",
+      "timezone_abbreviation": "GMT+5:30",
+      "elevation": 217.0,
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C"
+      },
+      "hourly": {
+        "time": [
+          "2026-12-22T23:00",
+          "2026-12-23T00:00",
+          "2026-12-23T01:00",
+          "2026-12-23T02:00",
+          "2026-12-23T03:00",
+          "2026-12-23T04:00",
+          "2026-12-23T05:00",
+          "2026-12-23T06:00",
+          "2026-12-23T07:00",
+          "2026-12-23T08:00",
+          "2026-12-23T09:00",
+          "2026-12-23T10:00",
+          "2026-12-23T11:00",
+          "2026-12-23T12:00",
+          "2026-12-23T13:00",
+          "2026-12-23T14:00",
+          "2026-12-23T15:00",
+          "2026-12-23T16:00",
+          "2026-12-23T17:00",
+          "2026-12-23T18:00",
+          "2026-12-23T19:00",
+          "2026-12-23T20:00",
+          "2026-12-23T21:00",
+          "2026-12-23T22:00"
+        ],
+        "temperature_2m": [
+          15.7,
+          15.2,
+          14.9,
+          14.4,
+          13.3,
+          12.5,
+          12.2,
+          12.6,
+          12.8,
+          13.5,
+          14.4,
+          16.0,
+          18.4,
+          19.7,
+          20.6,
+          21.2,
+          21.2,
+          20.7,
+          19.1,
+          18.4,
+          17.7,
+          17.0,
+          16.2,
+          15.5
+        ]
+      }
+    },
+    "sampleUrl": "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=24",
+    "caption": "New Delhi, India · Drag across the chart or use the arrow keys to change the hour.",
+    "stamp": "Saved 22 Dec 2026",
+    "checked": "HTTP 200 · 22 Dec 2026",
+    "rainSummary": "Compare hourly rainfall in Mumbai to find a dry window for your trip."
+  },
+  "community-470": {
+    "summary": "Convert a travel budget using a dated exchange rate.",
+    "caption": "The calculator uses the saved rate. Your bank may use a different rate or charge fees."
+  },
+  "community-87": {
+    "visual": "art",
+    "title": "Art Institute of Chicago",
+    "summary": "Search for an artist and turn artwork records into an illustrated gallery.",
+    "provider": "Art Institute of Chicago",
+    "format": "JSON",
+    "method": "GET",
+    "limits": "60 anonymous requests per minute",
+    "stamp": "Museum records · Dec 2026",
+    "heading": "Two works by Monet",
+    "caption": "Art Institute of Chicago · Mr. and Mrs. Martin A. Ryerson Collection. Public-domain reproductions via Wikimedia Commons.",
+    "uses": [
+      "Build a gallery for a classroom and link each work back to its museum record.",
+      "Compare paintings by year or medium and check public-domain status before reusing images."
+    ],
+    "note": "Search returns IDs. Fetch individual artwork records for image IDs, dates and rights. Check the museum’s terms for each work.",
+    "requestHint": "Search by artist or title. Use the returned ID with /api/v1/artworks/{id} for the full record. The museum may block live requests. The saved examples remain available on First impression.",
+    "works": [
+      {
+        "image": "/illustrations/monet-16568.jpg",
+        "alt": "Pink and white water lilies dot a blue pond reflecting the sky.",
+        "data": {
+          "id": 16568,
+          "title": "Water Lilies",
+          "artist_title": "Claude Monet",
+          "date_display": "1906",
+          "medium_display": "Oil on canvas",
+          "image_id": "3c27b499-af56-f0d5-93b5-a7f2f1ad5813",
+          "is_public_domain": true,
+          "credit_line": "Mr. and Mrs. Martin A. Ryerson Collection"
+        }
+      },
+      {
+        "image": "/illustrations/monet-16571.jpg",
+        "alt": "Steam rises from a train beneath the glass roof of a Paris station.",
+        "data": {
+          "id": 16571,
+          "title": "Arrival of the Normandy Train, Gare Saint-Lazare",
+          "artist_title": "Claude Monet",
+          "date_display": "1877",
+          "medium_display": "Oil on canvas",
+          "image_id": "0f1cc0e0-e42e-be16-3f71-2022da38cb93",
+          "is_public_domain": true,
+          "credit_line": "Mr. and Mrs. Martin A. Ryerson Collection"
+        }
+      }
+    ],
+    "sources": [
+      [
+        "Museum API guide",
+        "https://api.artic.edu/docs/",
+        "Search, individual records, field selection, anonymous limits and image URLs."
+      ],
+      [
+        "Museum dataset",
+        "https://huggingface.co/datasets/art-institute-of-chicago/api-data",
+        "The artwork records supply the dates, materials, credits and public-domain flags."
+      ],
+      [
+        "Water Lilies",
+        "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
+        "Claude Monet, Water Lilies, 1906. Mr. and Mrs. Martin A. Ryerson Collection, Art Institute of Chicago. Wikimedia Commons."
+      ],
+      [
+        "Arrival of the Normandy Train, Gare Saint-Lazare",
+        "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Arrival_of_the_Normandy_Train,_Gare_Saint-Lazare_-_Google_Art_Project.jpg",
+        "Claude Monet, Arrival of the Normandy Train, Gare Saint-Lazare, 1877. Mr. and Mrs. Martin A. Ryerson Collection, Art Institute of Chicago. Google Art Project via Wikimedia Commons."
+      ]
+    ]
+  },
+  "community-89": {
+    "visual": "palette",
+    "title": "Colormind",
+    "provider": "Colormind",
+    "format": "JSON",
+    "method": "POST",
+    "access": "No key in examples",
+    "cost": "Free for noncommercial use",
+    "summary": "Pick five colors for a website, starting from scratch or from two colors you already have.",
+    "heading": "Explore a palette",
+    "stamp": "Provider examples",
+    "caption": "Select a color to copy its hex code. Sage and Plum start with the same two colors and produce different results.",
+    "uses": [
+      "Build a theme picker that converts RGB values to hex.",
+      "Suggest three supporting colors for an existing two-color identity."
+    ],
+    "palettes": [
+      {
+        "result": [
+          [
+            214,
+            78,
+            69
+          ],
+          [
+            247,
+            242,
+            163
+          ],
+          [
+            201,
+            216,
+            147
+          ],
+          [
+            57,
+            141,
+            112
+          ],
+          [
+            62,
+            80,
+            64
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            49,
+            47,
+            49
+          ],
+          [
+            91,
+            83,
+            81
+          ],
+          [
+            133,
+            155,
+            143
+          ],
+          [
+            226,
+            209,
+            167
+          ],
+          [
+            235,
+            198,
+            126
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            42,
+            41,
+            48
+          ],
+          [
+            90,
+            83,
+            84
+          ],
+          [
+            191,
+            157,
+            175
+          ],
+          [
+            188,
+            138,
+            125
+          ],
+          [
+            215,
+            170,
+            66
+          ]
+        ]
+      }
+    ],
+    "seeds": [
+      {
+        "model": "default"
+      },
+      {
+        "input": [
+          [
+            44,
+            43,
+            44
+          ],
+          [
+            90,
+            83,
+            82
+          ],
+          "N",
+          "N",
+          "N"
+        ],
+        "model": "default"
+      }
+    ],
+    "request": "POST http://colormind.io/api/",
+    "requestHint": "Choose a starting point below. Each N asks Colormind to fill a color. The documentation uses HTTP, so this page builds a request locally without sending it.",
+    "note": "The provider asks commercial users to contact them. Current quotas and secure browser access are unconfirmed.",
+    "sources": [
+      [
+        "Colormind API guide",
+        "https://colormind.io/api-access/",
+        "Request body, sample RGB palettes and terms. The third example wraps the documented JavaScript array in the response object."
+      ]
+    ]
+  },
+  "community-868": {
+    "visual": "sign",
+    "title": "staffSign",
+    "summary": "Help an HR team see which employment contracts are still waiting for a signature.",
+    "provider": "Promotionbasis GmbH",
+    "format": "JSON",
+    "method": "GET",
+    "heading": "Follow a contract",
+    "stamp": "Documented states",
+    "caption": "Select a status to see what it means. Expired and cancelled are alternative outcomes. No agreement is sent.",
+    "stages": [
+      {
+        "label": "Draft",
+        "meaning": "The agreement is being prepared.",
+        "excerpt": {
+          "statusKey": "contract_status.draft"
+        }
+      },
+      {
+        "label": "Sent",
+        "meaning": "The agreement is out for signature.",
+        "excerpt": {
+          "statusKey": "contract_status.sent"
+        }
+      },
+      {
+        "label": "Signed",
+        "meaning": "All parties have signed. Check for the signed PDF.",
+        "excerpt": {
+          "statusKey": "contract_status.signed"
+        }
+      },
+      {
+        "label": "Expired",
+        "meaning": "The signing deadline passed.",
+        "excerpt": {
+          "statusKey": "contract_status.expired"
+        }
+      },
+      {
+        "label": "Cancelled",
+        "meaning": "The signing process was called off.",
+        "excerpt": {
+          "statusKey": "contract_status.cancelled"
+        }
+      }
+    ],
+    "uses": [
+      "Show recruiters which agreements are awaiting signatures.",
+      "Update an onboarding checklist when all parties sign.",
+      "Flag expired agreements for review before a start date."
+    ],
+    "request": "GET https://api.promotionbasis.de/staffsign/contracts/{id}\nAccept: application/json\nX-Api-Key: {server_side_key}",
+    "requestHint": "Replace {id} with a contract UUID on your own server. Read statusKey for app logic and status for display. After signing, check signedDocumentUrl for the PDF.",
+    "steps": [
+      "Register or sign in to the provider dashboard.",
+      "Open API-Zugang and select API-Key erstellen.",
+      "Save the key when shown. Send it only from your own server."
+    ],
+    "accessLink": [
+      "Register with staffSign",
+      "https://staffsign.de/registrierung/"
+    ],
+    "cost": "€3–€10 per agreement",
+    "note": "Provider prices before VAT are €3 for a permanent contract, €6 for a fixed-term renewal and €10 for a first fixed-term contract. Confirm pricing, sandbox availability and quotas with staffSign.",
+    "sources": [
+      [
+        "Developer documentation",
+        "https://staffsign.de/docs/",
+        "Provider documentation v1.0 dated 2026-03-31, §§1, 2, 3 and 9.4. Authentication, paths, fields, pagination, cancellation and status codes."
+      ],
+      [
+        "Provider pricing",
+        "https://staffsign.de/",
+        "Provider product overview and pay-per-use pricing."
+      ],
+      [
+        "Registration",
+        "https://staffsign.de/registrierung/",
+        "Provider registration."
+      ],
+      [
+        "Dashboard",
+        "https://staffsign.promotionbasis.de",
+        "Dashboard linked by provider documentation."
+      ]
+    ]
+  },
+  "archive:10.5061/dryad.8602": {
+    "visual": "files",
+    "title": "Habitat differences in an endangered water beetle",
+    "provider": "Dryad",
+    "access": "Sign in for files",
+    "licence": "CC0-1.0",
+    "format": "XLS · TXT",
+    "summary": "Compare the habitats of three water beetle lineages in salty streams across southeast Iberia.",
+    "heading": "Inside the dataset",
+    "stamp": "File list · 22 Dec 2026",
+    "checked": "Published 15 Feb 2011",
+    "caption": "Dryad lists two files. Only the file descriptions and sizes were checked. The study describes historical habitats.",
+    "request": "GET https://datadryad.org/api/v2/versions/25558/files",
+    "requestHint": "Read the public file manifest. Each item in _embedded[\"stash:files\"] gives a path, size in bytes and media type.",
+    "files": [
+      {
+        "role": "Read this guide before interpreting workbook values.",
+        "excerpt": {
+          "path": "README_for_Data.txt",
+          "size": 1044,
+          "mimeType": "text/plain"
+        }
+      },
+      {
+        "role": "Study workbook with environmental characteristics of grid cells.",
+        "excerpt": {
+          "path": "Data.xls",
+          "size": 1468928,
+          "mimeType": "application/vnd.ms-excel"
+        }
+      }
+    ],
+    "citation": "Sánchez-Fernández et al. (2011), Dryad, https://doi.org/10.5061/dryad.8602",
+    "uses": [
+      "Explore how habitat conditions vary with dryness across the study area.",
+      "Compare study variables with the methods described in the paper.",
+      "Teach how to read a research dataset alongside its README."
+    ],
+    "steps": [
+      "Open the Dryad record and sign in to download the files.",
+      "Read README_for_Data.txt before interpreting the workbook. The API requires a bearer token for file downloads."
+    ],
+    "accessLink": [
+      "Open Dryad",
+      "https://doi.org/10.5061/dryad.8602"
+    ],
+    "sources": [
+      [
+        "Dryad record",
+        "https://doi.org/10.5061/dryad.8602",
+        "Dataset landing page, file descriptions and sign-in requirement."
+      ],
+      [
+        "Dataset metadata",
+        "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.8602",
+        "Public dataset metadata, dates, license, version, storage size and linked publication."
+      ],
+      [
+        "Version 1 file list",
+        "https://datadryad.org/api/v2/versions/25558/files",
+        "Version-specific file names, byte counts and MIME types."
+      ],
+      [
+        "Research paper",
+        "https://doi.org/10.1111/j.1095-8312.2011.01668.x",
+        "Associated paper abstract describing species, study area and three lineages."
+      ]
+    ],
+    "fileLink": [
+      "Open file metadata",
+      "https://datadryad.org/api/v2/versions/25558/files"
+    ]
+  },
+  "api-0034": {
+    "visual": "mandi",
+    "summary": "Compare the low, high and most common wholesale price for a crop at Indian markets each day.",
+    "heading": "What is a modal price?",
+    "stamp": "DMI worked example",
+    "caption": "Five example wheat trades from the official guide. These are teaching figures. The API reports market summaries by date.",
+    "trades": [
+      [
+        100,
+        20
+      ],
+      [
+        150,
+        22
+      ],
+      [
+        200,
+        21
+      ],
+      [
+        120,
+        23
+      ],
+      [
+        180,
+        20
+      ]
+    ],
+    "request": "GET https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key={your_key}&format=json&offset=0&limit=10",
+    "requestHint": "Replace {your_key} on your server. Start with ten records. Compare min_price, modal_price and max_price for the same commodity, variety, grade and arrival_date.",
+    "steps": [
+      "Open the data.gov.in resource and check the API option. Generate a key in your provider account if available.",
+      "Keep the key on your server. Confirm the API is active and check the quota before relying on it."
+    ],
+    "accessLink": [
+      "Open data.gov.in",
+      "https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi"
+    ],
+    "access": "Free key required",
+    "note": "A live response and current usage limits were not verified.",
+    "sources": [
+      [
+        "Government of India · DMI · daily mandi price catalogue",
+        "https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi",
+        "Provider, wholesale context, daily frequency and three price measures."
+      ],
+      [
+        "Government of India · mandi price resource",
+        "https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
+        "Official resource and provider handoff."
+      ],
+      [
+        "AGMARKNET · Standard Operating Procedure",
+        "https://www.agmarknet.gov.in/DailyDataEntry/Docs/SOP_DEO.pdf#page=7",
+        "Unit settings and section 3.3, price entry. Wheat example supplies kg, ₹/kg and modal price. Counts, totals and conversions derived locally."
+      ]
+    ]
+  },
+  "community-6": {
+    "visual": "network",
+    "title": "ONDC Retail",
+    "provider": "ONDC",
+    "summary": "A buyer app can ask for groceries available for delivery. Seller apps send their own catalogues back, with pack sizes and prices.",
+    "format": "JSON",
+    "method": "POST",
+    "heading": "From search to groceries",
+    "stamp": "Reference log · 21 Mar 2024",
+    "caption": "ONDC preproduction exchange · v1.2.0. These sample prices are historical. No order is placed.",
+    "flow": [
+      {
+        "source": "buyer",
+        "method": "POST",
+        "path": "/search",
+        "text": "A buyer app requests a grocery catalogue for delivery.",
+        "excerpt": {
+          "context": {
+            "domain": "ONDC:RET10",
+            "city": "std:022",
+            "action": "search",
+            "core_version": "1.2.0",
+            "timestamp": "2024-03-21T10:57:33.669Z"
+          },
+          "message": {
+            "intent": {
+              "fulfillment": {
+                "type": "Delivery"
+              }
+            }
+          }
+        }
+      },
+      {
+        "source": "spec",
+        "text": "The immediate acknowledgement confirms receipt. Product listings arrive separately.",
+        "note": "Protocol explanation only. No ACK fixture in this preview."
+      },
+      {
+        "source": "seller",
+        "method": "POST",
+        "path": "/on_search",
+        "text": "A seller app sends these three products to the buyer app.",
+        "timestamp": "2024-03-21T10:57:34.981Z",
+        "itemPath": "message.catalog[\"bpp/providers\"][0].items",
+        "products": [
+          {
+            "display": "Nimbooz soda",
+            "sourceLines": "222–254",
+            "excerpt": {
+              "descriptor": {
+                "name": "7 Up Nimbooz Masala Soda - With Real Lemon Juice, 500 Ml"
+              },
+              "quantity": {
+                "unitized": {
+                  "measure": {
+                    "unit": "millilitre",
+                    "value": "500"
+                  }
+                }
+              },
+              "price": {
+                "currency": "INR",
+                "value": "35"
+              },
+              "category_id": "Energy and Soft Drinks"
+            }
+          },
+          {
+            "display": "Amul ghee",
+            "sourceLines": "305–334",
+            "excerpt": {
+              "descriptor": {
+                "name": "Amul ghee"
+              },
+              "quantity": {
+                "unitized": {
+                  "measure": {
+                    "unit": "kilogram",
+                    "value": "5"
+                  }
+                }
+              },
+              "price": {
+                "currency": "INR",
+                "value": "2400"
+              },
+              "category_id": "Dairy and Cheese"
+            }
+          },
+          {
+            "display": "Amul milk",
+            "sourceLines": "385–413",
+            "excerpt": {
+              "descriptor": {
+                "name": "Amul milk main"
+              },
+              "quantity": {
+                "unitized": {
+                  "measure": {
+                    "unit": "litre",
+                    "value": "1"
+                  }
+                }
+              },
+              "price": {
+                "currency": "INR",
+                "value": "50"
+              },
+              "category_id": "Dairy and Cheese"
+            }
+          }
+        ]
+      }
+    ],
+    "request": "POST /search",
+    "requestHint": "The buyer app sends a signed search to the network. A receipt acknowledges delivery. A seller app sends the catalog separately to /on_search. Match messages using their transaction and message IDs.",
+    "uses": [
+      "Show the pack size and price of each offer in a grocery comparison.",
+      "Keep a search open as seller catalogs arrive asynchronously."
+    ],
+    "steps": [
+      "Read ONDC’s integration guide. Live participation requires onboarding and signed messages.",
+      "Confirm the current retail specification and test environment with ONDC before integrating."
+    ],
+    "accessTitle": "Network access",
+    "accessLink": [
+      "ONDC technical resources",
+      "https://www.ondc.org/pages/resources-tech.html"
+    ],
+    "note": "This historical exchange has no public inventory URL. Current integration requirements must be checked with ONDC.",
+    "sources": [
+      [
+        "ONDC reference buyer · RET10 flow 1 · search",
+        "https://github.com/ONDC-Official/v1.2.0-logs/blob/0acfa1f5cb2284377a00b2a305da899941248917/ref-buyer-RET10-11-12-13-14/RET10/Flow1/Search",
+        "First event, context, date, version and delivery intent."
+      ],
+      [
+        "ONDC reference buyer · RET10 flow 1 · on_search",
+        "https://github.com/ONDC-Official/v1.2.0-logs/blob/0acfa1f5cb2284377a00b2a305da899941248917/ref-buyer-RET10-11-12-13-14/RET10/Flow1/on_search#L213-L414",
+        "Callback context and three product excerpts. Display names shortened for readability."
+      ],
+      [
+        "ONDC · retail protocol",
+        "https://github.com/ONDC-Official/ONDC-Protocol-Specs/blob/master/protocol-specifications/core/v0/api/retail-hyperlocal.yaml",
+        "HTTP methods, acknowledgement and asynchronous callback pattern. Older reference only."
+      ],
+      [
+        "ONDC · reference retail adaptor",
+        "https://github.com/ONDC-Official/opencart-adaptor",
+        "Network subscription, signatures and buyer/seller actions."
+      ],
+      [
+        "ONDC · Tech Resources",
+        "https://www.ondc.org/pages/resources-tech.html",
+        "Current provider handoff for integration guidance."
+      ]
+    ]
+  },
+  "act:3952-nmiz": {
+    "title": "Waterway structures in Canberra",
+    "summary": "Find waterway assets by suburb, material and ownership in the Australian Capital Territory.",
+    "heading": "Explore the fields",
+    "caption": "Search the 14 documented field names. Open the source for actual asset records."
+  },
+  "sat-3simg_l2b_cmk:3SIMG_L2B_CMK": {
+    "summary": "Find a cloud mask by observation time. Downloading the satellite file requires approval.",
+    "access": "Approval for files",
+    "format": "JSON index",
+    "heading": "File preview",
+    "caption": "This public index identifies the file and observation window. It contains no cloud imagery.",
+    "steps": [
+      "Use the public index to identify the file and time window.",
+      "Follow MOSDAC’s registration and approval process to download the imagery."
+    ],
+    "accessLink": [
+      "MOSDAC access guide",
+      "https://mosdac.gov.in/downloadapi-manual"
+    ],
+    "request": "GET https://mosdac.gov.in/apios/datasets.json?datasetId=3SIMG_L2B_CMK&count=1",
+    "requestHint": "This public request finds one cloud mask in the MOSDAC index. Read entries for the file ID and observation times in UTC. Imagery requires separate approval.",
+    "fileLink": [
+      "Open file index",
+      "https://mosdac.gov.in/apios/datasets.json?datasetId=3SIMG_L2B_CMK&count=1"
+    ]
+  }
+}

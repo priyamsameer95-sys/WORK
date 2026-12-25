@@ -128,9 +128,15 @@ def reason(r):
 def exceptions():
     return {**community_exceptions,**registry_exceptions}
 
-def compile_requests(block,head,choices,dest,gaps=None,additional=(),hidden=()):
+def compile_requests(block,head,choices,dest,gaps=None,additional=(),hidden=(),updates=None):
     from expansion.trials import curated,from_listing,parameters,editable_fixed
+    from public_sources import read, load_json, STORE
     reviewed=curated()
+    intake={item['id']:item for item in read() if item['kind']=='api'}
+    demos=load_json(STORE/'trials.json')
+    for sid in intake:
+        reviewed.pop(sid,None)
+        choices.pop(sid,None)
     # All listings use one validator and one route map. IDs remain stable across editions.
     def pages():
         for start in range(0,len(head),32):yield start,block('s'+str(start//32))
@@ -142,8 +148,17 @@ def compile_requests(block,head,choices,dest,gaps=None,additional=(),hidden=()):
     for start,page in pages():
         for pos,r in enumerate(page,start):
             sid=r['service_id']
+            correction=(updates or {}).get(sid,{})
+            if correction.get('access'):
+                r=dict(r,access=correction['access'],docs_url=correction['url'])
             fixed=sid in choices
-            if fixed:group=choices[sid]
+            updated=intake.get(sid)
+            if updated:
+                r=dict(r,service=updated['title'],docs_url=updated['url'],
+                       method=updated['operations'][0]['method'],
+                       access='No key' if updated['access']=='No API key required' else updated['access'])
+                group=[demos[sid]] if sid in demos else []
+            elif fixed:group=choices[sid]
             elif sid in POST_READS:
                 assert r['method']=='POST' and r['url']==POST_URLS[sid]
                 group=[dict(option,url=r['url'],method='POST',evidence=r['docs_url'] or 'Read-only query') for option in POST_READS[sid]]
@@ -175,11 +190,14 @@ def compile_requests(block,head,choices,dest,gaps=None,additional=(),hidden=()):
             fields=sorted({f['key']for opt in normalized for f in opt['fields']})
             labels={v['label'] for v in normalized if v['label']}
             editable=bool(fields or len(labels)>1)
-            manual=(r['access'] in ANON and r.get('method') in (None,'','GET') and
+            manual=(not updated and r['access'] in ANON and r.get('method') in (None,'','GET') and
                     (sid not in exceptions() or exceptions()[sid].startswith('Image output')) and
                     sid not in ('api-0327','api-0218','api-0222','api-0231','api-0225','api-0198','api-0141'))
             mode='Editable' if editable else 'Fixed GET' if normalized else 'Browser only' if manual else 'Provider'
-            if not normalized and r['access'] in ANON:gaps[sid]='manual' if manual else reason(r)
+            gap='Provider reference only. No approved browser request.' if updated else reason(r)
+            if updated and updated.get('check',{}).get('http')==403:
+                gap='HTTP 403 during the browser-origin check. See the saved example and provider guide.'
+            if not normalized and r['access'] in ANON:gaps[sid]='manual' if manual else gap
             if sid in BROWSER_POST:
                 assert r.get('method')=='POST' and r['access']=='No key' and not normalized
                 mode='Browser POST'
@@ -191,7 +209,7 @@ def compile_requests(block,head,choices,dest,gaps=None,additional=(),hidden=()):
             title=readme_stats.GUIDE['title'] if sid==readme_stats.ID else r['service']
             register.append([safe(v) for v in [sid,title,r['access'],mode,
                 normalized[0]['format'] if normalized else 'json' if mode=='Browser POST' else '',len(normalized),', '.join(fields),
-                normalized[0].get('evidence','') if normalized else 'Read-only POST via browser' if mode=='Browser POST' else reason(r),
+                normalized[0].get('evidence','') if normalized else 'Read-only POST via browser' if mode=='Browser POST' else gap,
                 r.get('docs_url') or r.get('source_url') or '',f'http://localhost:8766/#q=API&view=s&id={pos}',
                 'Archived' if str(pos) in hidden or pos in hidden else 'Searchable']])
     if reviewed:raise ValueError(f'Unknown or duplicate IDs: {list(reviewed)}')

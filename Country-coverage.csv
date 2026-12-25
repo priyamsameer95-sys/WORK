@@ -14,7 +14,7 @@ Azerbaijan,5,4,3,0,0
 Bahrain,1,1,1,0,0
 Bangladesh,2,2,1,0,0
 Belarus,14,14,14,0,0
-Belgium,28,24,24,1,0
+Belgium,28,24,24,0,0
 Benin,2,2,2,0,0
 Bhutan,1,1,1,0,0
 Bolivia,3,3,3,0,0
@@ -39,23 +39,23 @@ Cuba,1,1,1,0,0
 Cyprus,6,5,5,0,0
 Czechia,15,10,9,5,0
 Democratic Republic of the Congo,1,1,1,0,0
-Denmark,20,17,17,0,0
+Denmark,26,18,18,0,0
 Dominican Republic,1,1,1,0,0
 Ecuador,12,12,12,0,0
 Egypt,3,2,2,1,0
 El Salvador,1,1,1,0,0
 Estonia,11,8,8,0,0
 Ethiopia,4,4,4,0,0
-Europe,59,36,34,9,0
+Europe,59,36,33,8,0
 European Union,60,15,12,13,0
 Falkland Islands,1,1,1,0,0
 Faroe Islands,1,1,1,0,0
-Finland,25,21,17,3,0
+Finland,33,24,19,2,0
 France,295,192,180,27,0
 Georgia,7,6,6,0,0
-Germany,58,39,38,8,0
+Germany,58,40,38,6,0
 Ghana,6,5,5,0,0
-Global,96,42,35,13,0
+Global,96,42,35,12,0
 Greece,22,19,19,1,0
 Guatemala,4,4,4,0,0
 Guinea,1,1,1,0,0
@@ -63,7 +63,7 @@ Honduras,6,6,6,0,0
 Hong Kong,18,16,16,2,0
 Hungary,14,11,10,2,0
 Iceland,10,8,6,1,0
-India,425,110,108,2,244
+India,426,110,107,2,244
 Indonesia,36,35,34,1,0
 Ireland,34,30,30,1,0
 Israel,20,20,20,0,0
@@ -99,10 +99,10 @@ Mongolia,6,5,5,0,0
 Montenegro,1,1,1,0,0
 Morocco,3,3,3,0,0
 Mozambique,1,1,1,0,0
-Multiple regions,12,5,4,4,0
+Multiple regions,12,6,4,3,0
 Myanmar,1,1,1,0,0
 Namibia,4,4,4,0,0
-Netherlands,33,25,25,2,0
+Netherlands,33,25,25,1,0
 New Caledonia,1,1,1,0,0
 New Zealand,19,16,16,2,0
 Nicaragua,3,3,3,0,0
@@ -110,7 +110,7 @@ Niger,1,1,1,0,0
 Nigeria,7,6,6,1,0
 North America,1,0,0,0,0
 North Macedonia,6,6,5,0,0
-Norway,24,17,17,3,0
+Norway,29,16,15,3,0
 Pakistan,6,3,3,3,0
 Panama,1,1,1,0,0
 Papua New Guinea,1,1,1,0,0
@@ -141,7 +141,7 @@ South Korea,6605,9,9,2,0
 Spain,36,26,26,3,0
 Sri Lanka,9,8,8,1,0
 Sudan,1,1,1,0,0
-Sweden,20,16,14,0,0
+Sweden,31,23,18,0,0
 Switzerland,36,32,30,0,0
 Syria,1,1,1,0,0
 Taiwan,10,9,9,0,0
@@ -153,9 +153,9 @@ Türkiye,28,24,23,1,0
 Uganda,5,5,5,0,0
 Ukraine,20,17,15,3,0
 United Arab Emirates,9,8,8,1,0
-United Kingdom,309,34,30,25,0
-United States,212,59,52,68,0
-Unspecified,2187,229,196,746,0
+United Kingdom,309,33,29,25,0
+United States,212,60,53,67,0
+Unspecified,2181,244,199,714,0
 Uruguay,7,7,7,0,0
 Vatican City,1,1,1,0,0
 Venezuela,1,1,1,0,0

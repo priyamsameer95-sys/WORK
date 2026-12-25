@@ -11,6 +11,7 @@ function accessGroup(label) {
     case 'API key for records': case 'API key required': case 'Free API key': case 'Shared key': return 'API key';
     case 'Keyless index': return 'Keyless index only';
     case 'Open access': return label;
+    case 'Provider account required': case 'Provider token required': case 'OAuth 2.0 client credentials required':
     case 'Account required': case 'Registration required': case 'OAuth required': return 'Account or OAuth';
     default: return 'Other or unconfirmed';
   }
@@ -44,12 +45,17 @@ function makeFacets() {
   }
   const s=columns(head.length,bytes(geo.api),geo.secondary.api);
   const d=columns(stats.datasets,new Uint8Array(stats.datasets),geo.secondary.datasets);
+  s.otherFormats=new Map();
   s.live=new Uint8Array(head.length);
   head.forEach(([id],i)=>{
     const row=cardIndex.api[id];
     s.topic[i]=topicKeys.indexOf(row[0]);
     s.access[i]=code('access',accessGroup(row[6]));
     s.type[i]=code('type',listingType(row[7]));
+    if(typeof extension!=='undefined'&&extension.publicItems?.[id]&&row[7].includes(',')){
+      const more=row[7].split(',').map(v=>listingType(v.trim())).filter(v=>['JSON','CSV','XML'].includes(v));
+      s.otherFormats.set(i,[...new Set([s.type[i],...more.map(v=>code('type',v))])]);
+    }
     s.live[i]=Number(cardLive && ((!!row[9] && !!plans[id]?.length)||(typeof testerGaps!=='undefined'&&testerGaps[id]==='post')));
   });
   for(let i=0;i<d.ids.length;i++) d.topic[i]=datasetSkin.charCodeAt(i)>>2;
@@ -87,7 +93,7 @@ function narrow(kind, ids, state) {
   for (let i=0;i<ids.length;i++) {
     const id=ids[i], region=table.country[id], extra=table.extra.get(id);
     const formats=table.formats;
-    const types=formats&&id>=formats.offset?formats.groups[formats.codes[id-formats.offset]]:null;
+    const types=formats&&id>=formats.offset?formats.groups[formats.codes[id-formats.offset]]:table.otherFormats?.get(id);
     let miss=0;
     if(country>=0 && country!==region && !extra?.includes(country)) miss|=1;
     if(topic>=0 && topic!==table.topic[id]) miss|=2;

@@ -49,7 +49,7 @@ class RelevanceTests(unittest.TestCase):
     'github profle card':'community-1963', 'GitHub language breakdown':'community-1963',
     'compare crop prices in Maharashtra':'api-0034',
     'air quality Maharashtra':'in-public-india-air-quality',
-    'air pollution readings':'api-0057', 'air quality in India':'community-4',
+    'air pollution readings':'api-0057', 'air quality in India':'api-0057',
   })){
     assert.equal(first(term),id,term);
     assert.ok(searchReason(id,term),term);

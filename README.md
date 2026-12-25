@@ -1,6 +1,8 @@
 # Common Indices · v2 Alpha
 
-Find public APIs and datasets by topic, place or provider. Search 11,840 API listings and 1,011,650 datasets, inspect the documentation and try supported requests from your browser.
+Find public APIs and datasets by topic, place or provider. The local edition contains 11,871 API listings and 1,011,656 dataset records. A listing can be a restricted reference. Only supported examples can run in the browser.
+
+Search for `public sources` to browse the India and Nordic collection. You can also search for an individual registry ID such as `IN-034` or `SE-011`. The [workbook review](Catalog-coverage.md) separates documented paths, testable examples, datasets and source guides.
 
 **Final brand reference** · [2027 Master Edition (13-page PDF)](brand/common-indices-master-brand-audit-and-ux-blueprint.pdf) · [Design rules and QA](DESIGN.md) · [Page index and file integrity](brand/README.md)
 
@@ -111,14 +113,14 @@ From a search, select **Testable APIs** to show only APIs with a prepared reques
 
 | Mode | Listings | What the visitor can do |
 | --- | ---: | --- |
-| [Editable inputs](http://localhost:8766/?library=cards&access=editable) | 1,990 | Change parameters or choose supported options, including four browser-only POST forms. |
-| [Fixed requests](http://localhost:8766/?library=cards&access=fixed) | 117 | Run a request that has no known variable inputs. Some include an optional browser query editor. |
-| [Bring a URL](http://localhost:8766/?library=cards&access=manual) | 989 | Check the provider URL, add or remove parameters and run a public HTTPS GET directly in this browser. Provider CORS support is required. |
-| [Provider only](http://localhost:8766/?library=cards&access=docs) | 8,744 | Follow the source instructions for credentials, restricted data, unsupported clients or other requirements. |
+| [Editable inputs](http://localhost:8766/?library=cards&access=editable) | 1,993 | Change parameters or choose supported options, including four browser-only POST forms. |
+| [Fixed requests](http://localhost:8766/?library=cards&access=fixed) | 123 | Run a request that has no known variable inputs. Some include an optional browser query editor. |
+| [Bring a URL](http://localhost:8766/?library=cards&access=manual) | 988 | Check the provider URL, add or remove parameters and run a public HTTPS GET directly in this browser. Provider CORS support is required. |
+| [Provider only](http://localhost:8766/?library=cards&access=docs) | 8,767 | Follow the source instructions for credentials, restricted data, unsupported clients or other requirements. |
 
-The [tester register](Tester-coverage.csv) preserves the original access labels and marks archived rows. Filter Visibility to Searchable to match the table. The app flags conflicting access information. Of 2,935 active listings shown under **No API key**, 1,847 have editable controls or presets, 107 have fixed examples, 966 have a browser editor and 15 require a different integration or the provider’s own tools. Open-access entries form a separate group. See [coverage and limitations](Catalog-coverage.md).
+The [tester register](Tester-coverage.csv) preserves the original access labels and marks archived rows. Filter Visibility to Searchable to match the table. The app flags conflicting access information. Of 2,966 active listings shown under **No API key**, 1,850 have editable controls or presets, 113 have fixed examples, 965 have a browser editor and 38 require a different integration or the provider’s own tools. Open-access entries form a separate group. See [coverage and limitations](Catalog-coverage.md).
 
-**Testable APIs** covers 2,107 active listings across all access groups. The local server accepts only saved IDs, preset numbers and validated parameters. It holds 2,852 requests across 2,768 listings including 665 archived references. Five APIs use ten fixed, read-only POST bodies. Another four POST forms send public queries straight from the browser. Custom URLs never go through the local relay. Keep keys and personal data out of inputs. Provider availability, rate limits, permissions and [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) can affect results.
+The local relay edition has prepared controls for 2,116 active listings. The static edition offers 2,103 after browser URL and header checks. The local server accepts only saved IDs, preset numbers and validated parameters. It holds 2,861 requests across 2,777 listings including 665 archived references. Five APIs use ten fixed, read-only POST bodies. Another four POST forms send public queries straight from the browser. Custom URLs never go through the local relay. Keep keys and personal data out of inputs. Provider availability, rate limits, permissions and [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) can affect results.
 
 ## Reviewed listings for people and agents
 

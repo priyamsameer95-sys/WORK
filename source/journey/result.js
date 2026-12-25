@@ -22,6 +22,7 @@ function reportedFormats(raw){
     wms:'WMS',wfs:'WFS','ogc:wms':'WMS','ogc:wfs':'WFS','ogc:wcs':'WCS',wcs:'WCS',
     'www:link-1.0-http--link':'Link','web page':'Web page','arcgis geoservices rest api':'ArcGIS REST',
     'tsfile':'TSFile', 'agent-traces':'Agent traces',document:'Document',gml:'GML',gpkg:'GeoPackage',
+    'delimited text':'Delimited text',tar:'TAR',gtfs:'GTFS',
     csv:'CSV',tsv:'TSV',json:'JSON',jsonl:'JSONL',ndjson:'JSONL',geojson:'GeoJSON',
     xml:'XML',xls:'XLS',xlsx:'XLSX',pdf:'PDF',zip:'ZIP',txt:'Text',text:'Text',html:'HTML',
     parquet:'Parquet','optimized-parquet':'Parquet','vnd.apache.parquet':'Parquet',
@@ -72,8 +73,8 @@ function modelForDataset(r,index){
     const formats=reportedFormats(r.format);
     const info=formats.length?formats.join(' · '):r.route_role;
     return {id,index,type:'d',topic,variant,title,rawTitle:r.service,by:agency,region:r.area,icon:'dataset',
-      summary:summary||[r.originName,r.key==='hub'?r.raw[7]?.replaceAll('_',' '):'',r.asof?'Updated '+r.asof:''].filter(Boolean).join(' · '),
-      access:'Check access',info,live:false};
+      summary:(r.key==='public'&&r.raw[7])||summary||[r.originName,r.key==='hub'?r.raw[7]?.replaceAll('_',' '):'',r.asof?'Updated '+r.asof:''].filter(Boolean).join(' · '),
+      access:r.key==='public'?r.access:'Check access',info,live:false};
   }
   return {id,index,type:'d',topic,variant,title,rawTitle:r.service,by:agency,region:r.area,icon:'dataset',
     summary:summary||(r.key.startsWith('sat-') && r.data)||details.join(' · ')||r.route_role||'Dataset reference',access:cardIndex.datasetAccess[r.access]||'Check access',
@@ -120,7 +121,7 @@ function cardMarkup(m,link='',ledger=false){
   const label=topicName(topic);
   // A short explanation is useful only when the matched task isn't obvious from the title.
   const why=/^(Featured guide|Matched task · |Exact dataset ID|Exact API ID)/.test(m.reason||'')?m.reason:'';
-  const kind=type==='d'?'Dataset':'API';
+  const kind=type==='d'?'Dataset':m.reference?'Access reference':'API';
   const host=ledger && /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(by);
   const provider=host ? ({
     'data.police.uk':'UK Police','docs.thecatapi.com':'The Cat API','thedogapi.com':'The Dog API',

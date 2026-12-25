@@ -1,0 +1,1323 @@
+{
+  "community-1163": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The examples use recipeapi.io and a provider-issued key in the Authorization header. The second path uses the recipe number shown in the provider’s example.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "search",
+            "Recipe keyword, such as pasta"
+          ]
+        ],
+        "method": "GET",
+        "path": "/api/v1/recipes",
+        "title": "Search recipes"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/recipes/825",
+        "title": "Open the provider’s example recipe"
+      }
+    ],
+    "purpose": "Search for a recipe by keyword and open its details to review ingredients and cooking instructions.",
+    "status": "docs",
+    "url": "https://recipeapi.io/"
+  },
+  "community-1200": {
+    "date": "2026-12-23",
+    "format": "PNG",
+    "note": "Usernames are rejected. The service returns PNG images and checks for skin changes every 20 minutes. A fallback image may appear when the requested one is unavailable.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "uuid",
+            "Mojang player UUID with or without dashes"
+          ],
+          [
+            "size",
+            "Width in pixels from 1 to 512"
+          ],
+          [
+            "overlay",
+            "Include this parameter to apply the outer layer"
+          ]
+        ],
+        "method": "GET",
+        "path": "/avatars/{uuid}",
+        "title": "Request a square avatar"
+      },
+      {
+        "inputs": [
+          [
+            "uuid",
+            "Mojang player UUID with or without dashes"
+          ],
+          [
+            "scale",
+            "Render scale from 1 to 10"
+          ],
+          [
+            "overlay",
+            "Include this parameter to apply the outer layer"
+          ]
+        ],
+        "method": "GET",
+        "path": "/renders/head/{uuid}",
+        "title": "Render the head"
+      },
+      {
+        "inputs": [
+          [
+            "uuid",
+            "Mojang player UUID with or without dashes"
+          ],
+          [
+            "scale",
+            "Render scale from 1 to 10"
+          ],
+          [
+            "overlay",
+            "Include this parameter to apply the outer layer"
+          ]
+        ],
+        "method": "GET",
+        "path": "/renders/body/{uuid}",
+        "title": "Render the whole character"
+      }
+    ],
+    "purpose": "Display a Minecraft player’s avatar, head or full character using their player ID.",
+    "status": "docs",
+    "url": "https://crafatar.com/"
+  },
+  "community-1215": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The v2 guide uses item 37362. Version 1 has closed. Pin a schema and game version when an integration needs stable data across patches.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "row_id",
+            "Numeric item identifier, such as 37362"
+          ],
+          [
+            "fields",
+            "Comma-separated fields, for example Name,Description"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "row_id",
+            "Identifier of the matched item"
+          ],
+          [
+            "fields.Name",
+            "Item name"
+          ],
+          [
+            "fields.Description",
+            "Item description"
+          ]
+        ],
+        "path": "/api/sheet/Item/{row_id}",
+        "title": "Read a game item"
+      }
+    ],
+    "purpose": "Look up a Final Fantasy XIV item by number and request just its name and description.",
+    "status": "docs",
+    "url": "https://v2.xivapi.com/"
+  },
+  "community-1238": {
+    "access": "Twitch client ID and access token required",
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "Call api.igdb.com from a server with a client ID and Twitch access token. Direct browser requests are blocked. IGDB permits four requests per second and up to eight simultaneous requests.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "fields",
+            "Include name and rating in the request body to select those values"
+          ],
+          [
+            "where",
+            "Filter by a game ID or rating"
+          ],
+          [
+            "sort",
+            "Use rating desc for highest ratings first"
+          ],
+          [
+            "limit",
+            "Limit the number of matches"
+          ]
+        ],
+        "method": "POST",
+        "outputs": [
+          [
+            "name",
+            "Game title"
+          ],
+          [
+            "rating",
+            "Rating when requested and available"
+          ]
+        ],
+        "path": "/v4/games",
+        "title": "Select games and ratings"
+      }
+    ],
+    "purpose": "Choose game titles for a catalog, then filter or sort the entries by rating.",
+    "status": "docs",
+    "url": "https://api-docs.igdb.com/"
+  },
+  "community-1291": {
+    "access": "Provider access token required",
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The provider issues an access token through GitHub sign-in. Its requests include the token in the path. Keep real request URLs out of shared examples.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "name",
+            "Character name to search for"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "results[].id",
+            "Identifier to use for detail requests"
+          ],
+          [
+            "results[].name",
+            "Name of the match"
+          ]
+        ],
+        "path": "/api/{access-token}/search/{name}",
+        "title": "Find matching characters"
+      },
+      {
+        "inputs": [
+          [
+            "id",
+            "Character identifier from the search result"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "intelligence",
+            "Intelligence value supplied as text in the example"
+          ],
+          [
+            "strength",
+            "Strength value"
+          ],
+          [
+            "speed",
+            "Speed value"
+          ]
+        ],
+        "path": "/api/{access-token}/{id}/powerstats",
+        "title": "Inspect character attributes"
+      }
+    ],
+    "purpose": "Find fictional characters by name and use each character ID to compare published attributes.",
+    "status": "docs",
+    "url": "https://superheroapi.com/"
+  },
+  "community-1305": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The project’s JSON route defaults to its Marvel list and the current date. Named countdown pages return HTML and ignore the optional list identifier.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "date",
+            "Optional date as YYYY-MM-DD"
+          ],
+          [
+            "list_id",
+            "Optional TMDB list ID"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "title",
+            "Production title"
+          ],
+          [
+            "release_date",
+            "Release date"
+          ],
+          [
+            "days_until",
+            "Days until release"
+          ],
+          [
+            "type",
+            "Movie or TV show"
+          ],
+          [
+            "following_production",
+            "The subsequent release on the list"
+          ]
+        ],
+        "path": "/api",
+        "title": "Find the next production after a date"
+      }
+    ],
+    "purpose": "Find the next release on a movie or television list and see which release follows it.",
+    "status": "docs",
+    "url": "https://github.com/DiljotSG/MCU-Countdown/blob/main/docs/API.md"
+  },
+  "community-1316": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The provider demonstrates Argentina at api.apogeoapi.com using an X-API-Key header. Check plan access to exchange rates before relying on the nested currencyRate fields.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "base",
+            "Base currency code, such as EUR"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "name",
+            "Country name"
+          ],
+          [
+            "capital",
+            "Capital city"
+          ],
+          [
+            "currency",
+            "Local currency code"
+          ],
+          [
+            "latitude",
+            "Latitude"
+          ],
+          [
+            "longitude",
+            "Longitude"
+          ],
+          [
+            "currencyRate.base",
+            "Base currency used for the rate"
+          ],
+          [
+            "currencyRate.rate",
+            "Published exchange rate"
+          ],
+          [
+            "currencyRate.lastUpdated",
+            "Time of the rate update"
+          ]
+        ],
+        "path": "/v1/countries/AR",
+        "title": "Look up Argentina with an optional currency base"
+      }
+    ],
+    "purpose": "Find a country’s capital, location and currency along with an exchange rate in a chosen base currency.",
+    "status": "docs",
+    "url": "https://apogeoapi.com/"
+  },
+  "community-1430": {
+    "date": "2026-12-23",
+    "format": "JSON, XML",
+    "note": "Keep leading zeroes. Invalid formats return HTTP 400. A well-formed code with no match returns erro set to true. ViaCEP warns that bulk validation can lead to blocking.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "cep",
+            "Eight digits without spaces or punctuation"
+          ],
+          [
+            "format",
+            "json or xml"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "cep",
+            "Formatted postal code"
+          ],
+          [
+            "logradouro",
+            "Street or other thoroughfare"
+          ],
+          [
+            "bairro",
+            "Neighbourhood"
+          ],
+          [
+            "localidade",
+            "Municipality"
+          ],
+          [
+            "uf",
+            "Two-letter state code"
+          ],
+          [
+            "ibge",
+            "Municipality code"
+          ],
+          [
+            "ddd",
+            "Telephone area code"
+          ]
+        ],
+        "path": "/ws/{cep}/{format}/",
+        "title": "Look up an eight-digit CEP"
+      },
+      {
+        "inputs": [
+          [
+            "uf",
+            "State abbreviation, such as RS"
+          ],
+          [
+            "cidade",
+            "City name, minimum three characters"
+          ],
+          [
+            "logradouro",
+            "Street name, minimum three characters"
+          ],
+          [
+            "format",
+            "json or xml"
+          ]
+        ],
+        "method": "GET",
+        "path": "/ws/{uf}/{cidade}/{logradouro}/{format}/",
+        "title": "Find up to 50 matching postal codes"
+      }
+    ],
+    "purpose": "Look up a Brazilian postal code or find candidate codes from a state, city and street.",
+    "status": "docs",
+    "url": "https://viacep.com.br/"
+  },
+  "community-1668": {
+    "access": "API key required for live searches",
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "Use the api.jobspipe.dev host for authenticated searches. The guide also links a separate sandbox for trying the client without a key. The service groups duplicate listings for a role within a city.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "job_title_or",
+            "Send a JSON array of job titles, such as software engineer"
+          ],
+          [
+            "limit",
+            "Maximum results to return, such as 5"
+          ]
+        ],
+        "method": "POST",
+        "path": "/v1/jobs/search",
+        "title": "Find a short list of vacancies"
+      }
+    ],
+    "purpose": "Search vacancies from multiple job boards using a single job title filter.",
+    "status": "docs",
+    "url": "https://docs.jobspipe.dev/"
+  },
+  "community-1700": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "Public reads on airatecard.com require no key. The workload estimate excludes doubtful rates. The offers catalog can include flagged prices. Check the provider’s price before budgeting.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "category",
+            "Model category, such as llm"
+          ],
+          [
+            "input_modality",
+            "Input type, such as text"
+          ],
+          [
+            "input_tokens",
+            "Monthly input tokens"
+          ],
+          [
+            "output_tokens",
+            "Monthly output tokens"
+          ],
+          [
+            "min_context",
+            "Minimum context size"
+          ],
+          [
+            "limit",
+            "Maximum number of offers"
+          ]
+        ],
+        "method": "GET",
+        "path": "/v1/workload",
+        "title": "Estimate monthly cost in US dollars"
+      },
+      {
+        "inputs": [
+          [
+            "category",
+            "Model category"
+          ],
+          [
+            "pricing",
+            "Pricing basis, such as usage"
+          ],
+          [
+            "offset",
+            "Number of records to skip"
+          ],
+          [
+            "limit",
+            "Rows per page, 25 by default and at most 50"
+          ]
+        ],
+        "method": "GET",
+        "path": "/v1/offers",
+        "title": "Browse published offers"
+      },
+      {
+        "inputs": [
+          [
+            "model_id",
+            "Model identifier"
+          ]
+        ],
+        "method": "GET",
+        "path": "/v1/models/{model_id}/history",
+        "title": "Review up to 90 days of price history"
+      },
+      {
+        "inputs": [
+          [
+            "models",
+            "Comma-separated model identifiers"
+          ]
+        ],
+        "method": "GET",
+        "path": "/v1/compare",
+        "title": "Compare two to four models"
+      }
+    ],
+    "purpose": "Compare published model prices or estimate the cost of a monthly language-model workload.",
+    "status": "docs",
+    "url": "https://airatecard.com/en/docs"
+  },
+  "community-1771": {
+    "date": "2026-12-23",
+    "format": "JSON, XML",
+    "inputs": [
+      [
+        "Accept",
+        "Request application/json or application/xml to select the response format"
+      ]
+    ],
+    "note": "MassiveMusic previously traded as 7digital. Its introduction identifies https://api.7digital.com/1.2/ as the base address. Check the relevant operation before building a playback or download integration.",
+    "purpose": "Use music catalog data and artwork in a music discovery tool, or integrate playback and reporting.",
+    "status": "docs",
+    "url": "https://docs.massivemusic.com/reference/introduction"
+  },
+  "community-1813": {
+    "access": "API key required",
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The provider requires an access key even for the free plan. These field descriptions come from its sample articles. The sample does not establish a particular plan’s update frequency.",
+    "outputs": [
+      [
+        "title",
+        "Headline"
+      ],
+      [
+        "source",
+        "Publisher name"
+      ],
+      [
+        "url",
+        "Link to the original article"
+      ],
+      [
+        "published_at",
+        "Publication timestamp with UTC offset"
+      ],
+      [
+        "category",
+        "Article category"
+      ],
+      [
+        "language",
+        "Language code"
+      ],
+      [
+        "country",
+        "Country code"
+      ]
+    ],
+    "purpose": "Build a news feed that shows each headline with its publisher, publication time and original article link.",
+    "status": "docs",
+    "url": "https://mediastack.com/"
+  },
+  "community-2072": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "Use fxtex.codecogs.com. The expression itself is the query string, with no named parameter. HTTP 200 can still include conversion errors or an allowance notice. Check the JSON fields and provider licensing for your use.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "LaTeX expression",
+            "Place the URL-encoded expression directly after the question mark. A plus sign should be encoded as %2B."
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "latex.equation",
+            "Expression received by the converter"
+          ],
+          [
+            "latex.valid",
+            "Whether the entire expression converted successfully"
+          ],
+          [
+            "latex.errors",
+            "Conversion issues, such as unknown commands"
+          ],
+          [
+            "latex.base64",
+            "PNG image encoded as Base64"
+          ]
+        ],
+        "path": "/png.json",
+        "title": "Render LaTeX to a PNG in a JSON response"
+      },
+      {
+        "inputs": [
+          [
+            "LaTeX expression",
+            "Place the URL-encoded expression directly after the question mark. A plus sign should be encoded as %2B."
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "latex.equation",
+            "Expression received by the converter"
+          ],
+          [
+            "latex.valid",
+            "Whether the entire expression converted successfully"
+          ],
+          [
+            "latex.errors",
+            "Conversion issues, such as unknown commands"
+          ],
+          [
+            "latex.mathml",
+            "MathML markup as text"
+          ]
+        ],
+        "path": "/mathml.json",
+        "title": "Convert the expression to MathML"
+      }
+    ],
+    "purpose": "Convert an equation into an image for a worksheet or MathML for an accessible web page.",
+    "status": "docs",
+    "url": "https://fxeditor.codecogs.com/docs/1-fxtexserver_api.php"
+  },
+  "community-2083": {
+    "date": "2026-12-23",
+    "note": "This community project links to four read-only lists at isro.vercel.app. The source page gives no field descriptions or guarantee of current mission coverage.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/spacecrafts",
+        "title": "Browse launched spacecraft"
+      },
+      {
+        "method": "GET",
+        "path": "/api/launchers",
+        "title": "Browse launch vehicles"
+      },
+      {
+        "method": "GET",
+        "path": "/api/customer_satellites",
+        "title": "Browse customer satellites"
+      },
+      {
+        "method": "GET",
+        "path": "/api/centres",
+        "title": "Browse centres"
+      }
+    ],
+    "purpose": "Look up spacecraft, launch vehicles, customer satellites and centres associated with India’s space programme.",
+    "status": "docs",
+    "url": "https://isro.vercel.app/"
+  },
+  "community-2282": {
+    "access": "OAuth required",
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The provider uses api.meetup.com and an OAuth access token. Its event example is a read-only GraphQL query over POST. Only the fields selected in the query appear in the response.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "query",
+            "GraphQL query selecting title, description and dateTime from event by ID"
+          ],
+          [
+            "variables.eventId",
+            "Event identifier passed as a GraphQL variable"
+          ]
+        ],
+        "method": "POST",
+        "outputs": [
+          [
+            "data.event.title",
+            "Event title"
+          ],
+          [
+            "data.event.description",
+            "Event description"
+          ],
+          [
+            "data.event.dateTime",
+            "Event date and time with offset"
+          ]
+        ],
+        "path": "/gql-ext",
+        "title": "Read a Meetup event"
+      }
+    ],
+    "purpose": "Retrieve selected details for an event by its Meetup identifier.",
+    "status": "docs",
+    "url": "https://www.meetup.com/graphql/guide/"
+  },
+  "community-2373": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The provider’s example at api.openligadb.de selects the first division, the 2020–21 season and matchday 1. Reads need no sign-in. The project lists ODbL for its community data.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/getmatchdata/bl1/2020/1",
+        "title": "First Bundesliga matchday of the 2020–21 season"
+      }
+    ],
+    "purpose": "Find the matches played on a particular Bundesliga matchday.",
+    "status": "docs",
+    "url": "https://www.openligadb.de/"
+  },
+  "community-239": {
+    "date": "2026-12-23",
+    "note": "Append these paths to your Redash instance URL. The guide lists version 9 routes. Prefer a query-specific key when only one query and its results are needed.",
+    "operations": [
+      {
+        "method": "GET",
+        "outputs": [
+          [
+            "query_result_id",
+            "Latest result identifier for a query without parameters"
+          ]
+        ],
+        "path": "/api/queries",
+        "title": "List saved queries"
+      },
+      {
+        "inputs": [
+          [
+            "id",
+            "Saved query ID. This GET works only for queries without parameters."
+          ]
+        ],
+        "method": "GET",
+        "path": "/api/queries/{id}/results",
+        "title": "Read a cached result"
+      },
+      {
+        "inputs": [
+          [
+            "job_id",
+            "Identifier of the existing query job"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "status",
+            "1 pending, 2 started, 3 successful, 4 failed, 5 cancelled"
+          ],
+          [
+            "query_result_id",
+            "Available once the job succeeds"
+          ]
+        ],
+        "path": "/api/jobs/{job_id}",
+        "title": "Check a running query"
+      },
+      {
+        "inputs": [
+          [
+            "query_result_id",
+            "Result ID from the job. Append .csv or .json for a file download."
+          ]
+        ],
+        "method": "GET",
+        "path": "/api/query_results/{query_result_id}",
+        "title": "Retrieve completed results"
+      },
+      {
+        "inputs": [
+          [
+            "dashboard_slug",
+            "Dashboard URL slug"
+          ]
+        ],
+        "method": "GET",
+        "path": "/api/dashboards/{dashboard_slug}",
+        "title": "Retrieve a saved dashboard"
+      }
+    ],
+    "purpose": "Find saved queries, check for cached results and download the output of completed jobs from your Redash instance.",
+    "status": "docs",
+    "url": "https://redash.io/help/user-guide/integrations-and-api/api/"
+  },
+  "community-2411": {
+    "date": "2026-12-23",
+    "format": "SVG",
+    "note": "The provider’s image example uses api.dicebear.com. Keep the same API version, style and seed to reproduce an avatar. Use a fictional seed because it appears in the URL.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "seed",
+            "A repeatable input such as Yara"
+          ]
+        ],
+        "method": "GET",
+        "path": "/11.x/jonna/svg",
+        "title": "Create a Jonna-style SVG avatar"
+      }
+    ],
+    "purpose": "Generate a repeatable illustrated avatar for a profile or prototype.",
+    "status": "docs",
+    "url": "https://www.dicebear.com/"
+  },
+  "community-2496": {
+    "date": "2026-12-23",
+    "note": "Use bcferriesapi.ca for both requests. The project’s landing page shows the two GET paths but gives no response schema or refresh interval.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v2/capacity",
+        "title": "View capacity sailings"
+      },
+      {
+        "method": "GET",
+        "path": "/v2/noncapacity/",
+        "title": "View non-capacity sailings"
+      }
+    ],
+    "purpose": "Find current BC Ferries sailing information through two published route lists.",
+    "status": "docs",
+    "url": "https://www.bcferriesapi.ca/"
+  },
+  "community-2507": {
+    "date": "2026-12-23",
+    "note": "CruiseFeed requires partner approval. The field names come from the provider’s illustrated sailing record. It gives no public endpoint, currency or pricing basis for this example.",
+    "outputs": [
+      [
+        "cruise_line",
+        "Cruise operator"
+      ],
+      [
+        "ship_name",
+        "Vessel name"
+      ],
+      [
+        "embark_port",
+        "Port where the sailing starts"
+      ],
+      [
+        "price_amount",
+        "Quoted amount for the sailing"
+      ]
+    ],
+    "purpose": "Compare sailings by ship and departure port, or track changes to published fares.",
+    "status": "docs",
+    "url": "https://cruisefeed.io/"
+  },
+  "community-2525": {
+    "date": "2026-12-23",
+    "note": "The provider’s quick start at visa.orizn.app uses an X-API-Key header. Use country codes only. Confirm current requirements with the destination authority before travel.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "passport",
+            "Passport country code such as FRA"
+          ],
+          [
+            "destination",
+            "Destination country code such as THA"
+          ]
+        ],
+        "method": "GET",
+        "path": "/api/v1/visa/check",
+        "title": "Check a passport and destination pair"
+      },
+      {
+        "inputs": [
+          [
+            "passport",
+            "Passport country code such as FRA"
+          ],
+          [
+            "destination",
+            "Destination country code such as THA"
+          ],
+          [
+            "lang",
+            "Language code such as en"
+          ]
+        ],
+        "method": "GET",
+        "path": "/api/v1/visa",
+        "title": "Request the full description in a chosen language"
+      }
+    ],
+    "purpose": "Look up a country pair to find a short visa summary or more detailed travel requirements.",
+    "status": "docs",
+    "url": "https://visa.orizn.app/"
+  },
+  "community-2576": {
+    "date": "2026-12-23",
+    "inputs": [
+      [
+        "app_id",
+        "Identifier of your registered application"
+      ],
+      [
+        "app_key",
+        "Credential paired with that application"
+      ]
+    ],
+    "note": "TransportAPI assigns credentials to each registered app. The overview covers shared request parameters. Individual services have their own endpoint and journey-specific fields. Keep credentials on your server.",
+    "purpose": "Choose a UK transport service for journey planning, bus departure boards or punctuality analysis.",
+    "status": "docs",
+    "url": "https://developer.transportapi.com/"
+  },
+  "community-2659": {
+    "date": "2026-12-23",
+    "inputs": [
+      [
+        "resolution",
+        "Output size preset such as full-hd"
+      ],
+      [
+        "quality",
+        "Quality preset such as high"
+      ],
+      [
+        "scenes",
+        "Ordered list of scenes"
+      ],
+      [
+        "scenes[].background-color",
+        "Background colour for an individual scene"
+      ],
+      [
+        "scenes[].elements[].type",
+        "Element type such as text"
+      ],
+      [
+        "scenes[].elements[].text",
+        "Words to show in a text element"
+      ],
+      [
+        "scenes[].elements[].duration",
+        "Display duration for the element"
+      ]
+    ],
+    "note": "The provider’s introductory example shows a single scene with a text element. These are fields in a movie description. The example supplies no HTTP route or response schema.",
+    "purpose": "Describe a video as a sequence of scenes with a background and timed text.",
+    "status": "docs",
+    "url": "https://json2video.com/"
+  },
+  "community-471": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "Use api.freecurrencyapi.com and send the provider credential in the apikey request header. Keep the base currency alongside any stored result.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "base_currency",
+            "Reference currency code, such as USD"
+          ],
+          [
+            "currencies",
+            "Comma-separated list of target currency codes"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "data",
+            "Exchange rates indexed by currency code"
+          ]
+        ],
+        "path": "/v1/latest",
+        "title": "Look up rates for selected currencies"
+      }
+    ],
+    "purpose": "Compare the latest daily exchange rates for a short list of currencies.",
+    "status": "docs",
+    "url": "https://freecurrencyapi.com/"
+  },
+  "community-477": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "Use openexchangerates.org and the provider’s app_id credential. Latest and historical responses share the same structure. The separate currency list and conversion routes have different schemas.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "app_id",
+            "Provider-issued application ID"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "timestamp",
+            "Time associated with the quoted rates"
+          ],
+          [
+            "base",
+            "Reference currency"
+          ],
+          [
+            "rates",
+            "Rates by currency code"
+          ],
+          [
+            "license",
+            "Link to the provider’s licence"
+          ],
+          [
+            "disclaimer",
+            "Link to the provider’s terms"
+          ]
+        ],
+        "path": "/api/latest.json",
+        "title": "Read the latest rates"
+      },
+      {
+        "inputs": [
+          [
+            "date",
+            "Calendar date as YYYY-MM-DD"
+          ],
+          [
+            "app_id",
+            "Provider-issued application ID"
+          ]
+        ],
+        "method": "GET",
+        "outputs": [
+          [
+            "timestamp",
+            "Time associated with the quoted rates"
+          ],
+          [
+            "base",
+            "Reference currency"
+          ],
+          [
+            "rates",
+            "Rates by currency code"
+          ],
+          [
+            "license",
+            "Link to the provider’s licence"
+          ],
+          [
+            "disclaimer",
+            "Link to the provider’s terms"
+          ]
+        ],
+        "path": "/api/historical/{date}.json",
+        "title": "Read rates for a particular date"
+      }
+    ],
+    "purpose": "Compare a current exchange-rate table with a table for a historical date.",
+    "status": "docs",
+    "url": "https://docs.openexchangerates.org/reference/api-introduction"
+  },
+  "community-542": {
+    "date": "2026-12-23",
+    "format": "PNG, SVG",
+    "note": "The example uses GET on chartbytes.meridian-digital.pro. The default output is PNG. Values and labels are visible in the URL, so only use public figures.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "t",
+            "Chart type, such as bar"
+          ],
+          [
+            "d",
+            "Comma-separated numeric values"
+          ],
+          [
+            "labels",
+            "Comma-separated labels in the same order"
+          ],
+          [
+            "title",
+            "Chart heading"
+          ]
+        ],
+        "method": "GET",
+        "path": "/chart",
+        "title": "Draw a chart from labelled values"
+      }
+    ],
+    "purpose": "Turn a short sequence of values into a chart image for a report.",
+    "status": "docs",
+    "url": "https://chartbytes.meridian-digital.pro/"
+  },
+  "community-637": {
+    "date": "2026-12-23",
+    "format": "SVG",
+    "note": "The public renderer receives the diagram contents. Use non-sensitive examples only. The GET path uses compressed, URL-safe Base64 text. The POST example accepts the diagram directly.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "encoded",
+            "Compress the Graphviz source with zlib and encode it as URL-safe Base64."
+          ]
+        ],
+        "method": "GET",
+        "path": "/graphviz/svg/{encoded}",
+        "title": "Render encoded Graphviz text as SVG"
+      },
+      {
+        "inputs": [
+          [
+            "diagram_source",
+            "For JSON requests, supply the Graphviz text in this field. Plain text bodies are also supported."
+          ]
+        ],
+        "method": "POST",
+        "path": "/graphviz/svg",
+        "title": "Render Graphviz source from a request body"
+      }
+    ],
+    "purpose": "Render a diagram from its text description for use in documentation.",
+    "status": "docs",
+    "url": "https://kroki.io/"
+  },
+  "community-803": {
+    "date": "2026-12-23",
+    "format": "PDF",
+    "note": "The URL conversion example uses api.pdflayer.com. Keep the access key on your server. The PDF is the output of the request.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "document_url",
+            "Web page to render"
+          ],
+          [
+            "header_text",
+            "Text to print in the document header"
+          ],
+          [
+            "watermark_url",
+            "Address of the watermark image"
+          ],
+          [
+            "access_key",
+            "Provider credential for the conversion service"
+          ]
+        ],
+        "method": "GET",
+        "path": "/api/convert",
+        "title": "Convert a page to PDF"
+      }
+    ],
+    "purpose": "Create a PDF from a web page and add a header or watermark.",
+    "status": "docs",
+    "url": "https://pdflayer.com/"
+  },
+  "community-810": {
+    "date": "2026-12-23",
+    "inputs": [
+      [
+        "tasks",
+        "Define the steps of the job, including which task provides the input for a later step."
+      ]
+    ],
+    "note": "Use the v2 Job Builder to assemble the workflow. The sandbox accepts only approved files. On HTTP 429, wait for the number of seconds in Retry-After.",
+    "outputs": [
+      [
+        "code",
+        "Machine-readable error identifier on failed validation"
+      ],
+      [
+        "message",
+        "Short explanation of the error"
+      ],
+      [
+        "errors.tasks",
+        "Task validation problems, such as a missing task list"
+      ],
+      [
+        "X-RateLimit-Remaining",
+        "Requests left on endpoints with dynamic limits"
+      ]
+    ],
+    "purpose": "Combine file import, conversion and export in one job. A single import can feed both a converted document and a thumbnail.",
+    "status": "docs",
+    "url": "https://cloudconvert.com/docs/getting-started/introduction"
+  },
+  "community-815": {
+    "date": "2026-12-23",
+    "format": "JSON",
+    "note": "The example uses api.craftmypdf.com and an X-API-KEY header. With JSON export, read the file URL from the returned object.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "template_id",
+            "Identifier of the saved layout"
+          ],
+          [
+            "data",
+            "Values matching the fields in that template"
+          ],
+          [
+            "output_file",
+            "Name for the generated PDF"
+          ],
+          [
+            "export_type",
+            "Set to json to receive a link in the response"
+          ]
+        ],
+        "method": "POST",
+        "outputs": [
+          [
+            "file",
+            "URL of the generated PDF"
+          ]
+        ],
+        "path": "/v1/create",
+        "title": "Fill a template and get the PDF link"
+      }
+    ],
+    "purpose": "Generate a PDF from a saved template and a set of values such as a report date and total.",
+    "status": "docs",
+    "url": "https://craftmypdf.com/"
+  },
+  "community-852": {
+    "date": "2026-12-23",
+    "format": "PDF, HTML, PNG, JPG",
+    "note": "Choose a layout in PrexView Studio or the template gallery. The provider’s XML example posts form fields to api.prexview.com and saves the response as a PDF.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "xml",
+            "XML content to populate the layout"
+          ],
+          [
+            "template",
+            "Name of the selected template"
+          ],
+          [
+            "output",
+            "Requested format, for example pdf"
+          ]
+        ],
+        "method": "POST",
+        "path": "/v1/transform",
+        "title": "Create a document from XML"
+      }
+    ],
+    "purpose": "Turn XML or JSON into a formatted document using a reusable template.",
+    "status": "docs",
+    "url": "https://prexview.com/"
+  },
+  "community-855": {
+    "date": "2026-12-23",
+    "format": "PNG, PDF",
+    "note": "The provider’s examples use api.rendex.dev. Choose one input source. The direct response can contain the rendered image or PDF bytes.",
+    "operations": [
+      {
+        "inputs": [
+          [
+            "markdown",
+            "Report text, optionally with placeholders"
+          ],
+          [
+            "data",
+            "Object supplying values for placeholders"
+          ],
+          [
+            "url",
+            "Page address for a capture instead of Markdown"
+          ],
+          [
+            "width",
+            "Capture width, for example 1280"
+          ],
+          [
+            "height",
+            "Capture height, for example 800"
+          ],
+          [
+            "format",
+            "Use png for an image or pdf for a document"
+          ]
+        ],
+        "method": "POST",
+        "outputs": [
+          [
+            "Content-Type",
+            "Response header identifying the rendered file type"
+          ]
+        ],
+        "path": "/v1/screenshot",
+        "title": "Render a report or page"
+      }
+    ],
+    "purpose": "Render a report from Markdown or capture a page at a chosen size as an image.",
+    "status": "docs",
+    "url": "https://rendex.dev/"
+  }
+}

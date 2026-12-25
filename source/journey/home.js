@@ -27,8 +27,8 @@ function topicVignette(term) {
 function indexCoverage(){
   if(!ready)return '<p>'+(indexFailed?'The search index could not load. Use the catalog links below.':'Loading the search index…')+'</p>';
   const total=(k,label)=>'<a href="#tab='+label.toLowerCase()+'">'+count(facets[k].ids.length)+' '+label+'</a>';
-  return '<p>'+total('s','APIs')+' and '+total('d','datasets')+' in this index.</p>'+
-    (cardLive?'<p><a href="#tab=apis&amp;try=1">'+count(facets.s.ids.filter(i=>facets.s.live[i]).length)+' APIs you can test here</a> have prepared requests. A provider may still decline a request.</p>':'');
+  return '<p>'+total('s','APIs')+' and '+total('d','datasets')+' in this index. API counts include documentation and access references.</p>'+
+    (cardLive?'<p><a href="#tab=apis&amp;try=1">'+count(facets.s.ids.filter(i=>facets.s.live[i]).length)+' listings with a tester</a> have prepared requests. A provider may still decline a request.</p>':'');
 }
 function refreshCoverage(){
   document.querySelectorAll('[data-coverage]').forEach(node=>{node.innerHTML=indexCoverage()});
@@ -49,6 +49,7 @@ function coveragePanel(){
       html='<div class="packList">'+visit('#tab=explore','Explore the catalog','APIs and datasets from around the world')+
         visit('#tab=explore&guides=1','Reviewed guides','Worked examples with inputs and output')+
         visit('#tab=all&country=India','India','Public data and APIs covering India')+
+        visit('#q=public+sources','India and the Nordics','APIs, datasets and provider access guides')+
         visit('#q=weather+no+key','Weather without a key')+
         visit('#q=exchange+rates','Exchange rates')+
         visit('#q=public+transport','Public transport')+

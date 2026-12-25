@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>India &amp; Nordic sources · Common Indices</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:24px clamp(15px,4vw,48px) 80px;color:#0a0d0f;font:16px/1.55 system-ui,sans-serif}a{color:inherit;text-underline-offset:.21em}a:hover,a:focus-visible{color:#005941}
+:focus-visible{outline:3px solid #075fa5;outline-offset:3px}header,nav,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}header{justify-content:space-between}body>header{border-bottom:2px solid;padding-bottom:14px}
+strong,summary,a,button{font-weight:630}small,.quiet{font-size:14px;color:#48505d}h1,h2{letter-spacing:-.04em;line-height:1.14;margin:.45em 0}h1{font-size:clamp(32px,5vw,51px);margin-top:1em}h2{font-size:23px}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+p{max-width:76ch;margin:8px 0 12px}article{padding:21px 0 25px;border-top:1px solid #cdd2da;overflow-wrap:anywhere}b{font-weight:600;font-size:14px;padding:3px 8px;background:#f2f4f6}.live{background:#e9faf2;color:#005643}.warn{background:#fff7dd;color:#783900}
+nav{gap:7px 12px;margin-top:15px;font-size:14px}.filters{display:grid;grid-template-columns:minmax(12em,1fr) auto auto;margin:28px 0 12px;gap:8px}
+input,select,button{background:white;color:inherit;border:1px solid #7a8391;min-width:0;height:46px;padding:7px 11px;font:inherit;border-radius:0}button{border-color:#0a0d0f;background:#0a0d0f;color:white;font-weight:600}
+summary,button,select{cursor:pointer}summary{padding:10px 0;min-height:44px;font-size:15px}details{margin-top:8px}details[open]{padding:0 15px 15px;background:#f5f6f8}li+li{margin-top:8px}ul{padding-left:1.2em}
+output{display:block;padding:8px 0 16px;font-weight:630}#list{border-top:1px solid}article[hidden]{display:none}
+@media(max-width:820px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}input,button{grid-column:1/-1}select{width:100%}}
+@media(max-width:500px){.filters{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><strong>Common Indices</strong><small>Local review · 23 December 2026</small></header>
+<h1>India &amp; Nordic sources</h1>
+<p>@@keys@@ workbook rows became <strong>@@all@@ entries</strong>. One row can name several services. This collection has @@API@@ API listings, @@Dataset@@ datasets, @@Access reference@@ access references and @@Provider guide@@ provider guides.</p>
+<p><strong>@@live@@ default requests worked in the browser.</strong> @@edit@@ let you edit inputs. The check covers one example per service on the review date. Files, saved examples and guides do not send live requests.</p>
+<p>Review the sources behind each entry. There are <strong>@@documentation@@ technical references</strong>, @@guidance@@ provider guides or catalog descriptions and @@protocol@@ shared protocol guides. @@unconfirmed@@ listings have unverified request templates. Confirm their resource IDs and fields with the publisher.</p>
+<details><summary>How we checked the sources</summary>
+<p>We checked @@urls@@ distinct links, including alternate references. The automated reader retrieved @@fetched@@ responses. @@thin@@ had little or no readable text, and @@unavailable@@ could not be retrieved. HTML, files and example responses can all return successfully without proving an API works.</p>
+<p>The notes also draw on manual web review, alternate official sources and shared standards. Each entry shows the automated outcome for its cited page separately. A response hash identifies the body retrieved by the reader. A blank hash means no body was saved.</p>
+<p><a href="source-receipts.csv" download>Source checks · CSV</a> · <a href="openapi-fields.csv" download>@@fields@@ OpenAPI fields · CSV</a></p></details>
+<details><summary>What changed and what remains open</summary>
+<p>34 new API listings and 24 existing ones have request details. Four existing records describe partner access. The API tab includes these references. The All tab also shows the separate provider guides.</p>
+<p>Two duplicate results were consolidated, one each for CPCB and the Finnish Meteorological Institute. API Setu’s directory moved to a guide. Old links remain available as archived references.</p>
+<p>Of @@ops@@ listed operations, 80 are static files from the Indian Data Project. We read the budget summary and receipts. The remaining 78 paths come from the publisher’s directory. We did not test private transactions or sign in to restricted services.</p>
+<p>DataverseNO has a saved search excerpt. A separate automated refresh was excluded by the provider’s crawling rules. No live demo is offered.</p>
+<p>Co-WIN’s historical guidance does not establish a current public route. The Indian education services AISHE and UDISE+, and Finland’s open-data portal, returned HTTP 403 in a separate check using the site origin. Finna also presented a challenge. Saved examples and provider guidance remain available where supported.</p>
+<p>See the <a href="API-review.html">full API listing review</a> and <a href="API-gaps.csv">unresolved catalog evidence</a> for the wider collection.</p></details>
+<nav><a href="http://localhost:8777/#q=public+sources">Browse the collection ↗</a><a href="public-sources.csv" download>Source rows · CSV</a><a href="public-operations.csv" download>Operations · CSV</a><a href="public-sources.json" download>Full JSON</a><a href="API-QA.md">Test results</a></nav>
+<main><form class="filters" role="search">
+<input type="search" aria-label="Find a source" placeholder="Workbook ID, topic or provider">
+<select aria-label="Type"><option value="">All types</option><option>API</option><option>Dataset</option><option>Access reference</option><option>Provider guide</option></select>
+<select aria-label="Preview"><option value="">All previews</option><option value="Live">All live demos</option></select>
+<select aria-label="Reference"><option value="">All references</option><option value="documentation">Technical reference</option><option value="guidance">Provider guidance</option><option value="protocol">Shared protocol</option><option value="unconfirmed">Unverified templates</option></select>
+<button type="reset">Clear</button></form>
+<output aria-live="polite">@@all@@ entries</output>
+<div id="list">@@cards@@</div></main>
+<script>
+const form=document.querySelector('form'),[query,type,preview,reference]=form.elements, output=document.querySelector('output');
+const rows=Array.from(document.querySelectorAll('article'));
+const words=rows.map(row=>row.textContent.toLowerCase().normalize('NFKC'));
+for(const item of new Set(rows.map(row=>row.dataset.label)))preview.add(new Option(item,item));
+function filter(){
+ const q=query.value.trim().toLowerCase().normalize('NFKC').split(/\s+/);
+ let total=0, keys=new Set();
+ rows.forEach((row,i)=>{
+   const chosen=reference.value;
+   const reviewMatches=!chosen||(chosen==='unconfirmed'?row.dataset.contract===chosen:row.dataset.review===chosen);
+   row.hidden=Boolean(!reviewMatches||type.value&&row.dataset.type!==type.value||preview.value&&!row.dataset.label.startsWith(preview.value)||!q.every(x=>words[i].includes(x)));
+   if(!row.hidden){total++;keys.add(row.dataset.key)}
+ });
+ output.textContent=total?total+' '+(total===1?'entry':'entries')+' · '+keys.size+' workbook '+(keys.size===1?'row':'rows'):'No matches. Clear the filters to see all sources.';
+}
+form.oninput=filter;form.onsubmit=event=>event.preventDefault();form.onreset=()=>queueMicrotask(filter);filter();
+</script></html>

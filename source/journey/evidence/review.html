@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Common Indices · API review</title>
+<style>
+*{box-sizing:border-box}body{background:white;color:#0b0d10;font:16px/1.5 system-ui,sans-serif;max-width:1140px;margin:auto;padding:28px clamp(16px,4vw,48px) 72px}
+header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:2px solid;padding-bottom:14px}header strong{font-size:20px;letter-spacing:-.05em}
+small,.kicker{font:500 12px/1.5 ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase;color:#414952}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.055em;line-height:1.1;margin:32px 0 12px}
+p{color:#383e47;max-width:70ch;margin:6px 0 14px}a{color:inherit;text-underline-offset:4px}
+label{font-size:14px;font-weight:600}input,select,button{display:block;font:inherit;min-height:44px;padding:10px;border:1px solid #616973;color:inherit;background:white;border-radius:0;max-width:100%}button{cursor:pointer;font-size:14px;font-weight:600}button:disabled{color:#656b74;cursor:auto;border-color:#ced1d5}input,select{width:100%;font-weight:400;font-size:16px;margin-top:4px}
+form{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;align-items:end;gap:12px;margin:24px 0 14px}
+nav{padding:12px 0;border-bottom:2px solid}button[aria-pressed=true],button:enabled:hover{color:white;background:#0b0d10}a:hover{color:#03543f}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,30%);padding:20px 0;border-bottom:1px solid #ced3db;gap:24px;overflow-wrap:anywhere}
+h2{font-size:20px;letter-spacing:-.025em;margin:2px 0;line-height:1.35}article p{margin:7px 0;font-size:15px}article small{font-size:11px}article a{display:inline-block;padding-block:7px}
+aside{align-self:center;font-size:14px}aside span{display:block;color:#485160}aside b{display:block}aside span.warn{color:#8a3500;margin-top:6px}
+footer{margin-top:24px}div.actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #03543f;outline-offset:3px}
+@media(max-width:760px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form label:first-child,form button{grid-column:1/-1}article{grid-template-columns:minmax(0,1fr);gap:0}h1{margin-top:24px}}
+</style>
+<header><strong>Common Indices</strong><span class="kicker">Local review · APIs</span></header>
+<h1>Check the evidence</h1>
+<p><a href="public-sources.html">India and Nordic workbooks</a> · <a href="API-gaps.csv">Follow-up list</a> · <a href="API-QA.md">Test results</a></p>
+<p>Open a first impression on localhost or inspect its reference. Each label describes the source behind the preview. Live availability is a separate check.</p>
+<form id="filters"><label>Search by name, topic or provider<input id="search" type="search" placeholder="Try rainfall or Ulsan"></label><label>Evidence<select id="basis"><option value="">All sources</option></select></label><label>First impression<select id="kind"><option value="">All interactions</option></select></label><button type="reset">Reset</button></form>
+<nav><div class="actions"><button id="gap" aria-pressed="false">Needs follow-up</button><button id="ind" aria-pressed="false">India</button></div><strong id="total" aria-live="polite"></strong></nav>
+<main id="list"></main><footer><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></footer>
+<script id="rows" type="application/json">@@ROWS@@</script>
+<script>
+const el=id=>document.getElementById(id),items=JSON.parse(el('rows').textContent),n=k=>k.toLocaleString('en-US');
+const term=el('search'),basis=el('basis'),kind=el('kind'),gap=el('gap'),ind=el('ind'),list=el('list');
+let from=0,visible=[],size=20;
+function add(parent,tag,text){const v=document.createElement(tag);v.textContent=text;parent.append(v);return v}
+function link(parent,text,url){const a=add(parent,'a',text);a.target='_blank';a.rel='noreferrer';a.href=url}
+for(const [select,key] of [[basis,4],[kind,5]]){
+  const counts=new Map();
+  for(const row of items)counts.set(row[key],(counts.get(row[key])||0)+1);
+  for(const name of [...counts.keys()].sort())select.add(new Option(name+' ('+n(counts.get(name))+')',name));
+}
+function draw(){
+  list.replaceChildren();el('total').textContent=n(visible.length)+(visible.length===1?' API':' APIs');
+  for(const [i,name,provider,region,source,preview,summary,url,reason,id] of visible.slice(from,from+size)){
+    const row=add(list,'article',''),body=add(row,'section',''),info=add(row,'aside','');
+    add(body,'small',[region,id].filter(Boolean).join(' · '));
+    link(add(body,'h2',''),name+' ↗','http://localhost:8777/#view=s&id='+i);
+    add(body,'p',summary);
+    if(provider)add(body,'small',provider);
+    add(info,'b',source);add(info,'span',preview);
+    if(reason)add(info,'span',reason).className='warn';
+    if(url&&url.startsWith('https://'))link(info,'Inspect reference ↗',url);
+  }
+  if(!visible.length)add(list,'p','No listings match these filters. Reset to see the full catalog.');
+  el('page').textContent=visible.length?n(from+1)+'–'+n(Math.min(visible.length,from+size)):'';
+  el('prev').disabled=!from;el('next').disabled=from+size>=visible.length;
+}
+const on=b=>b.getAttribute('aria-pressed')==='true';
+function filter(){
+  const q=term.value.trim().toLowerCase();
+  visible=items.filter(r=>(!basis.value||basis.value===r[4])&&(!kind.value||kind.value===r[5])&&(!on(gap)||r[8])&&(!on(ind)||r[3]==='India')&&(!q||[r[1],r[2],r[3],r[6],r[9],r[10]].join(' ').toLowerCase().includes(q)));
+  from=0;draw();
+}
+for(const b of [gap,ind])b.onclick=()=>{b.setAttribute('aria-pressed',String(!on(b)));filter()};
+el('filters').oninput=filter;el('filters').onsubmit=e=>e.preventDefault();
+el('filters').onreset=event=>{
+  event.preventDefault();
+  term.value='';basis.value='';kind.value='';
+  for(const b of [ind,gap])b.setAttribute('aria-pressed','false');
+  filter();
+};
+for(const [k,d] of [['prev',-1],['next',1]])el(k).onclick=()=>{from+=size*d;draw();el('total').scrollIntoView()};
+filter();
+</script></html>

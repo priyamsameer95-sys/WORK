@@ -115,7 +115,8 @@ function mountSpecimen(){
   const {r}=view,guide=pilotGuides[guideKey(r)],dataset=r.family==='dataset';
   const index=dataset?r.datasetID:byID.get(r.service_id);
   const model=dataset?modelForDataset(r,index):modelForApi(head[index],index,false);
-  const record=specimenFacts(r,guide,model);
+  const profile=detailProfile(r);
+  const record=detailRecord(specimenFacts(r,guide,model),profile,r,model);
   const above=host.querySelector(':scope > .above');
   if(!above?.querySelector('.back'))return;
   const links=[...above.querySelectorAll('a')];
@@ -163,7 +164,7 @@ function mountSpecimen(){
       primary.classList.add('run');
       actionArea.append(primary);
       path.querySelectorAll('.sub:empty').forEach(el=>el.remove());
-      if(path.classList.contains('noPreset')){
+      if(!profile&&path.classList.contains('noPreset')){
         const access=record.primary.find(row=>row.label==='Access');
         if(access){
           const notice=document.createElement('span');
@@ -189,7 +190,7 @@ function mountSpecimen(){
   while(intro.nextElementSibling)body.append(intro.nextElementSibling);
 
   const primaryURL=actionArea.querySelector('a')?.href;
-  if(primaryURL&&record.source===primaryURL)record.source='';
+  if(!profile&&primaryURL&&record.source===primaryURL)record.source='';
   const rail=specimenRail(record,links.filter(a=>{
     if(a.href!==primaryURL)return true;
     a.remove();
@@ -272,4 +273,5 @@ function mountSpecimen(){
     reflect();
     new MutationObserver(reflect).observe(panel,{childList:true});
   }
+  mountDetailFlow({host,intro,above,context,group,actionArea,rail,sheet,body,record,guide,model,r,profile});
 }

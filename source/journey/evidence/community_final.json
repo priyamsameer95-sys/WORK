@@ -1,0 +1,534 @@
+{
+  "community-97": {
+    "status": "docs",
+    "url": "https://europeana.atlassian.net/wiki/pages/viewpage.action?navigatingVersions=true&pageId=3183771649",
+    "date": "2026-12-22",
+    "purpose": "Search European museums and archives for items to include in a collection.",
+    "inputs": [
+      [
+        "query",
+        "Search expression for matching collection items."
+      ],
+      [
+        "rows",
+        "Number of items in a batch. Search defaults to 12."
+      ],
+      [
+        "wskey",
+        "The Europeana API key."
+      ]
+    ],
+    "outputs": [
+      [
+        "nextCursor",
+        "Continue a cursor search while this value is present."
+      ]
+    ],
+    "extra": "https://pro.europeana.eu/resources/apis/search"
+  },
+  "community-166": {
+    "status": "docs",
+    "url": "https://www.bl.uk/services/collection-metadata-services",
+    "date": "2026-12-22",
+    "purpose": "Trace publishing in the UK and Ireland from 1950 onwards.",
+    "concepts": [
+      [
+        "Linked data",
+        "Explore connections between records in the beta portal."
+      ],
+      [
+        "MARC 21",
+        "Registered libraries can download records over the authenticated Z39.50 service."
+      ],
+      [
+        "Weekly updates",
+        "The library also offers a PDF of newly added records."
+      ]
+    ]
+  },
+  "community-191": {
+    "status": "docs",
+    "url": "https://api-thirukkural.web.app/",
+    "date": "2026-12-22",
+    "purpose": "Read a Tamil couplet side by side with its English translation.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api",
+        "title": "Find a couplet by number",
+        "inputs": [
+          [
+            "num",
+            "Select one of the 1,330 couplets."
+          ]
+        ],
+        "outputs": [
+          [
+            "line1",
+            "First line in Tamil."
+          ],
+          [
+            "line2",
+            "Second line in Tamil."
+          ],
+          [
+            "eng",
+            "English translation."
+          ],
+          [
+            "tam_exp",
+            "Explanation in Tamil."
+          ],
+          [
+            "eng_exp",
+            "Explanation in English."
+          ]
+        ]
+      }
+    ],
+    "note": "The provider moved the endpoint to api-thirukkural.vercel.app."
+  },
+  "community-782": {
+    "status": "docs",
+    "url": "https://api.collinsdictionary.com/api/v1/documentation/html/",
+    "date": "2026-12-22",
+    "purpose": "Search a Collins dictionary or get a word of the day.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/dictionaries",
+        "title": "Browse dictionaries"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/dictionaries/{dictCode}/search",
+        "title": "Look up a word",
+        "inputs": [
+          [
+            "dictCode",
+            "Select a dictionary."
+          ],
+          [
+            "q",
+            "The term to find."
+          ],
+          "pagesize",
+          "pageindex"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/dictionaries/{dictCode}/wordoftheday",
+        "title": "Read the daily word",
+        "inputs": [
+          "dictCode"
+        ]
+      }
+    ]
+  },
+  "community-995": {
+    "status": "docs",
+    "url": "https://sabaki.dance/developers",
+    "date": "2026-12-22",
+    "purpose": "Create a calendar of salsa, bachata and kizomba events.",
+    "concepts": [
+      [
+        "Event calendar",
+        "Sync the published event listings into your app."
+      ],
+      [
+        "Event details",
+        "Each listing includes the link back to its Sabaki page."
+      ]
+    ],
+    "note": "Read-only access requires a manually approved key. Display the event link with each listing."
+  },
+  "community-1441": {
+    "status": "docs",
+    "url": "https://ayesandnoes.co.uk/developers",
+    "date": "2026-12-22",
+    "purpose": "Find your UK MP and explore how they voted in the House of Commons.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/mps",
+        "title": "Find a sitting MP",
+        "inputs": [
+          [
+            "party",
+            "Party slug."
+          ],
+          [
+            "constituency",
+            "Constituency slug."
+          ],
+          [
+            "q",
+            "Search by name."
+          ],
+          [
+            "limit",
+            "At most 200 MPs."
+          ],
+          "offset"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/mps/{id-or-slug}",
+        "title": "Read a voting summary",
+        "inputs": [
+          [
+            "id-or-slug",
+            "Parliament member ID or slug."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/parties",
+        "title": "Compare current seat counts"
+      }
+    ],
+    "note": "The provider allows 50 requests per IP per day without a key and requires a visible credit link."
+  },
+  "community-1454": {
+    "status": "docs",
+    "url": "https://daten.berlin.de/",
+    "date": "2026-12-22",
+    "purpose": "Compare the density of development across Berlin city blocks.",
+    "concepts": [
+      [
+        "WFS",
+        "Find building coverage and floor area ratios in the 2024 urban density features."
+      ],
+      [
+        "WMS",
+        "View the same urban density theme as a map layer."
+      ]
+    ],
+    "note": "These examples come from Berlin’s Environmental Atlas listings."
+  },
+  "community-1455": {
+    "status": "docs",
+    "url": "https://ckan.multimediagdansk.pl/en",
+    "date": "2026-12-22",
+    "purpose": "Find Gdańsk geospatial data and local safety records.",
+    "concepts": [
+      [
+        "WiFi w Gdańsku 2022",
+        "Map the recorded 2022 Wi-Fi hotspots with the SHP download."
+      ],
+      [
+        "Bezpieczeństwo w Gdańsku",
+        "Locate the city’s public safety data."
+      ]
+    ],
+    "extra": "https://docs.ckan.org/en/latest/api/",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/3/action/package_search",
+        "title": "Find a dataset",
+        "inputs": [
+          [
+            "q",
+            "Search the catalog for a phrase such as WiFi."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/3/action/package_show",
+        "title": "Read a matching catalog entry",
+        "inputs": [
+          [
+            "id",
+            "Dataset name or ID from the search."
+          ]
+        ]
+      }
+    ],
+    "note": "These are the standard CKAN routes linked by the portal. Confirm availability on the catalog before integrating."
+  },
+  "community-1464": {
+    "status": "docs",
+    "url": "https://data.colorado.gov/",
+    "date": "2026-12-22",
+    "purpose": "Find Colorado data for a community profile or a local map.",
+    "concepts": [
+      [
+        "Population",
+        "Compare income, age and education."
+      ],
+      [
+        "Recreation",
+        "Find park, hunting and cycling data."
+      ],
+      [
+        "Geospatial portal",
+        "Download spatial datasets for mapping."
+      ]
+    ]
+  },
+  "community-1472": {
+    "status": "docs",
+    "url": "https://search.dip.bundestag.de/api/v1/swagger-ui/",
+    "date": "2026-12-22",
+    "purpose": "Follow German parliamentary proceedings from an index entry to a printed paper.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/vorgang",
+        "title": "Browse proceedings"
+      },
+      {
+        "method": "GET",
+        "path": "/vorgang/{id}",
+        "title": "Inspect a proceeding",
+        "inputs": [
+          [
+            "id",
+            "Identifier of the proceeding."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/drucksache-text/{id}",
+        "title": "Read a printed paper and its metadata",
+        "inputs": [
+          [
+            "id",
+            "Identifier of the printed paper."
+          ]
+        ]
+      }
+    ],
+    "note": "Routes are relative to the DIP API’s v1 base."
+  },
+  "community-1487": {
+    "status": "docs",
+    "url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+    "date": "2026-12-22",
+    "purpose": "Track US federal notices before and after publication.",
+    "concepts": [
+      [
+        "Public inspection",
+        "Search upcoming documents by agency, term or document type."
+      ],
+      [
+        "Published documents",
+        "Use a document number to retrieve a publication from 1994 onwards."
+      ],
+      [
+        "Agencies",
+        "Look up organizations publishing in the register."
+      ]
+    ],
+    "note": "Results come in CSV or JSON. Split searches larger than 2,000 results by date range."
+  },
+  "community-1631": {
+    "status": "docs",
+    "url": "https://www.opendata.nhs.scot",
+    "date": "2026-12-22",
+    "purpose": "Track emergency waiting times and vaccination trends in Scotland.",
+    "concepts": [
+      [
+        "Emergency care",
+        "Find the monthly emergency department waiting times series."
+      ],
+      [
+        "Vaccination",
+        "Look up Scotland’s COVID-19 vaccination data."
+      ],
+      [
+        "Case counts",
+        "Compare daily cases with weekly statistics."
+      ]
+    ],
+    "extra": "https://docs.ckan.org/en/latest/api/",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/3/action/package_search",
+        "title": "Find a dataset",
+        "inputs": [
+          [
+            "q",
+            "Search the catalog for a phrase such as waiting times."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/3/action/package_show",
+        "title": "Read a matching catalog entry",
+        "inputs": [
+          [
+            "id",
+            "Dataset name or ID from the search."
+          ]
+        ]
+      }
+    ],
+    "note": "These are the standard CKAN routes linked by the portal. Confirm availability on the catalog before integrating."
+  },
+  "community-2714": {
+    "status": "docs",
+    "url": "https://opendata.euskadi.eus/api-euskalmet/-/api-de-euskalmet/",
+    "date": "2026-12-22",
+    "purpose": "Compare Basque Country weather forecasts with measurements from local stations.",
+    "concepts": [
+      [
+        "Forecast",
+        "Choose the region, zone or individual location."
+      ],
+      [
+        "Stations",
+        "Inspect sensors, measurements and station readings."
+      ],
+      [
+        "Coast",
+        "Check tide information or an ocean forecast."
+      ],
+      [
+        "Warnings",
+        "Look for forecast alerts."
+      ]
+    ],
+    "note": "Euskalmet provides a portal for requesting and renewing access keys."
+  },
+  "community-1449": {
+    "status": "spec",
+    "url": "https://dadosabertos.camara.leg.br/api/v2/api-docs",
+    "date": "2026-12-22",
+    "purpose": "Find Brazil’s federal deputies by state or party and open a member record.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/deputados",
+        "title": "Find deputies",
+        "inputs": [
+          [
+            "nome",
+            "Part of the parliamentary name."
+          ],
+          [
+            "siglaUf",
+            "State or Federal District abbreviation."
+          ],
+          [
+            "siglaPartido",
+            "Party abbreviation."
+          ],
+          [
+            "idLegislatura",
+            "Select a legislative term."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/deputados/{id}",
+        "title": "Read the deputy profile",
+        "inputs": [
+          [
+            "id",
+            "Numeric identifier for one deputy."
+          ]
+        ]
+      }
+    ],
+    "note": "The v2 list defaults to current deputies when no period is supplied."
+  },
+  "community-1483": {
+    "status": "docs",
+    "url": "https://www.fastdol.com/terms",
+    "date": "2026-12-22",
+    "purpose": "Check which US employer records contribute to a FastDOL profile.",
+    "concepts": [
+      [
+        "Workplace safety",
+        "OSHA enforcement and injury data."
+      ],
+      [
+        "Wages",
+        "Wage and Hour Division enforcement records."
+      ],
+      [
+        "Mine safety",
+        "Mine Safety and Health Administration data."
+      ],
+      [
+        "Employer matching",
+        "Profiles combine normalized names with state and ZIP code."
+      ]
+    ],
+    "note": "The provider describes a free tier of 25 requests per month."
+  },
+  "community-2726": {
+    "status": "docs",
+    "url": "https://www.data.gouv.fr/dataservices/api-donnees-climatologiques",
+    "date": "2026-12-22",
+    "purpose": "Compare historical station data with recent observations from Météo-France.",
+    "extra": "https://www.data.gouv.fr/dataservices/api-donnees-dobservation",
+    "concepts": [
+      [
+        "Climate records",
+        "Download station metrics as CSV at hourly, daily or monthly intervals."
+      ],
+      [
+        "Rainfall",
+        "Inspect rainfall in six-minute intervals."
+      ],
+      [
+        "Recent weather",
+        "Use the observation service for the previous 24 hours."
+      ],
+      [
+        "At sea",
+        "Look for hourly observations from equipped ships and moored buoys."
+      ]
+    ]
+  },
+  "community-1457": {
+    "status": "docs",
+    "url": "https://hri.fi/data/en_GB/dataset/espoon-ajantasa-asemakaava",
+    "date": "2026-12-22",
+    "purpose": "Explore Helsinki region planning data through Espoo’s detailed town plan.",
+    "concepts": [
+      [
+        "Town plan",
+        "Find the current plan symbol at a location."
+      ],
+      [
+        "Map tiles",
+        "Use the GeoTIFF position information in the GK25 system."
+      ],
+      [
+        "Attribution",
+        "Use the record’s citation information when publishing a map."
+      ]
+    ],
+    "note": "This is a specific example from the Helsinki Region Infoshare catalog."
+  },
+  "community-173": {
+    "status": "docs",
+    "url": "https://github.com/gurbaninow/api-public",
+    "date": "2026-12-22",
+    "purpose": "Review the archived REST interface for Gurbani and Shabad texts.",
+    "extra": "https://api.gurbaninow.com/",
+    "concepts": [
+      [
+        "Documentation",
+        "The project points to its wiki for historical request details."
+      ],
+      [
+        "Maintenance",
+        "The developers have deprecated the service and ended support."
+      ]
+    ],
+    "note": "Treat this as a historical reference."
+  }
+}

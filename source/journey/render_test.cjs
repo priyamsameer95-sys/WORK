@@ -163,7 +163,9 @@ async function main() {
     const row=extra.addServiceCard(additions[i],i);
     const model=extra.modelForApi(row,i+head.length,true);
     const ready=Object.hasOwn(routes,additions[i].id);
-    assert.equal(ready, additions[i].auth==='No key',additions[i].id);
+    const service=additions[i];
+    if(service.lane==='public_sources')assert.equal(ready,Boolean(service.url),service.id);
+    else assert.equal(ready,service.auth==='No key'&&service.id!=='world-v3-b00f1b9bf19e74',service.id);
     checkMarkup(model,cardMarkup(model),ready);
     assert.equal(extra.modelForApi(row,i+head.length,false).live,false);
   }

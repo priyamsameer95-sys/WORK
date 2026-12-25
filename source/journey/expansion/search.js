@@ -61,7 +61,7 @@ async function metadataIndex(pages,manifest) {
       while(rows.length+offset>=groups[group][0])group++;
       const [,source,place]=groups[group];
       const [id,title,date,by]=row;
-      const more=source==='hub'?row.slice(4,9).join(' '):source==='kr'?row[7]:'';
+      const more=source==='public'?row.slice(7).join(' '):source==='hub'?row.slice(4,9).join(' '):source==='kr'?row[7]:'';
       const terms=[source==='hub'?'hugging face huggingface':source==='archive'?'doi':source,
         place==='United Kingdom'?'uk united kingdom':place,by,date?.slice(0,4),more];
       rows.push(' '+normalize(id)+' \t '+normalize(title)+' \t '+normalize(terms.join(' '))+' ');

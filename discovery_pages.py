@@ -307,6 +307,10 @@ def request_details(r):
         else:
             content+=section("Base endpoint", "<pre><code>"+esc(endpoint)+"</code></pre>"
                              '<p class="note">No public example is listed. Check the provider for a complete request.</p>')
+    elif r.get("endpointTemplate"):
+        content+=section("Endpoint template", "<pre><code>"+esc(r["endpointTemplate"])+"</code></pre>")
+    elif r.get("listingType")=="Access reference":
+        content+=section("Access reference","<p>Follow the provider’s participation process. No public request is available here.</p>")
     elif r["kind"]=="api":
         content+=section("Request",'<p>No public example is listed. See the source for request details.</p>')
     controls = r.get("previewControls",[])
@@ -382,6 +386,15 @@ def record_page(r, related, topic_url):
         content+=section("How to use it",'<p>'+prose(r["usage"])+'</p>')
     if r.get("caveat"):
         content+=section("Before you start",'<p>'+prose(r["caveat"])+'</p>')
+    note=r.get("providerNote")
+    if note:
+        heading={"guidance":"Provider guidance","documentation":"Documentation notes","protocol":"Shared protocol guide"}[note["status"]]
+        detail='<ul>'+''.join('<li>'+prose(f)+'</li>' for f in note["facts"])+'</ul><p>'+prose(note["limitation"])+'</p>'
+        if note.get("source"):
+            detail+=link(note["source"],note["title"])
+        if note.get("versionSource"):
+            detail+=' · '+link(note["versionSource"],"Version changes")
+        content+=section(heading,detail)
     content+=request_details(r)
     if r.get("provenance") and r["provenance"]!=r.get("source"):
         refs.setdefault(r["provenance"],"Catalog reference")

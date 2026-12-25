@@ -1,0 +1,639 @@
+# Label synonyms separated by |. English describes the label, never an inferred wire key.
+위도|lat|latitude	Latitude
+경도|lon|lng|longitude	Longitude
+좌표정보X|X좌표|좌표X	X coordinate
+좌표정보Y|Y좌표|좌표Y	Y coordinate
+좌표체계	Coordinate system
+주소	Address
+상세주소	Detailed address
+위치	Location
+소재지	Location
+도로명주소|소재지도로명주소	Street address
+지번주소|소재지지번주소	Lot number address
+우편번호|도로명우편번호|소재지우편번호	Postal code
+시도코드	Province or metropolitan city code
+시도코드명|시도명|시도	Province or metropolitan city
+시군구명|시군구	City, county or district
+시군구코드	District code
+지역명|지역	Region
+지역코드	Region code
+읍면동|읍면동명	Local neighborhood
+개방자치단체코드	Publishing local authority code
+업종|업종명	Business category
+업체명|상호명	Business name
+사업장명|업소명	Establishment name
+영업상태명|영업상태	Operating status
+영업상태코드	Operating status code
+상세영업상태명	Detailed operating status
+상세영업상태코드	Detailed operating status code
+인허가일자|허가일자	Permit date
+인허가취소일자	Permit cancellation date
+폐업일자	Closure date
+개업일자	Opening date
+휴업시작일자	Temporary closure start
+휴업종료일자	Temporary closure end
+의료기관명|요양기관명	Healthcare provider name
+개폐업구분	Opening or closure category
+요양종별명	Facility category
+표시과목명	Specialty
+기관명	Organization name
+관리기관명	Managing organization
+시설유형	Facility type
+시설구분	Facility category
+명칭	Name
+대표자명	Representative
+연락처	Contact
+관리기관전화번호	Managing organization phone
+전화번호|전화|연락전화번호	Phone number
+팩스번호	Fax number
+이메일	Email
+홈페이지|홈페이지주소|홈페이지URL	Website
+일련번호|연번	Serial number
+고유번호	Unique number
+관리번호	Record number
+사업자등록번호	Business registration number
+등록번호	Registration number
+순번	Order
+번호	Number
+품목명	Item name
+제품명	Product name
+제목	Title
+내용	Content
+설명	Description
+비고	Remarks
+상세내용|세부내용	Details
+통계대상명	Statistical category
+대상센터명|대상센터이름	Center name
+건수분자값	Count numerator
+전체건수분자값	Total count numerator
+환자수분자값	Patient count numerator
+전체환자수분모값	Total patient count denominator
+환자성별코드	Patient sex code
+환자연령	Patient age
+연령	Age
+연령별	Age group
+성별	Sex
+성별코드	Sex code
+남자	Male
+여자	Female
+계|합계|총계	Total
+건수	Count
+인구수	Population
+세대수	Households
+수량	Quantity
+금액	Amount
+면적	Area
+브랜드명	Brand name
+가맹사업기준년도	Franchise reference year
+브랜드관리번호	Brand record number
+대상년월from	Start year and month
+대상년월to	End year and month
+연도|년도	Year
+기준연도|기준년	Reference year
+기준월	Reference month
+기준년월|기준연월	Reference year and month
+기준일|기준일자	Reference date
+일자|날짜	Date
+등록일|등록일자	Registration date
+등록일시	Registration time
+조사년도|조사연도	Survey year
+조회연도|조회년도	Search year
+사업연도|사업년도	Business year
+조회시작일|시작일자|조회시작일자|시작일	Start date
+조회종료일|종료일자|조회종료일자|종료일	End date
+조회시작월	Start month
+조회종료월	End month
+연도(시작)|년도(시작)	Start year
+연도(종료)|년도(종료)	End year
+데이터기준일자|데이터기준일	Data reference date
+최종수정시점|최종수정일자|최종수정일	Last update
+데이터갱신시점	Updated at
+데이터갱신구분	Update type
+시도구분	Province category
+시간	Time
+기온	Air temperature
+강수량	Precipitation
+수온	Water temperature
+풍속	Wind speed
+습도	Humidity
+거리	Distance
+노선명	Route name
+노선번호	Route number
+노선ID|노선식별ID|노선아이디	Route ID
+정류장명|정류소명	Stop name
+정류장번호|정류소번호	Stop number
+정류장ID|정류소ID	Stop ID
+기점명	Start point
+종점명	Destination
+도착시간	Arrival time
+마번	Horse number
+마명	Horse name
+한글국가명	Country name in Korean
+국가코드	Country code
+ISO2자리코드	Two-letter ISO code
+제공기관|제공기관명	Provider
+검색어|검색키워드|검색단어	Search term
+검색조건	Search criteria
+검색범위	Search scope
+구분	Category
+분류	Classification
+종류	Type
+타입	Type
+결과형식|데이터타입|자료형태|데이터형식|응답의데이터타입|데이터포맷|호출문서|응답데이터형식|응답유형|응답자료형식|결과타입|응답타입|출력형식|요청자료형식|수신문서형식|응답형식	Data format
+서비스키|인증키|서비스인증키|공공데이터포털에서받은인증키|공공데이터포털에서발급받은인증키|servicekey|공공데이터포털에서발급한인증키	Service key
+페이지번호|페이지|pageNo	Page number
+페이지수	Page count
+페이지크기|페이지당데이터수|한페이지당표출데이터수|한페이지결과수|numOfRows	Results per page
+시작페이지|쿼리페이지시작점	Starting page
+결과메시지|결과메세지|응답의결과메세지|응답의결과메시지	Result message
+결과코드|응답의결과코드	Result code
+총데이터수|전체결과수|데이터총개수|전체건수|총건수|totalCount	Total results
+목록리스트|items	Items
+item|row	Item
+바디|body|응답데이터의바디	Response body
+헤더|header|응답데이터의헤더	Response header
+응답데이터의수|현재결과수	Results returned
+조회수	View count
+검역감염병	Quarantinable disease
+건물용도코드	Building use code
+가맹본부관리번호	Franchisor record number
+분류일련번호	Category identifier
+기타	Other details
+경주번호	Race number
+경주일자	Race date
+경마장번호	Racetrack number
+시행경마장명	Racetrack name
+기수명	Jockey name
+조교사명	Trainer name
+법인등록번호	Corporation registration number
+법인명	Corporation name
+법인코드	Corporation code
+기관코드	Organization code
+기관ID	Organization ID
+기관전화번호	Organization phone
+부서명	Department
+수정일시|수정일자|수정일	Updated
+값	Value
+구분명	Category name
+카테고리	Category
+유형	Type
+저자	Author
+작성자	Author
+작성일	Creation date
+파일명	Filename
+업로드파일명	Uploaded filename
+원본파일명	Original filename
+사진데이터경로	Photo location
+사진파일리스트	Photo files
+사진명	Photo name
+영문국가명	Country name in English
+국가명	Country name
+월	Month
+년월	Year and month
+시작년월	Start year and month
+종료년월	End year and month
+종목명	Category name
+종목영문명	Category in English
+품목	Item
+상품명	Product
+사업명	Project
+시설명	Facility name
+지정일자	Designation date
+주소지|소재지주소	Address
+구군	District
+시군	City or county
+소재지시군구명	Location district
+소재지시도명	Location province
+소재지읍면동명	Location neighborhood
+도로명|도로의명칭	Road name
+도로의지정노선번호	Road route number
+도로노선의명칭	Route name
+법정동코드	Legal neighborhood code
+법정동시도코드	Legal province code
+법정동시군구코드	Legal district code
+도명칭	Province
+발전소명	Power plant name
+연료명	Fuel name
+플랜트명	Plant name
+단위코드	Unit code
+단위|단위명	Unit
+최고기온	High temperature
+최저기온	Low temperature
+강우량(금일)	Rainfall today
+강우량(전일)	Rainfall yesterday
+격자번호	Grid cell number
+16방위코드	Direction code
+지역구분	Area category
+장소	Place
+지사명	Branch name
+운영기관명	Operator
+건물명	Building name
+주차장명	Parking lot
+건물소유구분명	Ownership category
+상호	Trading name
+인허가번호	Permit number
+허가번호	Permit number
+허가일	Permit date
+상태	Status
+신고일자	Filing date
+영업장면적	Business floor area
+업종대분류명	Industry group
+업종중분류명	Industry category
+영업상태코드와일치하는값	Operating status code match
+인허가일자미만의값	Permit issued before
+인허가일자이상의값	Permit issued on or after
+사업장명을(를)포함하는값	Establishment name contains
+사업자명을(를)포함하는값	Business name contains
+도로명주소을(를)포함하는값	Street address contains
+데이터갱신시점이상의값	Updated on or after
+데이터갱신시점미만의값	Updated before
+데이터기준일자(YYYYMMDD)미만의값(해당일자기준의상태값을확인할수있습니다.)	Record date before
+데이터작성기준일자|YYYYMMDD기준일자	Reference date
+검색값과기준일자가일치하는데이터를검색	Exact reference date
+기준일자가검색값보다작은데이터를검색	Reference date before
+조회결과구분.광역시도단위:1	Location level, 1 indicates province
+인증키.공공데이터포털에서발급받은인증키|인증키(서비스키)|인증키(공공데이포털발급)	Service key
+서비스명(어플명)	Application name
+자료형태:xml|타입.XML	XML format
+JSON방식호출|JSON방식으로호출시파라미터resultType=json입력	JSON request
+xml방식호출	XML request
+XML/JSON여부|응답받을xml/json타입|xml(기본값)또는json|json/xml중택1|응답형태[기본값:json]|데이터형식변경|데이터유형|리턴타입|returnType|자료요청형식|응답받을자료형식|응답포멧	Data format
+데이터표준	Data standard
+데이터표출방식	Display format
+OS구분:IOS(아이폰)	Operating system, iOS option
+검색키워드를입력하세요(예)K국문	Keyword, K for Korean
+너비|반환이미지의너비(픽셀)	Image width
+높이|반환이미지의높이(픽셀)	Image height
+응답최대값	Response limit
+검색건수	Search result count
+목록에서요청할페이지번호|page|데이터표출페이지|현재페이지번호|페이지번호기본값:1|페이지번호.기본값:1	Page number
+마지막페이지번호	Last page
+한페이지당데이터개수기본값:10|perPage|페이지노출건수|데이터요청에서한번에가져올목록의수	Results per page
+총갯수|전체데이터의총수|전체데이터개수|전체데이터수|전체응답결과수	Total results
+가져온결과개수|응답결과수|현재데이터수|데이터항목수|목록건수	Results returned
+수신문서양식|수신문서형|수신문자형	Data format
+순서	Order
+줄수	Line count
+응답코드|API호출결과의상태코드|응답메시지코드|결과코드(K0)	Result code
+응답메세지|응답메시지내용|API호출결과의상태	Result message
+대상컬럼	Target column
+내림차순여부	Descending order
+오름차순여부	Ascending order
+전체페이지수	Page count
+제목명|타이틀	Title
+비고내용	Remarks
+전시명	Exhibition name
+사용여부	Usage status
+드론	Drone
+운행일자	Service date
+시작날짜|검색시작일	Start date
+검색종료일	End date
+아이돌봄기관번호	Childcare organization number
+동물국문명	Animal name in Korean
+동물연령	Animal age
+동물성별	Animal sex
+구조일시	Rescue time
+구조결과	Rescue outcome
+구조결과일자	Rescue outcome date
+발견일시	Discovery time
+멸종위기등급	Conservation status
+등록체중	Recorded weight
+학명	Scientific name
+사례수	Case count
+시즌명	Season name
+공고번호	Notice number
+공고명	Notice title
+공고관리번호	Notice record number
+공매번호	Auction number
+접수번호	Application number
+계약일자	Contract date
+계약시작일	Contract start date
+계약종료일	Contract end date
+계약명	Contract name
+계약업체명	Contractor
+발주기관명	Purchasing organization
+발주기관코드	Purchasing organization code
+수요기관명	Ordering organization
+수요기관코드	Ordering organization code
+금융회사명	Financial institution
+등급|등급명	Grade
+등급코드	Grade code
+ISIN코드|국제채권식별번호.유가증권(채권)의국제인증고유번호	International securities identifier
+감정평가금액(원)	Appraised value in won
+물건명	Item name
+온비드공고번호	OnBid notice number
+도매시장명	Wholesale market
+도매시장코드	Wholesale market code
+상품대분류명	Product group
+상품대분류코드	Product group code
+상품중분류명	Product category
+상품소분류명	Product subcategory
+IMO번호	IMO number
+선박명	Ship name
+선박한글명	Name of ship in Korean
+선박국적코드	Ship nationality code
+선박종류명	Ship type
+선박종류코드	Ship type code
+국제총톤수	Gross tonnage
+계선장소명	Mooring location
+원산지명	Origin
+수출국	Exporting country
+제조국	Country of manufacture
+수입업체명	Importer
+유통기한종료일자	End of shelf life
+원재료명	Ingredient
+제품명(한글)	Product name in Korean
+제품명(영문)	Product name in English
+제품구분	Product category
+품목기준코드	Product reference code
+편명	Flight number
+마스터편명	Primary flight number
+정기운항시작일	Scheduled service starts
+정기운항종료일	Scheduled service ends
+코드쉐어여부	Code sharing
+ARVL_STN_CD	Arrival station code
+ARVL_STN_NM	Arrival station
+처리일자	Processing date
+시행기관명	Implementing organization
+관련부처	Responsible ministry
+개요	Overview
+대분류명	Main category
+(개폐업휴업구분)전체:0,개업:1,폐업:2,휴업:3	Facility status, all 0, opening 1, closing 2, temporary closure 3
+(요양기관구분)전체:0,병원:1,약국:2	Facility type, all 0, hospital 1, pharmacy 2
+키워드	Keyword
+대분류코드	Top-level category code
+소분류코드	Subcategory code
+중분류코드	Intermediate category code
+행정구역명	Administrative area
+행정구역코드	Administrative area code
+장기요양기관이름	Long-term care facility
+등록일검색끝날짜	Registration end date
+등록일검색시작날짜	Registration start date
+글번호	Post number
+NCS대분류코드(예"01")	NCS main category code
+NCS소분류코드(예"01")	NCS subcategory code
+공사시작일	Construction start date
+공사종료일	Construction end date
+자치구	District
+공공데이터포털에서발급받은인증키(등록후반영)	Service key
+배달국	Delivery office
+집배코드	Delivery code
+IPC분류코드|IPC코드	IPC classification code
+처방명	Prescription name
+처방코드	Prescription code
+구성약재	Medicinal ingredients
+논문제목	Paper title
+논문발행일	Publication date
+국문코드명	Code name in Korean
+영문코드명	Code name in English
+코드번호	Code number
+양방명칭	Western medical term
+한방명칭	Traditional Korean medical term
+영문명칭	English name
+병증명	Condition name
+병증코드	Condition code
+DB공개일자	Database release date
+국가국문명	Country name in Korean
+국가영문명	Country name in English
+대학국문명	University name in Korean
+대학현지어명	Local university name
+박사과정운영여부	Doctoral program availability
+CNTRCT_CNCLS_BGNDE	Contract signing start date
+CNTRCT_CNCLS_ENDDE	Contract signing end date
+ADDR	Address
+BUILDING_NM	Building name
+CERTIFY_DATE	Certification date
+CERTIFY_GRADE	Certification grade
+REGION_NM	Region name
+REQ_DATE	Request date
+REQ_CNT	Request count
+MATCH_CNT	Match count
+MBR_CNT	Member count
+ACCMLT_MBR_CNT	Cumulative member count
+ROUTE_NM	Route name
+ROUTE_NO	Route number
+RUN_DSTNC	Route distance
+STN_CD	Station code
+STN_NM	Station name
+TRN_NO	Train number
+대기고객수	Customers waiting
+부점목록	Branch list
+부점코드	Branch code
+창구목록	Counter list
+건물번호	Building number
+지자체코드	Local authority code
+소관부처	Responsible ministry
+부서	Department
+결과값	Result value
+실적	Performance
+운영시간	Opening hours
+운영기간	Operating period
+강좌명	Course name
+교육과정	Curriculum
+신청기간	Application period
+신청방법	Application method
+행사명	Event name
+장소명	Venue name
+시작일시	Start time
+종료일시	End time
+점포명	Store name
+센터명	Center name
+등록여부	Registration status
+결과	Result
+공사명	Construction project name
+회사명|기업명	Company
+보호구역ID	Protected area ID
+체험명	Activity name
+분류명	Classification
+입장료	Admission fee
+이용요금	Usage fee
+개장시간	Opening time
+주차면수	Parking spaces
+주차구획수	Parking bays
+도서관명	Library name
+도로명주소(지번주소)	Street and lot address
+관광지명	Attraction
+영업시간	Business hours
+사업자명	Business owner name
+의료기기품목명	Medical device name
+업허가번호	Business license number
+업체코드	Business code
+품목코드	Item code
+품명	Product name
+업종코드	Industry code
+식품유형	Food type
+제조사	Manufacturer
+갱신년도	Update year
+총사업자수	Total businesses
+판단기준	Assessment criteria
+영문명	English name
+한글명	Korean name
+사진	Photo
+결제금액	Amount paid
+게시일	Publication date
+조직명	Organization name
+종류명	Type name
+측정일자	Measurement date
+측정시간	Measurement time
+측정값	Measured value
+관측소명	Observation station
+관측일자	Observation date
+측정소명	Monitoring station
+출발지	Origin
+도착지	Destination
+차량번호	Vehicle number
+정류장순번	Stop sequence
+자료기준일자	Reference date
+신청일자	Application date
+접수일자	Filing date
+접수일시	Filing time
+공고일자	Notice date
+휴관일	Closed days
+처리상태	Processing status
+계약금액	Contract amount
+월별	Month
+감정평가금액	Appraised value
+매매가격	Sale price
+가격	Price
+단가	Unit price
+가격정보	Price information
+산업분류	Industry classification
+과정명	Course title
+기관구분	Organization type
+근무지	Work location
+모집인원	Vacancies
+연락처(전화번호)	Phone number
+기준연월일	Reference date
+하수처리장구분명	Wastewater treatment plant type
+기준시간	Reference time
+등록년월	Registration year and month
+접수건수	Submissions
+취급년월	Reporting year and month
+통계값	Statistical value
+페이지데이터개수|페이지사이즈|페이지당갯수	Results per page
+실태조사값	Survey value
+실태조사값설명	Survey value description
+실태조사대상명	Survey population
+실태조사연도	Survey year
+실태조사코드값	Survey code
+실태조사코드그룹명	Survey code group
+실태조사코드명	Survey code name
+실태조사항목명	Survey variable
+실태조사항목번호	Survey variable number
+계측값	Measured value
+단체번호	Organization number
+신청번호	Application number
+분석일자	Analysis date
+계측구분명	Measurement type
+계측단위	Measurement unit
+계측태그명	Measurement label
+개정이유및주요내용	Reason and scope of revision
+관보구분	Gazette type
+관보발행일자	Gazette date
+관보번호	Gazette number
+관보제목	Gazette title
+근거법령명|근거법령	Enabling legislation
+발행기관명|발행기관	Issuing organization
+발행시작일자	Publication start date
+발행종료일자	Publication end date
+정정여부	Correction status
+테마구분	Theme category
+빈도구분(년)	Frequency in years
+행정동코드	Neighborhood code
+생성일시	Creation time
+그룹명	Group name
+가동시간	Operating time
+태그	Tag
+서비스아이디	Service ID
+일자검색시작	Start date
+일자검색종료	End date
+요일구분	Day of week
+기점정류장ID	First stop ID
+남은정류장수	Remaining stops
+노선구분	Route type
+노선방면	Route direction
+공고기간	Notice period
+지점명	Location name
+항코드	Port code
+항명	Port name
+기간	Period
+사용일자	Usage date
+이용기간	Availability period
+코드명	Code name
+버스정류장명	Bus stop name
+학교명	School name
+급여	Pay
+사용자수	User count
+배차간격	Service interval
+작성일자	Creation date
+연구과제명	Research project title
+대표전화번호	Main phone number
+유형명	Type name
+농장명	Farm name
+자료명	Reference title
+출발시간	Departure time
+소속기관명	Affiliated organization
+프로그램명	Program name
+활동명	Activity name
+운영일자	Operating date
+인원수	People count
+급여액	Benefit amount
+참가비	Participation fee
+비용	Cost
+제공일자	Release date
+측정일시	Measurement time
+측정항목	Measurement category
+폐업일	Closure date
+연월	Year and month
+진행상태	Progress
+공지사항제목	Notice title
+공고제목	Notice title
+합격자수	Successful candidates
+대회명	Competition name
+검사일자	Inspection date
+평균값	Average
+최대값	Maximum
+최소값	Minimum
+제조업체명	Manufacturer
+대표주소	Primary address
+조사일자	Survey date
+방영일자	Broadcast date
+연령대	Age group
+사망자수	Deaths
+사고건수	Incidents
+교통량	Traffic volume
+사용량	Usage volume
+자산총계	Total assets
+인원	Headcount
+일시	Date and time
+기준일시	Reference time
+측정소	Monitoring station
+농도	Concentration
+읍면동코드	Neighborhood code
+권역명	Area
+브랜드	Brand
+업종명칭	Business type
+상세분류	Detailed category
+목록명	List name
+취소일자	Cancellation date
+지정번호	Designation number
+누적건수	Cumulative count
+비율	Ratio
+점수	Score
+소재지도로명	Street name
+지도URL	Map link
+교육기관명	Training provider
+법령명	Legislation
+관할기관명	Responsible authority
+추천인원	Recommended number of people
+발전량	Energy output
+참여자수	Participants
+입장인원	Admissions
+규모	Scale
+용도	Use
+연락전화	Phone number
+역명	Station name
+출발역	Departure station
+도착역	Arrival station
+구조	Structure
+기준년도	Reference year

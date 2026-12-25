@@ -226,15 +226,30 @@ function manualTrial(help,seed='',advanced=false){
 // The hosted edition is static. Only the loopback edition has a local relay.
 const hostedIndex = typeof document!=='undefined' && document.documentElement?.hasAttribute?.('data-hosted')===true;
 function browserRequest(opt,signal){
-  const url=directURL(opt.url);
+  let url=directURL(opt.url);
+  // Permit only the two exact reviewed, read-only SELECTs, and Denmark's
+  // encoded geography parameter. The pasted-URL checker stays unchanged.
+  if(!url&&(!opt.method||opt.method==='GET')&&typeof extension!=='undefined'){
+    const item=extension.publicItems;
+    const fixed=['api-0158','api-0319'].some(id=>item?.[id]?.checkedURL===opt.url);
+    const dk=item?.['api-0121']?.checkedURL;
+    if(fixed||(dk&&['2024K1','2024K2','2024K3','2024K4'].some(t=>dk.replace('Tid=2024K1','Tid='+t)===opt.url))){
+      url=new URL(opt.url);
+    }
+  }
   if(!url)throw Error('This URL cannot be previewed safely in the browser. Open the provider documentation.');
   const method=opt.method||'GET';
   const headers={};
+  const nsw=method==='GET'&&['OnlineCDC','OnlineDA'].some(name=>
+    opt.url==='https://api.apps1.nsw.gov.au/eplanning/data/v0/'+name);
+  if(nsw&&(opt.headers?.PageNumber!=='1'||opt.headers.PageSize!=='1'||
+    opt.headers.filters!=='{"filters":{"LodgementDateFrom":"2026-10-01","LodgementDateTo":"2026-10-20"}}'||
+    Object.keys(opt.headers).length!==3))throw Error('Use the provider for this request.');
   for(const [k,v] of Object.entries(opt.headers||{})){
     // Our relay identifies itself. Browsers supply their own User-Agent.
     // Never discard a provider's required header to make a preset appear runnable.
     if(k==='User-Agent' && /^CommonIndices\/2\.0(?: \(public API directory, interactive preview\)| \(https:\/\/github\.com\/priyamsameer95-sys\/WORK\))?$/.test(v))continue;
-    if(!/^(accept|content-type|x-v)$/i.test(k))throw Error('Use the provider for this request.');
+    if(!nsw&&!/^(accept|content-type|x-v)$/i.test(k))throw Error('Use the provider for this request.');
     headers[k]=v;
   }
   const init={method,headers,signal,mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'};
@@ -245,7 +260,15 @@ function browserRequest(opt,signal){
 // The client, facets, result actions and editor share exactly one eligible set.
 // Keep local relay plans and the offline sample pack intact.
 function configureHostedPlans(plans,cards,gaps){
+  const localOnly=new Set(typeof extension!=='undefined'?extension.localOnly:[]);
+  const unavailable=new Set(typeof extension!=='undefined'?extension.unavailableDefaults:[]);
   for(const [id,options] of Object.entries(plans)){
+    if(localOnly.has(id)||unavailable.has(id)){
+      plans[id]=[];
+      if(cards[id])cards[id][9]=0;
+      gaps[id]=localOnly.has(id)?'The provider responded through the local tester. Direct browser access failed.':'The last request failed. Check the provider guide before trying again.';
+      continue;
+    }
     const allowed=options.filter(opt=>{
       try{browserRequest(opt);return true;}catch{return false;}
     });

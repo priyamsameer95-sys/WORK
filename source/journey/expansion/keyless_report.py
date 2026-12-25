@@ -1,38 +1,45 @@
 """Export the exact No API key facet with direct links and outstanding gaps."""
 from collections import Counter
-import csv,json
+import csv,gzip,json
 from card_parts import dest
 from .coverage import PUBLIC
-from .verify import decode
 from .export import safe
 
 def publish():
-    with (dest/'Catalog.csv').open(encoding='utf-8-sig') as f:
-        core={r['listing_id']:r for r in csv.DictReader(f)}
-    extra={r['id']:r for r in decode(json.loads((dest/'expansion.json').read_text())['services'])}
+    # The searchable export already applies reviewed public and regional
+    # corrections. The legacy register is authoritative only for tester state.
+    with gzip.open(dest/'Searchable-APIs.csv.gz','rt',encoding='utf-8-sig',newline='') as f:
+        catalog={}
+        for entry in csv.DictReader(f):
+            if entry['id'] in catalog:raise ValueError('Duplicate API '+entry['id'])
+            catalog[entry['id']]=entry
     report=json.loads((dest/'report.json').read_text())
     rows=[]
     count=Counter()
-    with (dest/'Tester-coverage.csv').open(encoding='utf-8-sig') as f:
+    seen=set()
+    with (dest/'Tester-coverage.csv').open(encoding='utf-8-sig',newline='') as f:
         for r in csv.DictReader(f):
             if r['Visibility']!='Searchable':continue
             sid=r['ID']
-            if sid in core:
-                item=core[sid]
-                if item['access'] not in PUBLIC:continue
-                area=item['coverage']
-            else:
-                item=extra[sid]
-                if item['auth']!='No key':continue
-                area=item['country']
+            if sid in seen or sid not in catalog:raise ValueError('Tester row mismatch '+sid)
+            seen.add(sid)
+            item=catalog[sid]
+            if item['access'] not in (*PUBLIC,'No key'):continue
+            area=item['region']
             mode=r['Tester']
             count[mode]+=1
             reason=r['Basis or gap']
-            if mode=='Fixed GET':reason='The prepared request has no documented variable inputs.'
+            fields=r['Editable parameters']
+            if mode=='Fixed GET':reason='The prepared GET uses fixed inputs. See the provider guide for other options.'
+            if mode=='Editable' and not fields and int(r['Presets'])>1:
+                fields=f"Choose from {r['Presets']} presets"
             if mode=='Browser only' and reason=='Reference link only':
                 reason='Requires a public GET from the provider. No confirmed example in this listing.'
-            rows.append([area or 'Unspecified',sid,r['Listing'],mode,r['Editable parameters'],reason,r['Source'],r['Guide']])
-    assert dict(count)==report['tester']['displayedNoKey']
+            rows.append([area or 'Unspecified',sid,item['title'],mode,fields,reason,item['documentation'],item['local_details']])
+    if seen!=set(catalog) or len(seen)!=report['apis']:
+        raise ValueError('Searchable export and active tester inventory differ. Rebuild the catalog first.')
+    if dict(count)!=report['tester']['displayedNoKey']:
+        raise ValueError('Keyless counts differ from the browser facets. Rebuild the catalog first.')
     priority=['Provider','Browser only','Fixed GET','Editable','Browser POST']
     rows.sort(key=lambda r:(r[0]!='India',priority.index(r[3]),r[0],r[2]))
     output=dest/'Keyless-coverage.csv'

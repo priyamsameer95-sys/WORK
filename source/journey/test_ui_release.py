@@ -70,7 +70,11 @@ const fetch=(address,init)=>{
       else assert.ok(testerGaps[id],id);
       for(const option of prev){
         if(active.some(x=>JSON.stringify(x)===JSON.stringify(option)))continue;
-        await assert.rejects(hostedRead(option,null),/Use the provider|cannot be previewed safely/);
+        if(extension.localOnly.includes(id)||extension.unavailableDefaults.includes(id)){
+          assert.equal(active.length,0);
+          assert.equal(listed,0);
+          assert.match(testerGaps[id],/browser access failed|last request failed/);
+        }else await assert.rejects(hostedRead(option,null),/Use the provider|cannot be previewed safely/);
         rejected++;
       }
       disabled.push([id,prev.length-active.length]);
@@ -88,7 +92,21 @@ const fetch=(address,init)=>{
   assert.throws(()=>browserRequest({...chicago,url:'http://localhost:8888'},null));
   assert.ok(count>2000&&requests>=count);
   assert.equal(special,4);
-  assert.equal(requests+rejected,2187);
+  for(const sid of ['community-24','community-41','community-54','community-1181','community-2637']){
+    assert.ok(!original[sid]?.length&&testerGaps[sid]!=='manual',sid);
+  }
+  assert.equal(requests+rejected,2214);
+  assert.equal(extension.localOnly.length,26);
+  for(const id of extension.localOnly){
+    assert.ok(original[id]?.length,id);
+    assert.equal(plans[id].length,0,id);
+  }
+  for(const id of ['api-0158','api-0319','api-0121']){
+    const preset=plans[id][0];
+    assert.ok(preset);
+    assert.equal(directURL(preset.url),null);
+    assert.throws(()=>browserRequest({...preset,url:preset.url+'&key=invalid'}));
+  }
   console.log(JSON.stringify({count,special,requests,rejected,partial,disabled}));
 })().catch(err=>{console.error(err);process.exitCode=1});
 """)

@@ -1,0 +1,326 @@
+{
+  "public-dk-002": {
+    "url": "https://admin.opendata.dk/api/3/action/package_search?q=cykel&rows=1&fl=title,name",
+    "format": "json",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Search",
+        "type": "text"
+      },
+      {
+        "key": "rows",
+        "label": "Rows",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://admin.opendata.dk/api/3/action/help_show?name=package_search"
+  },
+  "api-0121": {
+    "url": "https://api.statbank.dk/v1/data/FOLK1A/JSONSTAT?lang=en&Tid=2024K1&OMR%C3%85DE=000",
+    "format": "json",
+    "fields": [
+      {
+        "key": "Tid",
+        "label": "Quarter",
+        "type": "enum",
+        "values": [
+          "2024K1",
+          "2024K2",
+          "2024K3",
+          "2024K4"
+        ]
+      }
+    ],
+    "evidence": "https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api"
+  },
+  "api-0119": {
+    "url": "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items?parameterId=temp_dry&limit=1&sortorder=observed,DESC",
+    "format": "json",
+    "fields": [
+      {
+        "key": "limit",
+        "label": "Rows",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://www.dmi.dk/friedata/dokumentation/meteorological-observation-api"
+  },
+  "api-0158": {
+    "url": "https://data.europa.eu/sparql?query=SELECT%20%3Fdataset%20WHERE%20%7B%3Fdataset%20a%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23Dataset%3E%7D%20LIMIT%202&format=application%2Fsparql-results%2Bjson",
+    "format": "json",
+    "fields": [],
+    "evidence": "https://data.europa.eu/data/sparql?locale=en"
+  },
+  "public-fi-006": {
+    "url": "https://api.finto.fi/rest/v1/yso/search?query=koulu*&lang=fi&maxhits=2",
+    "format": "json",
+    "fields": [
+      {
+        "key": "query",
+        "label": "Search",
+        "type": "text"
+      },
+      {
+        "key": "maxhits",
+        "label": "Rows",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://api.finto.fi/doc/"
+  },
+  "api-0166": {
+    "url": "https://pxdata.stat.fi/pxweb/api/v1/en/StatFin/?query=population",
+    "format": "json",
+    "fields": [
+      {
+        "key": "query",
+        "label": "Search",
+        "type": "text"
+      }
+    ],
+    "evidence": "https://stat.fi/media/uploads/org_en/avoindata/px-web_api-help.pdf"
+  },
+  "public-fi-008-2": {
+    "url": "https://api.hankeikkuna.fi/api/v2/teemat",
+    "format": "json",
+    "fields": [],
+    "evidence": "https://api.hankeikkuna.fi/api"
+  },
+  "api-0164": {
+    "url": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Asimple&place=Helsinki&parameters=t2m&timestep=60&starttime=2026-06-01T08%3A00%3A00Z&endtime=2026-06-01T10%3A00%3A00Z",
+    "format": "xml",
+    "fields": [
+      {
+        "key": "place",
+        "label": "Place",
+        "type": "text"
+      }
+    ],
+    "evidence": "https://en.ilmatieteenlaitos.fi/open-data"
+  },
+  "public-fi-010": {
+    "url": "https://opintopolku.fi/konfo-backend/external/search/koulutukset?keyword=matematiikka&size=1&lng=fi",
+    "format": "json",
+    "fields": [
+      {
+        "key": "keyword",
+        "label": "Keyword",
+        "type": "text"
+      },
+      {
+        "key": "size",
+        "label": "Rows",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://opintopolku.fi/konfo-backend/swagger/"
+  },
+  "community-1096": {
+    "url": "https://ifsc.razorpay.com/HDFC0CAGSBK",
+    "format": "json",
+    "fields": [
+      {
+        "key": "ifsc",
+        "label": "Branch IFSC",
+        "type": "identifier",
+        "path": 0
+      }
+    ],
+    "evidence": "https://ifsc.razorpay.com/"
+  },
+  "public-in-010-2": {
+    "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=IN&page%5Bnumber%5D=1&page%5Bsize%5D=1",
+    "format": "json",
+    "fields": [
+      {
+        "key": "page[number]",
+        "label": "Page",
+        "type": "integer",
+        "min": 1,
+        "max": 20
+      },
+      {
+        "key": "page[size]",
+        "label": "Rows",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://api.gleif.org/docs"
+  },
+  "community-2473": {
+    "url": "https://api.postalpincode.in/pincode/110001",
+    "format": "json",
+    "fields": [
+      {
+        "key": "pincode",
+        "label": "Postal PIN",
+        "type": "identifier",
+        "path": 1
+      }
+    ],
+    "evidence": "https://www.postalpincode.in/Api-Details"
+  },
+  "public-in-034": {
+    "url": "https://indiandataproject.org/data/budget/2025-26/summary.json",
+    "format": "json",
+    "fields": [],
+    "evidence": "https://indiandataproject.org/open-data"
+  },
+  "public-no-005-1": {
+    "url": "https://data.udir.no/kl06/v201906/laereplaner-lk20/NOR01-06",
+    "format": "json",
+    "fields": [],
+    "evidence": "https://www.udir.no/om-udir/data/kl06-grep/"
+  },
+  "api-0221": {
+    "url": "https://data.ssb.no/api/pxwebapi/v2/tables?lang=en&pageNumber=1&pageSize=3",
+    "format": "json",
+    "fields": [
+      {
+        "key": "pageNumber",
+        "label": "Page",
+        "type": "integer",
+        "min": 1,
+        "max": 20
+      },
+      {
+        "key": "pageSize",
+        "label": "Rows",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://www.ssb.no/en/api/pxwebapiv2"
+  },
+  "api-0319": {
+    "url": "https://admin.dataportal.se/sparql?query=SELECT%20%3Fservice%20WHERE%20%7B%3Fservice%20a%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23DataService%3E%7D%20LIMIT%202",
+    "format": "json",
+    "fields": [],
+    "evidence": "https://docs.dataportal.se/dcat/docs/sparql/"
+  },
+  "public-se-003": {
+    "url": "https://api.skolverket.se/syllabus/v1/subjects/GRGRMAT01",
+    "format": "json",
+    "fields": [],
+    "evidence": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-laroplaner-kurs--och-amnesplaner"
+  },
+  "public-se-005": {
+    "url": "https://api.skolverket.se/planned-educations/v4/compact-education-events?page=0&size=2",
+    "format": "json",
+    "fields": [
+      {
+        "key": "page",
+        "label": "Page",
+        "type": "integer",
+        "min": 0,
+        "max": 20
+      },
+      {
+        "key": "size",
+        "label": "Rows",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://api.skolverket.se/planned-educations/swagger-ui/index.html"
+  },
+  "public-se-007": {
+    "url": "https://api.researchdata.se/oai-pmh?verb=ListMetadataFormats",
+    "format": "xml",
+    "fields": [],
+    "evidence": "https://docs.researchdata.se/api/"
+  },
+  "api-0255": {
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables?lang=en&query=education&pageNumber=1&pageSize=3",
+    "format": "json",
+    "fields": [
+      {
+        "key": "query",
+        "label": "Search",
+        "type": "text"
+      },
+      {
+        "key": "pageNumber",
+        "label": "Page",
+        "type": "integer",
+        "min": 1,
+        "max": 20
+      },
+      {
+        "key": "pageSize",
+        "label": "Rows",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://www.scb.se/en/services/open-data-api/pxwebapi/pxwebapi-2.0/"
+  },
+  "public-se-010-1": {
+    "url": "https://jobsearch.api.jobtechdev.se/search?q=systemutvecklare&limit=0",
+    "format": "json",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Search",
+        "type": "text"
+      }
+    ],
+    "evidence": "https://jobsearch.api.jobtechdev.se/"
+  },
+  "public-se-010-2": {
+    "url": "https://links.api.jobtechdev.se/joblinks?q=systemutvecklare&limit=0",
+    "format": "json",
+    "fields": [
+      {
+        "key": "q",
+        "label": "Search",
+        "type": "text"
+      }
+    ],
+    "evidence": "https://links.api.jobtechdev.se/"
+  },
+  "public-se-011": {
+    "url": "https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/16/lat/58/data.json?timeseries=3&parameters=air_temperature,wind_speed",
+    "format": "json",
+    "fields": [
+      {
+        "key": "lon",
+        "label": "Longitude",
+        "type": "integer",
+        "min": 12,
+        "max": 21,
+        "path": 8
+      },
+      {
+        "key": "lat",
+        "label": "Latitude",
+        "type": "integer",
+        "min": 56,
+        "max": 65,
+        "path": 10
+      },
+      {
+        "key": "timeseries",
+        "label": "Forecast steps",
+        "type": "integer",
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "evidence": "https://opendata.smhi.se/metfcst/snow1gv1/examples"
+  }
+}

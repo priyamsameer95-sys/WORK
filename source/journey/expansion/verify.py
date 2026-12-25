@@ -23,9 +23,18 @@ def verify():
             if str(i+j) in hidden['s']:continue
             ref=next((r[x] for x in ('docs_url','source_url','registry_url') if (r.get(x) or '').startswith('https://')),None)
             check_api(r['service_id'],ref,r['service'],r['publisher'])
+    from public_sources import read
+    intake={item['id']:item for item in read() if item['kind']=='api' and not item.get('existing')}
     for r in decode(meta['services']):
         check_api(r['id'],r['docs'],r['name'],r['provider'])
-        assert all(r[k].strip() for k in ('source','description','inputs','outputs','label'))
+        assert all(r[k].strip() for k in ('source','description','outputs','label'))
+        # A documented zero-input operation must stay empty in the CSV.
+        # Fail closed on missing inputs for a parameterized request.
+        if not r['inputs'].strip():
+            assert r['id'] in intake and intake[r['id']]['operations'][0]['inputs']==[],r['id']
+        if r['id'] in intake:
+            assert r['name']==intake[r['id']]['title']
+            assert r['docs']==intake[r['id']]['url']
         assert cleanurl(r['docs']) not in docs
         docs.add(cleanurl(r['docs']))
         for k in ('docs','source','spec','url'):
@@ -34,8 +43,16 @@ def verify():
         counts['with endpoint']+=bool(r.get('url'))
         counts['with auth']+=bool(r.get('auth'))
     assert len(api_ids)==stats['apis']
-    for key in hidden['s'].values():
-        if ' ' not in key:assert key in api_ids,key
+    from public_sources import HELD
+    withheld=set()
+    for pos,key in hidden['s'].items():
+        if key=='held':
+            i=int(pos)
+            sid=block('s'+str(i//32))[i%32]['service_id']
+            assert sid in HELD and sid not in api_ids,sid
+            withheld.add(sid)
+        elif ' ' not in key:assert key in api_ids,key
+    assert withheld==HELD
     seen.clear()
     base_names=set()
     for i in range(0,base['datasets'],384):

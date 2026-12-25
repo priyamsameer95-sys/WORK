@@ -1,0 +1,1803 @@
+{
+ "uk": {
+  "uk-70e09d5972ef78f8": [
+   "An AGS ground investigation file",
+   "Validate its schema and data before import"
+  ],
+  "uk-620f25c3d5f787e9": [
+   "Geological map data",
+   "Use OGC interfaces to explore published geospatial collections"
+  ],
+  "uk-a87b53f80b5e3ef0": [
+   "A BGS monitoring sensor",
+   "Download observations as SensorThings JSON"
+  ],
+  "uk-0bc1d0f9f5e1a8c2": [
+   "A Buckinghamshire resident looking for support",
+   "Find local volunteer and community services"
+  ],
+  "uk-e56aa6c2852da89f": [
+   "A Cefas portal dataset",
+   "Inspect metadata and connect to published data"
+  ],
+  "uk-57f7f9c090cb4df4": [
+   "A UK company",
+   "Look up public company filings and details"
+  ],
+  "uk-bd532889a1453328": [
+   "A Companies House integration",
+   "Keep local records in sync with a stream of company changes"
+  ],
+  "uk-51123534bc32ed4e": [
+   "An export market",
+   "Identify reported overseas trade and investment barriers"
+  ],
+  "uk-0e5551ea7b4f2708": [
+   "A business activity in England",
+   "Find regulatory guidance and related legislation"
+  ],
+  "uk-e67d8b6835518105": [
+   "Goods in the UK tariff",
+   "Look up commodity classifications"
+  ],
+  "uk-ac2f90165414c971": [
+   "A UK tariff measure",
+   "Inspect the rule in its original tariff definition"
+  ],
+  "uk-bf4449c223f60f4b": [
+   "A declarable commodity",
+   "See which tariff measures apply to its classification"
+  ],
+  "uk-c753a4dc8de3fb43": [
+   "A UK trade quota",
+   "Check the latest or final remaining balance"
+  ],
+  "uk-39ed52b0be8361de": [
+   "An education survey or release",
+   "Build a dashboard using official education statistics"
+  ],
+  "uk-9b9b8d4267443f2e": [
+   "A Department for Education service",
+   "Identify an API connection for an education application"
+  ],
+  "uk-3e18b6fc053be27a": [
+   "An integration with Get into Teaching",
+   "Connect a recruitment workflow to the teaching CRM"
+  ],
+  "uk-7aa2acc61a4d62af": [
+   "A prospective postgraduate teacher",
+   "Compare courses by training provider and subject"
+  ],
+  "uk-f8d6ea831718b062": [
+   "A UK air monitoring site",
+   "Read air quality observations through an OGC service"
+  ],
+  "uk-7943eaba91104d9f": [
+   "A public transport map",
+   "Download access points and the national place directory"
+  ],
+  "uk-6670fe1043e1917b": [
+   "An address on a DWP application",
+   "Check the location before processing the application"
+  ],
+  "uk-bd828e58f6a6efc6": [
+   "A change to care home provision",
+   "Notify DWP from a local authority system"
+  ],
+  "uk-6cd55ab471302534": [
+   "An approved agency with a citizen enquiry",
+   "Request DWP citizen information through an authorised workflow"
+  ],
+  "uk-b322a98f8d6bcc87": [
+   "A benefits case",
+   "List benefit entitlements and their components where available"
+  ],
+  "uk-feeac37c3e16150c": [
+   "Biographical details from an authorised workflow",
+   "Match the case to the correct service identifier"
+  ],
+  "uk-1c98ccf77f24b7c3": [
+   "An existing DWP interest record",
+   "Review the provider instructions for updating the record"
+  ],
+  "uk-cd549bc436df42cc": [
+   "A change to a DWP interest",
+   "Maintain the citizen’s interest record"
+  ],
+  "uk-6b64c7edbe238dab": [
+   "An organisation handling a claim",
+   "Retrieve the contact details needed for claims administration"
+  ],
+  "uk-111bca32b4ae4338": [
+   "A service receiving citizen updates",
+   "Register or remove an update subscription"
+  ],
+  "uk-353e242424bc455d": [
+   "An authorised driving record request",
+   "Look up a UK driver’s record"
+  ],
+  "uk-9f96e6d988ef50c0": [
+   "A DVLA integration account",
+   "Manage sign-in credentials and API key changes with DVLA"
+  ],
+  "uk-1a6c78235fd2e23d": [
+   "A vehicle registration number",
+   "Look up vehicle details"
+  ],
+  "uk-e344126d458e24bf": [
+   "A vehicle and an event date",
+   "Retrieve keeper details for the relevant point in time"
+  ],
+  "uk-9267c52e075bc825": [
+   "A vehicle under consideration",
+   "Inspect previous MOT tests and vehicle details"
+  ],
+  "uk-d612e74fba91c76e": [
+   "Environmental infrastructure",
+   "Explore recorded assets such as flood defences"
+  ],
+  "uk-7ed179e37ec55826": [
+   "A designated bathing site",
+   "Compare water quality during the monitoring season"
+  ],
+  "uk-392cd9e84f77a37a": [
+   "A river catchment",
+   "Explore and download information on its water environment"
+  ],
+  "uk-ef8a8daaa5b8e205": [
+   "A freshwater ecosystem",
+   "Compare field observations of fish and ecology"
+  ],
+  "uk-6a8e6c752cc041e7": [
+   "A historical flow series",
+   "Analyse long-term water flow using quality-checked observations"
+  ],
+  "uk-489b6531b86633eb": [
+   "An activity licensed by the Environment Agency",
+   "Look up the relevant environmental register"
+  ],
+  "uk-69e2351694fe3dc8": [
+   "A rainfall monitoring area",
+   "Track rainfall using telemetered gauge readings"
+  ],
+  "uk-6bc170d6a4ff77f8": [
+   "A coastal monitoring site",
+   "Examine recorded tidal levels from the national gauge network"
+  ],
+  "uk-01e078c1f176df5f": [
+   "A water sampling site",
+   "Compare measurements from the water quality archive"
+  ],
+  "uk-063c2b6c13abf8ab": [
+   "A food safety notice board",
+   "Track allergy alerts and product recalls"
+  ],
+  "uk-9acf624251d1249a": [
+   "A food business listing",
+   "Display the published hygiene rating"
+  ],
+  "uk-4c2ae3985f959c62": [
+   "A procurement description",
+   "Match the contract to government purchasing categories"
+  ],
+  "uk-a7a9b9b6ee15d703": [
+   "A regional work calendar",
+   "Compare holidays in Scotland, Northern Ireland and England and Wales"
+  ],
+  "uk-a30034e16a2d9576": [
+   "A dataset search tool",
+   "Read catalogue metadata in JSON"
+  ],
+  "uk-e84e567200e2cbd8": [
+   "A GOV.UK page",
+   "Retrieve the structured content behind the page"
+  ],
+  "uk-5e719a10e1d722d9": [
+   "A government notification",
+   "Send a letter, text message or email"
+  ],
+  "uk-2779a1de844922cf": [
+   "A government directory",
+   "Look up organisation information"
+  ],
+  "uk-8a3941b93762b942": [
+   "A public sector checkout",
+   "Integrate online payments for a service"
+  ],
+  "uk-4534e49f9c431f38": [
+   "A search phrase",
+   "Find matching GOV.UK content"
+  ],
+  "uk-3f2e24f2d9af992c": [
+   "A pending land application",
+   "Check which applications are still open"
+  ],
+  "uk-9df2a9ca3d95d0ae": [
+   "A property charge",
+   "Check for discharges over the previous 30 days"
+  ],
+  "uk-c1c0d18dfa829e16": [
+   "An application in progress",
+   "Find the estimated completion date"
+  ],
+  "uk-992f9bacb83dd3d3": [
+   "A bankruptcy enquiry",
+   "Search bankruptcy entries on the Land Charges Register"
+  ],
+  "uk-aae72398c7e97721": [
+   "A land charges enquiry",
+   "Check for registered interests affecting land"
+  ],
+  "uk-c0e487b8c052bff2": [
+   "An area of land or property",
+   "Find local financial charges and use restrictions"
+  ],
+  "uk-c0dd550f3a6be341": [
+   "A registered title number",
+   "See which referenced documents are immediately available"
+  ],
+  "uk-a9c863da04f8dfdc": [
+   "A known land title number",
+   "Request an official copy for that title"
+  ],
+  "uk-25052d5c8295c5fa": [
+   "Part of a registered title",
+   "Request an official search with priority over that part"
+  ],
+  "uk-4b1ec2304936b628": [
+   "A whole registered title",
+   "Request an official priority search with data"
+  ],
+  "uk-3d7061245cf9b96b": [
+   "A whole-title transaction",
+   "Submit an official search covering the entire title"
+  ],
+  "uk-ad3db405aef05004": [
+   "A property ownership claim",
+   "Check the information against registered titles"
+  ],
+  "uk-4504885e58cfb8ca": [
+   "A property address",
+   "Look up tenure and title number"
+  ],
+  "uk-2341546ebe8b06f3": [
+   "A proposed register change",
+   "Send the application and retrieve completion documents"
+  ],
+  "uk-aaa376d1ea5a4e6c": [
+   "A tax agent and client",
+   "Request permission for a specific Making Tax Digital service"
+  ],
+  "uk-0049ddd8a1a1123d": [
+   "A type of published bulk data",
+   "Find files available to download"
+  ],
+  "uk-5c1d85957e7ad0f2": [
+   "A taxpayer’s business portfolio",
+   "List businesses and inspect business details"
+  ],
+  "uk-7a0aba1e9f2d785b": [
+   "A business income source",
+   "Retrieve its self-assessment summary"
+  ],
+  "uk-afc09748fb195449": [
+   "A business property",
+   "Look up business rates information"
+  ],
+  "uk-9511d43bbdae5521": [
+   "An adjustable business source",
+   "Check a business summary for self assessment"
+  ],
+  "uk-216c3f0e68ea1e0a": [
+   "A construction subcontractor",
+   "Review deductions under the Construction Industry Scheme"
+  ],
+  "uk-8380c7d8e39bc354": [
+   "A GB-prefixed EORI number",
+   "Check whether the registration is valid"
+  ],
+  "uk-12fd9915cb0232b5": [
+   "A transit consignment",
+   "Send departure or arrival notifications"
+  ],
+  "uk-b2dc72e9f3ded43e": [
+   "Export inventory records",
+   "Support the customs inventory linking process"
+  ],
+  "uk-1206a49a5ed094fa": [
+   "A UK import or export classification",
+   "Retrieve information from the Trade Tariff service"
+  ],
+  "uk-32d0f238653b4c4c": [
+   "A goods vehicle journey",
+   "Manage references for border movements"
+  ],
+  "uk-de07ee3f63edf639": [
+   "An employee or director and tax year",
+   "Retrieve reported benefits for that year"
+  ],
+  "uk-541ff1f98a1ebcb9": [
+   "A self-assessment calculation",
+   "Start a calculation in authorised tax software"
+  ],
+  "uk-40ffa2803726e4cd": [
+   "A taxpayer and year",
+   "Review the employment history reported to HMRC"
+  ],
+  "uk-1e11461f3da9fb9b": [
+   "A selected tax year",
+   "Check reported income from employment and other sources"
+  ],
+  "uk-83f5282b12013b5e": [
+   "Prior losses on a tax record",
+   "Review losses carried forward into self assessment"
+  ],
+  "uk-ba9c4abf6132d24c": [
+   "An authorised tax record",
+   "Inspect tax deducted in the selected year"
+  ],
+  "uk-624b67bb3559aee2": [
+   "A reporting company",
+   "Manage appointments and submit an interest restriction return"
+  ],
+  "uk-e8f0e349692bfed9": [
+   "A Lifetime ISA provider",
+   "Report account information to HMRC"
+  ],
+  "uk-a2d1a19b3ba913ba": [
+   "A Marriage Allowance case",
+   "Support administration of a personal allowance transfer"
+  ],
+  "uk-3f58471eb1dd6f2a": [
+   "An annual contribution review",
+   "Retrieve a summary of earnings and National Insurance"
+  ],
+  "uk-37417d05efd51b5e": [
+   "A business income source",
+   "Retrieve outstanding reporting obligations"
+  ],
+  "uk-946467f7339bf285": [
+   "A tax software integration",
+   "Receive automatic updates or fetch notifications"
+  ],
+  "uk-ba47edd88b2c734e": [
+   "A pension scheme member",
+   "Check Scottish or Welsh residence status for pension tax relief"
+  ],
+  "uk-214cddcbfea9bcea": [
+   "An import declaration",
+   "Exchange safety and security declarations with customs"
+  ],
+  "uk-0a00eb80b510da14": [
+   "A new or amended entry summary declaration",
+   "Monitor notifications from the import system"
+  ],
+  "uk-c4abb76b889fa1fe": [
+   "A submitted entry summary declaration",
+   "Check the outcome of the import declaration"
+  ],
+  "uk-bcc9c653ea0addc8": [
+   "A taxpayer registered for Making Tax Digital",
+   "Check which self-assessment functions have moved to separate APIs"
+  ],
+  "uk-f1fe97338830de69": [
+   "A self-assessment account",
+   "Inspect the breakdown of overall liability"
+  ],
+  "uk-2007edc4266d5621": [
+   "A VAT-registered business",
+   "Connect digital VAT records to the HMRC reporting process"
+  ],
+  "uk-a09d4aa6cc21c0f5": [
+   "A planning map for England",
+   "Display conservation areas designated by planning authorities"
+  ],
+  "uk-810483d73a940d7c": [
+   "A Greater London development site",
+   "Check nearby areas of archaeological priority"
+  ],
+  "uk-f7d6a1c6c9637987": [
+   "An aerial archaeology survey",
+   "Map features identified through aerial investigation"
+  ],
+  "uk-7523edecab0d3f54": [
+   "The 2021 heritage risk register",
+   "Explore sites recorded as at risk in that edition"
+  ],
+  "uk-31132f29b1733be8": [
+   "The 2022 heritage risk register",
+   "Explore sites recorded as at risk in that edition"
+  ],
+  "uk-fe445e6cd9b7f71c": [
+   "A heritage search in England",
+   "Find entries on the national list"
+  ],
+  "uk-7e5b148779ad7726": [
+   "A debt respite case",
+   "Support administration of the Breathing Space scheme"
+  ],
+  "uk-926a332497b0e361": [
+   "An English local area",
+   "Compare local indicators through a subscription service"
+  ],
+  "uk-45d5a1acff79f893": [
+   "A local planning question",
+   "Explore planning and housing data for England"
+  ],
+  "uk-270f38dd16654bdc": [
+   "An authorised courts publisher",
+   "Publish courts and tribunals information to GOV.UK"
+  ],
+  "uk-5b650875057e1f50": [
+   "An internal prison or probation application",
+   "Authenticate for HMPPS internal services"
+  ],
+  "uk-5a054a155b9b3521": [
+   "A prisoner payments administration team",
+   "Support internal Money to Prisoners workflows"
+  ],
+  "uk-aebbe7da7422c027": [
+   "An authorised prison application",
+   "Read prisoner information from NOMIS"
+  ],
+  "uk-c7bf4b142a382bd6": [
+   "A handover from an acute trust",
+   "Send transfer information to a GP practice through MESH"
+  ],
+  "uk-992400c6b9d812c7": [
+   "A clinical system checking consent",
+   "Consult the NHS Access Control Service"
+  ],
+  "uk-cfda0ddbb5137b7e": [
+   "A privacy concern",
+   "Send an alert to a privacy officer"
+  ],
+  "uk-01c0903ce4d136cb": [
+   "An ambulance service reporting system",
+   "Submit ambulance data to the NHS processing service"
+  ],
+  "uk-11cb8957f12e3350": [
+   "A patient moving from hospital to social care",
+   "Coordinate assessment and discharge messages"
+  ],
+  "uk-8e183104b7da8541": [
+   "A booking or referral across services",
+   "Exchange information under the Booking and Referral Standard"
+  ],
+  "uk-e7359096b4fd933a": [
+   "A bowel screening programme",
+   "Deliver screening results to a GP system"
+  ],
+  "uk-629be1ad74f50fe2": [
+   "An authorised patient record review",
+   "Retrieve the history of COVID-19 test results"
+  ],
+  "uk-2d40728ddbf36cd9": [
+   "A cervical screening laboratory",
+   "Deliver screening results electronically"
+  ],
+  "uk-ccaba6a159ea7fac": [
+   "An authorised safeguarding enquiry",
+   "Check information shared through the child protection service"
+  ],
+  "uk-93e8aa11b1a83564": [
+   "An NHS security operations team",
+   "Monitor published cyber alerts"
+  ],
+  "uk-0927c11e1af62e84": [
+   "A reference data lookup",
+   "Read live lists maintained by the NHS"
+  ],
+  "uk-bb7135dd166327da": [
+   "A batch of patient details",
+   "Submit a demographics file to the NHS Spine"
+  ],
+  "uk-62aa54eb539bd137": [
+   "Health professionals sharing child health information",
+   "Exchange updates across care settings"
+  ],
+  "uk-046bdb4b9d502bd1": [
+   "A community care service",
+   "Notify the patient’s GP of care delivered"
+  ],
+  "uk-6c9a7714e4b629f8": [
+   "A person looking for a healthcare provider",
+   "Find organisations offering healthcare services"
+  ],
+  "uk-7666f898fdf6d472": [
+   "An urgent care directory search",
+   "Find services using the REST interface"
+  ],
+  "uk-4ae99aeeb7c91f3e": [
+   "A SOAP-based urgent care system",
+   "Search the directory for urgent and emergency services"
+  ],
+  "uk-80c334f7e90a853f": [
+   "An electronic prescribing system",
+   "Exchange prescription information using HL7 V3"
+  ],
+  "uk-d5ea2259c3ca8adf": [
+   "A prescription dispensing enquiry",
+   "Look up dispensing services"
+  ],
+  "uk-5c23f22efc8505aa": [
+   "A dispensing system using FHIR",
+   "Manage electronic prescriptions at the dispensing stage"
+  ],
+  "uk-50ecc94d4247f908": [
+   "A prescribing system using FHIR",
+   "Integrate prescribing with the national electronic service"
+  ],
+  "uk-48819bacc0a827fa": [
+   "An electronic prescription enquiry",
+   "Track the prescription through the service"
+  ],
+  "uk-8567365f7fe78c6a": [
+   "A SOAP-based pharmacy application",
+   "Request electronic prescription service information"
+  ],
+  "uk-15b0f34c829ee919": [
+   "Medication records in STU3 format",
+   "Convert supported medication resource types to the newer format"
+  ],
+  "uk-65ca702f9d86097e": [
+   "An authorised safeguarding clinician",
+   "Check an existing FGM indicator without changing it"
+  ],
+  "uk-3a45f13a5daefce7": [
+   "A patient-facing GP application",
+   "Display coded information from the GP record"
+  ],
+  "uk-7cc8b5153494aff0": [
+   "A patient arranging a GP visit",
+   "Book and manage practice appointments"
+  ],
+  "uk-b43acc57570dcbc3": [
+   "A patient-facing medicines service",
+   "Manage prescriptions recorded at the GP practice"
+  ],
+  "uk-37d69cb7ba749a1e": [
+   "A GP app checking permitted actions",
+   "List or manage the patient’s permissions"
+  ],
+  "uk-1ca0c393ea6a9b5d": [
+   "A clinician requesting a GP document",
+   "Retrieve an unstructured practice document"
+  ],
+  "uk-fa30927d35547525": [
+   "A clinician reviewing a GP record",
+   "Display the record as a read-only HTML view"
+  ],
+  "uk-60fc83e112a28c61": [
+   "A clinical system connecting to a GP practice",
+   "Retrieve structured record information"
+  ],
+  "uk-d7f04c35ac040f10": [
+   "Administrative or clinical staff",
+   "Manage appointments at a GP practice"
+  ],
+  "uk-4e99b3941b2f150c": [
+   "A completed consultation",
+   "Send its PDF summary to the registered GP"
+  ],
+  "uk-0afe78b67cd55097": [
+   "A GP registration dashboard",
+   "Submit registration activity metrics to the NHS"
+  ],
+  "uk-e0392fb0801cb42b": [
+   "A patient changing GP practice",
+   "Transfer the electronic record between practices"
+  ],
+  "uk-acd0202f3b10f0af": [
+   "A GP record transfer in progress",
+   "Report transfer progress to the NHS"
+  ],
+  "uk-0622df20b7fe7cfa": [
+   "A UK postal address",
+   "Check and retrieve address details before a record update"
+  ],
+  "uk-242a2d4f7dc777bf": [
+   "A GP practice data extract",
+   "Send the authorised extract through MESH"
+  ],
+  "uk-496560fe89648339": [
+   "A health research catalogue",
+   "Retrieve dataset descriptions suitable for listing"
+  ],
+  "uk-e25d7a0f8bf9d74f": [
+   "A first NHS developer tutorial",
+   "Check that an application can connect to a REST service"
+  ],
+  "uk-34ace827dee83e69": [
+   "An authorised immunisation history enquiry",
+   "Retrieve a patient’s vaccination history"
+  ],
+  "uk-3bb1d9358d806ea9": [
+   "A health or social care messaging system",
+   "Exchange messages through MESH"
+  ],
+  "uk-230a7a606285ebfa": [
+   "A service connecting to the NHS App",
+   "Reach app users through supported integrations"
+  ],
+  "uk-f67bbf8f8bf6823b": [
+   "A service appointment request",
+   "Find an available slot and make a booking"
+  ],
+  "uk-8f41664dab52c783": [
+   "A healthcare worker signing in",
+   "Verify staff identity through the Spine Security Broker"
+  ],
+  "uk-f65d02da6e18250a": [
+   "A care application using CIS2",
+   "Authenticate healthcare workers with NHS Care Identity"
+  ],
+  "uk-4bc73b5f8fcb5347": [
+   "A public health website",
+   "Reuse NHS.UK content through APIs or widgets"
+  ],
+  "uk-8cbc3604fd9f9441": [
+   "A patient using a digital care service",
+   "Support sign-in using NHS login"
+  ],
+  "uk-5b19a1cc40cfda61": [
+   "A regional healthcare application",
+   "Connect the application to NHSmail"
+  ],
+  "uk-082c52d3c1caaf29": [
+   "A patient’s data-sharing choice",
+   "Record preferences through the national opt-out service"
+  ],
+  "uk-61d6c2e4c5349f50": [
+   "A GP system checking a batch of records",
+   "Submit an opt-out query through MESH"
+  ],
+  "uk-10572713152d5b66": [
+   "A care team following patient events",
+   "Publish or subscribe to event notifications"
+  ],
+  "uk-03fe54bd84180be1": [
+   "A GP registration change",
+   "Exchange registration information through GP Links"
+  ],
+  "uk-8d3f50f41460d674": [
+   "A clinician looking for shared information",
+   "Locate records held by another care provider"
+  ],
+  "uk-be51a3997790ed00": [
+   "A patient completing an online consultation",
+   "Send the form to the registered GP via MESH"
+  ],
+  "uk-41451c1eb660b29c": [
+   "A General Ophthalmic Service payment claim",
+   "Submit the claim to primary care administration"
+  ],
+  "uk-feb04366071fe5c9": [
+   "A patient address update",
+   "Validate an address against the Ordnance Survey service"
+  ],
+  "uk-3c9a9e3d50e4469c": [
+   "An organisation lookup in a FHIR app",
+   "Read the smaller NHS organisation dataset"
+  ],
+  "uk-f398f998dbd81ffe": [
+   "A historical organisation enquiry",
+   "Explore the full organisation register including succession and relationships"
+  ],
+  "uk-2daddf5662f5de13": [
+   "An out-of-hours assessment",
+   "Share the assessment with the relevant care service"
+  ],
+  "uk-ea935899cdf63e47": [
+   "A GP practice receiving laboratory results",
+   "Import structured pathology results through EDIFACT"
+  ],
+  "uk-062ee0d5f731eab4": [
+   "A laboratory information system",
+   "Share pathology results using FHIR"
+  ],
+  "uk-e57d066043e81a21": [
+   "A laboratory test request",
+   "Exchange orders and results through HL7 V3"
+  ],
+  "uk-133d7a8f9ef9a7bd": [
+   "A patient’s upcoming care",
+   "Combine referrals and bookings in one view"
+  ],
+  "uk-6ef3a8fedbb9b234": [
+   "A secondary care provider",
+   "Supply record information to the Patient Care Aggregator"
+  ],
+  "uk-a84cc845e3b78d5a": [
+   "A patient demographics check",
+   "Search, verify or update personal details through FHIR"
+  ],
+  "uk-649d655ad5343ac9": [
+   "An HL7 V3 care system",
+   "Consult the national patient demographics service"
+  ],
+  "uk-4cb9f4b9e1bf6ad1": [
+   "A system using the Spine Mini Service Provider",
+   "Retrieve demographic information through SMSP"
+  ],
+  "uk-bd71fc60ecbb959b": [
+   "A demographics search batch",
+   "Send requests through the MESH message exchange"
+  ],
+  "uk-6ae486226704236d": [
+   "A change in patient details",
+   "Receive notifications of demographic updates"
+  ],
+  "uk-6d8039b3207eadf2": [
+   "A system accreditation enquiry",
+   "Look up accredited system details through SOAP"
+  ],
+  "uk-b17b09a0af64385f": [
+   "A radiology department",
+   "Send radiology messages to a GP system"
+  ],
+  "uk-64042f8790558c4e": [
+   "A patient needing care adjustments",
+   "Check or update the national adjustment flag"
+  ],
+  "uk-028add5ded324634": [
+   "A prescribing app without direct smartcard reader access",
+   "Request digital signatures for prescriptions"
+  ],
+  "uk-4cdfb19b44d4ba6d": [
+   "An application using FHIR",
+   "Look up systems registered in the Spine directory"
+  ],
+  "uk-e92fce0909588da1": [
+   "A directory client using LDAP",
+   "Read Spine directory entries"
+  ],
+  "uk-b151c57da76568d9": [
+   "A care team using FHIR",
+   "Read or update the national summary care record"
+  ],
+  "uk-2cc11e584900341c": [
+   "A care team using HL7 V3",
+   "Retrieve the existing summary care record"
+  ],
+  "uk-e5e973bc4443d245": [
+   "A local clinical reference library",
+   "Automate downloads of terminology and reference updates"
+  ],
+  "uk-fe057108acedd1a8": [
+   "A healthcare application interpreting codes",
+   "Query national or international clinical terminologies"
+  ],
+  "uk-70f96cb877be3e1c": [
+   "An emergency department discharge",
+   "Share discharge information with the next care team using FHIR"
+  ],
+  "uk-c4ab93dafdb7e9ce": [
+   "An inpatient discharge",
+   "Create and transfer an inpatient discharge document"
+  ],
+  "uk-6dadbec3102039b4": [
+   "A mental health discharge",
+   "Create and transfer the discharge document to the receiving practice"
+  ],
+  "uk-f6ec60be8fd4dc1d": [
+   "An outpatient appointment",
+   "Create and transmit a clinic letter"
+  ],
+  "uk-072e9d30e4070883": [
+   "A 111 or 999 call",
+   "Submit triage information for quality monitoring"
+  ],
+  "uk-18f112382782c904": [
+   "A vaccination service",
+   "Report vaccination information to the NHS"
+  ],
+  "uk-ab4b2973cf65406e": [
+   "An adverse reaction record",
+   "Submit information about a COVID-19 vaccination reaction"
+  ],
+  "uk-1f576ceafab74dd6": [
+   "A vaccination record change",
+   "Publish or receive vaccination event messages"
+  ],
+  "uk-cedd5340c6c86306": [
+   "A referral from primary to secondary care",
+   "Integrate digital referrals using FHIR"
+  ],
+  "uk-7e1d93b3b0bd9121": [
+   "A referral on the Health and Social Care Network",
+   "Exchange digital referral information over HSCN"
+  ],
+  "uk-ac6f6fa8b37336b5": [
+   "A patient administration system",
+   "Manage appointment slots through HL7 V3"
+  ],
+  "uk-2652fa7733cc9973": [
+   "A patient reviewing referrals",
+   "Retrieve referral information through the patient care interface"
+  ],
+  "uk-205fbc9037e47202": [
+   "An official statistics map",
+   "Find geographic reference data from the ONS"
+  ],
+  "uk-1ccfada49e668c96": [
+   "A data refresh job",
+   "Find and download Ordnance Survey open data"
+  ],
+  "uk-b6fda49b82dd51be": [
+   "A map of local features",
+   "Request geographic features such as roads and buildings"
+  ],
+  "uk-921724f2c68cc406": [
+   "A geographic identifier",
+   "Explore links to related Ordnance Survey identifiers"
+  ],
+  "uk-d661c6fefb00f618": [
+   "A mapping application",
+   "Display detailed Ordnance Survey maps"
+  ],
+  "uk-a48d5d0fbd422c29": [
+   "A place or street name",
+   "Verify a location against the national names database"
+  ],
+  "uk-c0c857dbb6d08f48": [
+   "A service connecting to Ordnance Survey APIs",
+   "Obtain time-limited authorisation tokens"
+  ],
+  "uk-4bb99ae9c004e45f": [
+   "An address search",
+   "Find an address in the Ordnance Survey places database"
+  ],
+  "uk-43c9609b54c48ed8": [
+   "An interactive web map",
+   "Display geographic information using vector tiles"
+  ],
+  "uk-880e11d3d00f94b9": [
+   "A Scottish geospatial catalogue",
+   "Access the GeoNetwork service through REST"
+  ],
+  "uk-54dd1f1f8953cdd3": [
+   "A question about Scotland",
+   "Explore the data behind official statistics"
+  ],
+  "uk-10b9395d9d1ab998": [
+   "A Southampton support directory",
+   "Find support services in Open Referral UK format"
+  ],
+  "uk-d707246fd45b553c": [
+   "An apprenticeship search page",
+   "Retrieve recruitment adverts from the vacancy service"
+  ],
+  "uk-a4b6b35517d09ab8": [
+   "A recruitment system",
+   "Publish an apprenticeship advert from the existing workflow"
+  ],
+  "uk-fb560334b8a36279": [
+   "An archive search",
+   "Find historical records through the Discovery catalogue"
+  ],
+  "uk-2edfe44bcd20785e": [
+   "A qualifications directory",
+   "Check entries in the Ofqual regulated qualifications register"
+  ],
+  "uk-096bc6a4a26e26c9": [
+   "A charting application under evaluation",
+   "Try the online vector chart web map service"
+  ],
+  "uk-4c037ce37bc5840f": [
+   "A short-range tidal forecast",
+   "Inspect the current day and 13 following days of tidal events"
+  ],
+  "uk-350f0e65e767d969": [
+   "A longer tidal time series",
+   "Explore historical observations and the extended prediction window"
+  ],
+  "uk-77bf68b15f96ca6a": [
+   "A UK tidal discovery project",
+   "Check predictions for today and the following six days"
+  ],
+  "uk-24e05d06eac90fe4": [
+   "A West Berkshire highways or countryside issue",
+   "Submit a service request to the council"
+  ],
+  "uk-e3fee4b19af6eb0d": [
+   "A West Midlands journey planner",
+   "Combine bus and tram routes with predicted departures"
+  ]
+ },
+ "fr": {
+  "fr-b2eb6353ae4df04a": [
+   "A municipality or map area",
+   "Find registered buildings and check their identifiers"
+  ],
+  "fr-e8f07d79ae8fbf98": [
+   "A French land parcel",
+   "Look up cadastral geometry"
+  ],
+  "fr-636eb694b12f053d": [
+   "An industrial safety map",
+   "Locate sites classified under the Seveso framework"
+  ],
+  "fr-516068497a3d60da": [
+   "A mining area",
+   "Explore French mining rights and projects"
+  ],
+  "fr-4dddaaa884fcb860": [
+   "A public service directory",
+   "Find government offices and their administrative structure"
+  ],
+  "fr-1a32f6620e728eb3": [
+   "An occupation code",
+   "Explore the skills and jobs in the ROME classification"
+  ],
+  "fr-c5aa7cb78fec9294": [
+   "A proposed project area",
+   "Identify nearby natural areas"
+  ],
+  "fr-698ee52765346090": [
+   "A rare disease catalogue",
+   "Match entries to ORPHA identifiers"
+  ],
+  "fr-1a78a7ddf6d23470": [
+   "A digitised Gallica work",
+   "Display pages through IIIF"
+  ],
+  "fr-603d0517c69f172c": [
+   "A financial disclosure search",
+   "Find published company financial information"
+  ],
+  "fr-86d682fdbe4b3ddc": [
+   "A transport data portal",
+   "Discover mobility datasets from the national access point"
+  ],
+  "fr-643351a01e88ce80": [
+   "A map query",
+   "Read geographic features through the Géoportail WFS module"
+  ],
+  "fr-560d022af4a059b4": [
+   "A labour market question",
+   "Explore employment indicators"
+  ],
+  "fr-f212951a3bfcf267": [
+   "A building location",
+   "Check district heating network information"
+  ],
+  "fr-453185d529bdae78": [
+   "A public procurement monitor",
+   "Find notices published in the official procurement bulletin"
+  ],
+  "fr-f34719b59c1df25e": [
+   "A company search",
+   "Locate official notices and annual accounts"
+  ],
+  "fr-550bb8b8c8e6f3b8": [
+   "A job seeker’s calendar",
+   "Find recruitment and employment events"
+  ],
+  "fr-507f521c11fc3aaf": [
+   "A policy simulation",
+   "Model the effect of encoded legislation"
+  ],
+  "fr-a8e70aec8d68a249": [
+   "A site on a map",
+   "Check cadastral boundaries through API Carto"
+  ],
+  "fr-ea40ccc8013163de": [
+   "A water data project",
+   "Look up SANDRE reference datasets"
+  ],
+  "fr-3900caae64462e6b": [
+   "A prospective job application",
+   "Find employers likely to recruit"
+  ],
+  "fr-288fc2ba584cd97b": [
+   "A French nonprofit",
+   "Find its association register information"
+  ],
+  "fr-9b9f6887cad31e4d": [
+   "A scholarly journal",
+   "Check availability through the Mir@bel network"
+  ],
+  "fr-ac1ce7e32ede55ef": [
+   "A public service evaluation",
+   "Compare published quality results"
+  ],
+  "fr-6c44e5e0d2a0c843": [
+   "A university library search",
+   "Locate documents in the Sudoc catalogue"
+  ],
+  "fr-c3d9828c4d3ab54e": [
+   "A commercial activity monitor",
+   "Track official civil and commercial announcements"
+  ],
+  "fr-4a58b9c65ce39772": [
+   "A sports facility directory",
+   "Find public information about sports equipment and venues"
+  ],
+  "fr-186fc9fb2fefa786": [
+   "A Gallica search",
+   "Find matching digitised works"
+  ],
+  "fr-0f67dacc7ef7fb19": [
+   "A Gallica document",
+   "Inspect the details of a digitised work"
+  ],
+  "fr-b7e2acc12e0744c3": [
+   "An examination session",
+   "Find published exam results"
+  ],
+  "fr-6d0059315317c579": [
+   "A proposed development",
+   "Check local planning documents and zones"
+  ],
+  "fr-927e38d0dbdeab34": [
+   "An agricultural treatment record",
+   "Calculate the treatment frequency indicator"
+  ],
+  "fr-0bef77b6c36e44cf": [
+   "A French street address",
+   "Match it to a location in the national address database"
+  ],
+  "fr-a54c9d5333baf1a0": [
+   "A local planning study",
+   "Review historical planning survey results"
+  ],
+  "fr-919c01a4405dee83": [
+   "An academic authority record",
+   "Match names to IdRef identifiers"
+  ],
+  "fr-787ab02d74a03079": [
+   "A local employment project",
+   "Explore jobs data for the area"
+  ],
+  "fr-1702177564e8a744": [
+   "An organic supply directory",
+   "Find registered organic operators"
+  ],
+  "fr-c01940e7746bb7c1": [
+   "A thesis distribution service",
+   "Check the access policy for files on theses.fr"
+  ],
+  "fr-b28e280488ed63c7": [
+   "A study or career planning tool",
+   "Discover ONISEP education and careers data"
+  ],
+  "fr-5dbff8606f79716a": [
+   "A local drought information page",
+   "Check water use restrictions"
+  ],
+  "fr-7f9c232f55ba18da": [
+   "A parcel on an agricultural map",
+   "Compare it with the agricultural parcel register"
+  ],
+  "fr-3e15801aa32ac4cf": [
+   "A Loire-Atlantique project",
+   "Search departmental open data"
+  ],
+  "fr-a4258af9d3c6e4a7": [
+   "A location in France",
+   "Find the corresponding postal code"
+  ],
+  "fr-a68b5c018fc5ba95": [
+   "A medical terminology system",
+   "Look up standardised terms and classifications"
+  ],
+  "fr-06a744e43dd1803f": [
+   "A commune",
+   "Browse the FANTOIR directory of streets and named places"
+  ],
+  "fr-e120c2023e6ea8c3": [
+   "A higher education enrolment workflow",
+   "Check student life contribution status"
+  ],
+  "fr-1fd7f17efdc9ae36": [
+   "A vocational training comparison",
+   "Inspect participant feedback"
+  ],
+  "fr-043d6ffdd5e008dd": [
+   "A completed training programme",
+   "Study employment outcomes after training"
+  ],
+  "fr-fa36cc14c08ad38b": [
+   "A home renovation project",
+   "Explore available renovation aid"
+  ],
+  "fr-79d32ac1c93ccd1f": [
+   "A doctoral research search",
+   "Look up thesis metadata"
+  ],
+  "fr-ef9c927a46aae576": [
+   "A research catalogue refresh",
+   "Export records from theses.fr"
+  ],
+  "fr-e30ecf6bb062c4b2": [
+   "A housing or land use study",
+   "Inspect planning, housing and nature data"
+  ],
+  "fr-124e830c95a82b87": [
+   "An everyday activity",
+   "Compare carbon impact estimates"
+  ],
+  "fr-359b687fa258b723": [
+   "A doctoral thesis",
+   "Identify file retrieval options and access conditions"
+  ],
+  "fr-eb21efc3e534a490": [
+   "A clinical research directory",
+   "Find trial information published through ECLAIRE"
+  ],
+  "fr-4632ad6957a2e6aa": [
+   "A social contributions study",
+   "Explore open data from Urssaf"
+  ],
+  "fr-e0596962ca8403dd": [
+   "A school directory",
+   "Look up French educational establishments"
+  ],
+  "fr-0c5d34a2462805a6": [
+   "A public register search",
+   "Consult published asset freeze notices"
+  ],
+  "fr-c72beb317f5b161e": [
+   "An accessible trip planner",
+   "Find venue accessibility information"
+  ],
+  "fr-6ac68527103b3a87": [
+   "A local authority project",
+   "Look for relevant funding programmes"
+  ],
+  "fr-139547171701b485": [
+   "An academic calendar",
+   "Find school holiday dates"
+  ],
+  "fr-c8225c524ee2587e": [
+   "A vehicle inspection comparison",
+   "Compare prices at technical inspection centres"
+  ],
+  "fr-23081ca8b47da00f": [
+   "A business simulation",
+   "Explore calculations published by Mon entreprise"
+  ],
+  "fr-e85915e8b4a4cee5": [
+   "A work calendar",
+   "Identify French public holidays"
+  ],
+  "fr-f493fa2372ae7c9b": [
+   "A linked library catalogue",
+   "Run SPARQL queries against the national library graph"
+  ],
+  "fr-5d67e67ed9ebfc3e": [
+   "A job seeker cohort",
+   "Compare outcomes for people returning to work"
+  ],
+  "fr-7735f6ac0e39e161": [
+   "An employment service directory",
+   "Find France Travail agencies"
+  ],
+  "fr-743df92d638103d1": [
+   "A research partnership search",
+   "Find French research and innovation organisations"
+  ],
+  "fr-2fc35b50d3140ae7": [
+   "An area energy profile",
+   "Track local electricity and gas consumption"
+  ],
+  "fr-2b3a6741f49026fc": [
+   "A cultural project",
+   "Find ministry procedures, grants and assistance"
+  ],
+  "fr-a17761843a4540f2": [
+   "An air quality study",
+   "Explore measurements of atmospheric pollutants"
+  ],
+  "fr-b11c15f9247a9102": [
+   "A Cholet mobility study",
+   "Inspect shared bicycle service usage"
+  ],
+  "fr-900ddc1b03224ae0": [
+   "A STAN passenger display",
+   "Show stops, routes and real-time arrival information"
+  ],
+  "fr-eca9b488b1361865": [
+   "A summer visit to Chinon",
+   "Track the seasonal shuttle service"
+  ],
+  "fr-4914911795a18a1a": [
+   "A tiled base map",
+   "Display map imagery in tiles"
+  ],
+  "fr-4b609b0909b3bf8e": [
+   "A styled map",
+   "Load vector tiles for display"
+  ],
+  "fr-ba40e385254af712": [
+   "A raster map layer",
+   "Request a rendered map image through WMS"
+  ],
+  "fr-1adef7474e5ba404": [
+   "A map based on vector data",
+   "Request an image rendered through WMS"
+  ],
+  "fr-63280a3126eaa9bc": [
+   "A geographic dataset",
+   "Retrieve individual features through WFS"
+  ],
+  "fr-b80d6ecb4d4e89d1": [
+   "A partial location name",
+   "Suggest matching places as a user types"
+  ],
+  "fr-27693f6c93d9f9a4": [
+   "A geographic data refresh",
+   "Locate map data downloads"
+  ],
+  "fr-c6d31b19a58c9132": [
+   "A geographic catalogue search",
+   "Find service and dataset metadata"
+  ],
+  "fr-6b569bab92310b32": [
+   "A location or route",
+   "Look up elevation"
+  ],
+  "fr-3f3557079862073b": [
+   "A journey between places",
+   "Calculate a route"
+  ],
+  "fr-a79613ed96405a9a": [
+   "A departure point",
+   "Map the area reachable within a time or distance"
+  ],
+  "fr-ebc8b837296bbb34": [
+   "A location query",
+   "Search Géoplateforme resources"
+  ],
+  "fr-5f04e5d33d709fd1": [
+   "A service review",
+   "Compare usage statistics for data and services"
+  ],
+  "fr-dc84900c19715cec": [
+   "A location on a map",
+   "Identify administrative boundaries"
+  ],
+  "fr-f522cddc7e124e5b": [
+   "A metadata catalogue client",
+   "Discover geographical services through CSW"
+  ],
+  "fr-a06fcf3c253abefe": [
+   "A coastal map",
+   "Display Géolittoral layers through WMS"
+  ],
+  "fr-1c0ba0829a181d50": [
+   "A local demographic profile",
+   "Inspect the 2024 census for Sailly-Lez-Lannoy"
+  ],
+  "fr-f946b2fc21fea084": [
+   "A building identifier",
+   "Inspect open information in the national building database"
+  ],
+  "fr-87e8509eb60875ee": [
+   "A fleet map",
+   "Locate French oceanographic research vessels"
+  ],
+  "fr-9feac2cecbcfe562": [
+   "A marine map",
+   "Display raster layers from Shom"
+  ],
+  "fr-b24f238dfa2880db": [
+   "A marine map",
+   "Display Shom map images based on vector layers"
+  ],
+  "fr-50c2416f0dd5d88e": [
+   "A road network viewer",
+   "Read DiaLog traffic restrictions in DATEX II"
+  ],
+  "fr-15ef94d8c5506d08": [
+   "A suspected address error",
+   "Submit a correction request for the national address database"
+  ],
+  "fr-fbaeaa22ea232577": [
+   "A local address file",
+   "Publish commune address data"
+  ],
+  "fr-c52c99a0b5ea4d78": [
+   "A SIGLOIRE resource",
+   "Work with a single geographic layer"
+  ],
+  "fr-065675b6e259c5a8": [
+   "A digital public service form",
+   "Pre-fill a particular application"
+  ],
+  "fr-20fe2e677e390651": [
+   "A Corsican data project",
+   "Explore published datasets, resources and metadata"
+  ],
+  "fr-dfda95e9e69fa527": [
+   "An Artis public transport display",
+   "Read a real-time GTFS feed"
+  ],
+  "fr-6a0da099672e44da": [
+   "An environmental map",
+   "Read water body features from the 2010 reporting reference"
+  ],
+  "fr-6f75efd89e76da23": [
+   "A water infrastructure map",
+   "Display treatment plant locations"
+  ],
+  "fr-127d66a433fec866": [
+   "A Montpellier metropolitan project",
+   "Find APIs published by the local authority"
+  ],
+  "fr-494aab0a3c219dcc": [
+   "A Cannes passenger information service",
+   "Read PALMBUS service updates in SIRI format"
+  ],
+  "fr-403a2ef74364d6c4": [
+   "A commune profile",
+   "Find its logo or coat of arms"
+  ],
+  "fr-1e738188ab442f34": [
+   "A radar map",
+   "Inspect recent weather radar information"
+  ],
+  "fr-36afb8be17c5db40": [
+   "A weather alert dashboard",
+   "Find vigilance bulletins"
+  ],
+  "fr-ec5e40630c2c3ca2": [
+   "An observation station",
+   "Read measured weather conditions"
+  ],
+  "fr-8c42b3affaa1cfdf": [
+   "A historical climate study",
+   "Retrieve climate observations"
+  ],
+  "fr-23ebf614f8044605": [
+   "A local forecast",
+   "Explore AROME model data"
+  ],
+  "fr-f1758ce1122c476f": [
+   "A short-range forecast",
+   "Read the AROME immediate forecast"
+  ],
+  "fr-6754d5aebd208db3": [
+   "A radar processing job",
+   "Find packaged radar files"
+  ],
+  "fr-a1023b3f3a769098": [
+   "A weather data update",
+   "Retrieve observations in packages"
+  ],
+  "fr-7120a17f91a8d5db": [
+   "A geographic reference lookup",
+   "Inspect administrative geography metadata"
+  ],
+  "fr-0af41d2da1c2ad85": [
+   "A broad weather forecast",
+   "Explore the ARPEGE model"
+  ],
+  "fr-fde441a7305e3641": [
+   "An apprenticeship search",
+   "Identify potential employers and opportunities"
+  ],
+  "fr-fb70dbee906171d7": [
+   "An economic dashboard",
+   "Consult series from Banque de France"
+  ],
+  "fr-3709bbef6c081a64": [
+   "A coastal research project",
+   "Examine wave observations"
+  ],
+  "fr-a99d8ff8d70190cd": [
+   "A regional transition dashboard",
+   "Compare territorial transition indicators"
+  ],
+  "fr-024cbaeb6bc909ad": [
+   "An IDELIS passenger display",
+   "Monitor real-time network conditions"
+  ],
+  "fr-1dfa8e28ad49bf63": [
+   "A healthcare directory",
+   "Find provider records through the FHIR service"
+  ],
+  "fr-4fc7ad4d99ece152": [
+   "A professional building data project",
+   "Check the extended BDNB access offer"
+  ],
+  "fr-be98384c9cda81dc": [
+   "A digital application workflow",
+   "Connect the French online procedure system over GraphQL"
+  ],
+  "fr-bdf45e05a504ee09": [
+   "A forest conditions display",
+   "Read the national forest weather bulletin"
+  ],
+  "fr-b939af99b13a7c99": [
+   "A mountain weather page",
+   "Find the latest avalanche bulletin"
+  ],
+  "fr-176de7ca2836bb72": [
+   "An AROME processing job",
+   "Retrieve forecast data in packages"
+  ],
+  "fr-63e995ca67ccfd26": [
+   "An overseas territory forecast",
+   "Access AROME forecast packages for overseas regions"
+  ],
+  "fr-7a1af29920c35a1c": [
+   "A model comparison workflow",
+   "Find packaged AROME and IFS data"
+  ],
+  "fr-435e927d96045eb1": [
+   "An ARPEGE processing job",
+   "Retrieve forecast packages"
+  ],
+  "fr-55e95f7ce7e7b42b": [
+   "An environmental forecast",
+   "Inspect modelled environmental conditions"
+  ],
+  "fr-20e3a85ddddf3dd4": [
+   "A coastal forecast workflow",
+   "Retrieve wave and storm surge packages"
+  ],
+  "fr-3dc372200a2b8b85": [
+   "A local forecast uncertainty study",
+   "Compare AROME ensemble members"
+  ],
+  "fr-3da749d4bad4d151": [
+   "A large-scale forecast study",
+   "Compare ARPEGE ensemble members"
+  ],
+  "fr-751836c3a79b8a92": [
+   "A precipitation nowcast",
+   "Inspect short-term PIAF precipitation probabilities"
+  ],
+  "fr-1801a091ff68a55a": [
+   "A selected marine forecast",
+   "Query wave and storm surge models"
+  ],
+  "fr-c7686868ff56f4ab": [
+   "A business directory",
+   "Explore company and establishment information through the Sirene v4 beta"
+  ],
+  "fr-f1597913b81540cb": [
+   "An agricultural practice review",
+   "Consult harmonised pesticide reference data"
+  ]
+ },
+ "workflow": {
+  "api-0032": [
+   "Warning feed",
+   "Start with alert identifiers in CapFeed.",
+   "Cache XML by ETag and reuse the saved file after HTTP 304."
+  ],
+  "api-0073": [
+   "Statistical directory",
+   "Find the resource describing an indicator.",
+   "Follow the documentation link before choosing filters."
+  ],
+  "api-0096": [
+   "Rate lookup",
+   "Choose a currency and reporting date.",
+   "Compare against a second date for the same currency."
+  ],
+  "api-0101": [
+   "AZN rates",
+   "Use the date stored in the feed path.",
+   "Check the nominal number of units before comparing currencies."
+  ],
+  "api-0124": [
+   "Satellite files",
+   "Find the daily catalogue for your platform.",
+   "Use its dates to narrow a product search."
+  ],
+  "api-0134": [
+   "Loss records",
+   "Choose the same region, hazard and asset type.",
+   "Keep economic losses separate from counts of people affected."
+  ],
+  "api-0139": [
+   "VAT retrieval",
+   "Choose a country, effective date and product category.",
+   "Check which standard or reduced rates are reported."
+  ],
+  "api-0156": [
+   "Forecast files",
+   "Keep the forecast model and run time fixed.",
+   "Compare the same variable across lead times."
+  ],
+  "api-0161": [
+   "Port calls",
+   "Find the harbour in the port list.",
+   "Use the harbour reference to explore port activity."
+  ],
+  "api-0162": [
+   "Rail notices",
+   "Read the active passenger notices.",
+   "Identify changes affecting a particular journey."
+  ],
+  "api-0163": [
+   "Road network",
+   "Find affected traffic locations.",
+   "Connect location information with relevant road notices."
+  ],
+  "api-0167": [
+   "Statistics",
+   "Find a dataflow for the indicator.",
+   "Check the series dimension order before comparing periods."
+  ],
+  "api-0174": [
+   "Currency data",
+   "Choose the currency code and reporting date.",
+   "Check the quantity and effective date alongside the rate."
+  ],
+  "api-0182": [
+   "Central bank rates",
+   "Find a currency supported by the service.",
+   "Display its latest quoted value with the date."
+  ],
+  "api-0184": [
+   "Road conditions",
+   "Identify the road section in the snapshot.",
+   "Distinguish conditions across the section from point incidents."
+  ],
+  "api-0186": [
+   "Traffic cameras",
+   "Look up the camera near a road.",
+   "Pair its station identifier with the published image link."
+  ],
+  "api-0193": [
+   "Currency codes",
+   "Find the ISO code in the currencies list.",
+   "Use the code to select a historical rate series."
+  ],
+  "api-0198": [
+   "Contracting parties",
+   "Find an organisation and its role.",
+   "Compare records of the same role across tenders."
+  ],
+  "api-0201": [
+   "eTab tables",
+   "Browse population tables by topic.",
+   "Select comparable municipalities and years."
+  ],
+  "api-0207": [
+   "Tenders",
+   "Keep the procurement process identifier.",
+   "Use it to associate publications about the same tender."
+  ],
+  "api-0209": [
+   "Statbank",
+   "Choose a subject and a statistical table.",
+   "Check units and time periods before plotting observations."
+  ],
+  "api-0215": [
+   "MakStat",
+   "Find a table on business, agriculture or population.",
+   "Compare available categories for the same year."
+  ],
+  "api-0217": [
+   "Trip planner",
+   "Start with a stop or two journey endpoints.",
+   "Compare departure updates with available journeys."
+  ],
+  "api-0219": [
+   "Shared mobility",
+   "Choose an area to search.",
+   "Display participating operators’ vehicles and docks separately."
+  ],
+  "api-0227": [
+   "IPMA alerts",
+   "Read published weather warnings.",
+   "Check the affected area and validity with the issuer."
+  ],
+  "api-0236": [
+   "Central bank data",
+   "Pick an exchange rate, policy rate or overnight series.",
+   "Compare equivalent observations over time."
+  ],
+  "api-0237": [
+   "Company accounts",
+   "Match a company and reporting year.",
+   "View profit or loss alongside revenue."
+  ],
+  "api-0238": [
+   "Nonprofit directory",
+   "Find a registered association or foundation.",
+   "Check its legal status and recorded activities."
+  ],
+  "api-0239": [
+   "Company directory",
+   "Identify the registered company.",
+   "Inspect its incorporation date and industry classification."
+  ],
+  "api-0251": [
+   "Weather archive",
+   "Find stations measuring the desired parameter.",
+   "Compare observations over a shared period."
+  ],
+  "api-0254": [
+   "SWESTR",
+   "Read the latest published Swedish reference rate.",
+   "Check previous publications over an interval."
+  ],
+  "api-0257": [
+   "Water monitoring",
+   "Find a station and inspect its status.",
+   "Review the reported observations with that status in view."
+  ],
+  "api-0275": [
+   "Company profile",
+   "Start with the company number.",
+   "Follow public filing history for the same entity."
+  ],
+  "api-0279": [
+   "Designs",
+   "Find a design by classification.",
+   "Review which images or other media are available."
+  ],
+  "api-0286": [
+   "TMview",
+   "Select the relevant trade mark offices.",
+   "Compare published marks across participating offices."
+  ],
+  "api-0287": [
+   "EUIPO applications",
+   "Find the relevant trade mark application.",
+   "Look for its registration and publication references."
+  ],
+  "api-0289": [
+   "Sirene directory",
+   "Identify a legal unit by SIREN.",
+   "Review current status against historical changes."
+  ],
+  "api-0290": [
+   "Official statistics",
+   "Locate the relevant variable or series.",
+   "Identify a table containing the dimensions needed for comparison."
+  ],
+  "api-0302": [
+   "openEO",
+   "Check available service versions and collections.",
+   "Plan a spatial or time-based operation."
+  ],
+  "api-0311": [
+   "Public repository",
+   "Select a model and the columns of interest.",
+   "Compare filtered record counts."
+  ],
+  "api-0314": [
+   "API catalogue",
+   "Find a subject such as weather.",
+   "Review the provider and linked datasets before connecting."
+  ],
+  "api-0320": [
+   "Public services",
+   "Find a map or other public service.",
+   "Inspect its service description and connection details."
+  ],
+  "api-0326": [
+   "Regional indicators",
+   "Choose a region and measure.",
+   "Compare like-for-like turnover or employment statistics."
+  ],
+  "api-0335": [
+   "Public contracts",
+   "Look up a particular contract.",
+   "Track its notices and recorded modifications."
+  ],
+  "api-0336": [
+   "Statistical cubes",
+   "Check the schema before selecting a cube.",
+   "Choose the dimensions and measures needed for an extract."
+  ],
+  "api-0347": [
+   "Earth observation",
+   "Identify a satellite collection and area.",
+   "Check available assets and bands before retrieving imagery."
+  ],
+  "api-0354": [
+   "Published schedules",
+   "Find the relevant schedule and benefit item.",
+   "Review published quantities and restrictions in context."
+  ],
+  "api-0359": [
+   "Incident feed",
+   "Identify the reported incident location.",
+   "Check the issuer’s current updates before using any warning."
+  ],
+  "api-0360": [
+   "Data hub",
+   "Find a spatial collection for the area.",
+   "Open its service links to inspect the underlying dataset."
+  ],
+  "api-0363": [
+   "Complying development",
+   "Group certificates by lodgement date.",
+   "Track changes in application volume."
+  ],
+  "api-0364": [
+   "Planning applications",
+   "Select the same council and time period.",
+   "Compare submitted applications by location."
+  ],
+  "api-0368": [
+   "Fire warnings",
+   "Identify an area in the current bulletin.",
+   "Consult the issuing agency for active incident advice."
+  ],
+  "api-0375": [
+   "Transit feed",
+   "Inspect the positions published by the operator.",
+   "Distinguish observed positions from estimated arrivals."
+  ],
+  "api-0390": [
+   "Space weather",
+   "Find the A-index for a reporting period.",
+   "Compare geomagnetic activity across intervals."
+  ],
+  "api-0400": [
+   "Biodiversity",
+   "Resolve the scientific name to a species identifier.",
+   "Use that identifier when exploring recorded sightings."
+  ],
+  "api-0402": [
+   "BioNet",
+   "Choose the species or vegetation collection.",
+   "Check the classification before comparing sightings."
+  ],
+  "api-0413": [
+   "IMF statistics",
+   "Find the desired dataflow.",
+   "Confirm dimension choices for the same economic indicator."
+  ],
+  "bis-sdmx": [
+   "BIS statistics",
+   "Select a dataflow relating to banking or credit.",
+   "Compare series with matching units and periods."
+  ],
+  "gb-givefood": [
+   "Food bank needs",
+   "Find a recent request and its originating food bank.",
+   "Credit Give Food and check whether the request is still current."
+  ],
+  "gb-ukhsa-dashboard": [
+   "UKHSA themes",
+   "Select the dashboard theme.",
+   "Follow the topic links to individual indicators."
+  ],
+  "global-unhcr-statistics": [
+   "UNHCR country codes",
+   "Look up a country in the official list.",
+   "Use a consistent country reference across reporting periods."
+  ],
+  "in-reclaim-cpi": [
+   "Food prices",
+   "Find a commodity and collection centre.",
+   "Compare the same unit over different dates."
+  ],
+  "in-reclaim-hrce": [
+   "Temple receipts",
+   "Select a consistent reporting period.",
+   "Compare changes in recorded point-of-sale collections."
+  ],
+  "learn-brands": [
+   "Practice store",
+   "Read the list of brand labels.",
+   "Use repeated names to test how your filter handles duplicates."
+  ],
+  "learn-challenges": [
+   "REST practice",
+   "Choose a challenge from the list.",
+   "Identify the response code your application should handle."
+  ],
+  "science-re3data": [
+   "Repositories",
+   "Find a candidate repository for a topic.",
+   "Follow metadata links to compare the available collections."
+  ],
+  "za-municipal-money": [
+   "Municipal accounts",
+   "Find a cube for revenue or expenditure.",
+   "Check its audit status before comparing municipalities."
+  ]
+ }
+}

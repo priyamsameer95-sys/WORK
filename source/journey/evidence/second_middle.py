@@ -1,0 +1,95 @@
+"""Compile operation notes from the private crawl. Keep editorial choices explicit."""
+from second_search import *
+sys.path.insert(0,str(HERE.parent))
+from pack_evidence import validate
+init()
+T=mapping('pages.json')
+M=group()
+P={}
+R={}
+def add(n,idx,purpose,path='',inputs='',outputs='',note='',method='GET',status='docs'):
+    k='community-'+str(n)
+    if type(idx) is int:u,d=list(T[k].items())[idx]
+    else:u,d=idx,{}
+    src=dict(status=status,url=u,date='2026-12-23',purpose=purpose)
+    if note:src.update(note=note)
+    fields={}
+    if inputs:fields['inputs']=inputs.split()
+    if outputs:fields['outputs']=outputs.split()
+    if path:src['operations']=[dict(method=method,path=path,**fields)]
+    else:src.update(fields)
+    assert validate(src,dict(id=k,documentation=u))==src,k
+    P[k]=src
+    R[k]=dict(url=u,result='reviewed',notes=note or purpose,**{f:d[f]for f in ('sha','sha256') if d.get(f)})
+    if d:
+        missing=[x for x in (inputs+' '+outputs).split() if x.split('.')[-1].lower() not in d['text'].lower()]
+        if missing:print(n,missing)
+add(1089,4,'Look up supported financial institutions and their identifying codes.','/institutions/get',outputs='institutions',method='POST')
+add(1105,1,'Resolve a company using its SEC Central Index Key. StockFit also offers separate symbol and CUSIP lookups.','/api/lookup/cik',note='The overview names the lookup route but does not establish the full request schema.')
+add(1136,0,'Identify an invoice in a Zoho Books response using its invoice ID.',outputs='invoice invoice_id')
+add(1140,2,'Turn a cooking video into a recipe with ingredients, quantities, units and preparation notes.',outputs='name prep quantity quantityMin quantityMax unit raw section',note='These are fields within an ingredient in the published example.')
+add(1143,0,'Read the latest 20 food recall notices and the source and licence that accompany them.','/api/recalls-latest.json','','recalls generated source license attribution','Allow at least 15 minutes between refreshes.')
+add(1159,'https://github.com/openfoodfacts/openfoodfacts-server/blob/main/docs/api/tutorial-off-api.md','Look up a packaged food by its barcode and select which product details to return.','/api/v2/product/{barcode}','barcode fields','product status')
+add(1171,0,'Find cocktail recipes by name or browse drinks by first letter.','/api/json/v1/{key}/search.php','key s f',note='Choose s for a name or f for one letter. Check the provider’s key policy before publishing an app.')
+add(1172,0,'Find meal recipes by name or list recipes starting with a letter.','/api/json/v1/{key}/search.php','key s f',note='Use s for a name or f for one letter. Check which key your deployment requires.')
+add(1174,0,'Review check-ins at a specific venue through Untappd for Business.','/api/v1/locations/:location_id/checkins','location_id','checkins','This reference applies to the Business API.')
+add(1195,0,'Load the daily chess puzzle, set up its starting position and replay the solution.','/pub/puzzle','','title url publish_time fen pgn','FEN describes the position. PGN contains the moves.')
+add(1196,0,'Browse available joke categories before choosing a topic for a search.','/jokes/categories',note='The category endpoint returns an array of strings. Search accepts a query on a separate route.')
+P['community-1196']['operations'].append(dict(method='GET',path='/jokes/search',inputs=['query']))
+add(1204,1,'Look up a Destiny definition using the entity type and its identifier.','/Destiny2/Manifest/{entityType}/{hashIdentifier}/','entityType hashIdentifier')
+add(1253,0,'Browse games and use the response counts to page through the catalog.','/v1/games','','result_count result_limit result_offset result_total')
+add(1286,0,'Generate a Sudoku puzzle image sized for a page or worksheet.','/sudoku-img','width format',note='The image example uses PNG.')
+add(1295,0,'Search for board games by title.','/v1/search','q')
+add(1312,0,'Read the location estimate associated with a supplied IP address.','/{ip}','ip')
+add(1337,1,'Convert a street address to a structured address and matched locations.','/v2.2/geocode',outputs='results input address_components formatted_address')
+add(1345,0,'Look up an IP address and inspect the city and country reported for its network.','/v1/lookup/{ip}','ip','ip geo geo.country_code geo.city')
+add(1358,0,'List Brazilian states with their official codes, abbreviations and regions.','/api/v1/localidades/estados','orderBy view','id sigla nome regiao')
+add(1372,1,'Find the continent and location associated with a network address.','/v3/ipgeo','ip include fields','ip location continent_code continent_name')
+add(1376,0,'Find the network operator and network type for a host.','/api/ip/{host}','host','ip network.asn network.organization network.usage')
+add(1382,1,'Find UK postcodes around a coordinate and control how many matches come back.','/v1/postcode/reverse','lat lon limit radius')
+add(1394,6,'Find place names, coordinates and boundaries for a street address or place.','/search','q city country postalcode limit format addressdetails','lat lon display_name place_id boundingbox','Use a free-text q or structured address fields separately. Check the public server usage policy.')
+add(1401,1,'Find the OpenStreetMap ways that contain a particular node.','/api/0.6/node/{id}/ways','id')
+add(1429,5,'Find the address closest to a location in Utah and compare it with the submitted point.',outputs='inputLocation address')
+add(1444,0,'Browse public procurement notices for a country and see the buyer and procurement categories.','/bidledger/api/c/{country}.json','country','id title buyer country country_name cpv_divisions','The example opens the Italy file with country code ITA.')
+add(1469,0,'Compare US regional statistics by selecting a data cube, measures and groups.','/tesseract/data.jsonrecords','cube drilldowns measures include limit')
+add(1503,0,'Check visitor tax information for a destination, including its published attribution and licence.','/kurtaxe/v1/{slug}.json','slug','license attribution version slug name short','The example uses the destination identifier binz.')
+add(1588,0,'Look up a monthly visa bulletin and check when the file was generated.','/paiqi.json','month','schema schema_version generated_at site data_page citation_guide','Use a month in YYYY-MM format.')
+add(1607,'https://dailymed.nlm.nih.gov/dailymed/webservices-help/v2/spls_api.cfm','Find published medicine labels by brand or generic name.','/dailymed/services/v2/spls.json','drug_name pagesize page',note='A page contains up to 100 records.')
+add(1610,1,'Look up nutrition data for an ingredient and its serving quantity.',inputs='ingr')
+add(1632,'https://github.com/disease-sh/API/blob/master/public/apidocs/swagger_v3.json','Inspect the published COVID-19 totals for one country and check the update timestamp.','/v3/covid-19/countries/{country}','country','updated country countryInfo',status='spec')
+add(1649,2,'Check the assessment of an event already reported by your application.','/v1/observe/events/{event_id}','event_id',note='This is a read of an existing event. No hiring data is submitted here.')
+add(1650,'https://www.arbeitnow.com/blog/job-board-api','Browse job postings by page and filter for visa sponsorship.','/api/job-board-api','page visa_sponsorship','data links meta','The first page exceeded the browser preview limit during testing.')
+add(1673,0,'Find jobs by role, AI experience range, work location or company.','/api/v1/jobs','query ai_level_min ai_level_max remote city company')
+add(1676,0,'Find company profiles by name and country and limit the number returned.','/api/v1/companies','q country limit')
+add(1716,4,'Send a conversation with text or audio input and choose the response modality.','/v1/chat/completions','model messages input_audio modalities audio','role content id created',method='POST')
+add(1723,9,'Review changes to a Hugging Face dataset at a particular branch or revision.','/api/datasets/{namespace}/{repo}/commits/{rev}','namespace repo rev p expand limit',status='spec')
+add(1739,0,'Compare model identifiers in the published Anthropic model catalog.','/modelfax/data/anthropic.json','','schema_version models','This example reads a static catalog. It does not run a model.')
+add(1782,0,'Generate a handful of imaginary music genre names for a game or creative prompt.','/wp-json/genrenator/v1/genre/{count}','count',note='The example requests three names.')
+add(1784,0,'Find music and other media in a chosen iTunes storefront.','/search','term country limit media entity')
+add(1791,0,'Look up song lyrics by artist and title.','/v1/{artist}/{title}','artist title','lyrics')
+add(1797,0,'Read guitar chord shapes and compare fret and finger positions for a tuning.','/data/chords.json','','tuning encoding chordCount pageCount chords frets fingers')
+add(1801,2,'Find radio stations by name, genre tag or codec and order the results.','/json/stations/search','name tag codec order reverse limit')
+add(1802,4,'Look up concerts by artist or location and narrow them to a range of dates.',inputs='artist_name location min_date max_date page')
+add(1818,1,'Find developer posts by searching for a word or phrase.','/public/v1/search/posts','q')
+add(1842,1,'Check public holidays in Senegal for a particular year.','/v1/jours-feries','year page')
+add(1876,0,'Look up an application’s version history using its catalog identifier.','/{slug}/{slug}.json','slug',note='The same application identifier appears in the folder and the file name.')
+add(1883,2,'Look up a city’s air quality using its published identifier.','/api/v1/cities/{slug}/air','slug')
+add(1893,0,'Compare country scores in the Asia Power Index and find the identifier for each country.','/countries.json',note='The list contains the country identifiers used by the individual country files.')
+add(1917,0,'Check whether a product barcode is associated with a published recall.','/api/v1/recalls/{ean}','ean')
+add(1954,1,'Retrieve linked data from Wikidata using a SPARQL query.',inputs='query timeout')
+add(1956,2,'Suggest matching businesses and search terms around a location.','/v3/autocomplete','text latitude longitude','terms businesses')
+add(1975,2,'Check which objects may be visible from a location on a given night.',inputs='date latitude longitude elevation_m timezone',outputs='result.subject result.settings result.dark result.bodies')
+add(1978,5,'Browse published DEV articles and filter the list by tag.','/api/articles','page per_page tag')
+add(1985,0,'Read a random quotation as a single JSON field.','/','','quote')
+links=all_links()
+for k,r in M.items():
+    if k in R:continue
+    if T.get(k):
+        u,d=next(iter(T[k].items()))
+        R[k]=dict(url=u,result='insufficient',notes='No matching operation with confirmed fields was established from the available material.',**{f:d[f]for f in ('sha','sha256')if d.get(f)})
+    else:
+        counts=Counter((f.get_status(u) or {}).get('result') or 'not retrieved' for u in links.get(k,[]) if f.file_for(u).exists())
+        R[k]=dict(url=r['source'],result='unconfirmed',notes=', '.join('%s (%d)'%(v,c)for v,c in counts.items()) or 'No eligible public reference retrieved.')
+write(S/'middle.json',P)
+write(S/'middle-status.json',R)
+print(len(P),len(R))

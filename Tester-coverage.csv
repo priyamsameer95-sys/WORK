@@ -1,7 +1,7 @@
 ﻿ID,Listing,Catalog access,Tester,Format,Presets,Editable parameters,Basis or gap,Source,Guide,Visibility
 api-0001,AYUSH and Comprehensive Annual Modular Survey (NSS79),No key,Editable,json,1,"age_group_code, ayush_therapy_code, ayush_treatment_type_code, ayush_use_reason_code, gender_code, indicator_code, internet_access_code, limit, major_reason_code, page, school_type_code, sector_code, state_code, sub_indicator_code, survey_code",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_nss79.yaml,http://localhost:8766/#q=API&view=s&id=0,Searchable
 api-0002,"Agricultural households, NSS 77 (NSS77)",No key,Editable,json,1,"agency_code, agency_procurement_code, agricultural_household_code, business_type_code, caste_code, crop_agency_code, crop_code, crop_experienced_code, crop_insurance_code, crop_loss_code, crop_procurement_code, crop_production_code, crop_satisfaction_code, expenditure_recipt_code, expenses_imputed_code, expenses_recipt_code, experienced_crop_code, farming_animals_code, gender_code, harvested_code, household_employment_code, household_employment_sub_code, indicator_code, insurance_awareness_code, land_possessed_hosehold_code, limit, livestock_owned_code, loan_outstanding_code, major_disposal_code, major_procurement_code, msp_awareness_code, operational_holding_code, ownership_holding_area_code, ownership_holding_code, page, possession_code, possession_holding_code, productive_assets_code, quality_seeds_code, receipts_type_code, resource_code, satisfactory_code, season_code, seed_procurements_code, state_code, stock_code, sub_experienced_crop_code, sub_harvested_code, sub_indicator_code, sub_major_procurement_code, sub_resource_code, sub_satisfactory_code, sub_seed_procurements_code, terms_lease_code, visit_code",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_nss77.yaml,http://localhost:8766/#q=API&view=s&id=1,Searchable
-api-0003,All India Survey on Higher Education (AISHE),No key,Editable,json,1,"category_code, education_level_code, faculty_type_code, gender_code, indicator_code, institution_type_code, learning_mode_code, limit, page, social_category_code, social_group_code, state_code, sub_indicator_code, year",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_aishe.yaml,http://localhost:8766/#q=API&view=s&id=2,Searchable
+api-0003,All India Survey on Higher Education,No key,Provider,,0,,HTTP 403 during the browser-origin check. See the saved example and provider guide.,https://esankhyiki.mospi.gov.in/layout/swagger_user_aishe.yaml,http://localhost:8766/#q=API&view=s&id=2,Searchable
 api-0004,Annual Survey of Industries (ASI),No key,Editable,json,1,"classification_year, indicator_code, limit, nic_2_digit_code, nic_3_digit_code, nic_4_digit_code, nic_code, nic_type, page, sector_code, state_code, year",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_asi.yaml,http://localhost:8766/#q=API&view=s&id=3,Searchable
 api-0005,Annual Survey of Unincorporated Sector Enterprises (ASUSE),No key,Editable,json,1,"account_holder_code, activity_category_code, acts_agency_of_registration_code, annual_emoluments_code, audit_status_code, broad_activity_category_code, establishment_type_code, establishments_code, estimated_type_code, fixed_assets_code, frequency_code, fsu_type_code, gender_code, general_education_level_code, hired_worker_code, indicator_code, limit, location_of_establishment_code, nature_of_operation_code, no_of_months_operated_code, no_of_proprietary_and_partnership_est_code, no_of_working_hours_code, npi_status_code, numbers_by_internet_and_computer_usage_code, other_economic_activitycount_code, outstanding_loan_type_code, ownership_type_code, page, percentage_distribution_for_original_sample_not_surveyed_code, quarter_code, sector_code, services_contract_code, social_group_of_owner_major_partner_code, state_ut_code, sub_indicator_code, surveyed_units_code, type_of_worker_code, usage_of_internet_code, worker_characteristics_code, worker_number_code, working_time_code, year",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_asuse.yaml,http://localhost:8766/#q=API&view=s&id=4,Searchable
 api-0006,Consumer Price Index (CPI),No key,Editable,json,1,"base_year, class_code, division_code, group_code, imputation_code, item_code, level, limit, month_code, page, sector_code, series, state_code, sub_class_code, subgroup_code, year",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_cpi.yaml,http://localhost:8766/#q=API&view=s&id=5,Searchable
@@ -26,17 +26,17 @@ api-0024,Social consumption on education (NSS75E),No key,Editable,json,1,"facili
 api-0025,"Social consumption on education, NSS 71 (NSS71)",No key,Editable,json,1,"age_group_code, attendance_status_code, attendance_type_code, completed_level_of_education_code, education_type_code, enrollment_status_code, gender_code, indicator_code, item_of_expenditure_code, level_of_attendance_code, level_of_education_code, limit, page, sector_code, state_code, survey_code",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_nss71.yaml,http://localhost:8766/#q=API&view=s&id=24,Searchable
 api-0026,Telecom and education surveys (NSS80),No key,Editable,json,1,"agegroup_code, expenditure_item_code, gender_code, household_members_code, indicator_code, internet_access_code, level_of_enrollment_code, limit, major_reason_code, mobile_household_assets_code, mobile_type_code, mode_of_transaction_code, page, sector_code, sof_code, state_code, subindicator_code, survey_code, type_of_device_and_network_code, type_of_goods_code, type_of_network_code, type_of_school_code",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_nss80.yaml,http://localhost:8766/#q=API&view=s&id=25,Searchable
 api-0027,Time Use Survey (TUS),No key,Editable,json,1,"activity_code, age_group_code, broad_principal_activity_status_code, day_of_week_code, employment_status_code, gender_code, household_member_code, icatus_activity_code, indicator_code, level_of_education_code, limit, marital_status_code, page, place_of_activity_code, quintile_class_of_umpce_code, sector_code, sna_activity_code, social_group_code, state_code, sub_indicator_code, usual_principal_activity_code, year",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_tus.yaml,http://localhost:8766/#q=API&view=s&id=26,Searchable
-api-0028,UDISE+ school statistics,No key,Editable,json,1,"age_group_code, category_code, class_code, enrolement_bracket_code, facility_of_labs_code, gender_code, indicator_code, infrastructure_facility_code, level_of_education_code, limit, page, social_group_code, source_of_drinking_water_code, state_code, sub_indicator_code, type_of_management_code, year",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_udise.yaml,http://localhost:8766/#q=API&view=s&id=27,Searchable
+api-0028,UDISE+ school statistics,No key,Provider,,0,,HTTP 403 during the browser-origin check. See the saved example and provider guide.,https://esankhyiki.mospi.gov.in/layout/swagger_user_udise.yaml,http://localhost:8766/#q=API&view=s&id=27,Searchable
 api-0029,Unincorporated non-agricultural enterprises (NSS73),No key,Editable,json,1,"activity_category_code, broad_activity_category_code, enterprise_type_code, enterprises_by_ownership_code, gender_code, hired_workers_code, indicator_code, limit, nature_of_employment_type_code, normal_working_hours_in_a_day_code, page, sector_code, state_ut_code, sub_indicator_code, worker_codes_code",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_nss73.yaml,http://localhost:8766/#q=API&view=s&id=28,Searchable
 api-0030,Wholesale Price Index (WPI),No key,Editable,json,1,"base_year, group_code, item_code, limit, major_group_code, month_code, page, sub_group_code, sub_sub_group_code, year",Original example,https://esankhyiki.mospi.gov.in/layout/swagger_user_wpi.yaml,http://localhost:8766/#q=API&view=s&id=29,Searchable
 api-0031,OGD resource search,No key,Editable,json,1,"filters[title], limit",Original example,https://data.gov.in/apis,http://localhost:8766/#q=API&view=s&id=30,Searchable
 api-0032,Sachet disaster alerts,No key,Fixed GET,xml,1,,NDMA public CAP feed index from the provider guide,https://sachet.ndma.gov.in/docs/Integration_Guide_For_Agencies.pdf,http://localhost:8766/#q=API&view=s&id=31,Searchable
 api-0033,eSankhyiki MCP server,No key,Provider,,0,,Requires an MCP client. Use the official client setup instructions.,https://github.com/nso-india/esankhyiki-mcp,http://localhost:8766/#q=API&view=s&id=32,Searchable
-api-0034,AGMARKNET daily mandi prices (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi,http://localhost:8766/#q=API&view=s&id=33,Searchable
+api-0034,Daily wholesale prices at Indian mandis,API key required,Provider,,0,,Provider reference only. No approved browser request.,https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi,http://localhost:8766/#q=API&view=s&id=33,Searchable
 api-0035,AYUSH colleges and seats (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/ayush-colleges-india,http://localhost:8766/#q=API&view=s&id=34,Searchable
-api-0036,All India PIN code directory (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/all-india-pincode-directory-through-webservice,http://localhost:8766/#q=API&view=s&id=35,Searchable
+api-0036,All India PIN code directory,API key required,Provider,,0,,Provider reference only. No approved browser request.,https://data.gov.in/resource/all-india-pincode-directory-till-last-month,http://localhost:8766/#q=API&view=s&id=35,Searchable
 api-0037,Census town directories (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/complete-towns-directory-indiastatedistrictsub-district-level-census-2011,http://localhost:8766/#q=API&view=s&id=36,Searchable
-api-0038,Company master data (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/company-master-data,http://localhost:8766/#q=API&view=s&id=37,Searchable
+api-0038,Company master data,API key required,Provider,,0,,Provider reference only. No approved browser request.,https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data,http://localhost:8766/#q=API&view=s&id=37,Searchable
 api-0039,"Crime in India, 2019 (OGD)",Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/crime-india-2019,http://localhost:8766/#q=API&view=s&id=38,Searchable
 api-0040,District crop production (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/district-wise-season-wise-crop-production-statistics-0,http://localhost:8766/#q=API&view=s&id=39,Searchable
 api-0041,District rainfall normals (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/district-rainfall-normal-mm-monthly-seasonal-and-annual-data-period-1951-2000,http://localhost:8766/#q=API&view=s&id=40,Searchable
@@ -44,7 +44,7 @@ api-0042,Farmers’ questions and answers (OGD),Free key,Provider,,0,,Provider a
 api-0043,Geocoded national hospital directory (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/hospital-directory-national-health-portal,http://localhost:8766/#q=API&view=s&id=42,Searchable
 api-0044,Historical rainfall by meteorological subdivision (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/rainfall-india,http://localhost:8766/#q=API&view=s&id=43,Searchable
 api-0045,International air passenger traffic (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/international-air-traffic-data,http://localhost:8766/#q=API&view=s&id=44,Searchable
-api-0046,Local Government Directory (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/local-government-directory-lgd,http://localhost:8766/#q=API&view=s&id=45,Searchable
+api-0046,Local Government Directory codes through OGD,API key required,Provider,,0,,Provider reference only. No approved browser request.,https://data.gov.in/catalog/local-government-directory-lgd,http://localhost:8766/#q=API&view=s&id=45,Searchable
 api-0047,MGNREGA district performance (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/mahatma-gandhi-national-rural-employment-guarantee-act-mgnrega,http://localhost:8766/#q=API&view=s&id=46,Searchable
 api-0048,NFHS-5 district indicators (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/national-family-health-survey-5-nfhs-5-india-districts-factsheet-data-provisional,http://localhost:8766/#q=API&view=s&id=47,Searchable
 api-0049,One District One Product (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/one-district-one-product,http://localhost:8766/#q=API&view=s&id=48,Searchable
@@ -55,14 +55,14 @@ api-0053,Petroleum product consumption (OGD),Free key,Provider,,0,,Provider acce
 api-0054,Rainfall by district and sub-basin (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/rainfall,http://localhost:8766/#q=API&view=s&id=53,Searchable
 api-0055,Reservoir levels (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/reservoir,http://localhost:8766/#q=API&view=s&id=54,Searchable
 api-0056,Self-help group membership (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/national-rural-livelihoods-mission,http://localhost:8766/#q=API&view=s&id=55,Searchable
-api-0057,Station air pollution readings (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/real-time-air-quality-index,http://localhost:8766/#q=API&view=s&id=56,Searchable
+api-0057,Air pollution readings by station,API key required,Provider,,0,,Provider reference only. No approved browser request.,https://data.gov.in/resource/real-time-air-quality-index-various-locations,http://localhost:8766/#q=API&view=s&id=56,Searchable
 api-0058,Udyam small business registrations (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/udyam-registration-msme-registration,http://localhost:8766/#q=API&view=s&id=57,Searchable
 api-0059,eShram registration demographics (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/demographic-data-unorganised-workers-registered-eshram-portal,http://localhost:8766/#q=API&view=s&id=58,Searchable
 api-0060,Agricultural wholesale price indices (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/wholesale-price-index-0,http://localhost:8766/#q=API&view=s&id=59,Searchable
 api-0061,Gross district domestic product (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/gross-district-domestic-product-current-prices,http://localhost:8766/#q=API&view=s&id=60,Searchable
 api-0062,CM Tirth Darshan Scheme (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/cm-tirth-darshan-scheme,http://localhost:8766/#q=API&view=s&id=61,Searchable
 api-0063,Landmark coordinates (OGD),Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/catalog/tiruchirappalli-corporation-landmarks-gis-data?filters%5Bfield_catalog_reference%5D=111316&format=json&limit=6&offset=0&sort%5Bcreated%5D=desc,http://localhost:8766/#q=API&view=s&id=62,Searchable
-api-0064,Open Government Data Platform India,Free key,Provider,,0,,Provider access rules apply,https://data.gov.in/help,http://localhost:8766/#q=API&view=s&id=63,Searchable
+api-0064,Open Government Data India resource API,API key required,Provider,,0,,Provider reference only. No approved browser request.,https://data.gov.in/help,http://localhost:8766/#q=API&view=s&id=63,Searchable
 api-0065,Biomedical waste (BMW),Registration,Provider,,0,,Provider access rules apply,https://esankhyiki.mospi.gov.in/layout/swagger_user_bmw.yaml,http://localhost:8766/#q=API&view=s&id=64,Searchable
 api-0066,Energy Statistics India,Registration,Provider,,0,,Provider access rules apply,https://esankhyiki.mospi.gov.in/layout/swagger_user_energy.yaml,http://localhost:8766/#q=API&view=s&id=65,Searchable
 api-0067,Bhuvan AMRUT urban land use,Mixed,Provider,,0,,Provider access rules apply,https://bhuvan-app1.nrsc.gov.in/2dresources/bhuvanstore.php,http://localhost:8766/#q=API&view=s&id=66,Searchable
@@ -71,23 +71,23 @@ api-0069,IUDX catalogue API,No key,Editable,json,1,"limit, offset, q",Public GET
 api-0070,IUDX resource APIs,Mixed,Provider,,0,,Provider access rules apply,https://docs.iudx.org.in/docs/consumer/consumer_data_access_apis/,http://localhost:8766/#q=API&view=s&id=69,Searchable
 api-0071,MOSDAC satellite data API,Mixed,Provider,,0,,Provider access rules apply,https://www.mosdac.gov.in/downloadapi-manual,http://localhost:8766/#q=API&view=s&id=70,Searchable
 api-0072,National Water Data Portal,Mixed,Provider,,0,,Provider access rules apply,https://nwdp.nwic.gov.in/about/featureswaterdataportal,http://localhost:8766/#q=API&view=s&id=71,Searchable
-api-0073,eSankhyiki statistical API catalogue,Mixed,Provider,,0,,Provider access rules apply,https://esankhyiki.mospi.gov.in/,http://localhost:8766/#q=API&view=s&id=72,Searchable
+api-0073,eSankhyiki statistical resource directory,No key,Provider,,0,,Provider reference only. No approved browser request.,https://esankhyiki.mospi.gov.in/llms.txt,http://localhost:8766/#q=API&view=s&id=72,Searchable
 api-0074,Delhi Transport Stack,Mixed,Provider,,0,,Provider access rules apply,https://delhi.transportstack.in/howtojoin,http://localhost:8766/#q=API&view=s&id=73,Searchable
 api-0075,DIGIPIN,Self-hosted,Provider,,0,,Provider access rules apply,https://github.com/INDIAPOST-gov/digipin,http://localhost:8766/#q=API&view=s&id=74,Searchable
 api-0076,Bhuvan geocoding and proximity APIs,Unclear,Provider,,0,,Provider access rules apply,https://bhuvan-app1.nrsc.gov.in/api/,http://localhost:8766/#q=API&view=s&id=75,Searchable
-api-0077,Census aggregate tables,Unclear,Provider,,0,,Provider access rules apply,https://censusindia.gov.in/census.website/en/data/api/documentation,http://localhost:8766/#q=API&view=s&id=76,Searchable
+api-0077,Census of India aggregate tables,Check access,Provider,,0,,Provider reference only. No approved browser request.,https://censusindia.gov.in/census.website/en/data/api/documentation,http://localhost:8766/#q=API&view=s&id=76,Searchable
 api-0078,ASCAT global wind map service,Unclear,Provider,,0,,Provider access rules apply,https://erddap.incois.gov.in/erddap/wms/ascat_daily_datasets/index.html,http://localhost:8766/#q=API&view=s&id=77,Searchable
 api-0079,Argo floats via ERDDAP tabledap,Unclear,Provider,,0,,Provider access rules apply,https://erddap.incois.gov.in/erddap/tabledap/Indian_ARGO_Floats.html,http://localhost:8766/#q=API&view=s&id=78,Searchable
 api-0080,Bhuvan thematic web maps,Unclear,Provider,,0,,Provider access rules apply,https://bhuvan-app1.nrsc.gov.in/2dresources/bhuvanstore.php,http://localhost:8766/#q=API&view=s&id=79,Searchable
 api-0081,INCOIS ERDDAP dataset index,Unclear,Provider,,0,,Provider access rules apply,https://erddap.incois.gov.in/erddap/tabledap/allDatasets.html,http://localhost:8766/#q=API&view=s&id=80,Searchable
 api-0082,QuickSCAT via ERDDAP griddap,Unclear,Provider,,0,,Provider access rules apply,https://erddap.incois.gov.in/erddap/griddap/incois_quickscat_daily_datasets.html,http://localhost:8766/#q=API&view=s&id=81,Searchable
-api-0083,"IMD forecasts, observations and warnings",Unclear,Provider,,0,,Provider access rules apply,https://api.imd.gov.in/public/api_reference.html,http://localhost:8766/#q=API&view=s&id=82,Searchable
+api-0083,Seven-day city weather forecast,Provider account required,Provider,,0,,Provider reference only. No approved browser request.,https://api.imd.gov.in/public/api_reference.html,http://localhost:8766/#q=API&view=s&id=82,Searchable
 api-0084,API Setu partner gateway,Restricted,Provider,,0,,Provider access rules apply,https://cdn.apisetu.gov.in/portal/assets/SOP-APISETU.pdf#page=2,http://localhost:8766/#q=API&view=s&id=83,Searchable
 api-0085,Bharat Maps GIS services,Restricted,Provider,,0,,Provider access rules apply,https://mapservice.gov.in/gismapserviceMVC/Home/FAQ,http://localhost:8766/#q=API&view=s&id=84,Searchable
 api-0086,Geographic data distribution API v2,No key,Fixed GET,json,1,,Original example,https://gisco-services.ec.europa.eu/distribution/v2/,http://localhost:8766/#q=API&view=s&id=85,Searchable
 api-0087,Statistics API,No key,Editable,json,1,"lang, time",Original example,https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics,http://localhost:8766/#q=API&view=s&id=86,Searchable
 api-0088,ECB Data Portal SDMX,No key,Editable,csv,1,"endPeriod, series, startPeriod",Catalogue sample req-008 for daily exchange rates,https://data.ecb.europa.eu/help/api/useful-tips,http://localhost:8766/#q=API&view=s&id=87,Searchable
-api-0089,data.europa.eu Search API,No key,Editable,json,1,"limit, q",Original example,https://data.europa.eu/api/hub/search/,http://localhost:8766/#q=API&view=s&id=88,Searchable
+api-0089,European dataset search,No key,Provider,,0,,Provider reference only. No approved browser request.,https://data.europa.eu/api/hub/search/,http://localhost:8766/#q=API&view=s&id=88,Searchable
 api-0090,API Découpage administratif,No key,Editable,json,1,codePostal,Original example,https://geo.api.gouv.fr/decoupage-administratif/communes,http://localhost:8766/#q=API&view=s&id=89,Searchable
 api-0091,"Fuel prices, live feed v2",No key,Editable,json,1,"limit, offset",Original example,https://data.economie.gouv.fr/explore/assets/prix-des-carburants-en-france-flux-instantane-v2/api/,http://localhost:8766/#q=API&view=s&id=90,Searchable
 api-0092,NBP Web API,No key,Editable,json,1,days,Original example,https://api.nbp.pl/en.html,http://localhost:8766/#q=API&view=s&id=91,Searchable
@@ -117,9 +117,9 @@ api-0115,DataStat,No key,Editable,csv,1,selection,Public GET example in the prov
 api-0116,Climate Data API,No key,Editable,json,1,"bbox, limit, parameterId, stationId",Public GET example in the provider directory,https://www.dmi.dk/friedata/dokumentation/apis/climate-data-api-1,http://localhost:8766/#q=API&view=s&id=115,Searchable
 api-0117,Energi Data Service,No key,Editable,json,1,"end, limit, offset, start",Directory endpoint with provider query parameters,https://www.energidataservice.dk/guides/api-guides,http://localhost:8766/#q=API&view=s&id=116,Searchable
 api-0118,Lightning Data API,No key,Editable,json,1,"bbox, limit",Public GET example in the provider directory,https://www.dmi.dk/friedata/dokumentation/lightning-data-api,http://localhost:8766/#q=API&view=s&id=117,Searchable
-api-0119,Meteorological Observation API,No key,Editable,json,1,"bbox, limit, parameterId, stationId",Public GET example in the provider directory,https://www.dmi.dk/friedata/dokumentation/meteorological-observation-api,http://localhost:8766/#q=API&view=s&id=118,Searchable
+api-0119,DMI · Weather station observations,No key,Editable,json,1,limit,https://www.dmi.dk/friedata/dokumentation/meteorological-observation-api,https://www.dmi.dk/friedata/dokumentation/meteorological-observation-api,http://localhost:8766/#q=API&view=s&id=118,Searchable
 api-0120,Oceanographic Observation and Tidewater API,No key,Editable,json,1,"bbox, limit",Public GET example in the provider directory,https://www.dmi.dk/friedata/dokumentation/apis/oceanographic-observation-and-tidewater-api,http://localhost:8766/#q=API&view=s&id=119,Searchable
-api-0121,StatBank Denmark,No key,Editable,json,1,lang,Public GET example in the provider directory,https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api,http://localhost:8766/#q=API&view=s&id=120,Searchable
+api-0121,StatBank Denmark · Official statistics,No key,Editable,json,1,Tid,https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api,https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api,http://localhost:8766/#q=API&view=s&id=120,Searchable
 api-0122,AMECO Redisstat API,No key,Editable,xml,1,flow,AMECO SDMX 2.1 dataflow catalogue for the ECFIN agency,https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database/bulk-downloads-and-api-access_en,http://localhost:8766/#q=API&view=s&id=121,Searchable
 api-0123,Agri-food Data API,No key,Editable,json,1,"beginDate, endDate, memberStateCodes, pigClasses",Public GET example in the provider directory,https://agridata.ec.europa.eu/Extensions/API_Documentation/GeneralInfo.html,http://localhost:8766/#q=API&view=s&id=122,Searchable
 api-0124,CSV Catalogue API,No key,Editable,json,1,$top,Directory endpoint with provider query parameters,https://documentation.dataspace.copernicus.eu/APIs/CSVCatalogueAPI.html,http://localhost:8766/#q=API&view=s&id=123,Searchable
@@ -156,15 +156,15 @@ api-0154,GDACS disaster events API,No key,Editable,json,1,"alertlevel, eventlist
 api-0155,Gas Transparency Platform API,No key,Editable,json,1,"limit, offset",Directory endpoint with provider query parameters,https://transparency.entsog.eu/api/archiveDirectories/8/api-manual/ENTSOG_TP_API_UserManual_v3.0.pdf#page=3,http://localhost:8766/#q=API&view=s&id=154,Searchable
 api-0156,Open forecast data service,No key,Fixed GET,json,1,,Public GET example in the provider directory,https://www.ecmwf.int/en/forecasts/datasets/open-data,http://localhost:8766/#q=API&view=s&id=155,Searchable
 api-0157,Urban noise grid map service,No key,Editable,json,1,resultRecordCount,Public GET example in the provider directory,https://noise.discomap.eea.europa.eu/arcgis/rest/services/Noise/NoiseGrid_Dyna_LAEA/MapServer,http://localhost:8766/#q=API&view=s&id=156,Searchable
-api-0158,data.europa.eu SPARQL,No key,Fixed GET,json,1,,Fixed public read query from the provider example,https://data.europa.eu/data/sparql?locale=en,http://localhost:8766/#q=API&view=s&id=157,Searchable
+api-0158,European dataset graph search,No key,Fixed GET,json,1,,https://data.europa.eu/data/sparql?locale=en,https://data.europa.eu/data/sparql?locale=en,http://localhost:8766/#q=API&view=s&id=157,Searchable
 api-0159,Business Information System (YTJ),No key,Editable,json,1,page,Public company search for Nokia Corporation,https://avoindata.prh.fi/en/info/swagger-ui,http://localhost:8766/#q=API&view=s&id=158,Searchable
 api-0160,Digital financial statements,No key,Editable,json,1,page,Public financial statement index for Nokia Corporation,https://avoindata.prh.fi/en/info/swagger-ui,http://localhost:8766/#q=API&view=s&id=159,Searchable
 api-0161,Digitraffic marine traffic,No key,Fixed GET,json,1,,Public GET example in the provider directory,https://www.digitraffic.fi/en/marine-traffic/,http://localhost:8766/#q=API&view=s&id=160,Searchable
 api-0162,Digitraffic railway traffic,No key,Fixed GET,json,1,,Public GET example in the provider directory,https://www.digitraffic.fi/en/railway-traffic/,http://localhost:8766/#q=API&view=s&id=161,Searchable
 api-0163,Digitraffic road traffic,No key,Fixed GET,json,1,,Public GET example in the provider directory,https://www.digitraffic.fi/en/road-traffic/,http://localhost:8766/#q=API&view=s&id=162,Searchable
-api-0164,Open data WFS,No key,Editable,xml,1,version,Public GET example in the provider directory,https://en.ilmatieteenlaitos.fi/news/963113482,http://localhost:8766/#q=API&view=s&id=163,Searchable
+api-0164,Finnish weather observations,No key,Editable,xml,1,place,https://en.ilmatieteenlaitos.fi/open-data,https://en.ilmatieteenlaitos.fi/open-data,http://localhost:8766/#q=API&view=s&id=163,Searchable
 api-0165,Registered notices,No key,Fixed GET,json,1,,Public registry notices for Nokia Corporation,https://avoindata.prh.fi/en/krek/swagger-ui,http://localhost:8766/#q=API&view=s&id=164,Searchable
-api-0166,StatFin PxWeb,No key,Editable,json,1,query,Statistics Finland PxWeb documentation keyword example,https://stat.fi/media/uploads/org_en/avoindata/px-web_api-help.pdf,http://localhost:8766/#q=API&view=s&id=165,Searchable
+api-0166,StatFin statistics search,No key,Editable,json,1,query,https://stat.fi/media/uploads/org_en/avoindata/px-web_api-help.pdf,https://stat.fi/media/uploads/org_en/avoindata/px-web_api-help.pdf,http://localhost:8766/#q=API&view=s&id=165,Searchable
 api-0167,BDM time series API,No key,Fixed GET,xml,1,,Public GET example in the provider directory,https://www.data.gouv.fr/dataservices/api-series-chronologiques,http://localhost:8766/#q=API&view=s&id=166,Searchable
 api-0168,Drinking water quality API,No key,Editable,json,1,"code_commune, code_parametre, size",Public GET example in the provider directory,https://www.data.gouv.fr/dataservices/hubeau-qualite-de-leau-potable,http://localhost:8766/#q=API&view=s&id=167,Searchable
 api-0169,Géoplateforme geocoding,No key,Editable,json,1,"limit, q",Public GET example in the provider directory,https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/,http://localhost:8766/#q=API&view=s&id=168,Searchable
@@ -214,12 +214,12 @@ api-0212,Locatieserver,No key,Editable,json,1,q,Public GET example in the provid
 api-0213,StatLine open data,No key,Editable,json,1,$top,Directory endpoint with provider query parameters,https://www.cbs.nl/en-gb/onze-diensten/open-data/statline-as-open-data,http://localhost:8766/#q=API&view=s&id=212,Searchable
 api-0214,CKAN DataStore API,No key,Editable,json,1,"limit, offset",Public GET example in the provider directory,https://data.gov.mk/api/1/util/snippet/api_info.html?resource_id=dbc30b67-82bc-41e0-b13f-aca4be7f9311,http://localhost:8766/#q=API&view=s&id=213,Searchable
 api-0215,MakStat PxWeb API,No key,Fixed GET,json,1,,Public GET example in the provider directory,https://devinfo.stat.gov.mk/OtvoreniPodatociApi_en.aspx,http://localhost:8766/#q=API&view=s&id=214,Searchable
-api-0216,Central Coordinating Register for Legal Entities,No key,Editable,json,1,"page, size",Public organization list from the registration guide,https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/,http://localhost:8766/#q=API&view=s&id=215,Searchable
+api-0216,Norwegian organisation register,No key,Provider,,0,,Provider reference only. No approved browser request.,https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html,http://localhost:8766/#q=API&view=s&id=215,Searchable
 api-0217,Journey Planner v3,No key,Browser POST,json,0,"id, numberOfDepartures",Read-only POST via browser,https://developer.entur.org/pages-journeyplanner-journeyplanner/,http://localhost:8766/#q=API&view=s&id=216,Searchable
 api-0218,Locationforecast,No key,Provider,,0,,MET Norway requires acceptance of its terms and an identifying contact.,https://api.met.no/doc/ForecastJSON,http://localhost:8766/#q=API&view=s&id=217,Searchable
 api-0219,Mobility v2,No key,Browser POST,json,0,"lat, lon, range",Read-only POST via browser,https://developer.entur.org/pages-mobility-docs-mobility-v2/,http://localhost:8766/#q=API&view=s&id=218,Searchable
 api-0220,Open data portal API,No key,Editable,csv,1,"endPeriod, locale, startPeriod",Norges Bank exchange rate series in CSV,https://www.norges-bank.no/en/topics/Statistics/open-data/guide-data-warehouse/,http://localhost:8766/#q=API&view=s&id=219,Searchable
-api-0221,Statbank PxWebApi v2,No key,Editable,json,1,"lang, pageNumber, pageSize, query",Statistics Norway PxWeb v2 table catalogue,https://www.ssb.no/en/api/pxwebapiv2,http://localhost:8766/#q=API&view=s&id=220,Searchable
+api-0221,Statbank Norway · Official statistics,No key,Editable,json,1,"pageNumber, pageSize",https://www.ssb.no/en/api/pxwebapiv2,https://www.ssb.no/en/api/pxwebapiv2,http://localhost:8766/#q=API&view=s&id=220,Searchable
 api-0222,Sunrise v3,No key,Provider,,0,,MET Norway requires acceptance of its terms and an identifying contact.,https://api.met.no/weatherapi/sunrise/3.0/documentation,http://localhost:8766/#q=API&view=s&id=221,Searchable
 api-0223,GIOŚ air quality API,No key,Editable,json,1,"page, size",Directory endpoint with provider query parameters,https://powietrze.gios.gov.pl/pjp/content/api?lang=en,http://localhost:8766/#q=API&view=s&id=222,Searchable
 api-0224,Local Data Bank (BDL),No key,Editable,xml,1,variable,Public GET example in the provider directory,https://api.stat.gov.pl/Home/BdlApi?lang=en,http://localhost:8766/#q=API&view=s&id=223,Searchable
@@ -253,7 +253,7 @@ api-0251,Meteorological observations,No key,Fixed GET,json,1,,Public GET example
 api-0252,Riksdag open data,No key,Editable,json,1,"doktyp, nr, rm",Public GET example in the provider directory,https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/,http://localhost:8766/#q=API&view=s&id=251,Searchable
 api-0253,SWEA interest and exchange rates,No key,Editable,json,1,series,Public GET example in the provider directory,https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/faq--the-api-for-interest-rates-and-exchange-rates,http://localhost:8766/#q=API&view=s&id=252,Searchable
 api-0254,SWESTR API,No key,Fixed GET,json,1,,Public GET example in the provider directory,https://www.riksbank.se/en-gb/statistics/swestr/collecting-swestr-via-api/,http://localhost:8766/#q=API&view=s&id=253,Searchable
-api-0255,Statistical Database PxWebApi v2,No key,Editable,json,1,"lang, pageNumber, pageSize, query",Statistics Sweden PxWeb v2 table catalogue from the imported OpenAPI specification,https://www.scb.se/en/services/open-data-api/pxwebapi/pxwebapi-2.0/,http://localhost:8766/#q=API&view=s&id=254,Searchable
+api-0255,Sweden’s official statistics tables,No key,Editable,json,1,"pageNumber, pageSize, query",https://www.scb.se/en/services/open-data-api/pxwebapi/pxwebapi-2.0/,https://www.scb.se/en/services/open-data-api/pxwebapi/pxwebapi-2.0/,http://localhost:8766/#q=API&view=s&id=254,Searchable
 api-0256,Electricity tariffs via LINDAS,No key,Fixed GET,json,1,,Fixed public read query from the provider example,https://www.elcom.admin.ch/en/tariff-data-and-visualisations,http://localhost:8766/#q=API&view=s&id=255,Searchable
 api-0257,Environmental data GraphQL API,No key,Browser POST,json,0,limit,Read-only POST via browser,https://data.bafu.admin.ch/,http://localhost:8766/#q=API&view=s&id=256,Searchable
 api-0258,Federal geographic search service,No key,Editable,json,1,"limit, searchText",Public GET example in the provider directory,https://docs.geo.admin.ch/access-data/search.html,http://localhost:8766/#q=API&view=s&id=257,Searchable
@@ -317,7 +317,7 @@ api-0315,GUS API Portal,Mixed,Provider,,0,,Provider access rules apply,https://a
 api-0316,Public-service APIs,Mixed,Provider,,0,,Provider access rules apply,https://dados.gov.pt/en/dataservices/,http://localhost:8766/#q=API&view=s&id=315,Searchable
 api-0317,Public cadastral web services,Mixed,Provider,,0,,Provider access rules apply,https://www.catastro.hacienda.gob.es/ws/Webservices_Libres.pdf#page=19,http://localhost:8766/#q=API&view=s&id=316,Searchable
 api-0318,Servicios de datos,Mixed,Provider,,0,,Provider access rules apply,https://datos.gob.es/es/catalogo/servicios-datos,http://localhost:8766/#q=API&view=s&id=317,Searchable
-api-0319,Data and APIs search,Mixed,Provider,,0,,Provider access rules apply,https://www.dataportal.se/data-apier,http://localhost:8766/#q=API&view=s&id=318,Searchable
+api-0319,Swedish public data services,No key,Fixed GET,json,1,,https://docs.dataportal.se/dcat/docs/sparql/,https://docs.dataportal.se/dcat/docs/sparql/,http://localhost:8766/#q=API&view=s&id=318,Searchable
 api-0320,I14Y electronic interfaces,Mixed,Provider,,0,,Provider access rules apply,https://www.i14y.admin.ch/en/catalog/dataservices,http://localhost:8766/#q=API&view=s&id=319,Searchable
 api-0321,API Catalogue,Mixed,Provider,,0,,Provider access rules apply,https://www.api.gov.uk/,http://localhost:8766/#q=API&view=s&id=320,Searchable
 api-0322,API and integration catalogue,Mixed,Provider,,0,,Provider access rules apply,https://digital.nhs.uk/developer/api-catalogue,http://localhost:8766/#q=API&view=s&id=321,Searchable
@@ -1868,7 +1868,7 @@ community-0,Open-Meteo,No key,Editable,json,9,"forecast_hours, hourly, latitude,
 community-1,World Bank Indicators,No key,Editable,json,9,"countries, date",Original example,https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures,http://localhost:8766/#q=API&view=s&id=1866,Searchable
 community-2,IMD District Rainfall,Check access,Provider,,0,,Provider access rules apply,https://api.imd.gov.in/public/api_reference.html,http://localhost:8766/#q=API&view=s&id=1867,Searchable
 community-3,Open Library,No key,Editable,json,1,"limit, title",https://openlibrary.org/dev/docs/api/search,https://openlibrary.org/dev/docs/api/search,http://localhost:8766/#q=API&view=s&id=1868,Searchable
-community-4,India Air Quality,API key,Provider,,0,,Provider access rules apply,https://data.gov.in/resource/real-time-air-quality-index-various-locations,http://localhost:8766/#q=API&view=s&id=1869,Searchable
+community-4,India Air Quality,API key,Provider,,0,,Provider access rules apply,https://data.gov.in/resource/real-time-air-quality-index-various-locations,http://localhost:8766/#q=API&view=s&id=1869,Archived
 community-5,TfL Unified API,Key recommended,Provider,,0,,Provider access rules apply,https://api.tfl.gov.uk/,http://localhost:8766/#q=API&view=s&id=1870,Archived
 community-6,ONDC Retail,Participation required,Provider,,0,,Provider access rules apply,https://ondc.org/pages/resources-network-policy.html,http://localhost:8766/#q=API&view=s&id=1871,Searchable
 community-7,JSONPlaceholder,No key,Editable,json,3,post,Original example,https://jsonplaceholder.typicode.com/,http://localhost:8766/#q=API&view=s&id=1872,Searchable
@@ -1888,7 +1888,7 @@ community-20,Cat Facts,No key,Browser only,,0,,Reference link only,https://alexw
 community-21,Cat Facts,No key,Editable,json,1,limit,https://catfact.ninja/,https://catfact.ninja/,http://localhost:8766/#q=API&view=s&id=1886,Searchable
 community-22,Cats,API key,Provider,,0,,Provider access rules apply,https://docs.thecatapi.com/,http://localhost:8766/#q=API&view=s&id=1887,Searchable
 community-23,Dog Facts,No key,Browser only,,0,,Reference link only,https://dukengn.github.io/Dog-facts-API/,http://localhost:8766/#q=API&view=s&id=1888,Searchable
-community-24,Dog Facts,No key,Editable,json,1,number,https://kinduff.github.io/dog-api/,https://kinduff.github.io/dog-api/,http://localhost:8766/#q=API&view=s&id=1889,Searchable
+community-24,Dog Facts,No key,Provider,,0,,The original Dog Facts URL redirects to another service. See the maintainer’s migration notice.,https://kinduff.github.io/dog-api/,http://localhost:8766/#q=API&view=s&id=1889,Searchable
 community-25,Dog Image,API key,Provider,,0,,Provider access rules apply,https://dogimage.dev/docs,http://localhost:8766/#q=API&view=s&id=1890,Searchable
 community-26,Dogs,No key,Editable,json,1,count,https://dog.ceo/dog-api/,https://dog.ceo/dog-api/,http://localhost:8766/#q=API&view=s&id=1891,Searchable
 community-27,eBird,API key,Provider,,0,,Provider access rules apply,https://documenter.getpostman.com/view/664302/S1ENwy59,http://localhost:8766/#q=API&view=s&id=1892,Searchable
@@ -1905,7 +1905,7 @@ community-37,RandomDog,No key,Fixed GET,json,1,,https://random.dog/woof.json,htt
 community-38,RandomDuck,No key,Fixed GET,json,1,,https://random-d.uk/api,https://random-d.uk/api,http://localhost:8766/#q=API&view=s&id=1903,Searchable
 community-39,RandomFox,No key,Fixed GET,json,1,,https://randomfox.ca/floof/,https://randomfox.ca/floof/,http://localhost:8766/#q=API&view=s&id=1904,Searchable
 community-40,RescueGroups,No key,Browser only,,0,,Reference link only,https://userguide.rescuegroups.org/display/APIDG/API+Developers+Guide+Home,http://localhost:8766/#q=API&view=s&id=1905,Searchable
-community-41,Shibe.Online,No key,Editable,json,1,count,https://shibe.online/,https://github.com/public-apis/public-apis#animals,http://localhost:8766/#q=API&view=s&id=1906,Searchable
+community-41,Shibe.Online,No key,Provider,,0,,The Shibe.Online image lookup returned HTTP 404. No replacement has been verified.,https://github.com/public-apis/public-apis#animals,http://localhost:8766/#q=API&view=s&id=1906,Searchable
 community-42,The Dog,API key,Provider,,0,,Provider access rules apply,https://thedogapi.com/,http://localhost:8766/#q=API&view=s&id=1907,Searchable
 community-43,xeno-canto,No key,Provider,,0,,xeno-canto v3 requires a member API key.,https://xeno-canto.org/explore/api,http://localhost:8766/#q=API&view=s&id=1908,Searchable
 community-44,AniAPI,OAuth,Provider,,0,,Provider access rules apply,https://aniapi.com/docs/,http://localhost:8766/#q=API&view=s&id=1909,Searchable
@@ -1918,7 +1918,7 @@ community-50,AnimeNewsNetwork,No key,Browser only,,0,,Reference link only,https:
 community-51,Catboy,No key,Browser only,,0,,Reference link only,https://catboys.com/api,http://localhost:8766/#q=API&view=s&id=1916,Searchable
 community-52,Danbooru Anime,API key,Provider,,0,,Provider access rules apply,https://danbooru.donmai.us/wiki_pages/help:api,http://localhost:8766/#q=API&view=s&id=1917,Searchable
 community-53,FillerLists,No key,Browser only,,0,,Reference link only,https://fillerlists.com/data,http://localhost:8766/#q=API&view=s&id=1918,Searchable
-community-54,Jikan,No key,Editable,json,1,"limit, q",https://jikan.moe,https://jikan.moe,http://localhost:8766/#q=API&view=s&id=1919,Searchable
+community-54,Jikan,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/jikan-me/jikan-rest/blob/master/storage/api-docs/api-docs.json,http://localhost:8766/#q=API&view=s&id=1919,Searchable
 community-55,Kitsu,OAuth,Provider,,0,,Provider access rules apply,https://kitsu.docs.apiary.io/,http://localhost:8766/#q=API&view=s&id=1920,Searchable
 community-56,MangaDex,API key,Provider,,0,,Provider access rules apply,https://api.mangadex.org/docs/,http://localhost:8766/#q=API&view=s&id=1921,Searchable
 community-57,Mangapi,API key,Provider,,0,,Provider access rules apply,https://rapidapi.com/pierre.carcellermeunier/api/mangapi3/,http://localhost:8766/#q=API&view=s&id=1922,Searchable
@@ -1958,7 +1958,7 @@ community-90,ColourLovers,No key,Browser only,,0,,Reference link only,https://gi
 community-91,Cooper Hewitt,API key,Provider,,0,,Provider access rules apply,https://collection.cooperhewitt.org/api,http://localhost:8766/#q=API&view=s&id=1956,Searchable
 community-92,Dribbble,OAuth,Provider,,0,,Provider access rules apply,https://developer.dribbble.com,http://localhost:8766/#q=API&view=s&id=1957,Searchable
 community-93,Drint,API key,Provider,,0,,Provider access rules apply,https://drint.io/developers,http://localhost:8766/#q=API&view=s&id=1958,Searchable
-community-94,DummyImage,No key,Browser only,,0,,Reference link only,https://dummyimage.com/,http://localhost:8766/#q=API&view=s&id=1959,Searchable
+community-94,DummyImage,No key,Editable,image,1,dimensions,https://dummyimage.com/,https://dummyimage.com/,http://localhost:8766/#q=API&view=s&id=1959,Searchable
 community-95,DummyImg,No key,Browser only,,0,,Reference link only,https://www.dummyimg.in/,http://localhost:8766/#q=API&view=s&id=1960,Searchable
 community-96,EmojiHub,No key,Fixed GET,json,1,,https://github.com/cheatsnake/emojihub,https://github.com/cheatsnake/emojihub,http://localhost:8766/#q=API&view=s&id=1961,Searchable
 community-97,Europeana,API key,Provider,,0,,Provider access rules apply,https://pro.europeana.eu/resources/apis/search,http://localhost:8766/#q=API&view=s&id=1962,Searchable
@@ -2025,7 +2025,7 @@ community-157,Amanah Sunnah,API key,Provider,,0,,Provider access rules apply,htt
 community-158,Atharvaveda,No key,Editable,json,1,"kanda, mantra, sukta",https://vedicscriptures.github.io/docs/atharvaveda/,https://vedicscriptures.github.io/docs/atharvaveda/,http://localhost:8766/#q=API&view=s&id=2023,Searchable
 community-159,Bayan,No key,Browser only,,0,,Reference link only,https://bayan.alwa7i.com/api,http://localhost:8766/#q=API&view=s&id=2024,Searchable
 community-160,Bayan Al-Islam,No key,Browser only,,0,,Reference link only,https://www.byenah.com/swagger/index.html,http://localhost:8766/#q=API&view=s&id=2025,Searchable
-community-161,Bhagavad Gita,API key,Provider,,0,,Provider access rules apply,https://docs.bhagavadgitaapi.in,http://localhost:8766/#q=API&view=s&id=2026,Searchable
+community-161,Bhagavad Gita,API key,Provider,,0,,Provider access rules apply,https://docs.bhagavadgitaapi.in,http://localhost:8766/#q=API&view=s&id=2026,Archived
 community-162,Bhagavad Gita telugu,No key,Editable,json,1,"chapter, verse",https://gita-api.vercel.app/openapi.json,https://gita-api.vercel.app,http://localhost:8766/#q=API&view=s&id=2027,Searchable
 community-163,Bible Verse,API key,Provider,,0,,Provider access rules apply,https://bibleverse-api.com/docs/,http://localhost:8766/#q=API&view=s&id=2028,Searchable
 community-164,Bible-api,No key,Editable,json,1,translation,https://bible-api.com/,https://bible-api.com/,http://localhost:8766/#q=API&view=s&id=2029,Searchable
@@ -2066,7 +2066,7 @@ community-198,Baltic Firms,API key,Provider,,0,,Provider access rules apply,http
 community-199,Belfirm,API key,Provider,,0,,Provider access rules apply,https://belfirm.be/en/docs/,http://localhost:8766/#q=API&view=s&id=2064,Searchable
 community-200,CEA Digital,API key,Provider,,0,,Provider access rules apply,https://ceadigital.io/tools,http://localhost:8766/#q=API&view=s&id=2065,Searchable
 community-201,Charity Search,API key,Provider,,0,,Provider access rules apply,https://github.com/public-apis/public-apis#business,http://localhost:8766/#q=API&view=s&id=2066,Searchable
-community-202,Clearbit Logo,API key,Provider,,0,,Provider access rules apply,https://clearbit.com/docs#logo-api,http://localhost:8766/#q=API&view=s&id=2067,Searchable
+community-202,Clearbit Logo,Service unavailable,Provider,,0,,Provider access rules apply,https://help.clearbit.com/hc/en-us/articles/6987867587607-Logo-API-I-FAQ,http://localhost:8766/#q=API&view=s&id=2067,Searchable
 community-203,Compabase,API key,Provider,,0,,Provider access rules apply,https://compabase.com/docs/,http://localhost:8766/#q=API&view=s&id=2068,Searchable
 community-204,Company Enrichment,API key,Provider,,0,,Provider access rules apply,https://dataandapis.com/apis/companies,http://localhost:8766/#q=API&view=s&id=2069,Searchable
 community-205,Crustdata,API key,Provider,,0,,Provider access rules apply,https://docs.crustdata.com,http://localhost:8766/#q=API&view=s&id=2070,Searchable
@@ -2076,7 +2076,7 @@ community-208,EInvoice Engine,API key,Provider,,0,,Provider access rules apply,h
 community-209,EInvoiceLint,No key,Browser only,,0,,Reference link only,https://einvoicelint.com/#api,http://localhost:8766/#q=API&view=s&id=2074,Searchable
 community-210,EuroValidate,API key,Provider,,0,,Provider access rules apply,https://eurovalidate.com,http://localhost:8766/#q=API&view=s&id=2075,Searchable
 community-211,Firmbase,API key,Provider,,0,,Provider access rules apply,https://firmbase.be/en/api/docs,http://localhost:8766/#q=API&view=s&id=2076,Searchable
-community-212,Freelancer,OAuth,Provider,,0,,Provider access rules apply,https://developers.freelancer.com,http://localhost:8766/#q=API&view=s&id=2077,Searchable
+community-212,Freelancer,OAuth required,Provider,,0,,Provider access rules apply,https://github.com/freelancer/freelancer-sdk-python/blob/master/freelancersdk/resources/projects/projects.py,http://localhost:8766/#q=API&view=s&id=2077,Searchable
 community-213,Funding Signals,API key,Provider,,0,,Provider access rules apply,https://fundingsignals.net/docs,http://localhost:8766/#q=API&view=s&id=2078,Searchable
 community-214,GlobalEntity,API key,Provider,,0,,Provider access rules apply,https://www.globalentityapi.com/docs,http://localhost:8766/#q=API&view=s&id=2079,Searchable
 community-215,Gmail,OAuth,Provider,,0,,Provider access rules apply,https://developers.google.com/gmail/api/,http://localhost:8766/#q=API&view=s&id=2080,Searchable
@@ -2170,7 +2170,7 @@ community-302,Dropbox,OAuth,Provider,,0,,Provider access rules apply,https://www
 community-303,File.io,No key,Browser only,,0,,Reference link only,https://www.file.io,http://localhost:8766/#q=API&view=s&id=2168,Searchable
 community-304,Filestack,API key,Provider,,0,,Provider access rules apply,https://www.filestack.com,http://localhost:8766/#q=API&view=s&id=2169,Searchable
 community-305,FileUp,No key,Browser only,,0,,Reference link only,https://github.com/RealSinaSnp/FileUp,http://localhost:8766/#q=API&view=s&id=2170,Searchable
-community-306,GoFile,API key,Provider,,0,,Provider access rules apply,https://gofile.io/api,http://localhost:8766/#q=API&view=s&id=2171,Searchable
+community-306,GoFile,Token and Premium required,Provider,,0,,Provider access rules apply,https://gofile.io/api,http://localhost:8766/#q=API&view=s&id=2171,Searchable
 community-307,Google Drive,OAuth,Provider,,0,,Provider access rules apply,https://developers.google.com/drive/,http://localhost:8766/#q=API&view=s&id=2172,Searchable
 community-308,Gyazo,API key,Provider,,0,,Provider access rules apply,https://gyazo.com/api/docs,http://localhost:8766/#q=API&view=s&id=2173,Searchable
 community-309,imagg.cc,API key,Provider,,0,,Provider access rules apply,https://imagg.cc/api/,http://localhost:8766/#q=API&view=s&id=2174,Searchable
@@ -2213,7 +2213,7 @@ community-345,BlazePhoenix,No key,Browser only,,0,,Reference link only,https://b
 community-346,bilbop,No key,Browser only,,0,,Reference link only,https://api.bilbop.org,http://localhost:8766/#q=API&view=s&id=2211,Searchable
 community-347,Block Lottos,No key,Browser only,,0,,Reference link only,https://blocklottos.com/openapi.json,http://localhost:8766/#q=API&view=s&id=2212,Searchable
 community-348,Blockchain,API key,Provider,,0,,Provider access rules apply,https://www.blockchain.com/api,http://localhost:8766/#q=API&view=s&id=2213,Searchable
-community-349,blockfrost Cardano,API key,Provider,,0,,Provider access rules apply,https://blockfrost.io/,http://localhost:8766/#q=API&view=s&id=2214,Searchable
+community-349,blockfrost Cardano,API key required,Provider,,0,,Provider access rules apply,https://github.com/blockfrost/openapi/blob/master/openapi.json,http://localhost:8766/#q=API&view=s&id=2214,Searchable
 community-350,Brave NewCoin,API key,Provider,,0,,Provider access rules apply,https://bravenewcoin.com/developers,http://localhost:8766/#q=API&view=s&id=2215,Searchable
 community-351,BTCGlobe,No key,Browser only,,0,,Reference link only,https://btcglobe.live/join#makers,http://localhost:8766/#q=API&view=s&id=2216,Searchable
 community-352,btcnode.uk,No key,Browser only,,0,,Reference link only,https://btcnode.uk,http://localhost:8766/#q=API&view=s&id=2217,Searchable
@@ -2244,7 +2244,7 @@ community-376,Cosmos Pay,API key,Provider,,0,,Provider access rules apply,https:
 community-377,CryptAPI,No key,Browser only,,0,,Reference link only,https://docs.cryptapi.io/,http://localhost:8766/#q=API&view=s&id=2242,Searchable
 community-378,CryptingUp,No key,Browser only,,0,,Reference link only,https://www.cryptingup.com/apidoc/#introduction,http://localhost:8766/#q=API&view=s&id=2243,Searchable
 community-379,Crypto Cycle Index,No key,Browser only,,0,,Reference link only,https://cryptocycleindex.com/data/,http://localhost:8766/#q=API&view=s&id=2244,Searchable
-community-380,Crypto Vision,No key,Browser only,,0,,Reference link only,https://cryptocurrency.cv/developers,http://localhost:8766/#q=API&view=s&id=2245,Searchable
+community-380,Crypto Vision,No key,Fixed GET,json,1,,https://cryptocurrency.cv/api-reference,https://cryptocurrency.cv/developers,http://localhost:8766/#q=API&view=s&id=2245,Searchable
 community-381,CryptoCompare,No key,Provider,,0,,The price request returned HTTP 401. Check current access with CryptoCompare.,https://www.cryptocompare.com/api,http://localhost:8766/#q=API&view=s&id=2246,Searchable
 community-382,CryptoDataAPI,API key,Provider,,0,,Provider access rules apply,https://cryptodataapi.com/api/docs,http://localhost:8766/#q=API&view=s&id=2247,Searchable
 community-383,CryptoKeyhole,No key,Browser only,,0,,Reference link only,https://cryptokeyhole.com/data-access/,http://localhost:8766/#q=API&view=s&id=2248,Searchable
@@ -2253,7 +2253,7 @@ community-385,Cryptonator,No key,Browser only,,0,,Reference link only,https://ww
 community-386,Deep Blue Alpha,API key,Provider,,0,,Provider access rules apply,https://deepbluealpha.io/whale-api,http://localhost:8766/#q=API&view=s&id=2251,Searchable
 community-387,DefiLlama,No key,Browser only,,0,,Reference link only,https://defillama.com/docs/api,http://localhost:8766/#q=API&view=s&id=2252,Searchable
 community-388,Degenscan Intel,API key,Provider,,0,,Provider access rules apply,https://intel.degenscan.io/carry,http://localhost:8766/#q=API&view=s&id=2253,Searchable
-community-389,Dudelytics,No key,Browser only,,0,,Reference link only,https://dudelytics.com/en/dpmi/data/,http://localhost:8766/#q=API&view=s&id=2254,Searchable
+community-389,Dudelytics,No key,Fixed GET,json,1,,https://dudelytics.com/en/dpmi/data/,https://dudelytics.com/en/dpmi/data/,http://localhost:8766/#q=API&view=s&id=2254,Searchable
 community-390,dYdX,API key,Provider,,0,,Provider access rules apply,https://docs.dydx.exchange/,http://localhost:8766/#q=API&view=s&id=2255,Searchable
 community-391,Ethplorer,API key,Provider,,0,,Provider access rules apply,https://github.com/EverexIO/Ethplorer/wiki/Ethplorer-API,http://localhost:8766/#q=API&view=s&id=2256,Searchable
 community-392,EXMO,API key,Provider,,0,,Provider access rules apply,https://documenter.getpostman.com/view/10287440/SzYXWKPi,http://localhost:8766/#q=API&view=s&id=2257,Searchable
@@ -2373,7 +2373,7 @@ community-505,Veriport,API key,Provider,,0,,Provider access rules apply,https://
 community-506,The Networkery,No key,Browser only,,0,,Reference link only,https://thenetworkery.com/api,http://localhost:8766/#q=API&view=s&id=2371,Searchable
 community-507,Userstack,OAuth,Provider,,0,,Provider access rules apply,https://userstack.com/,http://localhost:8766/#q=API&view=s&id=2372,Searchable
 community-508,12happy,API key,Provider,,0,,Provider access rules apply,https://be.12hpy.com/docs/api,http://localhost:8766/#q=API&view=s&id=2373,Searchable
-community-509,24 Pull Requests,No key,Browser only,,0,,Reference link only,https://24pullrequests.com/api,http://localhost:8766/#q=API&view=s&id=2374,Searchable
+community-509,24 Pull Requests,No key,Fixed GET,json,1,,https://24pullrequests.com/api,https://24pullrequests.com/api,http://localhost:8766/#q=API&view=s&id=2374,Searchable
 community-510,Aether Bridge,API key,Provider,,0,,Provider access rules apply,https://a-to-mind.com,http://localhost:8766/#q=API&view=s&id=2375,Searchable
 community-511,Agent Nexus,No key,Browser only,,0,,Reference link only,https://agentnexus.app/llms.txt,http://localhost:8766/#q=API&view=s&id=2376,Searchable
 community-512,AgentPay Domain Lookup,No key,Browser only,,0,,Reference link only,https://agentpay-lookup.agentpay-apis.workers.dev,http://localhost:8766/#q=API&view=s&id=2377,Searchable
@@ -2431,7 +2431,7 @@ community-563,Databricks,API key,Provider,,0,,Provider access rules apply,https:
 community-564,Diagrams.so,API key,Provider,,0,,Provider access rules apply,https://diagrams.so/developers,http://localhost:8766/#q=API&view=s&id=2429,Searchable
 community-565,DigitalOcean Status,No key,Fixed GET,json,1,,https://status.digitalocean.com/api,https://status.digitalocean.com/api,http://localhost:8766/#q=API&view=s&id=2430,Searchable
 community-566,DigMyName,No key,Browser only,,0,,Reference link only,https://digmyname.com/api,http://localhost:8766/#q=API&view=s&id=2431,Searchable
-community-567,Discord Timestamp Generator,No key,Browser only,,0,,Reference link only,https://discordtimestampgen.com/developers,http://localhost:8766/#q=API&view=s&id=2432,Searchable
+community-567,Discord Timestamp Generator,No key,Editable,json,1,format,https://discordtimestampgen.com/developers,https://discordtimestampgen.com/developers,http://localhost:8766/#q=API&view=s&id=2432,Searchable
 community-568,Docker Hub,API key,Provider,,0,,Provider access rules apply,https://docs.docker.com/docker-hub/api/latest/,http://localhost:8766/#q=API&view=s&id=2433,Searchable
 community-569,Domain Info by LifeStep,No key,Browser only,,0,,Reference link only,https://dns.lifestep.io,http://localhost:8766/#q=API&view=s&id=2434,Searchable
 community-570,DomainDb Info,No key,Browser only,,0,,Reference link only,https://api.domainsdb.info/,http://localhost:8766/#q=API&view=s&id=2435,Searchable
@@ -2474,7 +2474,7 @@ community-606,host-t.com,No key,Browser only,,0,,Reference link only,https://hos
 community-607,Host.io,API key,Provider,,0,,Provider access rules apply,https://host.io,http://localhost:8766/#q=API&view=s&id=2472,Searchable
 community-608,HostDealRadar,No key,Browser only,,0,,Reference link only,https://hostdealradar.com/ai/,http://localhost:8766/#q=API&view=s&id=2473,Searchable
 community-609,Hourora,No key,Browser only,,0,,Reference link only,https://hourora.app/en/developers,http://localhost:8766/#q=API&view=s&id=2474,Searchable
-community-610,HTTP2.Pro,No key,Browser only,,0,,Reference link only,https://http2.pro/doc/api,http://localhost:8766/#q=API&view=s&id=2475,Searchable
+community-610,HTTP2.Pro,No key,Browser only,,0,,Reference link only,https://http2.pro/doc/api,http://localhost:8766/#q=API&view=s&id=2475,Archived
 community-611,Httpbin,No key,Fixed GET,json,1,,https://httpbin.org/,https://httpbin.org/,http://localhost:8766/#q=API&view=s&id=2476,Searchable
 community-612,Hipsum,No key,Editable,json,1,"paras, type",https://hipsum.co,https://hipsum.co,http://localhost:8766/#q=API&view=s&id=2477,Searchable
 community-613,Hundredth Run GPU Prices,No key,Browser only,,0,,Reference link only,https://hundredthrun-compute-desk.pages.dev/open-data,http://localhost:8766/#q=API&view=s&id=2478,Searchable
@@ -2507,7 +2507,7 @@ community-639,latest@,No key,Browser only,,0,,Reference link only,https://latest
 community-640,License-API,No key,Browser only,,0,,Reference link only,https://github.com/cmccandless/license-api/blob/master/README.md,http://localhost:8766/#q=API&view=s&id=2505,Searchable
 community-641,Litport Free Proxy,No key,Browser only,,0,,Reference link only,https://litport.net/docs/free-proxy-api,http://localhost:8766/#q=API&view=s&id=2506,Searchable
 community-642,LiveOrDown,No key,Browser only,,0,,Reference link only,https://liveordown.com/developers,http://localhost:8766/#q=API&view=s&id=2507,Searchable
-community-643,Logs.to,API key,Provider,,0,,Provider access rules apply,https://logs.to/,http://localhost:8766/#q=API&view=s&id=2508,Searchable
+community-643,Logs.to,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/public-apis/public-apis,http://localhost:8766/#q=API&view=s&id=2508,Searchable
 community-644,Lua Decompiler,No key,Browser only,,0,,Reference link only,https://lua-decompiler.ferib.dev/,http://localhost:8766/#q=API&view=s&id=2509,Searchable
 community-645,MAC address vendor lookup,API key,Provider,,0,,Provider access rules apply,https://macaddress.io/api,http://localhost:8766/#q=API&view=s&id=2510,Searchable
 community-646,macadress,No key,Browser only,,0,,Reference link only,https://macadress.com/mac-address-api,http://localhost:8766/#q=API&view=s&id=2511,Searchable
@@ -2569,12 +2569,12 @@ community-701,RemoteDraw,API key,Provider,,0,,Provider access rules apply,https:
 community-702,Rendlet,API key,Provider,,0,,Provider access rules apply,https://rendlet.com/docs.md,http://localhost:8766/#q=API&view=s&id=2567,Searchable
 community-703,ReplyNodes,No key,Browser only,,0,,Reference link only,https://replynodes.com/markdown-api/,http://localhost:8766/#q=API&view=s&id=2568,Searchable
 community-704,ReqRes,No key,Browser only,,0,,Reference link only,https://reqres.in/,http://localhost:8766/#q=API&view=s&id=2569,Searchable
-community-705,RSS feed to JSON,No key,Browser only,,0,,Reference link only,https://rss-to-json-serverless-api.vercel.app,http://localhost:8766/#q=API&view=s&id=2570,Searchable
+community-705,RSS feed to JSON,No key,Browser only,,0,,Reference link only,https://rss-to-json-serverless-api.vercel.app,http://localhost:8766/#q=API&view=s&id=2570,Archived
 community-706,RubyGems,No key,Editable,json,1,gem,https://guides.rubygems.org/rubygems-org-api/,https://guides.rubygems.org/rubygems-org-api/,http://localhost:8766/#q=API&view=s&id=2571,Searchable
 community-707,SavePage.io,API key,Provider,,0,,Provider access rules apply,https://www.savepage.io,http://localhost:8766/#q=API&view=s&id=2572,Searchable
 community-708,ScrapeNinja,API key,Provider,,0,,Provider access rules apply,https://scrapeninja.net,http://localhost:8766/#q=API&view=s&id=2573,Searchable
 community-709,ScraperApi,API key,Provider,,0,,Provider access rules apply,https://www.scraperapi.com,http://localhost:8766/#q=API&view=s&id=2574,Searchable
-community-710,scraperBox,API key,Provider,,0,,Provider access rules apply,https://scraperbox.com/,http://localhost:8766/#q=API&view=s&id=2575,Searchable
+community-710,scraperBox,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/public-apis/public-apis,http://localhost:8766/#q=API&view=s&id=2575,Searchable
 community-711,scrapestack,API key,Provider,,0,,Provider access rules apply,https://scrapestack.com/,http://localhost:8766/#q=API&view=s&id=2576,Searchable
 community-712,ScrapingAnt,API key,Provider,,0,,Provider access rules apply,https://scrapingant.com,http://localhost:8766/#q=API&view=s&id=2577,Searchable
 community-713,ScrapingBot,API key,Provider,,0,,Provider access rules apply,https://scrapingbot.io,http://localhost:8766/#q=API&view=s&id=2578,Searchable
@@ -2598,7 +2598,7 @@ community-730,Sheetsu,API key,Provider,,0,,Provider access rules apply,https://s
 community-731,Shotanvil,API key,Provider,,0,,Provider access rules apply,https://shotanvil.com,http://localhost:8766/#q=API&view=s&id=2596,Searchable
 community-732,Shotkiln,API key,Provider,,0,,Provider access rules apply,https://shotkiln.com/docs,http://localhost:8766/#q=API&view=s&id=2597,Searchable
 community-733,Shotlane,API key,Provider,,0,,Provider access rules apply,https://shotlane.dev/docs,http://localhost:8766/#q=API&view=s&id=2598,Searchable
-community-734,SHOUTCLOUD,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#development,http://localhost:8766/#q=API&view=s&id=2599,Searchable
+community-734,SHOUTCLOUD,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#development,http://localhost:8766/#q=API&view=s&id=2599,Archived
 community-735,Site-Shot,API key,Provider,,0,,Provider access rules apply,https://www.site-shot.com/start/,http://localhost:8766/#q=API&view=s&id=2600,Searchable
 community-736,SiteIntel,API key,Provider,,0,,Provider access rules apply,https://siteintel.duckdns.org,http://localhost:8766/#q=API&view=s&id=2601,Searchable
 community-737,SnapRender,API key,Provider,,0,,Provider access rules apply,https://snap-render.com/docs,http://localhost:8766/#q=API&view=s&id=2602,Searchable
@@ -2650,7 +2650,7 @@ community-782,Collins,API key,Provider,,0,,Provider access rules apply,https://a
 community-783,Free Dictionary,No key,Editable,json,1,word,https://dictionaryapi.dev/,https://dictionaryapi.dev/,http://localhost:8766/#q=API&view=s&id=2648,Searchable
 community-784,High Valyrian Translators,No key,Browser only,,0,,Reference link only,https://github.com/HVTranslators/high-valyrian-api,http://localhost:8766/#q=API&view=s&id=2649,Searchable
 community-785,Indonesia Dictionary,No key,Browser only,,0,,Reference link only,https://new-kbbi-api.herokuapp.com/,http://localhost:8766/#q=API&view=s&id=2650,Searchable
-community-786,Lingua Robot,API key,Provider,,0,,Provider access rules apply,https://www.linguarobot.io,http://localhost:8766/#q=API&view=s&id=2651,Searchable
+community-786,Lingua Robot,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/public-apis/public-apis,http://localhost:8766/#q=API&view=s&id=2651,Searchable
 community-787,Marathi Shabdakosh,No key,Editable,json,1,word,https://bitwisebro.github.io/Marathi-Shabdakosh/,https://bitwisebro.github.io/Marathi-Shabdakosh/,http://localhost:8766/#q=API&view=s&id=2652,Searchable
 community-788,Merriam-Webster,API key,Provider,,0,,Provider access rules apply,https://dictionaryapi.com/,http://localhost:8766/#q=API&view=s&id=2653,Searchable
 community-789,Open Dictionary,No key,Editable,json,1,word,https://opendictionary.dev/docs/,https://opendictionary.dev/docs/,http://localhost:8766/#q=API&view=s&id=2654,Searchable
@@ -2805,7 +2805,7 @@ community-937,Corporate Buzz Words,No key,Browser only,,0,,Reference link only,h
 community-938,CosmyDay Astrology,No key,Editable,json,1,q,https://cosmyday.com/api-docs,https://cosmyday.com/api-docs,http://localhost:8766/#q=API&view=s&id=2803,Searchable
 community-939,Excuser,No key,Browser only,,0,,Reference link only,https://excuser.herokuapp.com/,http://localhost:8766/#q=API&view=s&id=2804,Searchable
 community-940,Fun Fact,No key,Browser only,,0,,Reference link only,https://api.aakhilv.me,http://localhost:8766/#q=API&view=s&id=2805,Searchable
-community-941,GiggleTime,No key,Browser only,,0,,Reference link only,https://www.giggletime.app/en/widget,http://localhost:8766/#q=API&view=s&id=2806,Searchable
+community-941,GiggleTime,No key,Editable,json,1,lang,https://www.giggletime.app/en/widget,https://www.giggletime.app/en/widget,http://localhost:8766/#q=API&view=s&id=2806,Searchable
 community-942,Green Screen Memes,API key,Provider,,0,,Provider access rules apply,https://api.greenscreenmemes.app/docs,http://localhost:8766/#q=API&view=s&id=2807,Searchable
 community-943,Imgflip,No key,Browser only,,0,,Reference link only,https://imgflip.com/api,http://localhost:8766/#q=API&view=s&id=2808,Searchable
 community-944,JokeAPI,No key,Editable,json,1,"amount, category",https://v2.jokeapi.dev/,https://v2.jokeapi.dev/,http://localhost:8766/#q=API&view=s&id=2809,Searchable
@@ -2817,13 +2817,13 @@ community-949,NaMoMemes,No key,Browser only,,0,,Reference link only,https://gith
 community-950,PotterDB,No key,Fixed GET,json,1,,https://docs.potterdb.com/,https://docs.potterdb.com/,http://localhost:8766/#q=API&view=s&id=2815,Searchable
 community-951,Random Useless Facts,No key,Editable,json,1,language,https://uselessfacts.jsph.pl/,https://uselessfacts.jsph.pl/,http://localhost:8766/#q=API&view=s&id=2816,Searchable
 community-952,TasteDive,API key,Provider,,0,,Provider access rules apply,https://tastedive.com/read/api,http://localhost:8766/#q=API&view=s&id=2817,Searchable
-community-953,Techy,No key,Browser only,,0,,Reference link only,https://techy-api.vercel.app/,http://localhost:8766/#q=API&view=s&id=2818,Searchable
+community-953,Techy,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/public-apis/public-apis,http://localhost:8766/#q=API&view=s&id=2818,Searchable
 community-954,Yes or No Oracle,No key,Editable,json,1,tool,https://yesnooracle.app/api,https://yesnooracle.app/api,http://localhost:8766/#q=API&view=s&id=2819,Searchable
 community-955,Yo Momma Jokes,No key,Browser only,,0,,Reference link only,https://github.com/beanboi7/yomomma-apiv2,http://localhost:8766/#q=API&view=s&id=2820,Searchable
 community-956,AirNow,API key,Provider,,0,,Provider access rules apply,https://docs.airnowapi.org/,http://localhost:8766/#q=API&view=s&id=2821,Searchable
 community-957,BreezoMeter Pollen,API key,Provider,,0,,Provider access rules apply,https://docs.breezometer.com/api-documentation/pollen-api/v2/,http://localhost:8766/#q=API&view=s&id=2822,Searchable
 community-958,Calendrier Tempo,No key,Browser only,,0,,Reference link only,https://www.calendrier-tempo.fr/api-tempo,http://localhost:8766/#q=API&view=s&id=2823,Searchable
-community-959,Carbon Interface,API key,Provider,,0,,Provider access rules apply,https://docs.carboninterface.com/,http://localhost:8766/#q=API&view=s&id=2824,Searchable
+community-959,Carbon Interface,API key required,Provider,,0,,Provider access rules apply,https://www.carboninterface.com/tutorials/electricity,http://localhost:8766/#q=API&view=s&id=2824,Searchable
 community-960,Climatiq,API key,Provider,,0,,Provider access rules apply,https://docs.climatiq.io,http://localhost:8766/#q=API&view=s&id=2825,Searchable
 community-961,Cloverly,API key,Provider,,0,,Provider access rules apply,https://www.cloverly.com/carbon-offset-documentation,http://localhost:8766/#q=API&view=s&id=2826,Searchable
 community-962,CO2 Offset,No key,Browser only,,0,,Reference link only,https://co2offset.io/api.html,http://localhost:8766/#q=API&view=s&id=2827,Searchable
@@ -2913,7 +2913,7 @@ community-1045,FloorGuard,No key,Browser only,,0,,Reference link only,https://fl
 community-1046,FRED,API key,Provider,,0,,Provider access rules apply,https://fred.stlouisfed.org/docs/api/fred/,http://localhost:8766/#q=API&view=s&id=2911,Searchable
 community-1047,Front Accounting APIs,OAuth,Provider,,0,,Provider access rules apply,https://frontaccounting.com/fawiki/index.php?n=Devel.SimpleAPIModule,http://localhost:8766/#q=API&view=s&id=2912,Searchable
 community-1048,FundBiz,No key,Browser only,,0,,Reference link only,https://fundbiz.co.uk/data/api/,http://localhost:8766/#q=API&view=s&id=2913,Searchable
-community-1049,Futures Clock,No key,Browser only,,0,,Reference link only,https://futuresclock.com/en/data-methodology/#open-data,http://localhost:8766/#q=API&view=s&id=2914,Searchable
+community-1049,Futures Clock,No key,Fixed GET,json,1,,https://futuresclock.com/en/data/,https://futuresclock.com/en/data-methodology/#open-data,http://localhost:8766/#q=API&view=s&id=2914,Searchable
 community-1050,FXNewsBias,API key,Provider,,0,,Provider access rules apply,https://fxnewsbias.com/developers,http://localhost:8766/#q=API&view=s&id=2915,Searchable
 community-1051,Goldprice.dev,No key,Editable,json,1,symbol,https://goldprice.dev/docs,https://goldprice.dev/docs,http://localhost:8766/#q=API&view=s&id=2916,Searchable
 community-1052,Grizzly Bulls,No key,Browser only,,0,,Reference link only,https://grizzlybulls.com/economic-data-api,http://localhost:8766/#q=API&view=s&id=2917,Searchable
@@ -2960,7 +2960,7 @@ community-1092,PolyKal Fees,No key,Browser only,,0,,Reference link only,https://
 community-1093,Portfolio Optimizer,No key,Browser only,,0,,Reference link only,https://portfoliooptimizer.io/,http://localhost:8766/#q=API&view=s&id=2958,Searchable
 community-1094,QuiVad,No key,Browser only,,0,,Reference link only,https://www.quivad.com/api,http://localhost:8766/#q=API&view=s&id=2959,Searchable
 community-1095,Quotelinks SEC Fundamentals,No key,Browser only,,0,,Reference link only,https://www.quotelinks.com/api/sec-fundamentals/,http://localhost:8766/#q=API&view=s&id=2960,Searchable
-community-1096,Razorpay IFSC,No key,Editable,json,1,ifsc,https://razorpay.com/docs/,https://razorpay.com/docs/,http://localhost:8766/#q=API&view=s&id=2961,Searchable
+community-1096,Look up a bank branch by IFSC,No key,Editable,json,1,ifsc,https://ifsc.razorpay.com/,https://ifsc.razorpay.com/,http://localhost:8766/#q=API&view=s&id=2961,Searchable
 community-1097,Real Time Finance,API key,Provider,,0,,Provider access rules apply,https://github.com/Real-time-finance/finance-websocket-API/,http://localhost:8766/#q=API&view=s&id=2962,Searchable
 community-1098,SEC EDGAR Data,No key,Browser only,,0,,Reference link only,https://www.sec.gov/edgar/sec-api-documentation,http://localhost:8766/#q=API&view=s&id=2963,Searchable
 community-1099,Segmara,User-Agent required,Provider,,0,,Provider access rules apply,https://segmara.com/syndicate,http://localhost:8766/#q=API&view=s&id=2964,Searchable
@@ -3024,7 +3024,7 @@ community-1156,Medhya Recipes,API key,Provider,,0,,Provider access rules apply,h
 community-1157,Noms,API key,Provider,,0,,Provider access rules apply,https://noms.sh/docs,http://localhost:8766/#q=API&view=s&id=3022,Searchable
 community-1158,Open Brewery DB,No key,Editable,json,1,"by_city, per_page",https://www.openbrewerydb.org,https://www.openbrewerydb.org,http://localhost:8766/#q=API&view=s&id=3023,Searchable
 community-1159,Open Food Facts,No key,Editable,json,1,fields,https://world.openfoodfacts.org/data,https://world.openfoodfacts.org/data,http://localhost:8766/#q=API&view=s&id=3024,Searchable
-community-1160,PrijsProfeet,No key,Browser only,,0,,Reference link only,https://www.prijsprofeet.nl/api,http://localhost:8766/#q=API&view=s&id=3025,Searchable
+community-1160,PrijsProfeet,API key required,Provider,,0,,Provider access rules apply,https://www.prijsprofeet.nl/en/api,http://localhost:8766/#q=API&view=s&id=3025,Searchable
 community-1161,PunkAPI,No key,Browser only,,0,,Reference link only,https://punkapi.com/,http://localhost:8766/#q=API&view=s&id=3026,Searchable
 community-1162,Racion,No key,Editable,json,1,"country, lang, limit, q",https://racion.app/developers,https://racion.app/developers,http://localhost:8766/#q=API&view=s&id=3027,Searchable
 community-1163,RecipeAPI,API key,Provider,,0,,Provider access rules apply,https://recipeapi.io,http://localhost:8766/#q=API&view=s&id=3028,Searchable
@@ -3042,25 +3042,25 @@ community-1174,Untappd,OAuth,Provider,,0,,Provider access rules apply,https://un
 community-1175,Vietnamese Food,No key,Browser only,,0,,Reference link only,https://github.com/dangduycuong/vietnamese-food-api,http://localhost:8766/#q=API&view=s&id=3040,Searchable
 community-1176,What's on the menu?,API key,Provider,,0,,Provider access rules apply,https://github.com/public-apis/public-apis#food--drink,http://localhost:8766/#q=API&view=s&id=3041,Searchable
 community-1177,WhatMoved,API key,Provider,,0,,Provider access rules apply,https://api.whatmoved.co.uk/docs,http://localhost:8766/#q=API&view=s&id=3042,Searchable
-community-1178,WhiskyHunter,No key,Browser only,,0,,Reference link only,https://whiskyhunter.net/api/,http://localhost:8766/#q=API&view=s&id=3043,Searchable
+community-1178,WhiskyHunter,No key,Fixed GET,json,1,,https://whiskyhunter.net/api/,https://whiskyhunter.net/api/,http://localhost:8766/#q=API&view=s&id=3043,Searchable
 community-1179,Zestful,API key,Provider,,0,,Provider access rules apply,https://zestfuldata.com/,http://localhost:8766/#q=API&view=s&id=3044,Searchable
 community-1180,ActivityForge,API key,Provider,,0,,Provider access rules apply,https://rapidapi.com/aerolyf-global-holdings-llc-aerolyf-global-holdings-llc-default/api/activityforge,http://localhost:8766/#q=API&view=s&id=3045,Searchable
-community-1181,AmiiboAPI,No key,Editable,json,1,name,https://amiiboapi.com/,https://amiiboapi.com/,http://localhost:8766/#q=API&view=s&id=3046,Searchable
-community-1182,Animal Crossing: New Horizons,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#games--comics,http://localhost:8766/#q=API&view=s&id=3047,Searchable
+community-1181,AmiiboAPI,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/public-apis/public-apis,http://localhost:8766/#q=API&view=s&id=3046,Searchable
+community-1182,Animal Crossing: New Horizons,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/alexislours/ACNHAPI,http://localhost:8766/#q=API&view=s&id=3047,Searchable
 community-1183,API Skins,API key,Provider,,0,,Provider access rules apply,https://apiskins.com/api-docs,http://localhost:8766/#q=API&view=s&id=3048,Searchable
 community-1184,Astroworld,No key,Editable,json,1,search,https://api.astroworldmc.com,https://api.astroworldmc.com,http://localhost:8766/#q=API&view=s&id=3049,Searchable
 community-1185,Autochess VNG,No key,Browser only,,0,,Reference link only,https://github.com/didadadida93/autochess-vng-api,http://localhost:8766/#q=API&view=s&id=3050,Searchable
 community-1186,Barter.VG,No key,Browser only,,0,,Reference link only,https://github.com/bartervg/barter.vg/wiki,http://localhost:8766/#q=API&view=s&id=3051,Searchable
 community-1187,Battle.net,OAuth,Provider,,0,,Provider access rules apply,https://develop.battle.net/documentation/guides/getting-started,http://localhost:8766/#q=API&view=s&id=3052,Searchable
-community-1188,Board Game Geek,No key,Browser only,,0,,Reference link only,https://boardgamegeek.com/wiki/page/BGG_XML_API2,http://localhost:8766/#q=API&view=s&id=3053,Searchable
+community-1188,Board Game Geek,Registration required,Provider,,0,,Provider access rules apply,https://boardgamegeek.com/wiki/page/BGG_XML_API2,http://localhost:8766/#q=API&view=s&id=3053,Searchable
 community-1189,Brawl Stars,API key,Provider,,0,,Provider access rules apply,https://developer.brawlstars.com,http://localhost:8766/#q=API&view=s&id=3054,Searchable
 community-1190,Bugsnax,No key,Browser only,,0,,Reference link only,https://www.bugsnaxapi.com/,http://localhost:8766/#q=API&view=s&id=3055,Searchable
-community-1191,CagePixel,No key,Browser only,,0,,Reference link only,https://cagepixel.com/api/,http://localhost:8766/#q=API&view=s&id=3056,Searchable
+community-1191,CagePixel,No key,Fixed GET,json,1,,https://cagepixel.com/api/,https://cagepixel.com/api/,http://localhost:8766/#q=API&view=s&id=3056,Searchable
 community-1192,Call of Duty Mobile,No key,Browser only,,0,,Reference link only,https://callofdutymobile.vercel.app/,http://localhost:8766/#q=API&view=s&id=3057,Searchable
 community-1193,CardZ Marketcap,No key,Browser only,,0,,Reference link only,https://cardzmarketcap.com/data,http://localhost:8766/#q=API&view=s&id=3058,Searchable
 community-1194,CheapShark,No key,Editable,json,1,"limit, title",https://www.cheapshark.com/api,https://www.cheapshark.com/api,http://localhost:8766/#q=API&view=s&id=3059,Searchable
 community-1195,Chess.com,No key,Fixed GET,json,1,,https://www.chess.com/news/view/published-data-api,https://www.chess.com/news/view/published-data-api,http://localhost:8766/#q=API&view=s&id=3060,Searchable
-community-1196,Chuck Norris Database,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#games--comics,http://localhost:8766/#q=API&view=s&id=3061,Searchable
+community-1196,Chuck Norris Database,No key,Fixed GET,json,1,,https://api.chucknorris.io/,https://github.com/public-apis/public-apis#games--comics,http://localhost:8766/#q=API&view=s&id=3061,Searchable
 community-1197,Clash of Clans,API key,Provider,,0,,Provider access rules apply,https://developer.clashofclans.com,http://localhost:8766/#q=API&view=s&id=3062,Searchable
 community-1198,Clash Royale,API key,Provider,,0,,Provider access rules apply,https://developer.clashroyale.com,http://localhost:8766/#q=API&view=s&id=3063,Searchable
 community-1199,Comic Vine,No key,Provider,,0,,Comic Vine requires a personal API key.,https://comicvine.gamespot.com/api/documentation,http://localhost:8766/#q=API&view=s&id=3064,Searchable
@@ -3105,7 +3105,7 @@ community-1237,HytaleONE,No key,Browser only,,0,,Reference link only,https://hyt
 community-1238,IGDB.com,API key,Provider,,0,,Provider access rules apply,https://api-docs.igdb.com,http://localhost:8766/#q=API&view=s&id=3103,Searchable
 community-1239,JokeAPI,No key,Editable,json,1,"amount, category",https://sv443.net/jokeapi/v2/,https://sv443.net/jokeapi/v2/,http://localhost:8766/#q=API&view=s&id=3104,Archived
 community-1240,Jokes One,API key,Provider,,0,,Provider access rules apply,https://jokes.one/api/joke/,http://localhost:8766/#q=API&view=s&id=3105,Searchable
-community-1241,Jservice,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#games--comics,http://localhost:8766/#q=API&view=s&id=3106,Searchable
+community-1241,Jservice,Self-hosted,Provider,,0,,Provider access rules apply,https://github.com/sottenad/jService,http://localhost:8766/#q=API&view=s&id=3106,Searchable
 community-1242,KrakenKeys,API key,Provider,,0,,Provider access rules apply,https://krakenkeys.com/api-docs,http://localhost:8766/#q=API&view=s&id=3107,Searchable
 community-1243,L2 Calendar,No key,Browser only,,0,,Reference link only,https://l2calendar.com/api/servers,http://localhost:8766/#q=API&view=s&id=3108,Searchable
 community-1244,Lichess,OAuth,Provider,,0,,Provider access rules apply,https://lichess.org/api,http://localhost:8766/#q=API&view=s&id=3109,Searchable
@@ -3150,7 +3150,7 @@ community-1282,SeedFinder,No key,Browser only,,0,,Reference link only,https://mi
 community-1283,ServerRoam,No key,Browser only,,0,,Reference link only,https://serverroam.com/developers/api,http://localhost:8766/#q=API&view=s&id=3148,Searchable
 community-1284,Social Casino Index,No key,Browser only,,0,,Reference link only,https://socialcasinoindex.com/data/,http://localhost:8766/#q=API&view=s&id=3149,Searchable
 community-1285,SpaceTradersAPI,OAuth,Provider,,0,,Provider access rules apply,https://spacetraders.io,http://localhost:8766/#q=API&view=s&id=3150,Searchable
-community-1286,Sudoku100,No key,Browser only,,0,,Reference link only,https://www.sudoku100.com/api,http://localhost:8766/#q=API&view=s&id=3151,Searchable
+community-1286,Sudoku100,No key,Editable,image,1,width,https://www.sudoku100.com/api,https://www.sudoku100.com/api,http://localhost:8766/#q=API&view=s&id=3151,Searchable
 community-1287,Steam,API key,Provider,,0,,Provider access rules apply,https://steamapi.xpaw.me/,http://localhost:8766/#q=API&view=s&id=3152,Searchable
 community-1288,Steam,No key,Browser only,,0,,Reference link only,https://github.com/Revadike/InternalSteamWebAPI/wiki,http://localhost:8766/#q=API&view=s&id=3153,Searchable
 community-1289,SteamGPT,No key,Browser only,,0,,Reference link only,https://steamgpt.net,http://localhost:8766/#q=API&view=s&id=3154,Searchable
@@ -3161,7 +3161,7 @@ community-1293,Tebex,API key,Provider,,0,,Provider access rules apply,https://do
 community-1294,TETR.IO,No key,Browser only,,0,,Reference link only,https://tetr.io/about/api/,http://localhost:8766/#q=API&view=s&id=3159,Searchable
 community-1295,The Board Game Database,No key,Browser only,,0,,Reference link only,https://docs.theboardgamedb.com/,http://localhost:8766/#q=API&view=s&id=3160,Searchable
 community-1296,TickerMint,No key,Browser only,,0,,Reference link only,https://tickermint.cards/developers,http://localhost:8766/#q=API&view=s&id=3161,Searchable
-community-1297,Tronald Dump,No key,Browser only,,0,,Reference link only,https://www.tronalddump.io/,http://localhost:8766/#q=API&view=s&id=3162,Searchable
+community-1297,Tronald Dump,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/public-apis/public-apis,http://localhost:8766/#q=API&view=s&id=3162,Searchable
 community-1298,Unicum,No key,Browser only,,0,,Reference link only,https://unicum.gg/docs,http://localhost:8766/#q=API&view=s&id=3163,Searchable
 community-1299,Universalis,No key,Browser only,,0,,Reference link only,https://universalis.app/docs/index.html,http://localhost:8766/#q=API&view=s&id=3164,Searchable
 community-1300,Valo.Data,API key,Provider,,0,,Provider access rules apply,https://valotcg.com/developers/api/pokemon,http://localhost:8766/#q=API&view=s&id=3165,Searchable
@@ -3171,10 +3171,10 @@ community-1303,Wargaming.net,API key,Provider,,0,,Provider access rules apply,ht
 community-1304,weBump,OAuth,Provider,,0,,Provider access rules apply,https://developer.webump.app/,http://localhost:8766/#q=API&view=s&id=3169,Searchable
 community-1305,When is next MCU film,No key,Browser only,,0,,Reference link only,https://github.com/DiljotSG/MCU-Countdown/blob/develop/docs/API.md,http://localhost:8766/#q=API&view=s&id=3170,Searchable
 community-1306,WOK,API key,Provider,,0,,Provider access rules apply,https://woksteamapi.com/docs,http://localhost:8766/#q=API&view=s&id=3171,Searchable
-community-1307,Worth the Rip,No key,Browser only,,0,,Reference link only,https://worththerip.com/api/,http://localhost:8766/#q=API&view=s&id=3172,Searchable
+community-1307,Worth the Rip,No key,Fixed GET,json,1,,https://worththerip.com/api/,https://worththerip.com/api/,http://localhost:8766/#q=API&view=s&id=3172,Searchable
 community-1308,xkcd,No key,Editable,json,1,id,https://xkcd.com/json.html,https://xkcd.com/json.html,http://localhost:8766/#q=API&view=s&id=3173,Searchable
 community-1309,Yu-Gi-Oh!,No key,Editable,json,1,"num, offset",https://db.ygoprodeck.com/api-guide/,https://db.ygoprodeck.com/api-guide/,http://localhost:8766/#q=API&view=s&id=3174,Searchable
-community-1310,Zenless Zone Zero Codes,No key,Browser only,,0,,Reference link only,https://zenlesscodes.com/about/#api,http://localhost:8766/#q=API&view=s&id=3175,Searchable
+community-1310,Zenless Zone Zero Codes,No key,Fixed GET,json,1,,https://zenlesscodes.com/about/,https://zenlesscodes.com/about/#api,http://localhost:8766/#q=API&view=s&id=3175,Searchable
 community-1311,17NAS,No key,Browser only,,0,,Reference link only,https://17nas.com,http://localhost:8766/#q=API&view=s&id=3176,Searchable
 community-1312,IPstack,API key,Provider,,0,,Provider access rules apply,https://ipstack.com/,http://localhost:8766/#q=API&view=s&id=3177,Searchable
 community-1313,ipapi.com,API key,Provider,,0,,Provider access rules apply,https://ipapi.com/,http://localhost:8766/#q=API&view=s&id=3178,Searchable
@@ -3308,7 +3308,7 @@ community-1440,apipj,API key,Provider,,0,,Provider access rules apply,https://ap
 community-1441,Ayes and Noes,No key,Browser only,,0,,Reference link only,https://ayesandnoes.co.uk/developers,http://localhost:8766/#q=API&view=s&id=3306,Searchable
 community-1442,Bank Negara Malaysia Open Data,No key,Editable,json,1,currency,https://apikijangportal.bnm.gov.my/,https://apikijangportal.bnm.gov.my/,http://localhost:8766/#q=API&view=s&id=3307,Searchable
 community-1443,BCLaws,No key,Browser only,,0,,Reference link only,https://www.bclaws.gov.bc.ca/civix/template/complete/api/index.html,http://localhost:8766/#q=API&view=s&id=3308,Searchable
-community-1444,Bidledger,No key,Browser only,,0,,Reference link only,https://jaydemks.github.io/bidledger/api.html,http://localhost:8766/#q=API&view=s&id=3309,Searchable
+community-1444,Bidledger,No key,Fixed GET,json,1,,https://jaydemks.github.io/bidledger/api.html,https://jaydemks.github.io/bidledger/api.html,http://localhost:8766/#q=API&view=s&id=3309,Searchable
 community-1445,Boletín Oficial del Estado (BOE),No key,Editable,json,1,date,https://www.boe.es/datosabiertos/,https://www.boe.es/datosabiertos/,http://localhost:8766/#q=API&view=s&id=3310,Archived
 community-1446,Brazil,No key,Editable,json,1,year,https://brasilapi.com.br/,https://brasilapi.com.br/,http://localhost:8766/#q=API&view=s&id=3311,Searchable
 community-1447,Brazil Central Bank Open Data,No key,Editable,json,1,count,https://dadosabertos.bcb.gov.br/,https://dadosabertos.bcb.gov.br/,http://localhost:8766/#q=API&view=s&id=3312,Searchable
@@ -3367,7 +3367,7 @@ community-1499,Indian Pincode,No key,Browser only,,0,,Provider certificate could
 community-1500,INEI,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#government,http://localhost:8766/#q=API&view=s&id=3365,Searchable
 community-1501,Interpol Red Notices,No key,Browser only,,0,,Reference link only,https://interpol.api.bund.dev/,http://localhost:8766/#q=API&view=s&id=3366,Searchable
 community-1502,Istanbul (İBB) Open Data,No key,Editable,json,1,"q, rows",https://docs.ckan.org/en/latest/api/index.html#ckan.logic.action.get.package_search,https://data.ibb.gov.tr,http://localhost:8766/#q=API&view=s&id=3367,Searchable
-community-1503,Kurtaxe,No key,Browser only,,0,,Reference link only,https://keyset.cloud/kurtaxe/api/,http://localhost:8766/#q=API&view=s&id=3368,Searchable
+community-1503,Kurtaxe,No key,Fixed GET,json,1,,https://keyset.cloud/kurtaxe/api/,https://keyset.cloud/kurtaxe/api/,http://localhost:8766/#q=API&view=s&id=3368,Searchable
 community-1504,LocalGov.jp,No key,Browser only,,0,,Reference link only,https://localgov.jp/,http://localhost:8766/#q=API&view=s&id=3369,Searchable
 community-1505,Loupe,No key,Browser only,,0,,Reference link only,https://loupe.legal/data#agents,http://localhost:8766/#q=API&view=s&id=3370,Searchable
 community-1506,MORVS,No key,Browser only,,0,,Reference link only,https://morvs.ai/api/,http://localhost:8766/#q=API&view=s&id=3371,Searchable
@@ -3458,14 +3458,14 @@ community-1590,CheckWaitingTimes,No key,Browser only,,0,,Reference link only,htt
 community-1591,CMS.gov,API key,Provider,,0,,Provider access rules apply,https://data.cms.gov/provider-data/,http://localhost:8766/#q=API&view=s&id=3456,Searchable
 community-1592,Coronavirus,No key,Browser only,,0,,Reference link only,https://pipedream.com/@pravin/http-api-for-latest-wuhan-coronavirus-data-2019-ncov-p_G6CLVM/readme,http://localhost:8766/#q=API&view=s&id=3457,Searchable
 community-1593,Coronavirus in the UK,No key,Browser only,,0,,Reference link only,https://coronavirus.data.gov.uk/details/developers-guide,http://localhost:8766/#q=API&view=s&id=3458,Searchable
-community-1594,Covid Tracking Project,No key,Fixed GET,json,1,,https://covidtracking.com/data/api/version-2,https://covidtracking.com/data/api/version-2,http://localhost:8766/#q=API&view=s&id=3459,Searchable
+community-1594,Covid Tracking Project,No key,Fixed GET,json,1,,https://covidtracking.com/data/api/version-2/,https://covidtracking.com/data/api/version-2,http://localhost:8766/#q=API&view=s&id=3459,Searchable
 community-1595,Covid-19,No key,Browser only,,0,,Reference link only,https://covid19api.com/,http://localhost:8766/#q=API&view=s&id=3460,Searchable
 community-1596,Covid-19,No key,Browser only,,0,,Reference link only,https://github.com/M-Media-Group/Covid-19-API,http://localhost:8766/#q=API&view=s&id=3461,Searchable
 community-1597,Covid-19 Datenhub,No key,Browser only,,0,,Reference link only,https://npgeo-corona-npgeo-de.hub.arcgis.com,http://localhost:8766/#q=API&view=s&id=3462,Searchable
 community-1598,Covid-19 Government Response,No key,Browser only,,0,,Reference link only,https://covidtracker.bsg.ox.ac.uk,http://localhost:8766/#q=API&view=s&id=3463,Searchable
 community-1599,Covid-19 India,No key,Editable,csv,1,series,https://data.covid19india.org/,https://data.covid19india.org/,http://localhost:8766/#q=API&view=s&id=3464,Searchable
 community-1600,Covid-19 JHU CSSE,No key,Browser only,,0,,Reference link only,https://nuttaphat.com/covid19-api/,http://localhost:8766/#q=API&view=s&id=3465,Searchable
-community-1601,Covid-19 Live Data,No key,Browser only,,0,,Reference link only,https://github.com/mathdroid/covid-19-api,http://localhost:8766/#q=API&view=s&id=3466,Searchable
+community-1601,Covid-19 Live Data,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/mathdroid/covid-19-api,http://localhost:8766/#q=API&view=s&id=3466,Searchable
 community-1602,Covid-19 Philippines,No key,Browser only,,0,,Reference link only,https://github.com/Simperfy/Covid-19-API-Philippines-DOH,http://localhost:8766/#q=API&view=s&id=3467,Searchable
 community-1603,COVID-19 Tracker Canada,No key,Browser only,,0,,Reference link only,https://api.covid19tracker.ca/docs/1.0/overview,http://localhost:8766/#q=API&view=s&id=3468,Searchable
 community-1604,COVID-19 Tracker Sri Lanka,No key,Browser only,,0,,Reference link only,https://www.hpb.health.gov.lk/en/api-documentation,http://localhost:8766/#q=API&view=s&id=3469,Searchable
@@ -3550,7 +3550,7 @@ community-1682,Techmap,API key,Provider,,0,,Provider access rules apply,https://
 community-1683,TechRole Index,No key,Browser only,,0,,Reference link only,https://techrole.ru/open-data-daily,http://localhost:8766/#q=API&view=s&id=3548,Searchable
 community-1684,The Jobs,API key,Provider,,0,,Provider access rules apply,https://rapidapi.com/thejobsapi/api/the-jobs-api-us-canada-job-search,http://localhost:8766/#q=API&view=s&id=3549,Searchable
 community-1685,The Muse,API key,Provider,,0,,Provider access rules apply,https://www.themuse.com/developers/api/v2,http://localhost:8766/#q=API&view=s&id=3550,Searchable
-community-1686,TryHired,No key,Browser only,,0,,Reference link only,https://tryhired.co/data/#api,http://localhost:8766/#q=API&view=s&id=3551,Searchable
+community-1686,TryHired,No key,Editable,json,1,q,https://tryhired.co/data/,https://tryhired.co/data/#api,http://localhost:8766/#q=API&view=s&id=3551,Searchable
 community-1687,Upwork,OAuth,Provider,,0,,Provider access rules apply,https://developers.upwork.com/,http://localhost:8766/#q=API&view=s&id=3552,Searchable
 community-1688,US State Government Jobs,API key,Provider,,0,,Provider access rules apply,https://apify.com/founder-experiment/us-state-government-jobs,http://localhost:8766/#q=API&view=s&id=3553,Searchable
 community-1689,USAJOBS,API key,Provider,,0,,Provider access rules apply,https://developer.usajobs.gov/,http://localhost:8766/#q=API&view=s&id=3554,Searchable
@@ -3603,7 +3603,7 @@ community-1735,Machinetutors,API key,Provider,,0,,Provider access rules apply,ht
 community-1736,MediaCraft AI,API key,Provider,,0,,Provider access rules apply,https://mediacraft-x402-api.onrender.com,http://localhost:8766/#q=API&view=s&id=3601,Searchable
 community-1737,MessengerX.io,API key,Provider,,0,,Provider access rules apply,https://messengerx.rtfd.io,http://localhost:8766/#q=API&view=s&id=3602,Searchable
 community-1738,Mistral AI,API key,Provider,,0,,Provider access rules apply,https://docs.mistral.ai/api/,http://localhost:8766/#q=API&view=s&id=3603,Searchable
-community-1739,Modelfax,No key,Browser only,,0,,Reference link only,https://bytebrujo.github.io/modelfax/,http://localhost:8766/#q=API&view=s&id=3604,Searchable
+community-1739,Modelfax,No key,Fixed GET,json,1,,https://bytebrujo.github.io/modelfax/,https://bytebrujo.github.io/modelfax/,http://localhost:8766/#q=API&view=s&id=3604,Searchable
 community-1740,NLP Cloud,API key,Provider,,0,,Provider access rules apply,https://nlpcloud.io,http://localhost:8766/#q=API&view=s&id=3605,Searchable
 community-1741,Nonobench,No key,Browser only,,0,,Reference link only,https://www.nonobench.com/how-it-works,http://localhost:8766/#q=API&view=s&id=3606,Searchable
 community-1742,Not Human Search,No key,Browser only,,0,,Reference link only,https://nothumansearch.ai/openapi.yaml,http://localhost:8766/#q=API&view=s&id=3607,Searchable
@@ -3646,7 +3646,7 @@ community-1778,Discogs,OAuth,Provider,,0,,Provider access rules apply,https://ww
 community-1779,Freesound,API key,Provider,,0,,Provider access rules apply,https://freesound.org/docs/api/,http://localhost:8766/#q=API&view=s&id=3644,Searchable
 community-1780,Gaana,No key,Browser only,,0,,Reference link only,https://github.com/cyberboysumanjay/GaanaAPI,http://localhost:8766/#q=API&view=s&id=3645,Searchable
 community-1781,Genius,OAuth,Provider,,0,,Provider access rules apply,https://docs.genius.com/,http://localhost:8766/#q=API&view=s&id=3646,Searchable
-community-1782,Genrenator,No key,Browser only,,0,,Reference link only,https://binaryjazz.us/genrenator-api/,http://localhost:8766/#q=API&view=s&id=3647,Searchable
+community-1782,Genrenator,No key,Editable,json,1,count,https://binaryjazz.us/genrenator-api/,https://binaryjazz.us/genrenator-api/,http://localhost:8766/#q=API&view=s&id=3647,Searchable
 community-1783,Hearthis,No key,Browser only,,0,,Reference link only,https://hearthis.at/api/,http://localhost:8766/#q=API&view=s&id=3648,Searchable
 community-1784,iTunes Search,No key,Editable,text,1,"limit, media, term",https://affiliate.itunes.apple.com/resources/documentation/itunes-store-web-service-search-api/,https://affiliate.itunes.apple.com/resources/documentation/itunes-store-web-service-search-api/,http://localhost:8766/#q=API&view=s&id=3649,Searchable
 community-1785,Jamendo,OAuth,Provider,,0,,Provider access rules apply,https://developer.jamendo.com/v3.0/docs,http://localhost:8766/#q=API&view=s&id=3650,Searchable
@@ -3662,7 +3662,7 @@ community-1794,MusicBrainz,No key,Editable,json,1,"limit, query",https://musicbr
 community-1795,Musixmatch,API key,Provider,,0,,Provider access rules apply,https://developer.musixmatch.com/,http://localhost:8766/#q=API&view=s&id=3660,Searchable
 community-1796,Napster,API key,Provider,,0,,Provider access rules apply,https://developer.napster.com/api/v2.2,http://localhost:8766/#q=API&view=s&id=3661,Searchable
 community-1797,Open Guitar Chords,No key,Fixed GET,json,1,,https://openguitarchords.com/data,https://openguitarchords.com/data,http://localhost:8766/#q=API&view=s&id=3662,Searchable
-community-1798,Openwhyd,No key,Browser only,,0,,Reference link only,https://openwhyd.github.io/openwhyd/API,http://localhost:8766/#q=API&view=s&id=3663,Searchable
+community-1798,Openwhyd,No key,Editable,json,1,limit,https://openwhyd.github.io/openwhyd/API,https://openwhyd.github.io/openwhyd/API,http://localhost:8766/#q=API&view=s&id=3663,Searchable
 community-1799,Phishin,API key,Provider,,0,,Provider access rules apply,https://phish.in/api-docs,http://localhost:8766/#q=API&view=s&id=3664,Searchable
 community-1800,PlayScan,API key,Provider,,0,,Provider access rules apply,https://developer.playscan.app/docs,http://localhost:8766/#q=API&view=s&id=3665,Searchable
 community-1801,Radio Browser,No key,Editable,json,1,"limit, name, order, reverse",https://api.radio-browser.info/,https://api.radio-browser.info/,http://localhost:8766/#q=API&view=s&id=3666,Searchable
@@ -3710,7 +3710,7 @@ community-1842,221,No key,Browser only,,0,,Reference link only,https://221.orvla
 community-1843,49 Gallery Historical Data,No key,Browser only,,0,,Reference link only,https://api.181649.com/docs,http://localhost:8766/#q=API&view=s&id=3708,Searchable
 community-1844,AcreLens,API key,Provider,,0,,Provider access rules apply,https://www.acrelens.com,http://localhost:8766/#q=API&view=s&id=3709,Searchable
 community-1845,Agent Data Hub,No key,Browser only,,0,,Reference link only,https://api.agentdatahub.de/docs,http://localhost:8766/#q=API&view=s&id=3710,Searchable
-community-1846,API Setu,Check access,Provider,,0,,Provider access rules apply,https://www.apisetu.gov.in/,http://localhost:8766/#q=API&view=s&id=3711,Searchable
+community-1846,API Setu,Check access,Provider,,0,,Provider access rules apply,https://www.apisetu.gov.in/,http://localhost:8766/#q=API&view=s&id=3711,Archived
 community-1847,APIllow,API key,Provider,,0,,Provider access rules apply,https://apillow.co/docs.html,http://localhost:8766/#q=API&view=s&id=3712,Searchable
 community-1848,Archive.org,No key,Editable,json,1,item,https://archive.readme.io/docs,https://archive.readme.io/docs,http://localhost:8766/#q=API&view=s&id=3713,Searchable
 community-1849,askdatacenter,No key,Browser only,,0,,Reference link only,https://askdatacenter.com/hub/openapi.json,http://localhost:8766/#q=API&view=s&id=3714,Searchable
@@ -3765,7 +3765,7 @@ community-1897,Microlink.io,No key,Browser only,,0,,Reference link only,https://
 community-1898,Monitly,API key,Provider,,0,,Provider access rules apply,https://monit.ly/api-docs,http://localhost:8766/#q=API&view=s&id=3763,Searchable
 community-1899,MostExpensiveWatches,No key,Editable,json,1,limit,https://mostexpensivewatches.net/api,https://mostexpensivewatches.net/api,http://localhost:8766/#q=API&view=s&id=3764,Searchable
 community-1900,ModelPartFinder Error Codes,No key,Browser only,,0,,Reference link only,https://modelpartfinder.com/docs/api,http://localhost:8766/#q=API&view=s&id=3765,Searchable
-community-1901,Namedesk,No key,Browser only,,0,,Reference link only,https://namedesk.app/docs/api/stats,http://localhost:8766/#q=API&view=s&id=3766,Searchable
+community-1901,Namedesk,No key,Editable,json,1,"limit, tld",https://namedesk.app/openapi.json,https://namedesk.app/docs/api/stats,http://localhost:8766/#q=API&view=s&id=3766,Searchable
 community-1902,Nasdaq Data Link,API key,Provider,,0,,Provider access rules apply,https://data.nasdaq.com/,http://localhost:8766/#q=API&view=s&id=3767,Searchable
 community-1903,Nobel Prize,No key,Editable,json,1,"limit, nobelPrizeYear",https://www.nobelprize.org/about/developer-zone-2/,https://www.nobelprize.org/about/developer-zone-2/,http://localhost:8766/#q=API&view=s&id=3768,Searchable
 community-1904,NomadSwipe City Places,No key,Browser only,,0,,Reference link only,https://nomadswipe.com/data/city-places.html,http://localhost:8766/#q=API&view=s&id=3769,Searchable
@@ -3821,7 +3821,7 @@ community-1953,WhatsApp Rate Cards,No key,Browser only,,0,,Reference link only,h
 community-1954,Wikidata,OAuth,Provider,,0,,Provider access rules apply,https://www.wikidata.org/w/api.php?action=help,http://localhost:8766/#q=API&view=s&id=3819,Searchable
 community-1955,Wikipedia,No key,Editable,json,1,titles,https://www.mediawiki.org/wiki/API:Info,https://www.mediawiki.org/wiki/API:Main_page,http://localhost:8766/#q=API&view=s&id=3820,Searchable
 community-1956,Yelp,OAuth,Provider,,0,,Provider access rules apply,https://www.yelp.com/developers/documentation/v3,http://localhost:8766/#q=API&view=s&id=3821,Searchable
-community-1957,Countly,No key,Browser only,,0,,Reference link only,https://api.count.ly/,http://localhost:8766/#q=API&view=s&id=3822,Searchable
+community-1957,Countly,Check access,Provider,,0,,Provider access rules apply,https://api.count.ly/api,http://localhost:8766/#q=API&view=s&id=3822,Searchable
 community-1958,Creative Commons Catalog,OAuth,Provider,,0,,Provider access rules apply,https://api.creativecommons.engineering/,http://localhost:8766/#q=API&view=s&id=3823,Searchable
 community-1959,Datamuse,No key,Editable,json,1,"max, ml",https://www.datamuse.com/api/,https://www.datamuse.com/api/,http://localhost:8766/#q=API&view=s&id=3824,Searchable
 community-1960,Drupal.org,No key,Editable,json,1,field_project_machine_name,https://www.drupal.org/drupalorg/docs/api,https://www.drupal.org/drupalorg/docs/api,http://localhost:8766/#q=API&view=s&id=3825,Searchable
@@ -3829,7 +3829,7 @@ community-1961,Evil Insult Generator,No key,Browser only,,0,,Reference link only
 community-1962,GitHub Contribution Chart Generator,No key,Browser only,,0,,Reference link only,https://github-contributions.vercel.app,http://localhost:8766/#q=API&view=s&id=3827,Searchable
 community-1963,GitHub Readme Stats,No key,Editable,svg,3,"layout, repo, show_icons, theme, username",https://github.com/anuraghazra/github-readme-stats#github-stats-card,https://github.com/anuraghazra/github-readme-stats,http://localhost:8766/#q=API&view=s&id=3828,Searchable
 community-1964,Libraries.io,API key,Provider,,0,,Provider access rules apply,https://libraries.io/api,http://localhost:8766/#q=API&view=s&id=3829,Searchable
-community-1965,Metabase,No key,Browser only,,0,,Reference link only,https://www.metabase.com/,http://localhost:8766/#q=API&view=s&id=3830,Searchable
+community-1965,Metabase,Check access,Provider,,0,,Provider access rules apply,https://www.metabase.com/docs/latest/api,http://localhost:8766/#q=API&view=s&id=3830,Searchable
 community-1966,Neuronto ARD Registry,No key,Browser only,,0,,Reference link only,https://neuronto.com/api-docs,http://localhost:8766/#q=API&view=s&id=3831,Searchable
 community-1967,Shields,No key,Browser only,,0,,Reference link only,https://shields.io/,http://localhost:8766/#q=API&view=s&id=3832,Searchable
 community-1968,EPO,OAuth,Provider,,0,,Provider access rules apply,https://developers.epo.org/,http://localhost:8766/#q=API&view=s&id=3833,Searchable
@@ -3849,7 +3849,7 @@ community-1981,FOAAS,No key,Browser only,,0,,Reference link only,https://github.
 community-1982,Forismatic,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#personality,http://localhost:8766/#q=API&view=s&id=3847,Searchable
 community-1983,icanhazdadjoke,No key,Editable,json,1,"limit, term",https://icanhazdadjoke.com/api,https://icanhazdadjoke.com/api,http://localhost:8766/#q=API&view=s&id=3848,Searchable
 community-1984,Inspiration,No key,Browser only,,0,,Reference link only,https://inspiration.goprogram.ai/docs/,http://localhost:8766/#q=API&view=s&id=3849,Searchable
-community-1985,kanye.rest,No key,Browser only,,0,,Reference link only,https://kanye.rest,http://localhost:8766/#q=API&view=s&id=3850,Searchable
+community-1985,kanye.rest,No key,Fixed GET,json,1,,https://github.com/ajzbc/kanye.rest/blob/master/README.md,https://kanye.rest,http://localhost:8766/#q=API&view=s&id=3850,Searchable
 community-1986,kimiquotes,No key,Browser only,,0,,Reference link only,https://kimiquotes.herokuapp.com/doc,http://localhost:8766/#q=API&view=s&id=3851,Searchable
 community-1987,Medium,OAuth,Provider,,0,,Provider access rules apply,https://github.com/Medium/medium-api-docs,http://localhost:8766/#q=API&view=s&id=3852,Searchable
 community-1988,Personality.fyi,No key,Browser only,,0,,Reference link only,https://personality.fyi/api,http://localhost:8766/#q=API&view=s&id=3853,Searchable
@@ -3894,7 +3894,7 @@ community-2026,Gfycat,OAuth,Provider,,0,,Provider access rules apply,https://dev
 community-2027,Giphy,API key,Provider,,0,,Provider access rules apply,https://developers.giphy.com/docs/,http://localhost:8766/#q=API&view=s&id=3892,Searchable
 community-2028,Google Photos,OAuth,Provider,,0,,Provider access rules apply,https://developers.google.com/photos,http://localhost:8766/#q=API&view=s&id=3893,Searchable
 community-2029,Image Upload,API key,Provider,,0,,Provider access rules apply,https://apilayer.com/developers/suite,http://localhost:8766/#q=API&view=s&id=3894,Searchable
-community-2030,Imgur,OAuth,Provider,,0,,Provider access rules apply,https://apidocs.imgur.com/,http://localhost:8766/#q=API&view=s&id=3895,Searchable
+community-2030,Imgur,Registered client required,Provider,,0,,Provider access rules apply,https://github.com/Imgur/imgurpython/blob/master/imgurpython/client.py,http://localhost:8766/#q=API&view=s&id=3895,Searchable
 community-2031,Imsea,No key,Browser only,,0,,Reference link only,https://imsea.herokuapp.com/,http://localhost:8766/#q=API&view=s&id=3896,Searchable
 community-2032,isGenAI,No key,Browser only,,0,,Reference link only,https://isgenai.com/api,http://localhost:8766/#q=API&view=s&id=3897,Searchable
 community-2033,Kavel,No key,Browser only,,0,,Reference link only,https://kavel.readthedocs.io/,http://localhost:8766/#q=API&view=s&id=3898,Searchable
@@ -3908,7 +3908,7 @@ community-2040,Pexels,API key,Provider,,0,,Provider access rules apply,https://w
 community-2041,PhotoRoom,API key,Provider,,0,,Provider access rules apply,https://www.photoroom.com/api/,http://localhost:8766/#q=API&view=s&id=3906,Searchable
 community-2042,Pixabay,API key,Provider,,0,,Provider access rules apply,https://pixabay.com/sk/service/about/api/,http://localhost:8766/#q=API&view=s&id=3907,Searchable
 community-2043,PlaceKeanu,No key,Browser only,,0,,Reference link only,https://placekeanu.com/,http://localhost:8766/#q=API&view=s&id=3908,Searchable
-community-2044,Profile Photo Specs,No key,Browser only,,0,,Reference link only,https://narkis.ai/developers,http://localhost:8766/#q=API&view=s&id=3909,Searchable
+community-2044,Profile Photo Specs,No key,Fixed GET,json,1,,https://narkis.ai/developer-resources,https://narkis.ai/developers,http://localhost:8766/#q=API&view=s&id=3909,Searchable
 community-2045,Readme typing SVG,No key,Browser only,,0,,Reference link only,https://github.com/DenverCoder1/readme-typing-svg,http://localhost:8766/#q=API&view=s&id=3910,Searchable
 community-2046,remove.ac,API key,Provider,,0,,Provider access rules apply,https://remove.ac/api-info,http://localhost:8766/#q=API&view=s&id=3911,Searchable
 community-2047,Remove.bg,API key,Provider,,0,,Provider access rules apply,https://www.remove.bg/api,http://localhost:8766/#q=API&view=s&id=3912,Searchable
@@ -3994,7 +3994,7 @@ community-2126,WoRMS,No key,Editable,json,1,"like, marine_only, name, offset",ht
 community-2127,xMath,No key,Browser only,,0,,Reference link only,https://x-math.herokuapp.com/,http://localhost:8766/#q=API&view=s&id=3992,Searchable
 community-2128,Agent Flight Recorder,API key,Provider,,0,,Provider access rules apply,https://flightrecorder.getingeniousai.com/openapi.json,http://localhost:8766/#q=API&view=s&id=3993,Searchable
 community-2129,Agent Verifier,No key,Browser only,,0,,Reference link only,https://packet.guru/agents/reference,http://localhost:8766/#q=API&view=s&id=3994,Searchable
-community-2130,Application Environment Verification,API key,Provider,,0,,Provider access rules apply,https://github.com/fingerprintjs/aev,http://localhost:8766/#q=API&view=s&id=3995,Searchable
+community-2130,Application Environment Verification,Service unavailable,Provider,,0,,Provider access rules apply,https://github.com/fingerprintjs/aev,http://localhost:8766/#q=API&view=s&id=3995,Searchable
 community-2131,BinaryEdge,API key,Provider,,0,,Provider access rules apply,https://docs.binaryedge.io/api-v2.html,http://localhost:8766/#q=API&view=s&id=3996,Searchable
 community-2132,BitWarden,OAuth,Provider,,0,,Provider access rules apply,https://bitwarden.com/help/api/,http://localhost:8766/#q=API&view=s&id=3997,Searchable
 community-2133,Botd,API key,Provider,,0,,Provider access rules apply,https://github.com/fingerprintjs/botd,http://localhost:8766/#q=API&view=s&id=3998,Searchable
@@ -4110,7 +4110,7 @@ community-2242,SoldStack,API key,Provider,,0,,Provider access rules apply,https:
 community-2243,Sparepilot,API key,Provider,,0,,Provider access rules apply,https://sparepilot.com/developers,http://localhost:8766/#q=API&view=s&id=4108,Searchable
 community-2244,Swanum Comps,API key,Provider,,0,,Provider access rules apply,https://swanum.com/comps/docs,http://localhost:8766/#q=API&view=s&id=4109,Searchable
 community-2245,Tokopedia,OAuth,Provider,,0,,Provider access rules apply,https://developer.tokopedia.com/openapi/guide/#/,http://localhost:8766/#q=API&view=s&id=4110,Searchable
-community-2246,uglyHD,No key,Browser only,,0,,Reference link only,https://uglyhd.com/api-docs,http://localhost:8766/#q=API&view=s&id=4111,Searchable
+community-2246,uglyHD,Service paused,Provider,,0,,Provider access rules apply,https://uglyhd.com/api-docs,http://localhost:8766/#q=API&view=s&id=4111,Searchable
 community-2247,UnitPrice,No key,Browser only,,0,,Reference link only,https://unitprice.nuttakul-sv.workers.dev/,http://localhost:8766/#q=API&view=s&id=4112,Searchable
 community-2248,VantaSpec,No key,Browser only,,0,,Reference link only,https://vantaspec.com/api-docs,http://localhost:8766/#q=API&view=s&id=4113,Searchable
 community-2249,WooCommerce,API key,Provider,,0,,Provider access rules apply,https://woocommerce.github.io/woocommerce-rest-api-docs/,http://localhost:8766/#q=API&view=s&id=4114,Searchable
@@ -4150,7 +4150,7 @@ community-2282,Meetup.com,API key,Provider,,0,,Provider access rules apply,https
 community-2283,Microsoft Graph,OAuth,Provider,,0,,Provider access rules apply,https://docs.microsoft.com/en-us/graph/api/overview,http://localhost:8766/#q=API&view=s&id=4148,Searchable
 community-2284,NAVER,OAuth,Provider,,0,,Provider access rules apply,https://developers.naver.com/main/,http://localhost:8766/#q=API&view=s&id=4149,Searchable
 community-2285,Open Collective,No key,Browser only,,0,,Reference link only,https://docs.opencollective.com/help/developers/api,http://localhost:8766/#q=API&view=s&id=4150,Searchable
-community-2286,Pinterest,OAuth,Provider,,0,,Provider access rules apply,https://developers.pinterest.com/,http://localhost:8766/#q=API&view=s&id=4151,Searchable
+community-2286,Pinterest,OAuth required,Provider,,0,,Provider access rules apply,https://github.com/pinterest/api-description/blob/main/v5/openapi.yaml,http://localhost:8766/#q=API&view=s&id=4151,Searchable
 community-2287,PostLake,API key,Provider,,0,,Provider access rules apply,https://postlake.dev/docs/,http://localhost:8766/#q=API&view=s&id=4152,Searchable
 community-2288,Postproxy,API key,Provider,,0,,Provider access rules apply,https://postproxy.dev/getting-started/quickstart/,http://localhost:8766/#q=API&view=s&id=4153,Searchable
 community-2289,Product Hunt,OAuth,Provider,,0,,Provider access rules apply,https://api.producthunt.com/v2/docs,http://localhost:8766/#q=API&view=s&id=4154,Searchable
@@ -4202,12 +4202,12 @@ community-2334,Canadian Football League (CFL),API key,Provider,,0,,Provider acce
 community-2335,Cito UFC API,API key,Provider,,0,,Provider access rules apply,https://citoapi.com/ufc-api/,http://localhost:8766/#q=API&view=s&id=4200,Searchable
 community-2336,City Bikes,No key,Editable,json,1,fields,https://api.citybik.es/v2/,https://api.citybik.es/v2/,http://localhost:8766/#q=API&view=s&id=4201,Searchable
 community-2337,Cloudbet,API key,Provider,,0,,Provider access rules apply,https://www.cloudbet.com/api/,http://localhost:8766/#q=API&view=s&id=4202,Searchable
-community-2338,Clutch,No key,Browser only,,0,,Reference link only,https://clutchledger.com/data/,http://localhost:8766/#q=API&view=s&id=4203,Searchable
+community-2338,Clutch,No key,Fixed GET,json,1,,https://clutchledger.com/data/,https://clutchledger.com/data/,http://localhost:8766/#q=API&view=s&id=4203,Searchable
 community-2339,CollegeFootballData.com,API key,Provider,,0,,Provider access rules apply,https://collegefootballdata.com,http://localhost:8766/#q=API&view=s&id=4204,Searchable
 community-2340,DeepChamp for Agents,No key,Browser only,,0,,Reference link only,https://deepchampai.com/docs/agents,http://localhost:8766/#q=API&view=s&id=4205,Searchable
 community-2341,DiscGolf,No key,Browser only,,0,,Reference link only,https://discgolfapi.com/docs/,http://localhost:8766/#q=API&view=s&id=4206,Searchable
 community-2342,DunkAPI,API key,Provider,,0,,Provider access rules apply,https://dunkapi.com/docs,http://localhost:8766/#q=API&view=s&id=4207,Searchable
-community-2343,Ergast F1,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#sports--fitness,http://localhost:8766/#q=API&view=s&id=4208,Searchable
+community-2343,Ergast F1,No key,Browser only,,0,,Reference link only,https://github.com/public-apis/public-apis#sports--fitness,http://localhost:8766/#q=API&view=s&id=4208,Archived
 community-2344,FanLine Wire,No key,Browser only,,0,,Reference link only,https://fanlinewire.com/docs,http://localhost:8766/#q=API&view=s&id=4209,Searchable
 community-2345,FastballAPI,API key,Provider,,0,,Provider access rules apply,https://fastballapi.com/docs,http://localhost:8766/#q=API&view=s&id=4210,Searchable
 community-2346,Fitbit,OAuth,Provider,,0,,Provider access rules apply,https://dev.fitbit.com/,http://localhost:8766/#q=API&view=s&id=4211,Searchable
@@ -4304,7 +4304,7 @@ community-2436,Spanish random names,No key,Browser only,,0,,Reference link only,
 community-2437,Spanish random words,No key,Browser only,,0,,Reference link only,https://palabras-aleatorias-public-api.herokuapp.com,http://localhost:8766/#q=API&view=s&id=4302,Searchable
 community-2438,Supercrontab Mock Endpoints,No key,Browser only,,0,,Reference link only,https://supercrontab.com/mock,http://localhost:8766/#q=API&view=s&id=4303,Searchable
 community-2439,TestingAPIs,No key,Browser only,,0,,Reference link only,https://testingapis.com/docs/,http://localhost:8766/#q=API&view=s&id=4304,Searchable
-community-2440,This Person Does not Exist,No key,Browser only,,0,,Image output requires a visual preview.,https://thispersondoesnotexist.com,http://localhost:8766/#q=API&view=s&id=4305,Searchable
+community-2440,This Person Does not Exist,No key,Browser only,,0,,Image output requires a visual preview.,https://thispersondoesnotexist.com,http://localhost:8766/#q=API&view=s&id=4305,Archived
 community-2441,Toolcarton,No key,Browser only,,0,,Reference link only,https://testimonialapi.toolcarton.com/,http://localhost:8766/#q=API&view=s&id=4306,Searchable
 community-2442,TotalShiftLeft Sandbox,No key,Browser only,,0,,Reference link only,https://demo.totalshiftleft.ai/,http://localhost:8766/#q=API&view=s&id=4307,Searchable
 community-2443,UUID Generator,No key,Editable,json,1,count,https://www.uuidtools.com/docs,https://www.uuidtools.com/docs,http://localhost:8766/#q=API&view=s&id=4308,Searchable
@@ -4337,7 +4337,7 @@ community-2469,Aftership,API key,Provider,,0,,Provider access rules apply,https:
 community-2470,Correios,API key,Provider,,0,,Provider access rules apply,https://cws.correios.com.br/ajuda,http://localhost:8766/#q=API&view=s&id=4335,Searchable
 community-2471,lastscanned,API key,Provider,,0,,Provider access rules apply,https://docs.lastscanned.com,http://localhost:8766/#q=API&view=s&id=4336,Searchable
 community-2472,Pixela,API key,Provider,,0,,Provider access rules apply,https://pixe.la,http://localhost:8766/#q=API&view=s&id=4337,Searchable
-community-2473,PostalPinCode,No key,Editable,json,1,pincode,https://www.postalpincode.in/Api-Details,https://github.com/public-apis/public-apis#tracking,http://localhost:8766/#q=API&view=s&id=4338,Searchable
+community-2473,Indian post offices by PIN code or name,No key,Editable,json,1,pincode,https://www.postalpincode.in/Api-Details,https://www.postalpincode.in/Api-Details,http://localhost:8766/#q=API&view=s&id=4338,Searchable
 community-2474,Postmon,No key,Editable,json,1,cep,https://postmon.com.br/,https://github.com/public-apis/public-apis#tracking,http://localhost:8766/#q=API&view=s&id=4339,Searchable
 community-2475,PostNord,API key,Provider,,0,,Provider access rules apply,https://developer.postnord.com/api,http://localhost:8766/#q=API&view=s&id=4340,Searchable
 community-2476,ShipmentTracking,API key,Provider,,0,,Provider access rules apply,https://shipmenttrackingapi.com/docs,http://localhost:8766/#q=API&view=s&id=4341,Searchable
@@ -4463,7 +4463,7 @@ community-2595,Clico,API key,Provider,,0,,Provider access rules apply,https://cl
 community-2596,Cutt.ly,API key,Provider,,0,,Provider access rules apply,https://cutt.ly/api-documentation/cuttly-links-api,http://localhost:8766/#q=API&view=s&id=4461,Searchable
 community-2597,Drivet URL Shortener,No key,Browser only,,0,,Reference link only,https://wiki.drivet.xyz/en/url-shortener/add-links,http://localhost:8766/#q=API&view=s&id=4462,Searchable
 community-2598,Free Url Shortener,No key,Browser only,,0,,Reference link only,https://ulvis.net/developer.html,http://localhost:8766/#q=API&view=s&id=4463,Searchable
-community-2599,Git.io,No key,Provider,,0,,Git.io no longer creates short links.,https://github.blog/2011-11-10-git-io-github-url-shortener/,http://localhost:8766/#q=API&view=s&id=4464,Searchable
+community-2599,Git.io,Read-only legacy service,Provider,,0,,Provider access rules apply,https://github.blog/changelog/2022-01-11-git-io-no-longer-accepts-new-urls/,http://localhost:8766/#q=API&view=s&id=4464,Searchable
 community-2600,GoTiny,No key,Browser only,,0,,Reference link only,https://github.com/robvanbakel/gotiny-api,http://localhost:8766/#q=API&view=s&id=4465,Searchable
 community-2601,Kutt,API key,Provider,,0,,Provider access rules apply,https://docs.kutt.it/,http://localhost:8766/#q=API&view=s&id=4466,Searchable
 community-2602,Lix.li,API key,Provider,,0,,Provider access rules apply,https://lix.li/api,http://localhost:8766/#q=API&view=s&id=4467,Searchable
@@ -4501,7 +4501,7 @@ community-2633,RevvedUpCars,No key,Browser only,,0,,Reference link only,https://
 community-2634,SalvageAlert,API key,Provider,,0,,Provider access rules apply,https://salvagealert.com/developers/docs,http://localhost:8766/#q=API&view=s&id=4499,Searchable
 community-2635,Smartcar,OAuth,Provider,,0,,Provider access rules apply,https://smartcar.com/docs/,http://localhost:8766/#q=API&view=s&id=4500,Searchable
 community-2636,TransparentCars,No key,Browser only,,0,,Reference link only,https://transparent.pt/en/api,http://localhost:8766/#q=API&view=s&id=4501,Searchable
-community-2637,Wheelwise,No key,Editable,json,1,"limit, q",https://cars.limoja.ai/api/search?q=BMW&limit=1,https://cars.limoja.ai/api/search?q=BMW&limit=1,http://localhost:8766/#q=API&view=s&id=4502,Searchable
+community-2637,Wheelwise,No key,Provider,,0,,The Wheelwise vehicle search returned HTTP 404. No replacement has been verified.,https://cars.limoja.ai/api/search?q=BMW&limit=1,http://localhost:8766/#q=API&view=s&id=4502,Searchable
 community-2638,WhichTrim,API key,Provider,,0,,Provider access rules apply,https://whichtrim.com/developers/,http://localhost:8766/#q=API&view=s&id=4503,Searchable
 community-2639,An API of Ice And Fire,No key,Editable,json,1,"page, pageSize",https://anapioficeandfire.com/,https://anapioficeandfire.com/,http://localhost:8766/#q=API&view=s&id=4504,Searchable
 community-2640,Arcmira,API key,Provider,,0,,Provider access rules apply,https://arcmira.com/docs,http://localhost:8766/#q=API&view=s&id=4505,Searchable
@@ -4579,7 +4579,7 @@ community-2711,AQICN,API key,Provider,,0,,Provider access rules apply,https://aq
 community-2712,AviationWeather,No key,Editable,json,1,ids,https://aviationweather.gov/data/api/,https://www.aviationweather.gov/dataserver,http://localhost:8766/#q=API&view=s&id=4577,Searchable
 community-2713,ColorfulClouds,API key,Provider,,0,,Provider access rules apply,https://open.caiyunapp.com/ColorfulClouds_Weather_API,http://localhost:8766/#q=API&view=s&id=4578,Searchable
 community-2714,Euskalmet,API key,Provider,,0,,Provider access rules apply,https://opendata.euskadi.eus/api-euskalmet/-/api-de-euskalmet/,http://localhost:8766/#q=API&view=s&id=4579,Searchable
-community-2715,FMI Open Data,No key,Browser only,,0,,Reference link only,https://en.ilmatieteenlaitos.fi/open-data,http://localhost:8766/#q=API&view=s&id=4580,Searchable
+community-2715,FMI Open Data,No key,Browser only,,0,,Reference link only,https://en.ilmatieteenlaitos.fi/open-data,http://localhost:8766/#q=API&view=s&id=4580,Archived
 community-2716,Foreca,OAuth,Provider,,0,,Provider access rules apply,https://developer.foreca.com,http://localhost:8766/#q=API&view=s&id=4581,Searchable
 community-2717,Global Weather,API key,Provider,,0,,Provider access rules apply,https://rapidapi.com/calmlet/api/global-weather-api5,http://localhost:8766/#q=API&view=s&id=4582,Searchable
 community-2718,Hail History,No key,Browser only,,0,,Reference link only,https://hail-history-noaa.netlify.app/api-docs.html,http://localhost:8766/#q=API&view=s&id=4583,Searchable
@@ -12135,7 +12135,7 @@ world-v3-aed7f464a5e843,Universidad de Tarapacá · Repository metadata,No key,E
 world-v3-af280bae7271d9,Digital Commons at Oberlin · Repository metadata,No key,Editable,xml,1,verb,https://www.openarchives.org/OAI/openarchivesprotocol.html,https://digitalcommons.oberlin.edu/,http://localhost:8766/#q=API&view=s&id=12133,Searchable
 world-v3-af3c4184b90660,Chorizo Project - Food Loss and Waste datahub · Dataset search,No key,Editable,json,1,"q, rows, start",https://docs.ckan.org/en/2.12/api/#ckan.logic.action.get.package_search,https://chorizo.marinespeed.org/,http://localhost:8766/#q=API&view=s&id=12134,Searchable
 world-v3-afd7b17e616b2a,Scholarworks@UAEU · Repository metadata,No key,Editable,xml,1,verb,https://www.openarchives.org/OAI/openarchivesprotocol.html,https://scholarworks.uaeu.ac.ae/,http://localhost:8766/#q=API&view=s&id=12135,Searchable
-world-v3-b00f1b9bf19e74,UiT The Arctic University of Norway Scientific Data Repository · Dataset search,No key,Editable,json,1,"per_page, q, start",https://guides.dataverse.org/en/latest/api/search.html,https://dataverse.no,http://localhost:8766/#q=API&view=s&id=12136,Searchable
+world-v3-b00f1b9bf19e74,DataverseNO · Research dataset search,No key,Provider,,0,,Provider reference only. No approved browser request.,https://info.dataverse.no/deposit/api/,http://localhost:8766/#q=API&view=s&id=12136,Searchable
 world-v3-b041f7c51cf0ce,Niigata University Academic Repository · Repository metadata,No key,Editable,xml,1,verb,https://www.openarchives.org/OAI/openarchivesprotocol.html,https://niigata-u.repo.nii.ac.jp,http://localhost:8766/#q=API&view=s&id=12137,Searchable
 world-v3-b046364d0494e1,Kanagawa Prefecture Open Data Catalog · Dataset search,No key,Editable,json,1,"q, rows, start",https://docs.ckan.org/en/2.12/api/#ckan.logic.action.get.package_search,https://catalog.opendata.pref.kanagawa.jp,http://localhost:8766/#q=API&view=s&id=12138,Searchable
 world-v3-b0abf68860c796,IDR@MANIT · Repository metadata,No key,Editable,xml,1,verb,https://www.openarchives.org/OAI/openarchivesprotocol.html,https://idr.manit.ac.in,http://localhost:8766/#q=API&view=s&id=12139,Searchable
@@ -12768,3 +12768,37 @@ in-public-india-railway-stations,Indian railway station codes and coordinates,No
 in-public-india-supreme-court-judgments,Supreme Court of India judgment references,No key,Editable,json,1,"language, limit, year",https://india-supreme-court-judgments-api.vercel.app/docs,https://india-supreme-court-judgments-api.vercel.app/docs,http://localhost:8766/#q=API&view=s&id=12766,Searchable
 in-public-indian-address-parser,Indian address parser,No key,Editable,json,1,q,https://indian-address-parser-api.vercel.app/docs,https://indian-address-parser-api.vercel.app/docs,http://localhost:8766/#q=API&view=s&id=12767,Searchable
 in-public-rto-directory,India regional transport office directory,No key,Editable,json,1,"limit, plate_only, state",https://rto-directory-api.vercel.app/docs,https://rto-directory-api.vercel.app/docs,http://localhost:8766/#q=API&view=s&id=12768,Searchable
+public-dk-001,Datavejviser · Denmark’s national data catalogue,No key,Provider,,0,,Provider reference only. No approved browser request.,https://datavejviser.dk/om-datavejviser,http://localhost:8766/#q=API&view=s&id=12769,Searchable
+public-dk-002,Open Data DK · Municipal datasets,No key,Editable,json,1,"q, rows",https://admin.opendata.dk/api/3/action/help_show?name=package_search,https://admin.opendata.dk/api/3/action/help_show?name=package_search,http://localhost:8766/#q=API&view=s&id=12770,Searchable
+public-dk-003,Danish education statistics · Uddannelsesstatistik,API key required,Provider,,0,,Provider reference only. No approved browser request.,https://api.uddannelsesstatistik.dk/api-docs/index.html,http://localhost:8766/#q=API&view=s&id=12771,Searchable
+public-dk-006-1,Royal Danish Library · Digital collections,No key,Provider,,0,,Provider reference only. No approved browser request.,https://api.kb.dk/data/cop,http://localhost:8766/#q=API&view=s&id=12772,Searchable
+public-dk-006-2,KB Labs · Historical Danish newspapers,No key,Provider,,0,,Provider reference only. No approved browser request.,https://labs.statsbiblioteket.dk/labsapi/api/openapi.yaml,http://localhost:8766/#q=API&view=s&id=12773,Searchable
+public-dk-008,Folketinget · Danish parliamentary cases,No key,Provider,,0,,Provider reference only. No approved browser request.,https://www.ft.dk/dokumenter/aabne_data,http://localhost:8766/#q=API&view=s&id=12774,Searchable
+public-fi-001,Finland’s open data catalogue,Check access,Provider,,0,,HTTP 403 during the browser-origin check. See the saved example and provider guide.,https://avoindata.suomi.fi/data/api/3/action/package_search?q=koulu&rows=1&fl=title,http://localhost:8766/#q=API&view=s&id=12775,Searchable
+public-fi-003,Fairdata Metax research datasets,No key,Provider,,0,,Provider reference only. No approved browser request.,https://www.fairdata.fi/en/metax/,http://localhost:8766/#q=API&view=s&id=12776,Searchable
+public-fi-004,Vipunen education statistics,No key,Provider,,0,,Provider reference only. No approved browser request.,https://api.vipunen.fi/api/swagger-ui/index.html,http://localhost:8766/#q=API&view=s&id=12777,Searchable
+public-fi-005,Finna library and museum search,Check access,Provider,,0,,Provider reference only. No approved browser request.,https://api.finna.fi/,http://localhost:8766/#q=API&view=s&id=12778,Searchable
+public-fi-006,Finto vocabulary search,No key,Editable,json,1,"maxhits, query",https://api.finto.fi/doc/,https://api.finto.fi/doc/,http://localhost:8766/#q=API&view=s&id=12779,Searchable
+public-fi-008-1,Suomi.fi public service locations · v11,No key,Provider,,0,,Provider reference only. No approved browser request.,https://api.palvelutietovaranto.suomi.fi/swagger/ui/index.html,http://localhost:8766/#q=API&view=s&id=12780,Searchable
+public-fi-008-2,Hankeikkuna government projects,No key,Fixed GET,json,1,,https://api.hankeikkuna.fi/api,https://api.hankeikkuna.fi/api,http://localhost:8766/#q=API&view=s&id=12781,Searchable
+public-fi-010,Studyinfo degree programme search,No key,Editable,json,1,"keyword, size",https://opintopolku.fi/konfo-backend/swagger/,https://opintopolku.fi/konfo-backend/swagger/,http://localhost:8766/#q=API&view=s&id=12782,Searchable
+public-in-010-2,Legal Entity Identifiers for India,No key,Editable,json,1,"page[number], page[size]",https://api.gleif.org/docs,https://api.gleif.org/docs,http://localhost:8766/#q=API&view=s&id=12783,Searchable
+public-in-019,Bhoonidhi satellite imagery catalog,Provider token required,Provider,,0,,Provider reference only. No approved browser request.,https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/index.html,http://localhost:8766/#q=API&view=s&id=12784,Searchable
+public-in-034,Indian Data Project public JSON files,No key,Fixed GET,json,1,,https://indiandataproject.org/open-data,https://indiandataproject.org/open-data,http://localhost:8766/#q=API&view=s&id=12785,Searchable
+public-no-001,Norway’s national data catalogue · SPARQL,No key,Provider,,0,,Provider reference only. No approved browser request.,https://data.norge.no/en/technical/api/sparql,http://localhost:8766/#q=API&view=s&id=12786,Searchable
+public-no-002,Norwegian research publications · NVA,No key,Provider,,0,,Provider reference only. No approved browser request.,https://swagger-ui.nva.unit.no/,http://localhost:8766/#q=API&view=s&id=12787,Searchable
+public-no-003,Norwegian higher education statistics · DBH,No key,Provider,,0,,Provider reference only. No approved browser request.,https://dbh.hkdir.no/static/files/dokumenter/api/api_dokumentasjon.pdf,http://localhost:8766/#q=API&view=s&id=12788,Searchable
+public-no-005-1,Grep · Norwegian school curricula,No key,Fixed GET,json,1,,https://www.udir.no/om-udir/data/kl06-grep/,https://www.udir.no/om-udir/data/kl06-grep/,http://localhost:8766/#q=API&view=s&id=12789,Searchable
+public-no-005-2,Udir Statistics Bank · School statistics,No key,Provider,,0,,Provider reference only. No approved browser request.,https://apikonsoll.statistikkbanken.udir.no/,http://localhost:8766/#q=API&view=s&id=12790,Searchable
+public-se-002,Susa-navet education opportunities,No key,Provider,,0,,Provider reference only. No approved browser request.,https://www.skolverket.se/om-skolverket/oppna-data/api-for-utbildningstillfallen-susa-navet,http://localhost:8766/#q=API&view=s&id=12791,Searchable
+public-se-003,Swedish school subject syllabuses,No key,Fixed GET,json,1,,https://www.skolverket.se/om-skolverket/oppna-data/api-for-laroplaner-kurs--och-amnesplaner,https://www.skolverket.se/om-skolverket/oppna-data/api-for-laroplaner-kurs--och-amnesplaner,http://localhost:8766/#q=API&view=s&id=12792,Searchable
+public-se-004,Swedish school unit registry,No key,Provider,,0,,Provider reference only. No approved browser request.,https://api.skolverket.se/skolenhetsregistret/swagger-ui/index.html,http://localhost:8766/#q=API&view=s&id=12793,Searchable
+public-se-005,Planned school programmes in Sweden,No key,Editable,json,1,"page, size",https://api.skolverket.se/planned-educations/swagger-ui/index.html,https://api.skolverket.se/planned-educations/swagger-ui/index.html,http://localhost:8766/#q=API&view=s&id=12794,Searchable
+public-se-006-1,Swepub publication metadata,No key,Provider,,0,,Provider reference only. No approved browser request.,https://www.kb.se/namespace/swepub/mods-format-specification/SWP_MODS_3.pdf,http://localhost:8766/#q=API&view=s&id=12795,Searchable
+public-se-006-2,Swepub publication lookup,No key,Provider,,0,,Provider reference only. No approved browser request.,https://bibliometri.swepub.kb.se/api/v2/apidocs/,http://localhost:8766/#q=API&view=s&id=12796,Searchable
+public-se-007,Swedish research dataset metadata,No key,Fixed GET,xml,1,,https://docs.researchdata.se/api/,https://docs.researchdata.se/api/,http://localhost:8766/#q=API&view=s&id=12797,Searchable
+public-se-008,DiVA university theses and publications,No key,Provider,,0,,Provider reference only. No approved browser request.,https://www.info.diva-portal.org/w/diva/for-medlemmar/systeminformation/hostning-av-diva/oai-pmh,http://localhost:8766/#q=API&view=s&id=12798,Searchable
+public-se-010-1,JobSearch vacancies in Sweden,No key,Editable,json,1,q,https://jobsearch.api.jobtechdev.se/,https://jobsearch.api.jobtechdev.se/,http://localhost:8766/#q=API&view=s&id=12799,Searchable
+public-se-010-2,JobAd Links from Swedish job boards,No key,Editable,json,1,q,https://links.api.jobtechdev.se/,https://links.api.jobtechdev.se/,http://localhost:8766/#q=API&view=s&id=12800,Searchable
+public-se-011,SMHI point weather forecast,No key,Editable,json,1,"lat, lon, timeseries",https://opendata.smhi.se/metfcst/snow1gv1/examples,https://opendata.smhi.se/metfcst/snow1gv1/examples,http://localhost:8766/#q=API&view=s&id=12801,Searchable
+public-fi-002,Research.fi funding calls,OAuth 2.0 client credentials required,Provider,,0,,Provider reference only. No approved browser request.,https://research.fi/api/rest/swagger/index.html,http://localhost:8766/#q=API&view=s&id=12802,Searchable

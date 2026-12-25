@@ -167,7 +167,8 @@ function searchReason(id,query,listing) {
 }
 function rankAPIHits(ids,query,flags,raw=query) {
   const intent=rankingIntent(query,raw,flags);
-  if(!query&&!intent.base)return ids;
+  const isKeyless=i=>['No API key required','No key, header required'].includes(cardIndex.api[head[i][0]][6]);
+  if(!query&&!intent.base)return flags&1?ids.filter(isKeyless):ids;
   const found=new Set(ids),tasks=new Map();
   for(const q of [intent.base,query])if(q)for(const i of apiNames().get(q)||[])found.add(i);
   if(intent.tasks.length)for(const [id] of reviewedTasks()){
@@ -178,8 +179,8 @@ function rankAPIHits(ids,query,flags,raw=query) {
   }
   const rows=[];
   for(const i of found){
+    if(flags&1 && !isKeyless(i))continue;
     const e=apiEvidence(i);
-    if(flags&1 && !['No API key required','No key, header required'].includes(e.access))continue;
     rows.push({i,id:e.id,key:evidenceRank(e,intent,tasks.get(i))});
   }
   rows.sort((a,b)=>{

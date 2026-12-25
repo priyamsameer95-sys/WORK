@@ -1,0 +1,38 @@
+/* Follow the same quiet ink, green and ruled typography as the detail sheet. */
+#detail .psTile{margin:16px 0 10px;border-inline-start:3px solid #087559;padding:15px 18px;background:#f0f8f4;overflow-wrap:anywhere}
+#detail .psTile small{font:500 13px/1.5 var(--ci-code);color:#335b50}
+#detail .psTile strong{display:block;letter-spacing:-.025em;font:600 clamp(19px,2vw,26px)/1.24 var(--ci-body);margin:.45em 0}
+#detail .psTile p,#detail .psPlot p{margin:0;font-size:15px;line-height:1.55}
+#detail .psPlot{padding-block:12px;text-align:center;color:#086b51}
+#detail .psPlot svg{display:block;width:100%;height:auto;overflow:visible}
+#detail .psPlot text{font:500 13px var(--ci-body);text-anchor:middle;fill:var(--ci-ink)}
+#detail .psRequest{min-width:0;border-top:1px solid var(--ci-hair);margin-top:22px;padding-top:18px}
+#detail .psRequest select,#detail .psPanel select{width:100%;min-width:0;max-width:100%}
+#detail .psProof p,#detail .psRequest p,#detail .psProof a{max-width:67ch;overflow-wrap:anywhere}
+#detail .psRequest .flRoute{overflow-wrap:anywhere;white-space:pre-wrap}
+#detail .psRequest .flRoute code{white-space:pre-wrap}
+.psGuides{margin:20px 0;color:var(--ci-ink);font:400 16px/1.55 var(--ci-body);overflow-wrap:anywhere}
+.psGuides summary{cursor:pointer;font-weight:600;min-height:44px;padding:12px 0}
+.psGuides summary:focus-visible,.psGuides a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.psGuides summary:hover,.psGuides summary:hover span{text-decoration:underline;text-underline-offset:4px}
+.psGuides>.psSource{background:var(--ci-mist);padding:4px 18px;border-top:1px solid var(--ci-hair)}
+.psSource[open]{padding-bottom:16px}
+.psSource small{margin-inline-start:12px;color:#49515c;font-weight:400}
+.psSource p,.psSource dl{max-width:72ch;margin:6px 0 14px}
+.psSource dt{font-weight:600}
+.psSource dd{margin:0 0 8px}
+.psSource a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:570px){.psSource small{display:block;margin-left:0}.psGuides>.psSource{padding-inline:12px}}
+
+
+.psNotes{margin-block:18px 4px;border-top:1px solid var(--ci-hair);padding-top:14px;overflow-wrap:anywhere;max-width:72ch}
+.psNotes h3{font:600 17px/1.35 var(--ci-body);margin:0 0 9px}
+.psNotes ul{padding-inline-start:20px;margin:0 0 10px}
+.psNotes li{margin-bottom:6px;line-height:1.5}
+.psNotes small{display:block;margin:7px 0 0;color:#49515c;font-size:14px}
+.psNotes a{overflow-wrap:anywhere;white-space:normal}
+#detail .psNotes p{margin-bottom:12px}
+
+.psSchema{border-top:1px solid var(--ci-hair);margin-top:14px}
+.psSchema summary{padding:14px 0;cursor:pointer;font-weight:600}
+.psSchema p,.psSchema dt,.psSchema code{overflow-wrap:anywhere;white-space:normal}

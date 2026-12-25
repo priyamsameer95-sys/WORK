@@ -3,6 +3,10 @@ import csv,gzip,json,base64,sys
 from urllib.parse import quote
 from card_parts import dest,catalog
 from .catalogue import read_pages
+API_COLUMNS = ['id','title','provider','region','topic','summary','access','method',
+               'url_or_example','inputs','outputs','documentation','specification',
+               'source','snapshot','review','local_details']
+
 def decode(s):return json.loads(gzip.decompress(base64.b64decode(s)))
 def clean(value):
     if value is None:return ''
@@ -43,7 +47,7 @@ def export_operations(visible):
     print(count,'prepared server previews')
 
 def all_apis(meta,block):
-    root='http://localhost:8766/#view=s&id='
+    root='http://localhost:8777/#view=s&id='
     plans=json.loads((dest/'requests.json').read_text())
     with (dest/'Tester-coverage.csv').open(encoding='utf-8-sig') as f:
         register={r['ID']:r for r in csv.DictReader(f)}
@@ -63,6 +67,7 @@ def all_apis(meta,block):
                    prepared_inputs(sample,status['Editable parameters'] or row.get('parameters')),row.get('fields') or sample.get('format') or row.get('format'),
                    docs,row.get('spec_urls'),row.get('source_url'),row.get('snapshot'),status['Tester']+' · '+status['Basis or gap'],root+str(idx)]
     for i,row in enumerate(decode(meta['services']),len(cards)):
+        if str(i) in meta['suppressed']['s']:continue
         sample=plans.get(row['id'],[{}])[0]
         yield [row['id'],row['name'],row['provider'],row['country'],row['label'],row['description'],
                row['auth'] or 'Check provider',prepared_method(sample,row.get('method')),sample.get('url') or row.get('url'),
@@ -84,6 +89,7 @@ def all_data(meta,block):
             _,key,area,snapshot=meta['groups'][g]
             k,title,date,provider=row[:4]
             href={'archive':'https://doi.org/','hub':'https://huggingface.co/datasets/'}.get(key,'https://data.europa.eu/data/datasets/')+quote(k)
+            if key=='public':href=row[6]
             if key=='kr':href='https://www.data.go.kr/data/'+k+'/fileData.do'
             if key=='fr':href='https://www.data.gouv.fr/datasets/'+quote(row[8])
             yield [n,key,k,title,provider,area,date,row[4] if len(row)>4 else '',href,row[5:]]
@@ -97,19 +103,11 @@ def main(datasets):
         writer.writerow(['position','source','id','title','provider_or_catalog','region','date','license','reference','other_metadata'])
         for row in all_data(meta,block):writer.writerow(map(safe,row))
     else:
-        path=dest/'Searchable-APIs.csv.gz'
-        visible=set()
-        with gzip.open(path.with_suffix('.part'),'wt',encoding='utf-8-sig',newline='') as file:
-            writer=csv.writer(file)
-            writer.writerow(['id','title','provider','region','topic','summary','access','method','url_or_example','inputs','outputs','documentation','specification','source','snapshot','review','local_details'])
-            n=0
-            for row in all_apis(meta,block):
-                visible.add(row[0])
-                writer.writerow(map(safe,row))
-                n+=1
-            assert n==meta['stats']['apis']
-        path.with_suffix('.part').replace(path)
-        print(n,'searchable APIs')
+        # Share the build's reviewed aliases, source evidence and request fields.
+        # A second export must never overwrite them with the older core labels.
+        import public_sources
+        visible=public_sources.export(meta,block,public_sources.read())
+        print(len(visible),'searchable APIs')
         export_operations(visible)
 if __name__=='__main__':main('--datasets' in sys.argv)
 

@@ -1,0 +1,533 @@
+{
+  "api-0031": {
+    "status": "docs",
+    "url": "https://api.data.gov.in/lists?format=json&filters%5Bactive%5D=1&filters%5Btitle%5D=rainfall&limit=1",
+    "purpose": "Find active Indian government data resources by title and identify the catalogue and columns behind each result.",
+    "access": "No API key required",
+    "note": "This public example returned catalogue metadata without a key. The fields come from the provider response. Downloading the underlying records is a separate operation and may require an API key.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/lists",
+        "title": "Search resource descriptions",
+        "inputs": [
+          [
+            "format",
+            "Use json for the response shown."
+          ],
+          [
+            "filters[active]",
+            "The example requests active entries with 1."
+          ],
+          [
+            "filters[title]",
+            "Title search such as rainfall."
+          ],
+          [
+            "limit",
+            "Maximum entries to return."
+          ]
+        ],
+        "outputs": [
+          [
+            "total",
+            "Number of matches."
+          ],
+          [
+            "count",
+            "Entries returned in this page."
+          ],
+          [
+            "records[].title",
+            "Resource title."
+          ],
+          [
+            "records[].catalog_uuid",
+            "Identifier of the parent catalogue."
+          ],
+          [
+            "records[].field",
+            "Column metadata supplied for the resource."
+          ]
+        ]
+      }
+    ],
+    "date": "2026-12-23",
+    "extra": "https://data.gov.in/apis"
+  },
+  "api-0074": {
+    "status": "docs",
+    "url": "https://wiki.transportstack.in/docs/use-cases/eta-calculator/",
+    "purpose": "See how a bus arrival display can show the next vehicles at a stop or the stops a bus will reach.",
+    "access": "Access varies",
+    "note": "Transport Stack documents these example paths for its ETA use case. Confirm the service address, identifiers, fees and permissions with the Delhi operator. No live endpoint or public access is asserted.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/eta_at_stop/",
+        "title": "Estimate arrivals at one stop",
+        "inputs": [
+          [
+            "stop_id",
+            "Bus stop identifier in the transit feed."
+          ]
+        ],
+        "outputs": [
+          [
+            "stop.name",
+            "Stop name."
+          ],
+          [
+            "buses[].route_id",
+            "Route serving the stop."
+          ],
+          [
+            "buses[].etas[].eta",
+            "Expected arrival for an approaching bus."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/bus_eta/",
+        "title": "Check upcoming stops for a bus",
+        "inputs": [
+          [
+            "vehicle_id",
+            "Vehicle identifier used by the feed."
+          ]
+        ],
+        "outputs": [
+          [
+            "data[].route_id",
+            "Route being served."
+          ],
+          [
+            "data[].upcoming_stop_id",
+            "Next stop in the route."
+          ],
+          [
+            "data[].eta",
+            "Arrival estimate at the stop."
+          ]
+        ]
+      }
+    ],
+    "date": "2026-12-23",
+    "extra": "https://delhi.transportstack.in/howtojoin"
+  },
+  "api-0186": {
+    "status": "docs",
+    "url": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/vefmyndavelar",
+    "purpose": "Locate Icelandic roadside cameras by station or map area and identify the direction each camera faces.",
+    "access": "No API key required",
+    "note": "The Icelandic Road and Coastal Administration refreshes images several times an hour. Confirm the image time before relying on a view.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/vefmyndavelar2014_1",
+        "title": "List roadside cameras",
+        "inputs": [],
+        "outputs": [
+          [
+            "Maelist_nr",
+            "Road station number."
+          ],
+          [
+            "Vegheiti",
+            "Road name."
+          ],
+          [
+            "NrVegur",
+            "Road number."
+          ],
+          [
+            "Skyring",
+            "Description of the camera view."
+          ],
+          [
+            "Slod",
+            "Address of the camera image."
+          ],
+          [
+            "Breidd",
+            "Latitude."
+          ],
+          [
+            "Lengd",
+            "Longitude."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/vefmyndavelar2014_1/{stodId}",
+        "title": "Find cameras at a station",
+        "inputs": [
+          [
+            "stodId",
+            "Station number from Maelist_nr."
+          ]
+        ],
+        "outputs": [
+          [
+            "Maelist_nr",
+            "Road station number."
+          ],
+          [
+            "Vegheiti",
+            "Road name."
+          ],
+          [
+            "NrVegur",
+            "Road number."
+          ],
+          [
+            "Skyring",
+            "Description of the camera view."
+          ],
+          [
+            "Slod",
+            "Address of the camera image."
+          ],
+          [
+            "Breidd",
+            "Latitude."
+          ],
+          [
+            "Lengd",
+            "Longitude."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/vefmyndavelar2014_1/{xmin}/{xmax}/{ymin}/{ymax}/",
+        "title": "Find cameras in a map area",
+        "inputs": [
+          [
+            "xmin",
+            "Lower X coordinate."
+          ],
+          [
+            "xmax",
+            "Upper X coordinate."
+          ],
+          [
+            "ymin",
+            "Lower Y coordinate."
+          ],
+          [
+            "ymax",
+            "Upper Y coordinate."
+          ]
+        ],
+        "outputs": [
+          [
+            "Maelist_nr",
+            "Road station number."
+          ],
+          [
+            "Vegheiti",
+            "Road name."
+          ],
+          [
+            "NrVegur",
+            "Road number."
+          ],
+          [
+            "Skyring",
+            "Description of the camera view."
+          ],
+          [
+            "Slod",
+            "Address of the camera image."
+          ],
+          [
+            "Breidd",
+            "Latitude."
+          ],
+          [
+            "Lengd",
+            "Longitude."
+          ]
+        ]
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  "community-1457": {
+    "status": "docs",
+    "url": "https://avoindata.suomi.fi/data/fi/dataset/hri-verkkopalvelun-avoimen-datan-metatiedot",
+    "purpose": "Find open data from the Helsinki region and follow a catalogue entry to its publisher and files.",
+    "access": "No API key required",
+    "note": "Helsinki Region Infoshare identifies its catalogue as CKAN and publishes list and detail examples. The search parameters follow the CKAN specification for the existing catalogue URL. Check access conditions on each resource.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/data/api/3/action/package_search",
+        "title": "Search dataset titles and descriptions",
+        "inputs": [
+          [
+            "q",
+            "Search expression such as helsinki."
+          ],
+          [
+            "rows",
+            "Maximum matches per page."
+          ],
+          [
+            "start",
+            "Number of matches to skip."
+          ]
+        ],
+        "outputs": [
+          [
+            "result.count",
+            "Number of matching entries."
+          ],
+          [
+            "result.results",
+            "Dataset records on this page."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/data/api/3/action/package_list",
+        "title": "List published dataset identifiers",
+        "inputs": [],
+        "outputs": [
+          [
+            "result",
+            "List of catalogue names for individual lookups."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/data/api/action/package_show",
+        "title": "Inspect one record",
+        "inputs": [
+          [
+            "id",
+            "Dataset name or identifier from the catalogue."
+          ]
+        ],
+        "outputs": [
+          [
+            "result.title",
+            "Title of the dataset."
+          ],
+          [
+            "result.resources",
+            "Linked data resources, where listed."
+          ]
+        ]
+      }
+    ],
+    "date": "2026-12-23",
+    "extra": "https://docs.ckan.org/en/2.11/api/#ckan.logic.action.get.package_search"
+  },
+  "community-1942": {
+    "status": "docs",
+    "url": "https://opendata.umea.se/api-console/explore/v2.1/",
+    "purpose": "Find municipal datasets from Umeå and inspect a district’s map geometry and name in the 2022 election data.",
+    "access": "No API key required",
+    "note": "The municipality’s published example uses the dataset valdistrikt-umea. Its district fields apply to that collection only. The catalogue describes many other datasets with different fields.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/explore/v2.1/catalog/datasets",
+        "title": "Browse the city catalogue",
+        "inputs": [
+          [
+            "limit",
+            "Maximum number of entries."
+          ],
+          [
+            "offset",
+            "Number of entries to skip."
+          ]
+        ],
+        "outputs": [
+          [
+            "total_count",
+            "Number of matching datasets."
+          ],
+          [
+            "results[].dataset_id",
+            "Dataset identifier for the records endpoint."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/explore/v2.1/catalog/datasets/valdistrikt-umea/records/",
+        "title": "Inspect election district boundaries",
+        "inputs": [
+          [
+            "lang",
+            "Language for the request."
+          ],
+          [
+            "limit",
+            "Maximum number of districts."
+          ],
+          [
+            "offset",
+            "Position of the first result."
+          ]
+        ],
+        "outputs": [
+          [
+            "results[].lkfv",
+            "District code."
+          ],
+          [
+            "results[].vdnamn",
+            "District name."
+          ],
+          [
+            "results[].geo_shape",
+            "District boundary geometry."
+          ]
+        ]
+      }
+    ],
+    "date": "2026-12-23",
+    "extra": "https://opendata.umea.se/explore/assets/valdistrikt-umea/api/"
+  },
+  "community-2475": {
+    "status": "docs",
+    "url": "https://guide.developer.postnord.com/",
+    "purpose": "Check the progress of an authorised PostNord shipment or identify the default pickup point for a postal area.",
+    "access": "API key required",
+    "note": "Use tracking only for authorised shipments. The guide shows the lookup URL and the type of information returned. It does not establish exact tracking response keys here. No tracking IDs or customer records were collected.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/rest/shipment/v5/trackandtrace/findByIdentifier.json",
+        "title": "Check shipment progress",
+        "inputs": [
+          [
+            "id",
+            "Shipment or item identifier."
+          ],
+          [
+            "apikey",
+            "Application key issued by PostNord."
+          ]
+        ],
+        "outputs": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/businesslocation/v5/servicepoints/bypostalcode",
+        "title": "Locate a postal area’s pickup point",
+        "inputs": [
+          [
+            "countryCode",
+            "Two-letter country code."
+          ],
+          [
+            "postalCode",
+            "Postal code for the requested area."
+          ],
+          [
+            "returnType",
+            "Use json for structured results."
+          ],
+          [
+            "apikey",
+            "Application key issued by PostNord."
+          ]
+        ],
+        "outputs": [
+          [
+            "servicePointInformationResponse.servicePoints[].servicePointId",
+            "Pickup point identifier. Pair it with the country code."
+          ],
+          [
+            "servicePointInformationResponse.servicePoints[].visitingAddress.city",
+            "City of the service point."
+          ]
+        ]
+      }
+    ],
+    "date": "2026-12-23",
+    "extra": "https://www.postnord.com/services/ecommerce-integrations/postnord-api/track-shipment-api/"
+  },
+  "community-2570": {
+    "status": "docs",
+    "url": "https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/timetables/",
+    "purpose": "Compare scheduled and updated departures for a Swedish bus or railway station and flag cancelled journeys.",
+    "access": "API key required",
+    "note": "This guide covers the Trafiklab Timetables API. Its one-hour response is cached for 60 seconds. Other Trafiklab products have their own requirements.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/departures/{area_id}",
+        "title": "Read the next departures",
+        "inputs": [
+          [
+            "area_id",
+            "Stop area identifier from Trafiklab Stop Lookup."
+          ],
+          [
+            "key",
+            "Trafiklab API key for the selected service."
+          ]
+        ],
+        "outputs": [
+          [
+            "stops[].name",
+            "Individual stop name."
+          ],
+          [
+            "departures[].scheduled",
+            "Scheduled departure time."
+          ],
+          [
+            "departures[].realtime",
+            "Updated departure time."
+          ],
+          [
+            "departures[].canceled",
+            "Whether the departure was cancelled."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/arrivals/{area_id}",
+        "title": "Read the next arrivals",
+        "inputs": [
+          [
+            "area_id",
+            "Stop area identifier."
+          ],
+          [
+            "key",
+            "Trafiklab API key for this service."
+          ]
+        ],
+        "outputs": [
+          [
+            "timestamp",
+            "Time at which the response was created."
+          ],
+          [
+            "stops",
+            "Stops in the selected area."
+          ],
+          [
+            "arrivals",
+            "Arrivals in the next hour."
+          ]
+        ]
+      }
+    ],
+    "date": "2026-12-23"
+  }
+}

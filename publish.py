@@ -60,6 +60,8 @@ def compile_site():
 """
         else:
             yield name, ROOT/name
+    for image in (ROOT/'source/journey/artwork_samples').glob('monet-*.jpg'):
+        yield 'illustrations/'+image.name, image
     for font in (ROOT/"fonts").glob("*"):
         if font.suffix in (".woff2", ".txt"):
             yield "fonts/"+font.name, font

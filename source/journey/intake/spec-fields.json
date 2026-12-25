@@ -1,0 +1,1380 @@
+{
+  "public-fi-006": [
+    {
+      "url": "https://api.finto.fi/rest/v1/swagger.json",
+      "method": "GET",
+      "route": "/rest/v1/yso/search",
+      "path": "/{vocid}/search",
+      "inputs": [
+        {
+          "name": "vocid",
+          "location": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "query",
+          "location": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "parent",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "group",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "maxhits",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "fields",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "unique",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "codes": [
+        "200"
+      ],
+      "outputs": [
+        "uri",
+        "results"
+      ]
+    }
+  ],
+  "public-fi-008-1": [
+    {
+      "url": "https://api.palvelutietovaranto.suomi.fi/swagger/v11/swagger.json",
+      "method": "GET",
+      "route": "/api/v11/ServiceChannel/type/{type}",
+      "path": "/api/v11/ServiceChannel/type/{type}",
+      "inputs": [
+        {
+          "name": "type",
+          "location": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "date",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "dateBefore",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "codes": [
+        "200",
+        "400",
+        "500"
+      ],
+      "outputs": [
+        "pageNumber",
+        "pageSize",
+        "pageCount",
+        "itemList"
+      ]
+    },
+    {
+      "url": "https://api.palvelutietovaranto.suomi.fi/swagger/v11/swagger.json",
+      "method": "GET",
+      "route": "/api/v11/ServiceChannel/{id}",
+      "path": "/api/v11/ServiceChannel/{id}",
+      "inputs": [
+        {
+          "name": "id",
+          "location": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "showHeader",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "codes": [
+        "200",
+        "400",
+        "404",
+        "500"
+      ],
+      "outputs": [
+        "id",
+        "sourceId",
+        "serviceChannelDescriptions",
+        "areaType",
+        "supportPhones",
+        "supportEmails",
+        "languages",
+        "webPages",
+        "serviceHours",
+        "channelId",
+        "versionId",
+        "serviceChannelType",
+        "organizationId",
+        "serviceChannelNames",
+        "areas",
+        "services",
+        "serviceCollections",
+        "publishingStatus",
+        "modified",
+        "responsibleSoteOrganization",
+        "ontologyTerms",
+        "areaMunicipalities",
+        "isVisibleForAll",
+        "security",
+        "availableLanguages",
+        "accessibilityClassification"
+      ]
+    }
+  ],
+  "public-fi-008-2": [
+    {
+      "url": "https://api.hankeikkuna.fi/api/api-docs",
+      "method": "GET",
+      "route": "/api/v2/teemat",
+      "path": "/api/v2/teemat",
+      "inputs": [],
+      "codes": [
+        "200"
+      ],
+      "outputs": []
+    },
+    {
+      "url": "https://api.hankeikkuna.fi/api/api-docs",
+      "method": "POST",
+      "route": "/api/v2/kohteet/haku",
+      "path": "/api/v2/kohteet/haku",
+      "inputs": [
+        {
+          "name": "searchAfter",
+          "location": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "location": "body",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "uuid",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "tunnus",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "tyyppi",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "asettajaUuid",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "asiasanat",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "teemaUuid",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "asettamisPaivaAlku",
+          "location": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "asettamisPaivaLoppu",
+          "location": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tila",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "teksti",
+          "location": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "toimenpideUuid",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "hallitusohjelmaElementtiUuid",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "hallitusohjelmaValitavoiteUuid",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "muokattuPaivaAlku",
+          "location": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "muokattuPaivaLoppu",
+          "location": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "etappiAlkamisPaivaAlku",
+          "location": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "etappiAlkamisPaivaLoppu",
+          "location": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "etappiTyyppi",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "ylatasonKohdeUuid",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "lainsaadantoTehtavaluokka",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "toimielinTyyppi",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "strategiaTyyppi",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "valmisteluvaihe",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "nimiTaiAliasEnglanniksi",
+          "location": "body",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "tiivistelmaEnglanniksi",
+          "location": "body",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "heIstuntokausiUuid",
+          "location": "body",
+          "required": false,
+          "type": "array"
+        }
+      ],
+      "codes": [
+        "400"
+      ],
+      "outputs": []
+    }
+  ],
+  "public-fi-010": [
+    {
+      "url": "https://opintopolku.fi/konfo-backend/swagger.yaml",
+      "method": "GET",
+      "route": "/konfo-backend/external/search/koulutukset",
+      "path": "/external/search/koulutukset",
+      "inputs": [
+        {
+          "name": "keyword",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "size",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "lng",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "order",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "koulutustyyppi",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "sijainti",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "opetuskieli",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "koulutusala",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "opetustapa",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "opetusaika",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "koulutuksenkestokuukausina_min",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "koulutuksenkestokuukausina_max",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "valintatapa",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "hakukaynnissa",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jotpa",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "tyovoimakoulutus",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "taydennyskoulutus",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "pieniosaamiskokonaisuus",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "hakutapa",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "yhteishaku",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "pohjakoulutusvaatimus",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "alkamiskausi",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "hakualkaapaivissa",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "maksullisuustyyppi",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "maksunmaara_min",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "maksunmaara_max",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "lukuvuosimaksunmaara_min",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "lukuvuosimaksunmaara_max",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "apuraha",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "luokittelutermi",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        }
+      ],
+      "codes": [
+        "200",
+        "404",
+        "400"
+      ],
+      "outputs": []
+    }
+  ],
+  "api-0003": [
+    {
+      "url": "https://esankhyiki.mospi.gov.in/layout/swagger_user_aishe.yaml",
+      "method": "GET",
+      "route": "/api/aishe/getAisheRecords",
+      "path": "/api/aishe/getAisheRecords",
+      "inputs": [
+        {
+          "name": "indicator_code",
+          "location": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "year",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "state_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "gender_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "social_category_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "category_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "social_group_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "education_level_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "faculty_type_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "institution_type_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "learning_mode_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "sub_indicator_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "viz_req",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "codes": [
+        "200",
+        "400",
+        "401",
+        "500",
+        "429"
+      ],
+      "outputs": [
+        "requestId",
+        "data",
+        "meta_data",
+        "msg",
+        "statusCode"
+      ]
+    }
+  ],
+  "api-0028": [
+    {
+      "url": "https://esankhyiki.mospi.gov.in/layout/swagger_user_udise.yaml",
+      "method": "GET",
+      "route": "/api/udise/getUdiseRecords",
+      "path": "/api/udise/getUdiseRecords",
+      "inputs": [
+        {
+          "name": "indicator_code",
+          "location": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "year",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "sub_indicator_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "state_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "age_group_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "category_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "enrolement_bracket_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "facility_of_labs_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "gender_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "infrastructure_facility_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "level_of_education_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "social_group_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "type_of_management_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "class_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "source_of_drinking_water_code",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "viz_req",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "codes": [
+        "200",
+        "400",
+        "401",
+        "429",
+        "500"
+      ],
+      "outputs": [
+        "requestId",
+        "data",
+        "meta_data",
+        "msg",
+        "statusCode"
+      ]
+    }
+  ],
+  "public-se-002": [
+    {
+      "url": "https://api.skolverket.se/susa-navet/susa-navet-emil3.yaml",
+      "method": "GET",
+      "route": "/susa-navet/emil3/educationEvents",
+      "path": "/educationEvents",
+      "inputs": [
+        {
+          "name": "schoolType",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "providerId",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "updatedSince",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "size",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "codes": [
+        "200",
+        "400",
+        "500",
+        "503"
+      ],
+      "outputs": [
+        "links",
+        "educationEvents",
+        "page"
+      ]
+    }
+  ],
+  "public-se-004": [
+    {
+      "url": "https://api.skolverket.se/skolenhetsregistret/skolenhetsregistret_v2_openapi.yaml",
+      "method": "GET",
+      "route": "/skolenhetsregistret/v2/school-units",
+      "path": "/v2/school-units",
+      "inputs": [
+        {
+          "name": "organization_number",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "school_type",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "status",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "municipality_code",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "school_unit_type",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "meta_modified_after",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "codes": [
+        "200",
+        "400",
+        "500"
+      ],
+      "outputs": [
+        "meta",
+        "data"
+      ]
+    }
+  ],
+  "public-se-005": [
+    {
+      "url": "https://api.skolverket.se/planned-educations/v3/api-docs/--v4-active",
+      "method": "GET",
+      "route": "/planned-educations/v4/compact-education-events",
+      "path": "/v4/compact-education-events",
+      "inputs": [
+        {
+          "name": "typeOfSchooling",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "latitude",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "longitude",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "distance",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "coordinateSystemType",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "size",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "codes": [
+        "200",
+        "400",
+        "401",
+        "404",
+        "500"
+      ],
+      "outputs": [
+        "body",
+        "links",
+        "message",
+        "status"
+      ]
+    }
+  ],
+  "public-se-010-1": [
+    {
+      "url": "https://jobsearch.api.jobtechdev.se/swagger.json",
+      "method": "GET",
+      "route": "/search",
+      "path": "/search",
+      "inputs": [
+        {
+          "name": "x-feature-freetext-bool-method",
+          "location": "header",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "x-feature-disable-smart-freetext",
+          "location": "header",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "x-feature-enable-false-negative",
+          "location": "header",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "published-before",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "published-after",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "occupation-name",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "occupation-group",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "occupation-field",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "occupation-collection",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "skill",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "language",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "worktime-extent",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "parttime.min",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "parttime.max",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "driving-license-required",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "driving-license",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "employment-type",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "experience",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "municipality",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "region",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "country",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "workplace-model",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "unspecified-sweden-workplace",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "abroad",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "remote",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "open_for_all",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "trainee",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "larling",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "franchise",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "hire-work-place",
+          "location": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "position",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "position.radius",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "employer",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "q",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "qfields",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "duration",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "relevance-threshold",
+          "location": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "resdet",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "stats",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "stats.limit",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "label",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "X-Fields",
+          "location": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "codes": [
+        "200"
+      ],
+      "outputs": [
+        "total",
+        "positions",
+        "query_time_in_millis",
+        "result_time_in_millis",
+        "stats",
+        "freetext_concepts",
+        "hits"
+      ]
+    }
+  ],
+  "public-se-010-2": [
+    {
+      "url": "https://links.api.jobtechdev.se/swagger.json",
+      "method": "GET",
+      "route": "/joblinks",
+      "path": "/joblinks",
+      "inputs": [
+        {
+          "name": "published-after",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "occupation-group",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "occupation-field",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "municipality",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "region",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "country",
+          "location": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "sort",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "q",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "exclude_source",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "codes": [
+        "200"
+      ],
+      "outputs": []
+    }
+  ]
+}

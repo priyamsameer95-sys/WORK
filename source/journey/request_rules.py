@@ -70,6 +70,12 @@ def date_constraints(fields):
                 pair['maxDays'] = 366
             yield pair
 
+# These read-only feeds require fixed dates and pagination, including for
+# their first page. Never accept a filter expression supplied by a visitor.
+NSW_PLANS = {'https://api.apps1.nsw.gov.au/eplanning/data/v0/'+name for name in ('OnlineCDC','OnlineDA')}
+NSW_HEADERS = {'PageSize':'1','PageNumber':'1',
+               'filters':'{"filters":{"LodgementDateFrom":"2026-10-01","LodgementDateTo":"2026-10-20"}}'}
+
 def prepare_plan(raw):
     p=dict(raw)
     parts=urlsplit(p['url'])
@@ -80,7 +86,9 @@ def prepare_plan(raw):
         p['fields']=[]
         return p
     headers=p.get('headers') or {}
-    if not isinstance(headers,dict) or any(k.lower() not in FIXED_HEADERS or not isinstance(v,str) or not re.fullmatch(r'[\x20-\x7e]{1,196}',v) for k,v in headers.items()):
+    if p['url'] in NSW_PLANS:
+        if headers!=NSW_HEADERS or p.get('fields'):raise Invalid('Invalid planning feed defaults.')
+    elif not isinstance(headers,dict) or any(k.lower() not in FIXED_HEADERS or not isinstance(v,str) or not re.fullmatch(r'[\x20-\x7e]{1,196}',v) for k,v in headers.items()):
         raise Invalid('Unrecognized fixed header.')
     if p.get('format','json') not in FORMATS:raise Invalid('Unknown response format.')
     if p.get('format')=='svg' and (parts.netloc!='github-readme-stats.vercel.app' or

@@ -195,18 +195,33 @@ async function openPage(kind, id, restore = false, trigger = document.activeElem
       detail.querySelector('h1').focus({preventScroll:true});
       return;
     }
-    const r = kind === 's' ? await srec(id) : await drec(id);
+    if(kind==='s' && extension.suppressed.s[id]==='held'){
+      detail.innerHTML='<h1 tabindex="-1">Source unavailable</h1><p>The provider link now leads to an unrelated page. We removed the listing from search.</p>'+action('back','Back to search','back');
+      document.title='Source unavailable · '+productTitle;
+      labelBack();
+      detail.querySelector('h1').focus({preventScroll:true});
+      return;
+    }
+    // Load only this listing's documentation shard. A missing file must
+    // never hide the original record or grant a new live request.
+    const [item, evidence] = kind === 's'
+      ? await Promise.all([srec(id),unpack('ev'+Math.floor(id/64)).catch(()=>null)])
+      : [await drec(id),null];
+    const r=evidence && Object.hasOwn(evidence,item.service_id)
+      ? {...item,documentation:evidence[item.service_id]} : item;
     if (v !== routeVersion) return;
     const files = await Promise.allSettled((r.spec_ids || []).map(async k => unpack(k)));
     const sources = files.filter(f => f.status==='fulfilled').map(f => f.value);
     if (v !== routeVersion) return;
     renderDetail(r, sources);
+    if(kind==='s' && !hiddenAPIs.has(id) && !r.documentation)
+      detail.insertAdjacentHTML('afterbegin','<aside class="scopeWarning" role="status">The documentation preview could not load. The original catalog entry is shown.</aside>');
     if(files.length!==sources.length)detail.insertAdjacentHTML('afterbegin','<p class="scopeWarning" role="status">Some specifications could not be loaded. Check the provider documentation for the full list of endpoints.</p>');
     const hidden=kind==='s'?hiddenAPIs:hiddenData;
     if(hidden.has(id)){
       const target=extension.suppressed[kind][id];
       const replacement=kind==='s'?byID.get(target):target;
-      const alternative=Number.isInteger(replacement) && !hidden.has(replacement)
+      const alternative=kind==='s'&&r.service_id==='community-1846'?'<a href="#q=IN-002">Directory and partner access</a>':Number.isInteger(replacement) && !hidden.has(replacement)
         ?action('open:'+kind+':'+replacement,'Open current listing'):'Check availability with the provider.';
       detail.insertAdjacentHTML('afterbegin','<aside class="archiveNote">Archived reference · Excluded from current results. '+alternative+'</aside>');
     }

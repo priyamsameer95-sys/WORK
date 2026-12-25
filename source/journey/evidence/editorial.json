@@ -1,0 +1,726 @@
+{
+  "community-101": {
+    "status": "docs",
+    "url": "https://github.com/harvardartmuseums/api-docs",
+    "provider": "Harvard Art Museums",
+    "purpose": "Search Harvard’s collection by title and choose the details to display on a gallery label.",
+    "note": "The museum’s example looks for titles containing “cat”. Choose the fields for a label, then request a key from the museum.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/object",
+        "title": "Find an artwork",
+        "inputs": [
+          [
+            "title",
+            "Search within an object’s title."
+          ],
+          [
+            "fields",
+            "Choose the columns to return."
+          ]
+        ],
+        "outputs": [
+          [
+            "objectnumber",
+            "Museum catalog number"
+          ],
+          [
+            "title",
+            "Name of the work"
+          ],
+          [
+            "dated",
+            "Displayed date of the work"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-170": {
+    "status": "docs",
+    "url": "https://developers.google.com/books/docs/v1/reference/volumes/list",
+    "provider": "Google Books",
+    "purpose": "Build a reading list by searching for books and narrowing the results by language.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/books/v1/volumes",
+        "title": "Find books",
+        "inputs": [
+          [
+            "q",
+            "Words to search for"
+          ],
+          [
+            "langRestrict",
+            "Restrict the results to a language"
+          ],
+          [
+            "startIndex",
+            "First result, starting at zero"
+          ],
+          [
+            "maxResults",
+            "Up to 40 results per page"
+          ]
+        ],
+        "outputs": [
+          [
+            "totalItems",
+            "Number of matches across all pages"
+          ],
+          [
+            "items",
+            "Books on this page"
+          ],
+          [
+            "kind",
+            "Type of resource"
+          ]
+        ]
+      }
+    ],
+    "access": "API key or OAuth token",
+    "format": "JSON",
+    "extra": "https://developers.google.com/books/docs/v1/using",
+    "note": "For public volumes, identify your application with an API key or an access token. Accessing a private library requires user authorization."
+  },
+  "community-1794": {
+    "status": "docs",
+    "url": "https://musicbrainz.org/doc/MusicBrainz_API/Search",
+    "provider": "MusicBrainz",
+    "purpose": "Tell artists with similar names apart, then search for recordings by the artist you meant.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/ws/2/artist/",
+        "title": "Find a performer",
+        "inputs": [
+          [
+            "query",
+            "Search by artist name and add a country or group filter."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/ws/2/recording",
+        "title": "Find a recording",
+        "inputs": [
+          [
+            "query",
+            "Match a recording title and a MusicBrainz artist ID."
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2547": {
+    "status": "docs",
+    "url": "https://www.itsmarta.com/app-developer-resources.aspx",
+    "provider": "MARTA",
+    "purpose": "Plan a departure board for Atlanta. Choose a scheduled service, a bus position or a train arrival.",
+    "concepts": [
+      [
+        "Schedule",
+        "Plan routes and timetable views with the published GTFS feed."
+      ],
+      [
+        "Bus positions",
+        "Plot the reported locations of buses."
+      ],
+      [
+        "Trip updates",
+        "Compare current bus trip updates with the scheduled service."
+      ],
+      [
+        "Train arrivals",
+        "Show expected trains by station using the separate rail service."
+      ]
+    ],
+    "note": "Bus and rail data come from separate feeds. Confirm access for the feed you choose."
+  },
+  "community-91": {
+    "status": "docs",
+    "provider": "Cooper Hewitt, Smithsonian Design Museum",
+    "url": "https://apidocs.cooperhewitt.org/getting-started/",
+    "purpose": "Connect objects in the Smithsonian design collection with the people and organizations behind them.",
+    "concepts": [
+      [
+        "Objects",
+        "Start a gallery with catalog records from the design collection."
+      ],
+      [
+        "Makers",
+        "Trace the people, companies and organizations linked to a work."
+      ],
+      [
+        "Try a query",
+        "Use the museum’s embedded GraphiQL editor. For your own app, connect a GraphQL client to https://api.cooperhewitt.org/."
+      ]
+    ]
+  },
+  "community-92": {
+    "status": "docs",
+    "provider": "Dribbble",
+    "url": "https://developer.dribbble.com/v2/shots/",
+    "purpose": "Build a portfolio from the signed-in designer’s own shots. Check the available image sizes before choosing a thumbnail.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/shots/:id",
+        "title": "Inspect a single shot",
+        "inputs": [
+          [
+            "id",
+            "Identifier for a shot owned by the signed-in user"
+          ]
+        ],
+        "outputs": [
+          [
+            "images",
+            "Available image sizes"
+          ],
+          [
+            "animated",
+            "Whether the highest resolution image is animated"
+          ],
+          [
+            "description",
+            "Text supplied with the shot"
+          ]
+        ]
+      }
+    ],
+    "extra": "https://developer.dribbble.com/v2/",
+    "note": "The shots endpoint is restricted to work owned by the authenticated user."
+  },
+  "community-103": {
+    "status": "snapshot",
+    "provider": "Iconfinder",
+    "url": "https://legacy-api-docs.iconfinder.com/",
+    "purpose": "Compare searching for individual icons with browsing a complete icon set in the legacy v3 API.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v3/icons/search",
+        "title": "Find an icon by search term"
+      },
+      {
+        "method": "GET",
+        "path": "/v3/iconsets",
+        "title": "Browse available icon sets"
+      },
+      {
+        "method": "GET",
+        "path": "/v3/iconsets/{id}/icons",
+        "title": "List the icons in one set",
+        "inputs": [
+          [
+            "id",
+            "Identifier of the icon set"
+          ]
+        ]
+      }
+    ],
+    "format": "JSON",
+    "note": "Legacy v3 reference. Confirm availability and icon licensing before using an asset."
+  },
+  "community-110": {
+    "status": "docs",
+    "provider": "The Noun Project",
+    "url": "https://blog.thenounproject.com/matching-icons-noun-project-icons-api/",
+    "purpose": "Build a consistent set of icons by starting with one design, then looking for others in the same style.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v2/icon/{id}/more-like-this",
+        "title": "Find similar icons",
+        "inputs": [
+          [
+            "id",
+            "Use a reference icon. The guide starts with icon 85."
+          ]
+        ]
+      }
+    ],
+    "concepts": [
+      [
+        "Keep the subject",
+        "Supply the reference icon alone to match its style and subject."
+      ],
+      [
+        "Change the subject",
+        "Add a search term to look for a new subject in the same visual style."
+      ]
+    ]
+  },
+  "community-1789": {
+    "status": "docs",
+    "provider": "Last.fm",
+    "url": "https://www.last.fm/es/api/show/track.search",
+    "purpose": "Find a song by title, then narrow the results by artist. The example looks up “Believe”.",
+    "format": "JSON or XML",
+    "access": "API key required",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/2.0/",
+        "title": "Search for a track",
+        "inputs": [
+          [
+            "method",
+            "Set to track.search"
+          ],
+          [
+            "track",
+            "Song title"
+          ],
+          [
+            "artist",
+            "Optional artist name"
+          ],
+          [
+            "page",
+            "Result page, starting at 1"
+          ],
+          [
+            "limit",
+            "Results per page"
+          ]
+        ],
+        "outputs": [
+          [
+            "name",
+            "Song title"
+          ],
+          [
+            "artist",
+            "Artist name"
+          ],
+          [
+            "url",
+            "Track page on Last.fm"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1785": {
+    "status": "docs",
+    "provider": "Jamendo",
+    "url": "https://developer.jamendo.com/v3.0/albums/tracks",
+    "purpose": "Find albums by artist and inspect their tracks before adding them to a music library.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v3.0/albums/tracks/",
+        "title": "Find albums and tracks",
+        "inputs": [
+          [
+            "namesearch",
+            "Match an album name"
+          ],
+          [
+            "artist_name",
+            "Limit results to an artist"
+          ],
+          [
+            "limit",
+            "Maximum records to return"
+          ],
+          [
+            "fullcount",
+            "Include the count before pagination"
+          ]
+        ],
+        "outputs": [
+          [
+            "zip_allowed",
+            "Whether the downloadable album archive is available"
+          ],
+          [
+            "zip",
+            "Archive link if permitted by the artist"
+          ]
+        ]
+      }
+    ],
+    "note": "Artists control download availability. Check the individual recording before offering a download."
+  },
+  "community-1810": {
+    "status": "docs",
+    "provider": "TheAudioDB",
+    "url": "https://www.theaudiodb.com/free_music_api",
+    "purpose": "Build a music reference page with artist and album details.",
+    "format": "JSON",
+    "concepts": [
+      [
+        "Artist",
+        "Search for a performer by name."
+      ],
+      [
+        "Album",
+        "Combine artist and album names to identify a release."
+      ],
+      [
+        "Request limits",
+        "A 429 response means the request limit was reached. Wait before trying again."
+      ]
+    ]
+  },
+  "community-2555": {
+    "status": "docs",
+    "provider": "Regional Transportation District",
+    "url": "https://www.rtd-denver.com/open-records/open-spatial-information/real-time-feeds",
+    "purpose": "Help Denver riders see service disruptions and check predicted arrivals for their trips.",
+    "concepts": [
+      [
+        "Service alerts",
+        "Flag route disruptions and closed stops before showing a journey."
+      ],
+      [
+        "Trip updates",
+        "Compare the planned trip with its predicted arrival. Intermediate stops may lack predictions."
+      ],
+      [
+        "Schedules",
+        "Use the published timetable as the baseline when realtime updates are missing."
+      ]
+    ]
+  },
+  "community-1634": {
+    "status": "docs",
+    "provider": "US Food and Drug Administration",
+    "url": "https://open.fda.gov/apis/drug/label/example-api-queries/",
+    "purpose": "Build a searchable index of published drug labels or group labels by product type.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/drug/label.json",
+        "title": "Find published labels",
+        "inputs": [
+          [
+            "search",
+            "Filter labels by a field such as effective_time"
+          ],
+          [
+            "limit",
+            "Maximum number of results"
+          ],
+          [
+            "count",
+            "Group labels by the requested field"
+          ]
+        ]
+      }
+    ],
+    "format": "JSON"
+  },
+  "community-1639": {
+    "status": "docs",
+    "provider": "US National Library of Medicine",
+    "url": "https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.findRxcuiByString.html",
+    "purpose": "Match drug names in different catalogs using RxNorm concept identifiers.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/REST/rxcui.json",
+        "title": "Look up identifiers",
+        "inputs": [
+          [
+            "name",
+            "Name to match"
+          ],
+          [
+            "search",
+            "Choose a matching strategy"
+          ],
+          [
+            "allsrc",
+            "Choose the scope of the search"
+          ],
+          [
+            "srclist",
+            "Limit the source vocabularies"
+          ]
+        ],
+        "outputs": [
+          [
+            "rxnormId",
+            "A list of matching concept identifiers"
+          ]
+        ]
+      }
+    ],
+    "format": "JSON or XML",
+    "note": "A name can match several identifiers, even with exact matching."
+  },
+  "community-1678": {
+    "status": "docs",
+    "provider": "Reed",
+    "url": "https://www.reed.co.uk/developers/jobseeker",
+    "purpose": "Build a job alert based on role, salary and travel distance.",
+    "access": "API key required",
+    "inputs": [
+      [
+        "keywords",
+        "Words describing a role"
+      ],
+      [
+        "locationName",
+        "Where to search"
+      ],
+      [
+        "distanceFromLocation",
+        "Search radius in miles"
+      ],
+      [
+        "minimumSalary",
+        "Lowest salary"
+      ],
+      [
+        "maximumSalary",
+        "Highest salary"
+      ]
+    ],
+    "note": "Jobs with hidden salaries omit pay information."
+  },
+  "community-2545": {
+    "status": "docs",
+    "provider": "Transitland",
+    "url": "https://www.transit.land/documentation/rest-api/",
+    "purpose": "Link stops, routes and agencies from different transit feeds to build a journey planner.",
+    "access": "API key required",
+    "concepts": [
+      [
+        "Choose a feed",
+        "Look up the agency and the source of its schedule data."
+      ],
+      [
+        "Link a stop",
+        "Use a stable Onestop ID for saved links. Internal IDs can change."
+      ],
+      [
+        "Show departures",
+        "Look up a stop’s departures or follow a route to its trips."
+      ]
+    ]
+  },
+  "community-552": {
+    "status": "docs",
+    "provider": "Common Crawl",
+    "url": "https://index.commoncrawl.org/",
+    "purpose": "Find archived versions of a website by choosing a crawl and a URL pattern.",
+    "concepts": [
+      [
+        "Choose a crawl",
+        "Pick the archive for the time period you’re researching."
+      ],
+      [
+        "Match addresses",
+        "Enter a URL pattern such as example.com/* to find indexed pages."
+      ],
+      [
+        "Work at scale",
+        "For large collections, use the downloadable index files instead of repeated searches."
+      ]
+    ]
+  },
+  "community-1153": {
+    "status": "docs",
+    "provider": "IndiaRestros",
+    "url": "https://indiarestros.com/blog/indiarestros-api-and-mcp-faq",
+    "purpose": "Find nearby restaurants, then check a menu for dishes and prices.",
+    "access": "No API key required",
+    "format": "JSON or CSV",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/restaurants",
+        "title": "Find places to eat",
+        "inputs": [
+          [
+            "q",
+            "Restaurant or food search"
+          ],
+          [
+            "city",
+            "City"
+          ],
+          [
+            "locality",
+            "Neighbourhood"
+          ],
+          [
+            "cuisine",
+            "Cuisine"
+          ],
+          [
+            "limit",
+            "Number of results"
+          ],
+          [
+            "offset",
+            "Number of results to skip"
+          ]
+        ],
+        "outputs": [
+          [
+            "menu_items",
+            "Count of priced menu items, or null when no menu is available"
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/restaurants/{id}/menu",
+        "title": "Inspect a menu",
+        "inputs": [
+          [
+            "id",
+            "Restaurant identifier"
+          ]
+        ],
+        "outputs": [
+          [
+            "price",
+            "Price in rupees"
+          ],
+          [
+            "veg",
+            "Vegetarian marker"
+          ],
+          [
+            "dish",
+            "Standardized dish slug"
+          ]
+        ]
+      }
+    ],
+    "note": "The search can return CSV. Menu information is available only for restaurants with a menu."
+  },
+  "community-1599": {
+    "status": "snapshot",
+    "provider": "COVID19 India",
+    "url": "https://github.com/covid19india/data/blob/main/README.md",
+    "purpose": "Compare historical COVID-19 reports across Indian states or explore a district snapshot.",
+    "format": "JSON",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v4/min/timeseries.min.json",
+        "title": "Daily historical figures by state"
+      },
+      {
+        "method": "GET",
+        "path": "/v4/min/data.min.json",
+        "title": "State and district snapshot"
+      }
+    ],
+    "note": "Treat these files as historical records. Check the reporting date before comparing places."
+  },
+  "api-0084": {
+    "status": "docs",
+    "provider": "API Setu",
+    "url": "https://cdn.apisetu.gov.in/portal/assets/sop-apisetu-v1.pdf#page=26",
+    "purpose": "Plan how an organization can publish an API and approve access for partners.",
+    "concepts": [
+      [
+        "Review the specification",
+        "Check the final YAML against the interface your organization wants to publish."
+      ],
+      [
+        "Publish",
+        "Make the approved interface discoverable in the partner catalog."
+      ],
+      [
+        "Review requests",
+        "Decide which registered consumers may subscribe to the published interface."
+      ]
+    ]
+  },
+  "community-1846": {
+    "status": "docs",
+    "provider": "API Setu",
+    "url": "https://cdn.apisetu.gov.in/portal/assets/sop-apisetu-v1.pdf#page=26",
+    "purpose": "Look for an Indian government service and learn what stands between discovery and access.",
+    "concepts": [
+      [
+        "Discover",
+        "Find a published API in the partner catalog."
+      ],
+      [
+        "Request access",
+        "Use your registered account to apply for a subscription to the selected API."
+      ],
+      [
+        "Confirm approval",
+        "The publisher decides whether to grant access. Check this before planning a live integration."
+      ]
+    ]
+  },
+  "api-0073": {
+    "status": "docs",
+    "provider": "Ministry of Statistics and Programme Implementation",
+    "url": "https://esankhyiki.mospi.gov.in/",
+    "purpose": "Choose an official statistics product before looking up the right dataset and its API definition.",
+    "concepts": [
+      [
+        "Compare datasets",
+        "Start in the data catalog to find a measure for your analysis."
+      ],
+      [
+        "Find its interface",
+        "Check the available endpoints for the selected statistics product."
+      ],
+      [
+        "Plan a dashboard",
+        "Read the product documentation and check which data and parameters are available."
+      ]
+    ],
+    "note": "The portal explains discovery. It does not establish a specific response schema for this listing."
+  },
+  "community-4": {
+    "status": "snapshot",
+    "provider": "Central Pollution Control Board",
+    "url": "https://github.com/cran/datagovindia",
+    "purpose": "Compare air pollutants at monitoring stations. Choose the location, pollutant and reading time before comparing reported values.",
+    "format": "JSON",
+    "access": "API key required",
+    "extra": "https://data.gov.in/resource/real-time-air-quality-index-various-locations",
+    "outputs": [
+      [
+        "city",
+        "City containing the station"
+      ],
+      [
+        "station",
+        "Monitoring site"
+      ],
+      [
+        "pollutant_id",
+        "Pollutant being reported"
+      ],
+      [
+        "last_update",
+        "Time attached to this reading"
+      ],
+      [
+        "pollutant_min",
+        "Reported minimum"
+      ],
+      [
+        "pollutant_max",
+        "Reported maximum"
+      ],
+      [
+        "pollutant_avg",
+        "Reported mean"
+      ]
+    ],
+    "note": "Fields come from a published third-party datagovindia example for resource 3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69. Verify current fields, units and averaging periods with the original publisher.",
+    "reason": "Independent client example. Provider documentation could not be checked."
+  }
+}

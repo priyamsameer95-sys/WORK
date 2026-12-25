@@ -41,6 +41,15 @@ class DiscoveryAPIs(unittest.TestCase):
         self.assertNotIn("exampleUrl", self.by_id["api-0034"])
         self.assertNotIn("inputNotes", self.by_id["api-0130"])
 
+    def test_workbook_examples_require_evidence(self):
+        for key in ("public-fi-001","api-0003","api-0028","public-dk-006-2","public-dk-001"):
+            self.assertNotIn("exampleUrl", self.by_id[key])
+        for key in ("api-0319","api-0158"):
+            self.assertEqual(self.by_id[key]["exampleCheck"]["http"],200)
+            self.assertIn("SELECT",self.by_id[key]["exampleUrl"])
+        self.assertEqual(self.by_id["api-0084"]["listingType"],"Access reference")
+        self.assertEqual(self.by_id["public-in-034"]["operationCount"],80)
+
     def test_credentials_and_local_addresses_omitted(self):
         for url in ("http://localhost:5000/test", "https://127.0.0.1/", "https://user@example.org/",
                     "https://example.org/?to=user%40example.org", "https://test.localhost/foo",
@@ -53,6 +62,16 @@ class DiscoveryAPIs(unittest.TestCase):
             text = json.dumps(record, ensure_ascii=False)
             self.assertIsNone(unsafe.search(text), record["id"])
             self.assertIsNone(discovery._EMAIL.search(text), record["id"])
+
+    def test_reviewed_metadata_reports_distinct_preview_outcomes(self):
+        namedesk = self.by_id["community-1901"]
+        self.assertEqual(namedesk["previewCheck"]["result"], "passed")
+        self.assertEqual(namedesk["documentedOperations"]["source"], "https://namedesk.app/openapi.json")
+        self.assertEqual(namedesk["documentedOperations"]["operations"][0]["path"], "/v1/stats/tlds/{tld}/months")
+        self.assertEqual(self.by_id["community-1798"]["previewCheck"]["result"], "server")
+        retired = self.by_id["community-54"]
+        self.assertEqual(retired["previewCheck"]["result"], "withdrawn")
+        self.assertNotIn("exampleUrl", retired)
 
     def test_eligibility_and_provenance(self):
         self.assertTrue(discovery.indexable(self.by_id["community-0"]))

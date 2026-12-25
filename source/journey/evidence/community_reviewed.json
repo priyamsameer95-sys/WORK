@@ -1,0 +1,691 @@
+{
+  "community-1": [
+    "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
+    "d6ed18a0bd334ae9",
+    {
+      "purpose": "Compare one development indicator across countries and years.",
+      "inputs": [
+        [
+          "country",
+          "Use a semicolon between countries to compare more than one."
+        ],
+        [
+          "indicator",
+          "Choose a code such as SP.POP.TOTL for total population."
+        ],
+        [
+          "date",
+          "Enter a year or a period separated by a colon."
+        ],
+        [
+          "format",
+          "Request JSON to receive structured data."
+        ]
+      ],
+      "topics": [
+        "Countries",
+        "Indicator codes",
+        "Year ranges"
+      ],
+      "note": "An example in the World Bank guide requests SP.POP.TOTL for every country in 2000."
+    }
+  ],
+  "community-2": [
+    "https://api.imd.gov.in/public/api_reference.html",
+    "bed9feeaf0b461e7",
+    {
+      "purpose": "Compare measured rainfall in a district with the normal amount for the same period.",
+      "inputs": [
+        [
+          "id",
+          "District identifier. The provider example uses 164."
+        ]
+      ],
+      "outputs": [
+        [
+          "Daily Actual",
+          "The daily amount recorded for the district."
+        ],
+        [
+          "Daily Normal",
+          "The normal daily amount in the same district."
+        ],
+        [
+          "Daily Departure Per",
+          "Percentage difference between actual and normal rainfall."
+        ],
+        [
+          "Daily Category",
+          "NR means no rain. ND means no data."
+        ],
+        [
+          "Weekly Actual",
+          "Recorded amount for the reported week."
+        ]
+      ],
+      "sample": {
+        "OBJ_ID": "164",
+        "District": "ADILABAD",
+        "Date": "2023-01-31",
+        "Daily Actual": "0.00",
+        "Daily Normal": "1.70",
+        "Daily Departure Per": "-100%",
+        "Daily Category": "NR"
+      },
+      "note": "Historical district rainfall example from the India Meteorological Department. The district forecast is a separate product."
+    }
+  ],
+  "community-3": [
+    "https://openlibrary.org/dev/docs/api/search",
+    "36b60607ad9b294f",
+    {
+      "purpose": "Search books by a title or author and compare editions in a preferred language.",
+      "inputs": [
+        [
+          "q",
+          "Enter a search query."
+        ],
+        [
+          "fields",
+          "Choose which fields to retrieve. Fetching every field is expensive."
+        ],
+        [
+          "lang",
+          "Prefer editions in a language while keeping other matches."
+        ],
+        [
+          "sort",
+          "Choose the result order."
+        ]
+      ],
+      "outputs": [
+        "docs",
+        "key",
+        "title",
+        "author_name",
+        "first_publish_year"
+      ],
+      "note": "To require a language instead of preferring it, use the language filter in the query."
+    }
+  ],
+  "community-7": [
+    "https://jsonplaceholder.typicode.com/",
+    "b978c1e9121d6d41",
+    {
+      "purpose": "Build a practice news feed with posts and their comments.",
+      "operations": [
+        {
+          "title": "List posts",
+          "method": "GET",
+          "path": "/posts",
+          "outputs": [
+            "userId",
+            "id",
+            "title",
+            "body"
+          ]
+        },
+        {
+          "title": "Inspect one post",
+          "method": "GET",
+          "path": "/posts/1",
+          "outputs": [
+            "userId",
+            "id",
+            "title",
+            "body"
+          ]
+        },
+        {
+          "title": "Read comments on that post",
+          "method": "GET",
+          "path": "/posts/1/comments"
+        },
+        {
+          "title": "Filter comments by post",
+          "method": "GET",
+          "path": "/comments",
+          "inputs": [
+            "postId"
+          ]
+        }
+      ],
+      "note": "This service provides fictional content for testing."
+    }
+  ],
+  "community-8": [
+    "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "35ed455a1de0b917",
+    {
+      "purpose": "Map recent earthquakes by time, magnitude and location.",
+      "outputs": [
+        [
+          "features",
+          "Earthquakes in the selected feed."
+        ],
+        [
+          "properties.mag",
+          "The magnitude reported for an event."
+        ],
+        [
+          "properties.place",
+          "Text describing where the earthquake occurred."
+        ],
+        [
+          "properties.time",
+          "The reported event time."
+        ],
+        [
+          "geometry.coordinates",
+          "The point uses longitude, latitude and depth in that order."
+        ]
+      ],
+      "topics": [
+        "Past hour",
+        "Past day",
+        "Past 7 days",
+        "Past 30 days"
+      ],
+      "note": "The feed is a GeoJSON FeatureCollection. Each event has its own properties and point geometry."
+    }
+  ],
+  "community-11": [
+    "https://eonet.gsfc.nasa.gov/docs/v3",
+    "d1fc813b7616da1e",
+    {
+      "purpose": "Find natural events NASA is tracking and narrow the list by category or source.",
+      "operations": [
+        {
+          "title": "Find natural events",
+          "method": "GET",
+          "path": "/api/v3/events",
+          "inputs": [
+            [
+              "status",
+              "Limit the list to open events when monitoring active conditions."
+            ],
+            [
+              "days",
+              "Number of recent days to include, counting today."
+            ],
+            [
+              "limit",
+              "Maximum number of events to return."
+            ],
+            [
+              "category",
+              "Specify one or more category IDs."
+            ],
+            [
+              "source",
+              "Choose which reporting organizations to include."
+            ]
+          ],
+          "outputs": [
+            [
+              "id",
+              "Event identifier."
+            ],
+            [
+              "title",
+              "Short event name."
+            ],
+            [
+              "closed",
+              "When NASA marked the event as closed."
+            ],
+            [
+              "geometry",
+              "Dated locations associated with this event."
+            ]
+          ]
+        }
+      ],
+      "note": "The recorded closing time can differ from when the event actually ended."
+    }
+  ],
+  "community-17": [
+    "https://metmuseum.github.io/",
+    "6fbfe3a7620d9b79",
+    {
+      "purpose": "Build a gallery from the museum collection and check image availability for each object.",
+      "operations": [
+        {
+          "title": "Find works",
+          "method": "GET",
+          "path": "/public/collection/v1.1/search",
+          "inputs": [
+            "q",
+            "offset",
+            "limit"
+          ],
+          "outputs": [
+            "total",
+            "objectIDs"
+          ]
+        },
+        {
+          "title": "Read an artwork record",
+          "method": "GET",
+          "path": "/public/collection/v1/objects/{objectID}",
+          "inputs": [
+            "objectID"
+          ],
+          "outputs": [
+            [
+              "title",
+              "Name of the work."
+            ],
+            [
+              "artistDisplayName",
+              "Artist name as displayed by the museum."
+            ],
+            [
+              "isPublicDomain",
+              "Public-domain flag in the museum record."
+            ],
+            [
+              "primaryImage",
+              "Image link when provided."
+            ]
+          ]
+        },
+        {
+          "title": "Browse departments",
+          "method": "GET",
+          "path": "/public/collection/v1/departments"
+        }
+      ],
+      "note": "The new search route uses v1.1. Individual object records still use v1."
+    }
+  ],
+  "community-29": [
+    "https://http.cat/",
+    "608d1789cfffb10d",
+    {
+      "purpose": "Illustrate HTTP responses with a cat image for each status.",
+      "inputs": [
+        [
+          "status_code",
+          "Choose an HTTP code. For example, 200 means OK and 404 means Not Found."
+        ]
+      ],
+      "concepts": [
+        [
+          "Image",
+          "Use the status code as the path, optionally with .jpg."
+        ],
+        [
+          "Description",
+          "Append .json to get the status name and explanation."
+        ]
+      ]
+    }
+  ],
+  "community-32": [
+    "https://github.com/wh-iterabb-it/meowfacts",
+    "b328937505306a69",
+    {
+      "purpose": "Display a different cat fact each day or choose facts in a supported language.",
+      "inputs": [
+        [
+          "count",
+          "How many facts to return."
+        ],
+        [
+          "id",
+          "Choose a fact by its identifier."
+        ],
+        [
+          "lang",
+          "Select a supported language or localization code."
+        ]
+      ],
+      "outputs": [
+        [
+          "data",
+          "The returned cat facts."
+        ]
+      ]
+    }
+  ],
+  "community-35": [
+    "https://placebear.com/",
+    "2bb175eeae8f2c18",
+    {
+      "purpose": "Test gallery and card layouts with bear photographs sized to the available space.",
+      "inputs": [
+        [
+          "Width",
+          "First path value, in pixels."
+        ],
+        [
+          "Height",
+          "Second path value, in pixels."
+        ]
+      ],
+      "concepts": [
+        [
+          "Color",
+          "The example /200/300 requests a portrait image."
+        ],
+        [
+          "Grayscale",
+          "The example /g/200/300 removes color while keeping the same size."
+        ]
+      ]
+    }
+  ],
+  "community-36": [
+    "https://place.dog",
+    "616db275999096aa",
+    {
+      "purpose": "Test a responsive card with a dog photo in the dimensions you choose.",
+      "inputs": [
+        [
+          "Width",
+          "First value in the path."
+        ],
+        [
+          "Height",
+          "Second value in the path."
+        ]
+      ],
+      "note": "The provider example /300/200 requests a landscape photo."
+    }
+  ],
+  "community-27": [
+    "https://documenter.getpostman.com/view/664302/S1ENwy59",
+    "80fb8717d0d0642a",
+    {
+      "purpose": "Use eBird observations to explore bird sightings by location.",
+      "concepts": [
+        [
+          "Access",
+          "Most operations need a key linked to an eBird account."
+        ],
+        [
+          "Response",
+          "JSON is the default format unless an operation says otherwise."
+        ],
+        [
+          "Identifiers",
+          "Look for names ending in Id. The older ID variants are deprecated."
+        ]
+      ]
+    }
+  ],
+  "community-587": [
+    "https://docs.github.com/en/free-pro-team@latest/rest",
+    "05bcedc98d561400",
+    {
+      "purpose": "Connect GitHub activity to a project dashboard.",
+      "concepts": [
+        [
+          "Repositories",
+          "Find the projects to include."
+        ],
+        [
+          "Issues",
+          "Review reported problems and feature requests."
+        ],
+        [
+          "Pull requests",
+          "Track proposed changes before merging."
+        ],
+        [
+          "Commits",
+          "Inspect the project’s change history."
+        ],
+        [
+          "Releases",
+          "Identify published versions."
+        ]
+      ]
+    }
+  ],
+  "community-973": [
+    "https://docs.openaq.org/",
+    "f7bd5301da34e726",
+    {
+      "purpose": "Compare air quality observations across monitoring locations and periods.",
+      "concepts": [
+        [
+          "Location",
+          "Choose the area you want to study."
+        ],
+        [
+          "Parameter",
+          "Select a measurement to compare."
+        ],
+        [
+          "Date range",
+          "Narrow the measurements to a period."
+        ],
+        [
+          "Pagination",
+          "Read the next page when one response does not cover the chosen period."
+        ]
+      ]
+    }
+  ],
+  "community-1151": [
+    "https://www.fruityvice.com",
+    "cf241849743f1e8f",
+    {
+      "purpose": "Look up an individual fruit by its name or ID and compare it with other fruits.",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/fruit/{ID}",
+          "title": "Find by ID",
+          "inputs": [
+            "ID"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/fruit/{name}",
+          "title": "Find by name",
+          "inputs": [
+            "name"
+          ]
+        }
+      ],
+      "note": "The provider presents the values for 100 grams of fruit."
+    }
+  ],
+  "community-1308": [
+    "https://xkcd.com/json.html",
+    "8f8b4c3012b5a0fc",
+    {
+      "purpose": "Show the most recent xkcd comic or open a particular number.",
+      "concepts": [
+        [
+          "Latest comic",
+          "Read /info.0.json for the current entry."
+        ],
+        [
+          "Past comic",
+          "For comic 614, the example is /614/info.0.json."
+        ],
+        [
+          "Metadata",
+          "Look for the title, publication date and transcript where available."
+        ]
+      ]
+    }
+  ],
+  "community-1790": [
+    "https://listenbrainz.readthedocs.io/en/latest/users/api/index.html",
+    "3759c5d1add5e39f",
+    {
+      "purpose": "Build a listening history or compare which recordings people play most often.",
+      "concepts": [
+        [
+          "Listening history",
+          "Explore recorded listening activity."
+        ],
+        [
+          "Playlists",
+          "Organize recordings for a listening session."
+        ],
+        [
+          "Statistics",
+          "Compare aggregate listening patterns."
+        ],
+        [
+          "Popularity",
+          "Investigate which recordings are most played."
+        ]
+      ]
+    }
+  ],
+  "community-2067": [
+    "https://info.arxiv.org/help/api/user-manual.html",
+    "a60b302031cfeabe",
+    {
+      "purpose": "Build a feed of research papers matching a topic or author.",
+      "inputs": [
+        [
+          "search_query",
+          "Search for matching papers."
+        ],
+        [
+          "id_list",
+          "Select papers by arXiv identifier."
+        ],
+        [
+          "start",
+          "Position at which to begin returning matches."
+        ],
+        [
+          "max_results",
+          "Limit the number of entries returned."
+        ]
+      ],
+      "note": "The response uses Atom XML."
+    }
+  ],
+  "community-2512": [
+    "https://docs.graphhopper.com/",
+    "eb739b66a8f678a9",
+    {
+      "purpose": "Plan routes and compare how far people can travel from a starting point.",
+      "concepts": [
+        [
+          "Directions",
+          "Plan a route between two points."
+        ],
+        [
+          "Turn-by-turn navigation",
+          "Break a route into driving instructions."
+        ],
+        [
+          "Route optimization",
+          "Plan the sequence of stops."
+        ],
+        [
+          "Isochrones",
+          "See which places are reachable within a travel time."
+        ],
+        [
+          "Location clustering",
+          "Group nearby destinations."
+        ]
+      ]
+    }
+  ],
+  "community-2705": [
+    "https://developers.google.com/youtube/",
+    "dd06400d85e264f7",
+    {
+      "purpose": "Find YouTube videos and organize them into a playlist.",
+      "concepts": [
+        [
+          "Player",
+          "Embed a video and customize playback."
+        ],
+        [
+          "Search",
+          "Find videos matching a topic."
+        ],
+        [
+          "Playlists",
+          "Organize selected videos into collections."
+        ]
+      ]
+    }
+  ],
+  "community-13": [
+    "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "3095170a245f182c",
+    {
+      "purpose": "Use a DOI to look up publication metadata for a citation.",
+      "concepts": [
+        [
+          "Works",
+          "Find records for published research."
+        ],
+        [
+          "Journals",
+          "Look up the publication that contains a work."
+        ],
+        [
+          "Funders",
+          "Explore the funding organizations in the metadata."
+        ]
+      ]
+    }
+  ],
+  "community-30": [
+    "https://http.dog/",
+    "1a9e96e2019651ed",
+    {
+      "purpose": "Explain HTTP response codes using dog photos.",
+      "concepts": [
+        [
+          "200 OK",
+          "Illustrate a successful request."
+        ],
+        [
+          "404 Not Found",
+          "Illustrate a missing resource."
+        ]
+      ]
+    }
+  ],
+  "community-50": [
+    "https://www.animenewsnetwork.com/encyclopedia/api.php",
+    "9a0d47d02c3b6ef8",
+    {
+      "purpose": "Explore encyclopedia records for anime and manga.",
+      "topics": [
+        "Encyclopedia search",
+        "Anime",
+        "Manga"
+      ]
+    }
+  ],
+  "community-839": [
+    "https://developers.notion.com/docs/getting-started",
+    "2dbb850a4b477831",
+    {
+      "purpose": "Build a tool that works with pages in a Notion workspace.",
+      "concepts": [
+        [
+          "Pages",
+          "Represent individual documents."
+        ],
+        [
+          "Blocks",
+          "Handle the pieces of content on a page."
+        ],
+        [
+          "Databases",
+          "Organize related records."
+        ]
+      ]
+    }
+  ]
+}

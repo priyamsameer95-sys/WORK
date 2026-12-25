@@ -170,9 +170,13 @@ Use full-width rows divided by hairlines. Show a readable title, one useful sent
 
 ## Details
 
-**Details · page 12.** Keep Back, title and the most useful available action together. Give roughly 65% of the width to the explanation, sample, editable request and reusable snippets. Give 35% to a sticky facts column. Below 900px, put the facts directly under the title.
+**Details · Open-Meteo pattern.** On the interactive listing, keep Back, name, a short outcome and one useful next action together. Place four facts under the name. Make each fact explain its scope. Separate Common Indices’ free, non-monetized service from provider pricing, rate limits and licensing.
 
-Include account requirements, confirmed limits with units, CORS, licensing, timestamps and source links where known. Make missing information explicit. Show a working preview or a clear next step at the provider. Keep the endpoint in one place. Offer citations and exports when supported by the record.
+Use one numbered navigation for the whole record. Begin with **First impression**. Pair an interactive view of the evidence with its JSON or native format. Show saved dates, credits and source links. When only field names or catalog information exist, label the preview accordingly. Never manufacture responses, prices or a successful check.
+
+Show **First request** only with a usable example, template, endpoint browser or editor. Datasets can use **File details**. Include **Access & keys** only for an actual requirement, with specific labels for network participation or file approval. Keep credential entry with the provider. End with **Source evidence** and number visible steps consecutively. Keep input edits and responses through section changes. Use the compact section selector on phones. Keep keyboard access to every control.
+
+Maintain evidence-backed exceptions by stable service or dataset identifier in [detail profiles](source/journey/detail_profiles.json). Only the existing tester decides which requests can run. Documented examples, static artwork and worked calculations never grant live access.
 
 ## Data and actions
 
@@ -185,6 +189,12 @@ Identify saved examples with dates. A live response needs an actual request. Sta
 Use 120ms interaction feedback, 220ms entrances with `cubic-bezier(0.2,0,0,1)` and 150ms opacity exits with `cubic-bezier(0.4,0,1,1)`. Keep any route transition within 300–500ms. Animate opacity and transforms only. Avoid bounce, loops and layout changes. Respect reduced motion by disabling movement or using 0.01ms durations.
 
 Provide default, hover, focus-visible, active and disabled states. Use 44px minimum touch targets. The project's text contrast target is 7.5:1. Measure the actual foreground and background, including hover and selection. Use plain language and keep status understandable without color.
+
+### Evidence in the first impression
+
+Keep a single task in view. Start with a reviewed example when one exists. For other services, show how to choose fields, compare operations, inspect an actual catalog record or explore documented topics. When the guide could not be checked, explain the gap and let readers compare their project requirements with the listing. Any related alternatives keep their own names and links.
+
+Show where each example came from. Distinguish saved values, a historical reference, a shared standard, a public register and a local selection. Keep the original term beside a translation. Only show an actual HTTP method or route when supported. A field set is a checklist and confers no permission to send a request. The JSON label must explain what the user can copy. Show the source under **Source evidence** and keep live requests in the existing tester.
 
 ## Release checks
 

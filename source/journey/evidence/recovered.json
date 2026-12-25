@@ -1,0 +1,2218 @@
+{
+  "community-2708": {
+    "status": "docs",
+    "url": "https://developer.accuweather.com/core-weather/location-key-currentconditions",
+    "reason": "Provider documentation",
+    "purpose": "Show current conditions at a chosen location and tell visitors whether it is raining.",
+    "inputs": [
+      [
+        "locationKey",
+        "Place identifier from the location search"
+      ]
+    ],
+    "outputs": [
+      [
+        "LocalObservationDateTime",
+        "Time of the reading"
+      ],
+      [
+        "WeatherText",
+        "Conditions in words"
+      ],
+      [
+        "HasPrecipitation",
+        "Whether precipitation was reported"
+      ],
+      [
+        "PrecipitationType",
+        "Kind of precipitation"
+      ]
+    ],
+    "note": "Get the location key first. The provider also requires authentication.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/currentconditions/v1/{locationKey}",
+        "title": "Show current conditions at a chosen location and tell visitors whether it is raining.",
+        "inputs": [
+          [
+            "locationKey",
+            "Place identifier from the location search"
+          ]
+        ],
+        "outputs": [
+          [
+            "LocalObservationDateTime",
+            "Time of the reading"
+          ],
+          [
+            "WeatherText",
+            "Conditions in words"
+          ],
+          [
+            "HasPrecipitation",
+            "Whether precipitation was reported"
+          ],
+          [
+            "PrecipitationType",
+            "Kind of precipitation"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2749": {
+    "status": "docs",
+    "url": "https://github.com/robertoduessmann/weather-api",
+    "reason": "Provider documentation",
+    "purpose": "Add a weather badge to a city guide and compare the current temperature with the forecast.",
+    "inputs": [
+      [
+        "city",
+        "City name"
+      ]
+    ],
+    "outputs": [
+      [
+        "temperature",
+        "Current temperature with unit"
+      ],
+      [
+        "wind",
+        "Wind speed"
+      ],
+      [
+        "description",
+        "Conditions"
+      ],
+      [
+        "forecast",
+        "Future readings"
+      ]
+    ],
+    "note": "The project’s Berlin example is a saved illustration of the response.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/weather/{city}",
+        "title": "Add a weather badge to a city guide and compare the current temperature with the forecast.",
+        "inputs": [
+          [
+            "city",
+            "City name"
+          ]
+        ],
+        "outputs": [
+          [
+            "temperature",
+            "Current temperature with unit"
+          ],
+          [
+            "wind",
+            "Wind speed"
+          ],
+          [
+            "description",
+            "Conditions"
+          ],
+          [
+            "forecast",
+            "Future readings"
+          ]
+        ]
+      }
+    ],
+    "sample": {
+      "temperature": "29 °C",
+      "wind": "20 km/h",
+      "description": "Partly cloudy"
+    }
+  },
+  "community-2712": {
+    "status": "docs",
+    "url": "https://aviationweather.gov/data/api/",
+    "reason": "Provider documentation",
+    "purpose": "Build an airport weather board from recent METAR observations.",
+    "inputs": [
+      [
+        "ids",
+        "Four-letter ICAO station code"
+      ],
+      [
+        "format",
+        "Choose the response format"
+      ]
+    ],
+    "outputs": [
+      [
+        "METAR",
+        "Terminal weather observations"
+      ]
+    ],
+    "note": "For example, use KMCI for Kansas City International and request JSON.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/data/metar",
+        "title": "Build an airport weather board from recent METAR observations.",
+        "inputs": [
+          [
+            "ids",
+            "Four-letter ICAO station code"
+          ],
+          [
+            "format",
+            "Choose the response format"
+          ]
+        ],
+        "outputs": [
+          [
+            "METAR",
+            "Terminal weather observations"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2707": {
+    "status": "snapshot",
+    "url": "https://www.7timer.info/bin/api.pl?lat=-27.495&lon=152.952&output=json&product=astro",
+    "reason": "Provider response excerpt",
+    "purpose": "Compare cloud cover and atmospheric seeing across forecast periods for an astronomy outing.",
+    "inputs": [
+      [
+        "lon",
+        "Longitude"
+      ],
+      [
+        "lat",
+        "Latitude"
+      ],
+      [
+        "product",
+        "Use astro for astronomy"
+      ],
+      [
+        "output",
+        "Response format"
+      ]
+    ],
+    "outputs": [
+      [
+        "init",
+        "Forecast initialization"
+      ],
+      [
+        "dataseries",
+        "Forecast steps"
+      ],
+      [
+        "timepoint",
+        "Forecast offset"
+      ],
+      [
+        "cloudcover",
+        "Cloud cover category"
+      ],
+      [
+        "seeing",
+        "Seeing category"
+      ]
+    ],
+    "note": "These are category codes. The excerpt is from an archived astro response.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/bin/api.pl",
+        "title": "Compare cloud cover and atmospheric seeing across forecast periods for an astronomy outing.",
+        "inputs": [
+          [
+            "lon",
+            "Longitude"
+          ],
+          [
+            "lat",
+            "Latitude"
+          ],
+          [
+            "product",
+            "Use astro for astronomy"
+          ],
+          [
+            "output",
+            "Response format"
+          ]
+        ],
+        "outputs": [
+          [
+            "init",
+            "Forecast initialization"
+          ],
+          [
+            "dataseries",
+            "Forecast steps"
+          ],
+          [
+            "timepoint",
+            "Forecast offset"
+          ],
+          [
+            "cloudcover",
+            "Cloud cover category"
+          ],
+          [
+            "seeing",
+            "Seeing category"
+          ]
+        ]
+      }
+    ],
+    "sample": {
+      "product": "astro",
+      "init": "2026032912",
+      "dataseries": [
+        {
+          "timepoint": 3,
+          "cloudcover": 4,
+          "seeing": 5,
+          "transparency": 3
+        }
+      ]
+    },
+    "date": "2026-03-29"
+  },
+  "community-2713": {
+    "status": "docs",
+    "url": "https://docs.caiyunapp.com/weather-api/v2/v2.3/1-realtime.html",
+    "reason": "Provider documentation",
+    "purpose": "Compare measured temperature and apparent temperature for a location.",
+    "inputs": [
+      [
+        "longitude",
+        "East–west coordinate"
+      ],
+      [
+        "latitude",
+        "North–south coordinate"
+      ]
+    ],
+    "outputs": [
+      [
+        "temperature",
+        "Air temperature at two metres"
+      ],
+      [
+        "apparent_temperature",
+        "Apparent temperature"
+      ],
+      [
+        "pressure",
+        "Surface pressure"
+      ]
+    ],
+    "note": "The v2.3 realtime example places longitude before latitude. Keep the provider token private."
+  },
+  "community-2715": {
+    "status": "docs",
+    "url": "https://en.ilmatieteenlaitos.fi/open-data-manual-wfs-examples-and-guidelines",
+    "reason": "Provider documentation",
+    "purpose": "Build a time series of Finnish weather forecasts for one place.",
+    "inputs": [
+      [
+        "service",
+        "WFS"
+      ],
+      [
+        "version",
+        "2.0.0"
+      ],
+      [
+        "request",
+        "GetFeature"
+      ],
+      [
+        "storedquery_id",
+        "Choose the forecast product"
+      ],
+      [
+        "place",
+        "Place name"
+      ]
+    ],
+    "outputs": [
+      [
+        "Time-value pairs",
+        "Forecast observations in time order"
+      ]
+    ],
+    "note": "The forecast guide uses Jaala. Use DescribeStoredQueries to check the supported parameters for each product.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/wfs",
+        "title": "Build a time series of Finnish weather forecasts for one place.",
+        "inputs": [
+          [
+            "service",
+            "WFS"
+          ],
+          [
+            "version",
+            "2.0.0"
+          ],
+          [
+            "request",
+            "GetFeature"
+          ],
+          [
+            "storedquery_id",
+            "Choose the forecast product"
+          ],
+          [
+            "place",
+            "Place name"
+          ]
+        ],
+        "outputs": [
+          [
+            "Time-value pairs",
+            "Forecast observations in time order"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2720": {
+    "status": "docs",
+    "url": "https://www.hko.gov.hk/en/weatherAPI/doc/files/HKO_Open_Data_API_Documentation.pdf#page=6",
+    "reason": "Provider documentation",
+    "purpose": "Switch a Hong Kong weather panel between the local outlook, current report and nine-day forecast.",
+    "inputs": [
+      [
+        "dataType",
+        "flw for local, fnd for nine days or rhrread for current weather"
+      ],
+      [
+        "lang",
+        "Use en for English"
+      ]
+    ],
+    "outputs": [
+      "Local Weather Forecast",
+      "Current Weather Report",
+      "9-day Weather Forecast"
+    ],
+    "note": "The selected data type determines the report structure.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/weatherAPI/opendata/weather.php",
+        "title": "Switch a Hong Kong weather panel between the local outlook, current report and nine-day forecast.",
+        "inputs": [
+          [
+            "dataType",
+            "flw for local, fnd for nine days or rhrread for current weather"
+          ],
+          [
+            "lang",
+            "Use en for English"
+          ]
+        ],
+        "outputs": [
+          "Local Weather Forecast",
+          "Current Weather Report",
+          "9-day Weather Forecast"
+        ]
+      }
+    ]
+  },
+  "community-2725": {
+    "status": "docs",
+    "url": "https://datahub.metoffice.gov.uk/docs/f/category/site-specific/type/probabilistic-forecast-feature/api-user-guide",
+    "reason": "Provider documentation",
+    "purpose": "Choose a forecast variable at a point and inspect its forecast range.",
+    "inputs": [
+      [
+        "coords",
+        "Point in longitude then latitude order"
+      ],
+      [
+        "parameter-name",
+        "Variable from the collection"
+      ]
+    ],
+    "outputs": [
+      [
+        "parameters",
+        "Descriptions of requested variables"
+      ],
+      [
+        "ranges",
+        "Forecast values"
+      ]
+    ],
+    "note": "Start with the blended probabilistic collections to discover forecast variables and available dates."
+  },
+  "community-2754": {
+    "status": "docs",
+    "url": "https://github.com/chubin/wttr.in",
+    "reason": "Provider documentation",
+    "purpose": "Get a weather report for a city in terminal text or JSON.",
+    "inputs": [
+      [
+        "location",
+        "Place in the URL"
+      ],
+      [
+        "format",
+        "Use j1 for JSON"
+      ]
+    ],
+    "outputs": [
+      [
+        "current_condition",
+        "Current observations"
+      ]
+    ],
+    "note": "Specify a location explicitly to avoid relying on automatic location detection."
+  },
+  "community-2755": {
+    "status": "docs",
+    "url": "https://yandex.com/dev/weather/doc/en/concepts/forecast-rest",
+    "reason": "Provider documentation",
+    "purpose": "Show a local forecast by time of day for a chosen location.",
+    "inputs": [
+      [
+        "lat",
+        "Latitude in degrees"
+      ],
+      [
+        "lon",
+        "Longitude in degrees"
+      ]
+    ],
+    "outputs": [
+      [
+        "forecasts",
+        "Forecast periods"
+      ],
+      [
+        "parts",
+        "Parts of the day"
+      ],
+      [
+        "temp_min",
+        "Low temperature"
+      ],
+      [
+        "temp_max",
+        "High temperature"
+      ]
+    ],
+    "note": "These fields come from the Optimal REST plan. Check plan access before using them.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v2/forecast",
+        "title": "Show a local forecast by time of day for a chosen location.",
+        "inputs": [
+          [
+            "lat",
+            "Latitude in degrees"
+          ],
+          [
+            "lon",
+            "Longitude in degrees"
+          ]
+        ],
+        "outputs": [
+          [
+            "forecasts",
+            "Forecast periods"
+          ],
+          [
+            "parts",
+            "Parts of the day"
+          ],
+          [
+            "temp_min",
+            "Low temperature"
+          ],
+          [
+            "temp_max",
+            "High temperature"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1335": {
+    "status": "docs",
+    "url": "https://geo.api.gouv.fr/decoupage-administratif/communes",
+    "reason": "Provider documentation",
+    "purpose": "Help someone choose the right French municipality when several places share a postal code.",
+    "inputs": [
+      [
+        "codePostal",
+        "Postal code"
+      ],
+      [
+        "nom",
+        "Municipality name"
+      ],
+      [
+        "fields",
+        "Fields to keep"
+      ],
+      [
+        "format",
+        "JSON or GeoJSON"
+      ]
+    ],
+    "outputs": [
+      [
+        "nom",
+        "Municipality name"
+      ],
+      [
+        "code",
+        "Municipality code"
+      ],
+      [
+        "codesPostaux",
+        "Postal codes"
+      ],
+      [
+        "population",
+        "Population"
+      ]
+    ],
+    "note": "A name search can prioritize more populous places with boost set to population.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/communes",
+        "title": "Help someone choose the right French municipality when several places share a postal code.",
+        "inputs": [
+          [
+            "codePostal",
+            "Postal code"
+          ],
+          [
+            "nom",
+            "Municipality name"
+          ],
+          [
+            "fields",
+            "Fields to keep"
+          ],
+          [
+            "format",
+            "JSON or GeoJSON"
+          ]
+        ],
+        "outputs": [
+          [
+            "nom",
+            "Municipality name"
+          ],
+          [
+            "code",
+            "Municipality code"
+          ],
+          [
+            "codesPostaux",
+            "Postal codes"
+          ],
+          [
+            "population",
+            "Population"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1346": {
+    "status": "docs",
+    "url": "https://www.geojs.io/docs/v1/endpoints/geo/",
+    "reason": "Provider documentation",
+    "purpose": "Estimate the region of an IP address and inspect its approximate map coordinates.",
+    "inputs": [
+      [
+        "ip",
+        "Public IP in the path"
+      ]
+    ],
+    "outputs": [
+      [
+        "latitude",
+        "Approximate latitude"
+      ],
+      [
+        "longitude",
+        "Approximate longitude"
+      ],
+      [
+        "country",
+        "Country"
+      ]
+    ],
+    "note": "Coordinates describe a network location and may be far from the user.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/ip/geo/{ip}.json",
+        "title": "Estimate the region of an IP address and inspect its approximate map coordinates.",
+        "inputs": [
+          [
+            "ip",
+            "Public IP in the path"
+          ]
+        ],
+        "outputs": [
+          [
+            "latitude",
+            "Approximate latitude"
+          ],
+          [
+            "longitude",
+            "Approximate longitude"
+          ],
+          [
+            "country",
+            "Country"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1355": {
+    "status": "docs",
+    "url": "https://docs.here.com/geocoding-and-search/docs/geocode",
+    "reason": "Provider documentation",
+    "purpose": "Match a typed address to a map position and check whether the match is a street or a building.",
+    "inputs": [
+      [
+        "q",
+        "Address or place text"
+      ]
+    ],
+    "outputs": [
+      [
+        "resultType",
+        "Kind of match"
+      ],
+      [
+        "position",
+        "Representative coordinates"
+      ],
+      [
+        "address",
+        "Matched postal address"
+      ]
+    ],
+    "note": "Check the result type before placing a precise marker.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/geocode",
+        "title": "Match a typed address to a map position and check whether the match is a street or a building.",
+        "inputs": [
+          [
+            "q",
+            "Address or place text"
+          ]
+        ],
+        "outputs": [
+          [
+            "resultType",
+            "Kind of match"
+          ],
+          [
+            "position",
+            "Representative coordinates"
+          ],
+          [
+            "address",
+            "Matched postal address"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1388": {
+    "status": "docs",
+    "url": "https://developer.mapquest.com/documentation/api/geocoding/address/get.html",
+    "reason": "Provider documentation",
+    "purpose": "Turn a postal address into coordinates and flag results with low precision.",
+    "inputs": [
+      [
+        "location",
+        "Address to look up"
+      ],
+      [
+        "thumbMaps",
+        "Include a thumbnail URL"
+      ]
+    ],
+    "outputs": [
+      [
+        "latLng",
+        "Matched coordinates"
+      ],
+      [
+        "geocodeQuality",
+        "Match precision"
+      ],
+      [
+        "geocodeQualityCode",
+        "Precision code"
+      ]
+    ],
+    "note": "Look at geocodeQuality before using a point for directions.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/geocoding/v1/address",
+        "title": "Turn a postal address into coordinates and flag results with low precision.",
+        "inputs": [
+          [
+            "location",
+            "Address to look up"
+          ],
+          [
+            "thumbMaps",
+            "Include a thumbnail URL"
+          ]
+        ],
+        "outputs": [
+          [
+            "latLng",
+            "Matched coordinates"
+          ],
+          [
+            "geocodeQuality",
+            "Match precision"
+          ],
+          [
+            "geocodeQualityCode",
+            "Precision code"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1395": {
+    "status": "docs",
+    "url": "https://www.onemap.gov.sg/apidocs/search",
+    "reason": "Provider documentation",
+    "purpose": "Look up a Singapore building, road or postal code and distinguish multiple address matches.",
+    "inputs": [
+      [
+        "searchVal",
+        "Search text"
+      ],
+      [
+        "returnGeom",
+        "Include geometry"
+      ],
+      [
+        "pageNum",
+        "Result page"
+      ],
+      [
+        "getAddrDetails",
+        "Include address details"
+      ]
+    ],
+    "outputs": [
+      [
+        "found",
+        "Number of matches"
+      ],
+      [
+        "totalNumPages",
+        "Pages"
+      ],
+      [
+        "results",
+        "Matched addresses"
+      ]
+    ],
+    "note": "The search example uses an authorization token.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/common/elastic/search",
+        "title": "Look up a Singapore building, road or postal code and distinguish multiple address matches.",
+        "inputs": [
+          [
+            "searchVal",
+            "Search text"
+          ],
+          [
+            "returnGeom",
+            "Include geometry"
+          ],
+          [
+            "pageNum",
+            "Result page"
+          ],
+          [
+            "getAddrDetails",
+            "Include address details"
+          ]
+        ],
+        "outputs": [
+          [
+            "found",
+            "Number of matches"
+          ],
+          [
+            "totalNumPages",
+            "Pages"
+          ],
+          [
+            "results",
+            "Matched addresses"
+          ]
+        ]
+      }
+    ],
+    "sample": {
+      "found": 1,
+      "totalNumPages": 1,
+      "pageNum": 1,
+      "results": [
+        {
+          "SEARCHVAL": "640 ROWELL ROAD SINGAPORE 200640",
+          "ROAD_NAME": "ROWELL ROAD"
+        }
+      ]
+    }
+  },
+  "community-1400": {
+    "status": "docs",
+    "url": "https://giscience.github.io/openrouteservice/api-reference/endpoints/directions/requests-and-return-types",
+    "reason": "Provider documentation",
+    "purpose": "Show the shape, distance and duration of a route on a map.",
+    "inputs": [
+      [
+        "profile",
+        "Travel mode"
+      ],
+      [
+        "coordinates",
+        "Route points"
+      ]
+    ],
+    "outputs": [
+      [
+        "summary.distance",
+        "Distance in metres"
+      ],
+      [
+        "summary.duration",
+        "Travel time in seconds"
+      ],
+      [
+        "geometry",
+        "Path of the route"
+      ]
+    ],
+    "note": "Choose GeoJSON for explicit line coordinates. JSON routes can use encoded geometry."
+  },
+  "community-1414": {
+    "status": "docs",
+    "url": "https://restcountries.com/",
+    "reason": "Provider documentation",
+    "purpose": "Create a country profile from a two-letter country code and plot its capital.",
+    "inputs": [
+      [
+        "codes.alpha_2",
+        "Two-letter country code"
+      ],
+      [
+        "response_fields",
+        "Fields to include"
+      ]
+    ],
+    "outputs": [
+      [
+        "names",
+        "Common and official names"
+      ],
+      [
+        "capitals",
+        "Capital cities and coordinates"
+      ],
+      [
+        "flag",
+        "Flag assets"
+      ]
+    ],
+    "note": "The provider’s v5 example uses an API key. Check your version before migrating from earlier URLs.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/countries/v5/codes.alpha_2/{code}",
+        "title": "Create a country profile from a two-letter country code and plot its capital.",
+        "inputs": [
+          [
+            "codes.alpha_2",
+            "Two-letter country code"
+          ],
+          [
+            "response_fields",
+            "Fields to include"
+          ]
+        ],
+        "outputs": [
+          [
+            "names",
+            "Common and official names"
+          ],
+          [
+            "capitals",
+            "Capital cities and coordinates"
+          ],
+          [
+            "flag",
+            "Flag assets"
+          ]
+        ]
+      }
+    ],
+    "sample": {
+      "names": {
+        "common": "Canada"
+      },
+      "capitals": [
+        {
+          "name": "Ottawa",
+          "primary": true,
+          "coordinates": {
+            "lat": 45.42,
+            "lng": -75.7
+          }
+        }
+      ]
+    }
+  },
+  "community-1431": {
+    "status": "docs",
+    "url": "https://developer.what3words.com/public-api/docs",
+    "reason": "Provider documentation",
+    "purpose": "Convert a three-word address to coordinates and show the nearest place as a cross-check.",
+    "inputs": [
+      [
+        "words",
+        "Three-word address"
+      ]
+    ],
+    "outputs": [
+      [
+        "coordinates",
+        "Latitude and longitude"
+      ],
+      [
+        "nearestPlace",
+        "Nearby place"
+      ],
+      [
+        "country",
+        "Country code"
+      ]
+    ],
+    "note": "Use the full three words. The nearby place supplies context for the match.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v3/convert-to-coordinates",
+        "title": "Convert a three-word address to coordinates and show the nearest place as a cross-check.",
+        "inputs": [
+          [
+            "words",
+            "Three-word address"
+          ]
+        ],
+        "outputs": [
+          [
+            "coordinates",
+            "Latitude and longitude"
+          ],
+          [
+            "nearestPlace",
+            "Nearby place"
+          ],
+          [
+            "country",
+            "Country code"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1436": {
+    "status": "docs",
+    "url": "https://api.zippopotam.us/",
+    "reason": "Provider documentation",
+    "purpose": "Suggest places and states as someone types a postal code.",
+    "inputs": [
+      [
+        "country",
+        "Two-letter country code"
+      ],
+      [
+        "postal-code",
+        "Postal code"
+      ]
+    ],
+    "outputs": [
+      [
+        "places",
+        "Matching places"
+      ],
+      [
+        "place name",
+        "Place label"
+      ],
+      [
+        "state",
+        "State or region"
+      ],
+      [
+        "latitude",
+        "Latitude"
+      ],
+      [
+        "longitude",
+        "Longitude"
+      ]
+    ],
+    "note": "Read the list of places instead of assuming every code identifies a single town.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/{country}/{postal-code}",
+        "title": "Suggest places and states as someone types a postal code.",
+        "inputs": [
+          [
+            "country",
+            "Two-letter country code"
+          ],
+          [
+            "postal-code",
+            "Postal code"
+          ]
+        ],
+        "outputs": [
+          [
+            "places",
+            "Matching places"
+          ],
+          [
+            "place name",
+            "Place label"
+          ],
+          [
+            "state",
+            "State or region"
+          ],
+          [
+            "latitude",
+            "Latitude"
+          ],
+          [
+            "longitude",
+            "Longitude"
+          ]
+        ]
+      }
+    ],
+    "sample": {
+      "places": [
+        {
+          "place name": "Beverly Hills",
+          "state": "California",
+          "longitude": "-118.4065",
+          "latitude": "34.0901"
+        }
+      ]
+    }
+  },
+  "community-1460": {
+    "status": "docs",
+    "url": "https://dev.socrata.com/foundry/data.cityofnewyork.us/fhrw-4uyv",
+    "reason": "Provider documentation",
+    "purpose": "Compare New York City 311 service requests by complaint type or responsible agency.",
+    "inputs": [
+      [
+        "agency",
+        "Agency filter"
+      ],
+      [
+        "complaint_type",
+        "Issue category filter"
+      ]
+    ],
+    "outputs": [
+      [
+        "unique_key",
+        "Request identifier"
+      ],
+      [
+        "created_date",
+        "Date filed"
+      ],
+      [
+        "agency",
+        "Handling agency"
+      ],
+      [
+        "complaint_type",
+        "Issue category"
+      ],
+      [
+        "descriptor",
+        "More specific description"
+      ]
+    ],
+    "note": "This example covers the 311 dataset from 2020 onward. Its columns belong to this dataset."
+  },
+  "community-1499": {
+    "status": "docs",
+    "url": "https://www.postalpincode.in/Api-Details",
+    "reason": "Provider documentation",
+    "purpose": "Find Indian post offices serving a PIN code and check whether a branch handles delivery.",
+    "inputs": [
+      [
+        "PINCODE",
+        "Six-digit postal code"
+      ]
+    ],
+    "outputs": [
+      [
+        "PostOffice",
+        "List of matching branches"
+      ],
+      [
+        "Name",
+        "Branch name"
+      ],
+      [
+        "District",
+        "District"
+      ],
+      [
+        "State",
+        "State"
+      ],
+      [
+        "DeliveryStatus",
+        "Delivery availability"
+      ]
+    ],
+    "note": "A separate branch-name search is available. More than one office can match.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/pincode/{PINCODE}",
+        "title": "Find Indian post offices serving a PIN code and check whether a branch handles delivery.",
+        "inputs": [
+          [
+            "PINCODE",
+            "Six-digit postal code"
+          ]
+        ],
+        "outputs": [
+          [
+            "PostOffice",
+            "List of matching branches"
+          ],
+          [
+            "Name",
+            "Branch name"
+          ],
+          [
+            "District",
+            "District"
+          ],
+          [
+            "State",
+            "State"
+          ],
+          [
+            "DeliveryStatus",
+            "Delivery availability"
+          ]
+        ]
+      }
+    ],
+    "sample": [
+      {
+        "PostOffice": [
+          {
+            "Name": "Baroda House",
+            "District": "Central Delhi",
+            "State": "Delhi",
+            "DeliveryStatus": "Non-Delivery"
+          }
+        ]
+      }
+    ]
+  },
+  "community-1572": {
+    "status": "docs",
+    "url": "https://open.gsa.gov/api/get-opportunities-public-api/",
+    "reason": "Provider documentation",
+    "purpose": "Find US federal contract opportunities published during a specified period.",
+    "inputs": [
+      [
+        "postedFrom",
+        "Start date"
+      ],
+      [
+        "postedTo",
+        "End date"
+      ],
+      [
+        "noticeid",
+        "Specific notice"
+      ],
+      [
+        "title",
+        "Opportunity title"
+      ]
+    ],
+    "outputs": [
+      [
+        "totalRecords",
+        "Number of results"
+      ],
+      [
+        "title",
+        "Opportunity title"
+      ]
+    ],
+    "note": "Use month/day/year for both dates and request an API key from SAM.gov.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/opportunities/v2/search",
+        "title": "Find US federal contract opportunities published during a specified period.",
+        "inputs": [
+          [
+            "postedFrom",
+            "Start date"
+          ],
+          [
+            "postedTo",
+            "End date"
+          ],
+          [
+            "noticeid",
+            "Specific notice"
+          ],
+          [
+            "title",
+            "Opportunity title"
+          ]
+        ],
+        "outputs": [
+          [
+            "totalRecords",
+            "Number of results"
+          ],
+          [
+            "title",
+            "Opportunity title"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2495": {
+    "status": "docs",
+    "url": "https://api.bart.gov/docs/etd/etd.aspx",
+    "reason": "Provider documentation",
+    "purpose": "Create a Bay Area departure board with destinations and minutes until a train leaves.",
+    "inputs": [
+      [
+        "cmd",
+        "Use etd for departure estimates"
+      ],
+      [
+        "orig",
+        "Origin station abbreviation"
+      ]
+    ],
+    "outputs": [
+      [
+        "destination",
+        "Train destination"
+      ],
+      [
+        "minutes",
+        "Wait estimate or departure status"
+      ]
+    ],
+    "note": "The legacy XML example includes Leaving as a value. Handle text and numbers separately.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/etd.aspx",
+        "title": "Create a Bay Area departure board with destinations and minutes until a train leaves.",
+        "inputs": [
+          [
+            "cmd",
+            "Use etd for departure estimates"
+          ],
+          [
+            "orig",
+            "Origin station abbreviation"
+          ]
+        ],
+        "outputs": [
+          [
+            "destination",
+            "Train destination"
+          ],
+          [
+            "minutes",
+            "Wait estimate or departure status"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2545": {
+    "status": "docs",
+    "url": "https://www.transit.land/documentation/rest-api/routes",
+    "reason": "Provider documentation",
+    "purpose": "Find a transit line by route ID or compare routes by vehicle type.",
+    "inputs": [
+      [
+        "route_id",
+        "Local GTFS route ID"
+      ],
+      [
+        "route_type",
+        "GTFS vehicle category"
+      ]
+    ],
+    "outputs": [
+      [
+        "route_id",
+        "Route identifier"
+      ],
+      [
+        "route_short_name",
+        "Line number or abbreviation"
+      ],
+      [
+        "route_long_name",
+        "Full descriptive name"
+      ]
+    ],
+    "note": "A feed-specific identifier helps distinguish lines sharing a route number.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v2/rest/routes",
+        "title": "Find a transit line by route ID or compare routes by vehicle type.",
+        "inputs": [
+          [
+            "route_id",
+            "Local GTFS route ID"
+          ],
+          [
+            "route_type",
+            "GTFS vehicle category"
+          ]
+        ],
+        "outputs": [
+          [
+            "route_id",
+            "Route identifier"
+          ],
+          [
+            "route_short_name",
+            "Line number or abbreviation"
+          ],
+          [
+            "route_long_name",
+            "Full descriptive name"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2553": {
+    "status": "docs",
+    "url": "https://www.transitchicago.com/assets/1/6/cta_Train_Tracker_API_Developer_Guide_and_Documentation.pdf#page=6",
+    "reason": "Provider documentation",
+    "purpose": "Show predicted Chicago train arrivals for a station.",
+    "inputs": [
+      [
+        "mapid",
+        "Station identifier"
+      ]
+    ],
+    "outputs": [
+      [
+        "staId",
+        "Parent station identifier"
+      ],
+      [
+        "arrT",
+        "Predicted arrival or departure"
+      ],
+      [
+        "destSt",
+        "Destination stop identifier"
+      ]
+    ],
+    "note": "Prediction timestamps use Chicago local time. The guide treats destination identifiers as supplemental.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/1.0/ttarrivals.aspx",
+        "title": "Show predicted Chicago train arrivals for a station.",
+        "inputs": [
+          [
+            "mapid",
+            "Station identifier"
+          ]
+        ],
+        "outputs": [
+          [
+            "staId",
+            "Parent station identifier"
+          ],
+          [
+            "arrT",
+            "Predicted arrival or departure"
+          ],
+          [
+            "destSt",
+            "Destination stop identifier"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2556": {
+    "status": "docs",
+    "url": "https://www.digitransit.fi/en/developers/apis/1-routing-api/stops/",
+    "reason": "Provider documentation",
+    "purpose": "Compare planned and real-time departures at a Finnish transit stop.",
+    "inputs": [
+      [
+        "stop.id",
+        "Stop identifier"
+      ],
+      [
+        "startTime",
+        "Start of the departure window"
+      ]
+    ],
+    "outputs": [
+      [
+        "scheduledDeparture",
+        "Planned departure"
+      ],
+      [
+        "realtimeDeparture",
+        "Predicted departure"
+      ],
+      [
+        "serviceDay",
+        "Start of service day"
+      ]
+    ],
+    "note": "The GraphQL examples use seconds after midnight. Add serviceDay for Unix time."
+  },
+  "community-2564": {
+    "status": "docs",
+    "url": "https://developer.entur.org/pages-journeyplanner-journeyplanner/",
+    "reason": "Provider documentation",
+    "purpose": "Build a departure display for a Norwegian station such as Oslo Central.",
+    "inputs": [
+      [
+        "Stop place ID",
+        "Norwegian stop identifier"
+      ],
+      [
+        "ET-Client-Name",
+        "Required application identification header"
+      ]
+    ],
+    "outputs": [
+      [
+        "Departures",
+        "Upcoming services for the stop"
+      ]
+    ],
+    "note": "The Journey Planner uses GraphQL. Name your application in the required client header.",
+    "operations": [
+      {
+        "method": "POST",
+        "path": "/journey-planner/v3/graphql",
+        "title": "Build a departure display for a Norwegian station such as Oslo Central.",
+        "inputs": [
+          [
+            "Stop place ID",
+            "Norwegian stop identifier"
+          ],
+          [
+            "ET-Client-Name",
+            "Required application identification header"
+          ]
+        ],
+        "outputs": [
+          [
+            "Departures",
+            "Upcoming services for the stop"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2568": {
+    "status": "docs",
+    "url": "https://www.sptrans.com.br/desenvolvedores/api-do-olho-vivo-guia-de-referencia/documentacao-api/",
+    "reason": "Provider documentation",
+    "purpose": "Find a São Paulo bus line and compare the two terminal names before choosing a direction.",
+    "inputs": [
+      [
+        "termosBusca",
+        "Line search term"
+      ]
+    ],
+    "outputs": [
+      [
+        "lt",
+        "Line number"
+      ],
+      [
+        "tp",
+        "Primary terminal"
+      ],
+      [
+        "ts",
+        "Secondary terminal"
+      ]
+    ],
+    "note": "The reference includes a separate direction filter. Circular services may not have a second terminal.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/Linha/Buscar",
+        "title": "Find a São Paulo bus line and compare the two terminal names before choosing a direction.",
+        "inputs": [
+          [
+            "termosBusca",
+            "Line search term"
+          ]
+        ],
+        "outputs": [
+          [
+            "lt",
+            "Line number"
+          ],
+          [
+            "tp",
+            "Primary terminal"
+          ],
+          [
+            "ts",
+            "Secondary terminal"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2577": {
+    "status": "docs",
+    "url": "https://retro.umoiq.com/xmlFeedDocs/NextBusXMLFeed.pdf#page=7",
+    "reason": "Provider documentation",
+    "purpose": "List routes served by an agency using the legacy NextBus XML feed.",
+    "inputs": [
+      [
+        "command",
+        "Use routeList"
+      ],
+      [
+        "a",
+        "Agency tag from agencyList"
+      ]
+    ],
+    "outputs": [
+      [
+        "tag",
+        "Route tag"
+      ],
+      [
+        "title",
+        "Display name"
+      ],
+      [
+        "shortTitle",
+        "Abbreviated name"
+      ]
+    ],
+    "note": "Use an agency tag first. This is a legacy reference, so verify current coverage.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/service/publicXMLFeed",
+        "title": "List routes served by an agency using the legacy NextBus XML feed.",
+        "inputs": [
+          [
+            "command",
+            "Use routeList"
+          ],
+          [
+            "a",
+            "Agency tag from agencyList"
+          ]
+        ],
+        "outputs": [
+          [
+            "tag",
+            "Route tag"
+          ],
+          [
+            "title",
+            "Display name"
+          ],
+          [
+            "shortTitle",
+            "Abbreviated name"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2761": {
+    "status": "docs",
+    "url": "https://api.open511.gov.bc.ca/help",
+    "reason": "Provider documentation",
+    "purpose": "Filter British Columbia road disruptions by road, severity or type of event.",
+    "inputs": [
+      [
+        "status",
+        "Event state"
+      ],
+      [
+        "severity",
+        "Impact level"
+      ],
+      [
+        "event_type",
+        "Type of disruption"
+      ],
+      [
+        "road_name",
+        "Road name"
+      ],
+      [
+        "limit",
+        "Page size"
+      ],
+      [
+        "offset",
+        "Records to skip"
+      ]
+    ],
+    "outputs": [
+      [
+        "events",
+        "Matching road events"
+      ]
+    ],
+    "note": "For a focused report, filter for active events on one highway and follow the result pages.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/events",
+        "title": "Filter British Columbia road disruptions by road, severity or type of event.",
+        "inputs": [
+          [
+            "status",
+            "Event state"
+          ],
+          [
+            "severity",
+            "Impact level"
+          ],
+          [
+            "event_type",
+            "Type of disruption"
+          ],
+          [
+            "road_name",
+            "Road name"
+          ],
+          [
+            "limit",
+            "Page size"
+          ],
+          [
+            "offset",
+            "Records to skip"
+          ]
+        ],
+        "outputs": [
+          [
+            "events",
+            "Matching road events"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1319": {
+    "status": "docs",
+    "url": "https://apiip.net/documentation",
+    "reason": "Provider documentation",
+    "purpose": "Suggest a country or region using an approximate network location.",
+    "inputs": [
+      [
+        "ip",
+        "Public IP address"
+      ]
+    ],
+    "outputs": [
+      [
+        "regionName",
+        "Region of the network address"
+      ],
+      [
+        "capital",
+        "Capital of the country"
+      ]
+    ],
+    "note": "These fields describe geography at a broad level. They do not establish a person’s location.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/check",
+        "title": "Suggest a country or region using an approximate network location.",
+        "inputs": [
+          [
+            "ip",
+            "Public IP address"
+          ]
+        ],
+        "outputs": [
+          [
+            "regionName",
+            "Region of the network address"
+          ],
+          [
+            "capital",
+            "Capital of the country"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1324": {
+    "status": "docs",
+    "url": "https://learn.microsoft.com/en-us/bingmaps/rest-services/locations/find-a-location-by-query",
+    "reason": "Provider documentation",
+    "purpose": "Retrieve coordinates for a typed location using the legacy Bing Maps geocoder.",
+    "inputs": [
+      [
+        "query",
+        "Search text"
+      ],
+      [
+        "includeNeighborhood",
+        "Request neighborhood detail"
+      ],
+      [
+        "maxResults",
+        "Match limit"
+      ]
+    ],
+    "outputs": [
+      "Latitude",
+      "Longitude"
+    ],
+    "note": "Microsoft is retiring Bing Maps APIs. Check whether your account still has access.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/REST/v1/Locations",
+        "title": "Retrieve coordinates for a typed location using the legacy Bing Maps geocoder.",
+        "inputs": [
+          [
+            "query",
+            "Search text"
+          ],
+          [
+            "includeNeighborhood",
+            "Request neighborhood detail"
+          ],
+          [
+            "maxResults",
+            "Match limit"
+          ]
+        ],
+        "outputs": [
+          "Latitude",
+          "Longitude"
+        ]
+      }
+    ]
+  },
+  "community-1343": {
+    "status": "docs",
+    "url": "https://geodb-cities-api.wirefreethought.com/docs/guides/getting-places-for-multiple-filters",
+    "reason": "Provider documentation",
+    "purpose": "Create a city picker that filters by name prefix, country and minimum population.",
+    "inputs": [
+      [
+        "namePrefix",
+        "Start of a place name"
+      ],
+      [
+        "minPopulation",
+        "Lower population threshold"
+      ],
+      [
+        "countryIds",
+        "Allowed countries"
+      ],
+      [
+        "limit",
+        "Page size"
+      ],
+      [
+        "offset",
+        "Rows to skip"
+      ]
+    ],
+    "outputs": [
+      [
+        "Places",
+        "Locations matching the filters"
+      ]
+    ],
+    "note": "The example filters for places starting with San in the US and Spain.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/geo/places",
+        "title": "Create a city picker that filters by name prefix, country and minimum population.",
+        "inputs": [
+          [
+            "namePrefix",
+            "Start of a place name"
+          ],
+          [
+            "minPopulation",
+            "Lower population threshold"
+          ],
+          [
+            "countryIds",
+            "Allowed countries"
+          ],
+          [
+            "limit",
+            "Page size"
+          ],
+          [
+            "offset",
+            "Rows to skip"
+          ]
+        ],
+        "outputs": [
+          [
+            "Places",
+            "Locations matching the filters"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1434": {
+    "status": "docs",
+    "url": "https://yandex.com/maps-api/docs/geocoder-api/response.html",
+    "reason": "Provider documentation",
+    "purpose": "Turn an address into a list of map matches in your chosen language.",
+    "inputs": [
+      [
+        "geocode",
+        "Address or coordinates"
+      ],
+      [
+        "lang",
+        "Response language"
+      ],
+      [
+        "format",
+        "Output format"
+      ]
+    ],
+    "outputs": [
+      [
+        "GeoObjectCollection",
+        "Matching features"
+      ],
+      [
+        "featureMember",
+        "Individual results"
+      ],
+      [
+        "GeoObject",
+        "Details of a match"
+      ]
+    ],
+    "note": "Point strings use longitude before latitude.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/",
+        "title": "Turn an address into a list of map matches in your chosen language.",
+        "inputs": [
+          [
+            "geocode",
+            "Address or coordinates"
+          ],
+          [
+            "lang",
+            "Response language"
+          ],
+          [
+            "format",
+            "Output format"
+          ]
+        ],
+        "outputs": [
+          [
+            "GeoObjectCollection",
+            "Matching features"
+          ],
+          [
+            "featureMember",
+            "Individual results"
+          ],
+          [
+            "GeoObject",
+            "Details of a match"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-1459": {
+    "status": "docs",
+    "url": "https://data.nantesmetropole.fr/api-console/explore/v2.1/",
+    "reason": "Provider documentation",
+    "purpose": "Choose a Nantes municipal dataset, inspect its records, then export a CSV.",
+    "inputs": [
+      [
+        "dataset_id",
+        "Identifier selected from the catalog"
+      ]
+    ],
+    "outputs": [
+      [
+        "Records",
+        "Rows with fields defined by the chosen dataset"
+      ]
+    ],
+    "note": "Start with the Nantes catalog to find a dataset identifier. The export route is separate.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/explore/v2.1/catalog/datasets/{dataset_id}/records",
+        "title": "Choose a Nantes municipal dataset, inspect its records, then export a CSV.",
+        "inputs": [
+          [
+            "dataset_id",
+            "Identifier selected from the catalog"
+          ]
+        ],
+        "outputs": [
+          [
+            "Records",
+            "Rows with fields defined by the chosen dataset"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2469": {
+    "status": "docs",
+    "url": "https://www.aftership.com/docs/tracking/2026-07/jh865r66gc6hi-get-trackings",
+    "reason": "Provider documentation",
+    "purpose": "Find existing parcel tracking records by carrier and page through the matching shipments.",
+    "inputs": [
+      [
+        "slug",
+        "Carrier code"
+      ],
+      [
+        "cursor",
+        "Pagination position"
+      ]
+    ],
+    "outputs": [
+      [
+        "tracking_number",
+        "Parcel identifier"
+      ],
+      [
+        "title",
+        "Tracking label"
+      ],
+      [
+        "order_id",
+        "Related order"
+      ]
+    ],
+    "note": "Use only tracking records belonging to your own account.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/tracking/2026-07/trackings",
+        "title": "Find existing parcel tracking records by carrier and page through the matching shipments.",
+        "inputs": [
+          [
+            "slug",
+            "Carrier code"
+          ],
+          [
+            "cursor",
+            "Pagination position"
+          ]
+        ],
+        "outputs": [
+          [
+            "tracking_number",
+            "Parcel identifier"
+          ],
+          [
+            "title",
+            "Tracking label"
+          ],
+          [
+            "order_id",
+            "Related order"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2529": {
+    "status": "docs",
+    "url": "https://numerique.sncf.com/faq/api/",
+    "reason": "Provider documentation",
+    "purpose": "Find French rail journeys for an origin, a destination and a departure time.",
+    "inputs": [
+      [
+        "from",
+        "Origin identifier"
+      ],
+      [
+        "to",
+        "Destination identifier"
+      ],
+      [
+        "datetime",
+        "Date and time"
+      ]
+    ],
+    "outputs": [
+      [
+        "Journeys",
+        "Proposed rail itineraries"
+      ]
+    ],
+    "note": "Use place identifiers accepted by the SNCF coverage. Registration is required.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/coverage/sncf/journeys",
+        "title": "Find French rail journeys for an origin, a destination and a departure time.",
+        "inputs": [
+          [
+            "from",
+            "Origin identifier"
+          ],
+          [
+            "to",
+            "Destination identifier"
+          ],
+          [
+            "datetime",
+            "Date and time"
+          ]
+        ],
+        "outputs": [
+          [
+            "Journeys",
+            "Proposed rail itineraries"
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2587": {
+    "status": "docs",
+    "url": "https://www.velib-metropole.fr/donnees-open-data-gbfs-du-service-velib-metropole",
+    "reason": "Provider documentation",
+    "purpose": "Show the number of bikes and return docks available at each Paris Vélib’ station.",
+    "inputs": [],
+    "outputs": [
+      [
+        "station_id",
+        "Station identifier"
+      ],
+      [
+        "num_bikes_available",
+        "Bikes available"
+      ],
+      [
+        "num_docks_available",
+        "Available docks"
+      ],
+      [
+        "num_bikes_available_types",
+        "Bikes grouped by type"
+      ]
+    ],
+    "note": "Join station status to station information by station_id. The feed takes no station filter.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/opendata/Velib_Metropole/station_status.json",
+        "title": "Show the number of bikes and return docks available at each Paris Vélib’ station.",
+        "inputs": [],
+        "outputs": [
+          [
+            "station_id",
+            "Station identifier"
+          ],
+          [
+            "num_bikes_available",
+            "Bikes available"
+          ],
+          [
+            "num_docks_available",
+            "Available docks"
+          ],
+          [
+            "num_bikes_available_types",
+            "Bikes grouped by type"
+          ]
+        ]
+      }
+    ]
+  }
+}

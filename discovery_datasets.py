@@ -139,6 +139,16 @@ def _extra(row, pos, group, topic):
     _, key, region, snapshot = group
     code, title, when, provider = row[:4]
     catalog = EXTRA_NAMES.get(key) or "data.europa.eu · " + key
+    if key == "public":
+        out = _record(key, code, title, provider, _core_url(row[6]), pos, provider, region, topic, when)
+        out.update(description=_clean(row[7]), snapshot=snapshot, access=_clean(row[9]))
+        from discovery_apis import provider_notes
+        note=provider_notes().get(code)
+        if note:
+            out["providerNote"]=note
+        if row[4]: out["license"]=_clean(row[4])
+        if row[5]: out["format"]=_clean(row[5])
+        return out
     if key == "archive":
         src = "https://doi.org/" + quote(code, safe="/")
     elif key == "hub":

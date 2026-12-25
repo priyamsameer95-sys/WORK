@@ -22,7 +22,7 @@ assert 'home-art' not in page+styles and page.count('class="ci-mark"')==2
 assert 'prefers-reduced-motion:reduce' in styles and 'ci-arrive' in styles
 assert 'What data do you need today?' in page
 assert page.count('viewBox="0 0 34 36"')==2 and 'square-land' not in styles
-for group,label in [('apis','APIs'),('datasets','datasets')]:
+for group,label in [('apis','API listings'),('datasets','datasets')]:
     assert f'data-catalog="{group}">{report[group]:,} {label}</button>' in page
 assert 'id="go"' in page
 mock="""

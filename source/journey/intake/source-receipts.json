@@ -1,0 +1,4454 @@
+[
+ {
+  "ids": [
+   "public-dk-001"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://datavejviser.dk/om-datavejviser",
+  "resolved": "https://datavejviser.dk/om-datavejviser",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 58892,
+  "sha256": "c53041b4219384cd1e293550888bb36237b6ed8847fddf99fbec6a32301515a1",
+  "characters": 21,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-001"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://datavejviser.dk/",
+  "resolved": "https://datavejviser.dk/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 41302,
+  "sha256": "f752eaaf123d7019ee6d215f62a93725cfca452aa6460c5a3f79d617180b25e0",
+  "characters": 21,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-002"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://admin.opendata.dk/api/3/action/help_show?name=package_search",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Link is outside the public documentation scope",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-002"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://www.opendata.dk/",
+  "resolved": "https://www.opendata.dk/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 58604,
+  "sha256": "6ea210e1219c441caaffc80f41f00c8c49973f5e103f9f3fece893c7d69d998a",
+  "characters": 567,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-002"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://www.opendata.dk",
+  "resolved": "https://www.opendata.dk/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 58604,
+  "sha256": "6ea210e1219c441caaffc80f41f00c8c49973f5e103f9f3fece893c7d69d998a",
+  "characters": 567,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-003"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://api.uddannelsesstatistik.dk/api-docs/index.html",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Request timed out",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-003"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://api.uddannelsesstatistik.dk/Code",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-003"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://api.uddannelsesstatistik.dk/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0121"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api",
+  "resolved": "https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 76365,
+  "sha256": "c80505ea0f5f38fed3a5b65c9ab6278e7b96f3fef8ba92f1140e4732fea21f2c",
+  "characters": 26218,
+  "sections": 21,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0121"
+  ],
+  "roles": [
+   "support",
+   "workbook"
+  ],
+  "url": "https://api.statbank.dk/console",
+  "resolved": "https://api.statbank.dk/console",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 2985,
+  "sha256": "20b4f90a9e557f7b8c3077f9d5da136e0a0fa4a61f07433412561738e9feb4aa",
+  "characters": 345,
+  "sections": 4,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-005"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://forskningsportal.dk/about-data-documentation/download-data/download-publication-metadata/",
+  "resolved": "https://forskningsportal.dk/about-data-documentation/download-data/download-publication-metadata/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 92789,
+  "sha256": "9310809ef367ebfc1dcc842e737bef824cb1bb44228ecd4f922ebbabff06ba7a",
+  "characters": 5757,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-005"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://local.forskningsportal.dk/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Link is outside the public documentation scope",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-005"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://forskningsportal.dk/",
+  "resolved": "https://forskningsportal.dk/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 84312,
+  "sha256": "9ac987c2aa6528cdc901306afe0ffde4ccc63786953fcf81b2060f20c24edbf9",
+  "characters": 615,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-006-1"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://api.kb.dk/data/cop",
+  "resolved": "https://api.kb.dk/data/cop",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 14197,
+  "sha256": "41aa00a4eddac15da8ac1250e22765c9f2b6ac24d9834d5fcf08bb0d6208ffb0",
+  "characters": 76,
+  "sections": 1,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-006-1"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://api.kb.dk/data/rest/api/editions",
+  "resolved": "https://api.kb.dk/data/rest/api/editions",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "JSON response",
+  "bytes": 8996,
+  "sha256": "0b9ddcc3a50a09eb72a4e3864862c69a31d38580102db11552280f7cfb3cb77b",
+  "characters": 9131,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-006-1",
+   "public-dk-006-2"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://labs.kb.dk",
+  "resolved": "https://labs.kb.dk/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 31469,
+  "sha256": "56b372890992d2c43f36c93d3fd86a384f138063260cde92fe5f54464cadd3f4",
+  "characters": 8737,
+  "sections": 21,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-006-2"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://labs.statsbiblioteket.dk/labsapi/api/openapi.yaml",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Link is outside the public documentation scope",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-006-2"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://labs.kb.dk/",
+  "resolved": "https://labs.kb.dk/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 31469,
+  "sha256": "56b372890992d2c43f36c93d3fd86a384f138063260cde92fe5f54464cadd3f4",
+  "characters": 8737,
+  "sections": 21,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0119"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://www.dmi.dk/friedata/dokumentation/meteorological-observation-api",
+  "resolved": "https://www.dmi.dk/friedata/dokumentation/meteorological-observation-api",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 76399,
+  "sha256": "70a2c1141475894189559ed851bea58749d5f05bc7edfe655c40a5d4e91c151a",
+  "characters": 20781,
+  "sections": 13,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0119"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://opendataapi.dmi.dk/v2/metObs/collections",
+  "resolved": "https://opendataapi.dmi.dk/v2/metObs/collections",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "JSON response",
+  "bytes": 1611,
+  "sha256": "247978ce53c8dc201851c41c31cd9462c8e2cc14467bac33e5540aa398b71613",
+  "characters": 1694,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0119"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://opendatadocs.dmi.govcloud.dk",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 404",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-008"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://www.ft.dk/dokumenter/aabne_data",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-008"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://oda.ft.dk/",
+  "resolved": "https://oda.ft.dk/Home/AcceptConditions",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 2555,
+  "sha256": "1f58c50b02000ba6c6e880742407dd02d9f25434df198406c40201229e3602a4",
+  "characters": 346,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-dk-008"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://oda.ft.dk",
+  "resolved": "https://oda.ft.dk/Home/AcceptConditions",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 2555,
+  "sha256": "1f58c50b02000ba6c6e880742407dd02d9f25434df198406c40201229e3602a4",
+  "characters": 346,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0089",
+   "api-0158"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://data.europa.eu/api/hub/search/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots pattern excludes this URL",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0089",
+   "api-0158"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://data.europa.eu/en/faq",
+  "resolved": "https://data.europa.eu/en/faq",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 73134,
+  "sha256": "3740074d0336355777a9b1d19555de8baca2f521f54b4bc6a26fd6c888d97cb0",
+  "characters": 6068,
+  "sections": 4,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0089",
+   "api-0158"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://data.europa.eu/api/hub/repo/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots pattern excludes this URL",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0158"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://data.europa.eu/data/sparql?locale=en",
+  "resolved": "https://data.europa.eu/data/sparql?locale=en",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1599,
+  "sha256": "cbb2433f7fd5106530eee967578f0255b095fefb09de45cb08e9d8466499a42c",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-001"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://avoindata.suomi.fi/data/api/3/action/package_search?q=koulu&rows=1&fl=title",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-001",
+   "public-dk-002"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://docs.ckan.org/en/latest/api/",
+  "resolved": "https://docs.ckan.org/en/latest/api/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 501457,
+  "sha256": "9acebf8d306ff878b486f7de546fa37b1a83528552e2ca08abcbec7dc66603e9",
+  "characters": 117779,
+  "sections": 26,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-001"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://www.avoindata.fi/data/en_GB/api/3/action/package_search",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-003"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://www.fairdata.fi/en/metax/",
+  "resolved": "https://www.fairdata.fi/en/metax/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 45299,
+  "sha256": "620618a3c86a0266e73d0bc227e3b98fe6c20e49f3db000804f2b27b3f582c3e",
+  "characters": 2044,
+  "sections": 5,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-003"
+  ],
+  "roles": [
+   "support",
+   "workbook"
+  ],
+  "url": "https://metax.fairdata.fi/v3/docs/",
+  "resolved": "https://metax.fairdata.fi/v3/docs/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 18508,
+  "sha256": "fceaabae0633d92d0ff763fd1af6f1015c12551fbcc33e1b4c4c6b83a39446b5",
+  "characters": 944,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-003"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://metax.fairdata.fi/swagger",
+  "resolved": "https://metax.fairdata.fi/v3/swagger/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 2683,
+  "sha256": "646530b9da5a4d9549be28f7f318f324eb4b98f7e4c94bdfbe2c6eb324e03766",
+  "characters": 12,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-004"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://api.vipunen.fi/api/swagger-ui/index.html",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Cannot verify robots policy after redirect",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-004"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://api.vipunen.fi/api/v3/api-docs",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-004"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://api.vipunen.fi/api/swagger-ui.html",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-005"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://api.finna.fi/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-005"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://www.kiwi.fi/spaces/flyingpdf/pdfpageexport.action?pageId=54657584",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-006"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://api.finto.fi/doc/",
+  "resolved": "https://api.finto.fi/doc/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 5452,
+  "sha256": "9d1b985a584d7b701f8335a0628979af99164b9ad287adb3368c107733744825",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-006"
+  ],
+  "roles": [
+   "support",
+   "workbook",
+   "review"
+  ],
+  "url": "https://api.finto.fi/rest/v1/swagger.json",
+  "resolved": "https://api.finto.fi/rest/v1/swagger.json",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 69227,
+  "sha256": "2412989ac6061d42c37a5ed20ea773759bade516d1bca4ba306e5e7824990401",
+  "characters": 45137,
+  "sections": 0,
+  "operations": 28,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-006"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://api.finto.fi/sparql",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 404",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0166"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://stat.fi/media/uploads/org_en/avoindata/px-web_api-help.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 404",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0166"
+  ],
+  "roles": [
+   "support",
+   "workbook"
+  ],
+  "url": "https://pxdata.stat.fi/api1.html",
+  "resolved": "https://pxdata.stat.fi/api1.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 36369,
+  "sha256": "ea2173fbd3f67401d53cb1b6a4360f6c6f44373bd43d64ceadf52ee0d5ed82bf",
+  "characters": 21516,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-008-1"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://api.palvelutietovaranto.suomi.fi/swagger/ui/index.html",
+  "resolved": "https://api.palvelutietovaranto.suomi.fi/swagger/ui/index.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 758,
+  "sha256": "f52a5adc0d360bd82cf29aacbcf1cad34451cbcac8a02bf5cc599f0e7e1b5efc",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-008-1"
+  ],
+  "roles": [
+   "support",
+   "operation",
+   "review"
+  ],
+  "url": "https://api.palvelutietovaranto.suomi.fi/swagger/v11/swagger.json",
+  "resolved": "https://api.palvelutietovaranto.suomi.fi/swagger/v11/swagger.json",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 761607,
+  "sha256": "adadd686a517cf5daa5506c93668cae7b8495f6a9d2f29b7d3accbd27837f437",
+  "characters": 467072,
+  "sections": 0,
+  "operations": 88,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-008-1",
+   "public-fi-008-2"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://liityntakatalogi.suomi.fi/en_GB/dataset/avoindata",
+  "resolved": "https://liityntakatalogi.suomi.fi/en_GB/dataset/avoindata",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 26663,
+  "sha256": "fe4696ff41a84d9be4a1f397b924cd1ee9980245bd7d6bae9033f47f0ebb22c0",
+  "characters": 7267,
+  "sections": 25,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-008-2"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://api.hankeikkuna.fi/api",
+  "resolved": "https://api.hankeikkuna.fi/api",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 949,
+  "sha256": "54f9a8fa8599917f6906a64a3e21e5dd65ee285e86a2a4ad1b613b5f5d20b94f",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-008-2"
+  ],
+  "roles": [
+   "support",
+   "operation",
+   "review"
+  ],
+  "url": "https://api.hankeikkuna.fi/api/api-docs",
+  "resolved": "https://api.hankeikkuna.fi/api/api-docs",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 13002,
+  "sha256": "c176994e9af12202ebb44dc741f8a6c632e16f7c299b2ce23b5dd5afd9a4d6db",
+  "characters": 13698,
+  "sections": 0,
+  "operations": 23,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0164"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://en.ilmatieteenlaitos.fi/open-data",
+  "resolved": "https://en.ilmatieteenlaitos.fi/open-data",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 179039,
+  "sha256": "08940cbbcae95ff34fb13f239317290aee2475a4b679202f16575c636a136597",
+  "characters": 2851,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0164"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://opendata.fmi.fi/wfs?service=WFS&request=ListStoredQueries&version=2.0.0",
+  "resolved": "https://opendata.fmi.fi/wfs?service=WFS&request=ListStoredQueries&version=2.0.0",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "XML response",
+  "bytes": 64023,
+  "sha256": "8f0675d64ca5f641c052d7db3497bda892c5be1448badf5782e4cd7090d073fc",
+  "characters": 10955,
+  "sections": 4,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-010"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://opintopolku.fi/konfo-backend/swagger/",
+  "resolved": "https://opintopolku.fi/konfo-backend/swagger/index.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 734,
+  "sha256": "bb9928afd0ea8c12e124c42fef58fb080f36770389684badb2a4dcf548624eeb",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-010"
+  ],
+  "roles": [
+   "support",
+   "operation",
+   "review"
+  ],
+  "url": "https://opintopolku.fi/konfo-backend/swagger.yaml",
+  "resolved": "https://opintopolku.fi/konfo-backend/swagger.yaml",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 254905,
+  "sha256": "50e65f48d52fdc10a20724ec96fe8ee3882f89360d8bb1d3c61d66f583cf3440",
+  "characters": 189098,
+  "sections": 0,
+  "operations": 41,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-010"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://opintopolku.fi",
+  "resolved": "https://opintopolku.fi/konfo/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 7220,
+  "sha256": "81f10fcc159c5e978cedfd756313747db967ee94f2147c3218387fc83ca5602c",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0064",
+   "api-0034",
+   "api-0057",
+   "api-0046"
+  ],
+  "roles": [
+   "provider",
+   "support"
+  ],
+  "url": "https://data.gov.in/help",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0064",
+   "api-0034",
+   "api-0038",
+   "public-in-010-2",
+   "api-0057",
+   "public-in-035",
+   "public-in-036-1",
+   "public-in-036-2"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://data.gov.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-002-directory",
+   "api-0084"
+  ],
+  "roles": [
+   "provider",
+   "support",
+   "review"
+  ],
+  "url": "https://directory.apisetu.gov.in/",
+  "resolved": "https://directory.apisetu.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 34344,
+  "sha256": "9f4d76525a035114175bff55ead9fd5e8829500939856063c973adba58606363",
+  "characters": 1008,
+  "sections": 11,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-002-directory",
+   "api-0084",
+   "public-in-012",
+   "public-in-016-1",
+   "public-in-016-2",
+   "public-in-016-3"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://apisetu.gov.in/",
+  "resolved": "https://apisetu.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 82227,
+  "sha256": "14e249494187c3098bb6290aca4746a1846ed596c2cd291e9d72c1be38b2e246",
+  "characters": 3033,
+  "sections": 23,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0084"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://cdn.apisetu.gov.in/portal/assets/sop-apisetu-v1.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0073"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://esankhyiki.mospi.gov.in/llms.txt",
+  "resolved": "https://esankhyiki.mospi.gov.in/llms.txt",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Text",
+  "bytes": 7028,
+  "sha256": "1280f190ea405cf576a77121f8a45199c7759841439d1efbdbde8be871884ce4",
+  "characters": 6978,
+  "sections": 9,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0073",
+   "api-0003",
+   "api-0028"
+  ],
+  "roles": [
+   "support",
+   "workbook"
+  ],
+  "url": "https://www.mospi.gov.in/esankhyiki-python-library",
+  "resolved": "https://www.mospi.gov.in/esankhyiki-python-library",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 3326,
+  "sha256": "61dae24dda3af8b0b55269dfc06ad0a790a4efd01c65fe6d66d354abb2829879",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-004"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://ndap.niti.gov.in/",
+  "resolved": "https://ndap.niti.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 9255,
+  "sha256": "b6bfb60f0a00aba23c2395f44dc4b62e15746f239a1101ab20b791537ee02b94",
+  "characters": 22,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-6",
+   "in-ondc-mobility",
+   "in-ondc-finance"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://www.ondc.org/pages/resources-tech.html",
+  "resolved": "https://www.ondc.org/pages/resources-tech.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 14327,
+  "sha256": "a3632405a6ac9e9389bce019e438d6a13f6add184d3a0e19c3d125ca169876a6",
+  "characters": 480,
+  "sections": 2,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-6"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://github.com/ONDC-Official/ONDC-RET-Specifications/blob/master/README.md",
+  "resolved": "https://github.com/ONDC-Official/ONDC-RET-Specifications/blob/master/README.md",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 189567,
+  "sha256": "8a4fbbe77f1807ccf0695d3a0c7b88e893750e3a10d7ea187435b754d2352e5a",
+  "characters": 2492,
+  "sections": 5,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-6",
+   "in-ondc-mobility",
+   "in-ondc-finance"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://workbench.ondc.tech/developer-guide",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTML",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "in-ondc-mobility"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://ondc-official.github.io/mobility-specification/",
+  "resolved": "https://ondc-official.github.io/mobility-specification/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 24227,
+  "sha256": "7f4a327ce1d31a0c43d86d1f7434790d37d18af740fd57d66dffd7340bb3bac2",
+  "characters": 602,
+  "sections": 2,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "in-ondc-finance"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://ondc-official.github.io/ONDC-FIS-Specifications/",
+  "resolved": "https://ondc-official.github.io/ONDC-FIS-Specifications/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 25394,
+  "sha256": "b781cb937e5403cf9e126bcef9b2b1c3394fd37a14c65164bac26d6a59371ae2",
+  "characters": 610,
+  "sections": 2,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-006"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://data.rbi.org.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "TLS verification failed",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-006"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://data.rbi.org.in",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-1096"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://ifsc.razorpay.com/",
+  "resolved": "https://ifsc.razorpay.com/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 5614,
+  "sha256": "4581b19ae71ea4b9e1af3c95085fc0826e7b33cbc36912282ab120df37b42d7c",
+  "characters": 561,
+  "sections": 1,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-1096"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://github.com/razorpay/ifsc",
+  "resolved": "https://github.com/razorpay/ifsc",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 399986,
+  "sha256": "ab72719fa9371d2edb943448c6492dfba22b5d800aa75ea1922a4f14e2d57911",
+  "characters": 10706,
+  "sections": 13,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-008"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://www.amfiindia.com/net-asset-value/nav-download",
+  "resolved": "https://www.amfiindia.com/net-asset-value/nav-download",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 207675,
+  "sha256": "972e93067f92a2d746b673517da973a853ca887c7b8f1f9bdef5b0cee9a195a4",
+  "characters": 382,
+  "sections": 4,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0034"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0038"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0038"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://data.gov.in/catalog/company-master-data",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-010-2"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://api.gleif.org/docs",
+  "resolved": "https://documenter.getpostman.com/view/7679680/SVYrrxuU?version=latest",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 62319,
+  "sha256": "f5ed62082f6438080fb77f0a6043530d960deb1bb81edfdbb4bad889b0cc44cb",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-010-2"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://www.gleif.org/en/lei-data/gleif-api/",
+  "resolved": "https://www.gleif.org/en/lei-data/gleif-api/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 210021,
+  "sha256": "98eb6302636e4d7f650234ba326ec64c7003d1e804fcf1d6b681da9af2804b1f",
+  "characters": 5696,
+  "sections": 1,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-011"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://uidai.gov.in/en/authentication-documents",
+  "resolved": "https://uidai.gov.in/en/authentication-documents",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 363118,
+  "sha256": "d74c6fe892efc79ac7fb441d40575a552be23614529005f6df293b6b649ce66b",
+  "characters": 3127,
+  "sections": 4,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-011"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://uidai.gov.in/en/glossary",
+  "resolved": "https://uidai.gov.in/en/glossary",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 408836,
+  "sha256": "e3543f24e23d81a87543fdefef9235387f173624ef13bfbb4bf506b1ecd91e89",
+  "characters": 11899,
+  "sections": 31,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-011"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://uidai.gov.in/en/ecosystem/authentication-ecosystem.html",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 404",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-012"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://tinpan.proteantech.in/online-pan-verification",
+  "resolved": "https://tinpan.proteantech.in/online-pan-verification",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 2792,
+  "sha256": "fbd51373e164b7b0f93d4caed33669837ad601b853a44aac972097e46ed7522c",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-012",
+   "public-in-013"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://docs.rbihub.in/unified-lending-interface",
+  "resolved": "https://docs.rbihub.in/unified-lending-interface",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 15501,
+  "sha256": "109687fdfd591548fca60719f7d010672b04fc397b78e6bc25e234a635500b17",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-013"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://rbihub.in/projects/unified-lending-interface/whats-new",
+  "resolved": "https://rbihub.in/projects/unified-lending-interface/whats-new",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 12247,
+  "sha256": "8f87b71b8537485e13cdce63c5366dfe124b252135e155edfbab382cd90c4aa6",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-013",
+   "public-in-015"
+  ],
+  "roles": [
+   "support",
+   "provider",
+   "review"
+  ],
+  "url": "https://docs.rbihub.in/unified-lending-interface/getting-started/onboarding",
+  "resolved": "https://docs.rbihub.in/unified-lending-interface/getting-started/onboarding",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 15017,
+  "sha256": "573d46d47a555964a19d208c176b6100eeba4f02aa0a7578ab03e0cb181af01f",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-014"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://specifications.rebit.org.in/artefacts/NBFC-AA_API_Specification_v2.0.0.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-014"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://specifications.rebit.org.in/webstories/aa-ecosystem/story2/features.html",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-014"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://sahamati.org.in/",
+  "resolved": "https://sahamati.org.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 219879,
+  "sha256": "0649f5fef01cc400bc4cb814c98213263b31f136c8700aa866ca08e01584dc04",
+  "characters": 8298,
+  "sections": 26,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-014"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://specifications.rebit.org.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-015"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://rbihub.in/projects/unified-lending-interface",
+  "resolved": "https://rbihub.in/projects/unified-lending-interface",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 12107,
+  "sha256": "97d544c331e79625e4f9976f9a90cd3beb273e9fb69ee22214c51a9127ab9270",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-016-1"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://www.npci.org.in/what-we-do/upi/faqs",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "TLS verification failed",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-016-1"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://www.npci.org.in/uploads/Product_Booklet_1b11326abc.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "TLS verification failed",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-016-2"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://www.npci.org.in/PDF/npci/knowledge-center/NPCI%20Booklet.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-016-3"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://www.digilocker.gov.in/web/partners/introductions",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "TLS verification failed",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0083"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://api.imd.gov.in/public/api_reference.html",
+  "resolved": "https://api.imd.gov.in/public/api_reference.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 58832,
+  "sha256": "bed9feeaf0b461e75314d4d18f0dc4619003be90d9a2180f5cb6183f5fd7c84e",
+  "characters": 27070,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0083"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://api.imd.gov.in/public/",
+  "resolved": "https://api.imd.gov.in/public/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 9466,
+  "sha256": "a1e2390cb1f92668721c3134d4b75cbb183ba8865653a68bc1f59bdfc473982a",
+  "characters": 559,
+  "sections": 1,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0057"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://data.gov.in/resource/real-time-air-quality-index-various-locations",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-019"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/index.html",
+  "resolved": "https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/index.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 61908,
+  "sha256": "b5c25ccaeedb343f57e3af1c6e0d01e52f1312e5a6b089a1a931a47977fa5ed7",
+  "characters": 20642,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-019"
+  ],
+  "roles": [
+   "workbook",
+   "provider"
+  ],
+  "url": "https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/",
+  "resolved": "https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 61908,
+  "sha256": "b5c25ccaeedb343f57e3af1c6e0d01e52f1312e5a6b089a1a931a47977fa5ed7",
+  "characters": 20642,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-020-1",
+   "public-in-020-2"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://indiawris.gov.in/wris/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Cannot verify robots policy after redirect",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-020-1"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://nwic.gov.in/uploads/brochure/India-WRIS--WIMS-Pamphletpdf-52076f489a2eab174e8cb9db76c3c372.pdf",
+  "resolved": "https://nwic.gov.in/uploads/brochure/India-WRIS--WIMS-Pamphletpdf-52076f489a2eab174e8cb9db76c3c372.pdf",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "PDF",
+  "bytes": 18179405,
+  "sha256": "bdf8a30a6de2250f3392bf8d4ccac9d928c5da635430898aa5f1888aae120c90",
+  "characters": 7558,
+  "sections": 0,
+  "operations": 0,
+  "pages": 8
+ },
+ {
+  "ids": [
+   "public-in-020-2"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://bhuvan-app1.nrsc.gov.in/gwis/",
+  "resolved": "https://bhuvan-app1.nrsc.gov.in/gwis/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 13741,
+  "sha256": "d7c47c76bf5a393e11da353a2075b28dd7dddecb15d9fb70b18189b2e316e807",
+  "characters": 4059,
+  "sections": 2,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-2473",
+   "api-0036"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://www.postalpincode.in/Api-Details",
+  "resolved": "https://www.postalpincode.in/Api-Details",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 32523,
+  "sha256": "b6a91878aad7646d4809deedff20bd7add1d35edf4dda22686ccae1829fac946",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-2473",
+   "api-0036"
+  ],
+  "roles": [
+   "support",
+   "provider"
+  ],
+  "url": "https://data.gov.in/resource/all-india-pincode-directory-till-last-month",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0036"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://data.gov.in/catalog/all-india-pincode-directory-through-webservice",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-022-1",
+   "api-0046"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://lgdirectory.gov.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "TLS verification failed",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0046"
+  ],
+  "roles": [
+   "provider",
+   "operation",
+   "review"
+  ],
+  "url": "https://data.gov.in/catalog/local-government-directory-lgd",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0046"
+  ],
+  "roles": [
+   "operation"
+  ],
+  "url": "https://data.gov.in/resource/local-government-directory-lgd-local-bodies",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0046"
+  ],
+  "roles": [
+   "operation"
+  ],
+  "url": "https://data.gov.in/resource/local-government-directory-lgd-states",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0046"
+  ],
+  "roles": [
+   "operation"
+  ],
+  "url": "https://data.gov.in/resource/local-government-directory-lgd-districts",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0046"
+  ],
+  "roles": [
+   "operation"
+  ],
+  "url": "https://data.gov.in/resource/local-government-directory-lgd-villages-pin-codes",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0077"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://censusindia.gov.in/census.website/en/data/api/documentation",
+  "resolved": "https://censusindia.gov.in/census.website/en/data/api/documentation",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 158731,
+  "sha256": "3183b71f713a4c7377c8ba9532f0a833a4285e8b7ff81ed6a54aa7d1da97f160",
+  "characters": 10677,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0077"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://censusindia.gov.in/census.website/en/data/api/about",
+  "resolved": "https://censusindia.gov.in/census.website/en/data/api/about",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 140874,
+  "sha256": "6ae5b9fcbf95aa7ef6f056ff5cc2cd6f9e72f3205bece8f9eb16b401addc4d4f",
+  "characters": 1835,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0077"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://censusindia.gov.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Link is outside the public documentation scope",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0003"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://esankhyiki.mospi.gov.in/layout/swagger_user_aishe.yaml",
+  "resolved": "https://esankhyiki.mospi.gov.in/layout/swagger_user_aishe.yaml",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 13952,
+  "sha256": "3d1e0a026e053102d17bb847b9ca2ba35e6e03aef26446076c2417a8478b5f20",
+  "characters": 11184,
+  "sections": 0,
+  "operations": 1,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0003",
+   "api-0028"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://esankhyiki.mospi.gov.in/",
+  "resolved": "https://esankhyiki.mospi.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1198,
+  "sha256": "769a0106dff61637c5c03f7e39b55829ec0a6866a080541e3f0ad670fe8d1242",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0028"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://esankhyiki.mospi.gov.in/layout/swagger_user_udise.yaml",
+  "resolved": "https://esankhyiki.mospi.gov.in/layout/swagger_user_udise.yaml",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 13805,
+  "sha256": "af8f448eadee3820ddf17826a7184606eb495bfb329c44821caf79b57bdd1274",
+  "characters": 11374,
+  "sections": 0,
+  "operations": 1,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-025-1"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://static.investindia.gov.in/s3fs-public/2021-05/CoWINAPIGuidelinesFinal240521.pdf",
+  "resolved": "https://static.investindia.gov.in/s3fs-public/2021-05/CoWINAPIGuidelinesFinal240521.pdf",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "PDF",
+  "bytes": 290049,
+  "sha256": "a6e376f5f8a156b76219908b2347d71acec4dbefcc32cb18e2e14e63ab5aaf94",
+  "characters": 30246,
+  "sections": 0,
+  "operations": 0,
+  "pages": 12
+ },
+ {
+  "ids": [
+   "public-in-025-1"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://docs.apisetu.gov.in/document-central/explore-apisetu/Use%20Cases.html",
+  "resolved": "https://docs.apisetu.gov.in/document-central/explore-apisetu/Use%20Cases.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 47810,
+  "sha256": "dc1b502a16d013401f16b0a8690c7c5035f429da90414c6d3507dc300a4ae4f5",
+  "characters": 3914,
+  "sections": 9,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-025-1",
+   "public-in-025-2",
+   "public-in-025-3"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://github.com/vikaskyadav/Indian-government-API-List",
+  "resolved": "https://github.com/ctrlaltvikas/Indian-government-API-List",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 326178,
+  "sha256": "3c70509ccf56e6c3245c4e735bc0a0a8837717cc1dc334d8bbb3c479c7bf520d",
+  "characters": 17584,
+  "sections": 15,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-025-2"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://sandbox.nha.gov.in/",
+  "resolved": "https://sandbox.nha.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 11943,
+  "sha256": "b76a22208fc04bc0b035da0af198753b20e10023c227aa28c90f1064c8957bea",
+  "characters": 871,
+  "sections": 4,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-025-2"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://abdm.gov.in/strapicms/uploads/HIP_HIU_Guidelines_f85df336ec.pdf",
+  "resolved": "https://abdm.gov.in/strapicms/uploads/HIP_HIU_Guidelines_f85df336ec.pdf",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "PDF",
+  "bytes": 655438,
+  "sha256": "dd73f59793dac385877d2b78a31b8e39326d8e0c51a1b119248d7128e302c77f",
+  "characters": 48983,
+  "sections": 0,
+  "operations": 0,
+  "pages": 21
+ },
+ {
+  "ids": [
+   "public-in-025-3"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://delhi.transportstack.in/",
+  "resolved": "https://delhi.transportstack.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 655,
+  "sha256": "fe49f97c6b5a3313d7c950164bfcfff2654ebb3d07a541527222691e96e52fcf",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-025-3"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://wiki.transportstack.in/docs/models/otd/",
+  "resolved": "https://wiki.transportstack.in/docs/models/otd/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 19652,
+  "sha256": "010cbd75105e85b159aee52d70cec2a3aff4c34bf8c71b1426fc003e687d7f06",
+  "characters": 2213,
+  "sections": 5,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-026"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://sansad.in/ls/members",
+  "resolved": "https://sansad.in/ls/members",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 291199,
+  "sha256": "78ae3cbc81887bf7e7576102f76f33ed1f0aa0a71c93bab5ca1d64ac035de762",
+  "characters": 7,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-026"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://sansad.in/rs/members",
+  "resolved": "https://sansad.in/rs/members",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 353594,
+  "sha256": "8c7dab466e00bd486ad8194c839f585cf5fc4974300755d6e11de8ebd48438c4",
+  "characters": 7,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-027"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://lokdhaba.ashoka.edu.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Fetch failed (ConnectionRefusedError)",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-028"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://www.myneta.info/LokSabha2024/",
+  "resolved": "https://www.myneta.info/LokSabha2024/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 129794,
+  "sha256": "89c7a5c87b83d474e746ef1df000c6903fc4ad32149ba919d3913514d7b3acbf",
+  "characters": 10246,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-028"
+  ],
+  "roles": [
+   "support",
+   "workbook"
+  ],
+  "url": "https://www.myneta.info/",
+  "resolved": "https://www.myneta.info/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 41724,
+  "sha256": "80ef481c1e1e5db70d14dd9d45e29e94cde8a6cb4b2a00235f851e94b275537e",
+  "characters": 4995,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-029"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://results.eci.gov.in/",
+  "resolved": "https://results.eci.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 555,
+  "sha256": "e0ec86727bbe753e2c54cfa6bf656aab3dd8e79c64384fff8c441a2ba3ac6df0",
+  "characters": 15,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-029"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://www.eci.gov.in/statistical-reports",
+  "resolved": "https://www.eci.gov.in/statistical-reports",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1279,
+  "sha256": "4ee976a1de3012de0a356bb5953c342ff5c28f665ea317207b52504e6219a381",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-029"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://eci.gov.in/",
+  "resolved": "https://www.eci.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1279,
+  "sha256": "4ee976a1de3012de0a356bb5953c342ff5c28f665ea317207b52504e6219a381",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-030"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://github.com/tcpd/ias-release",
+  "resolved": "https://github.com/tcpd/ias-release",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 218312,
+  "sha256": "46374facfd94f44142f9de2dfa1c9a71bb1e120f4d02bc0e32f14390cd938d0d",
+  "characters": 2160,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-031"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://dopt.gov.in/offerings/initiative",
+  "resolved": "https://dopt.gov.in/offerings/initiative",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 4564,
+  "sha256": "f8673b5a31d6f6b8a2a03aefc929f500d4cce30b297deabbd8c9ad09ed5e539c",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-031"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2276708&lang=1&reg=48",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-032-1"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://registry.opendata.aws/indian-supreme-court-judgments/",
+  "resolved": "https://registry.opendata.aws/indian-supreme-court-judgments/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 6574,
+  "sha256": "d7bd921330298ef3a96964f3ad56c7c60cb5101158736f03c4cda7c818232d73",
+  "characters": 1260,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-032-1"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://github.com/vanga/indian-supreme-court-judgments/blob/main/opendata/docs/dataset.md",
+  "resolved": "https://github.com/vanga/indian-supreme-court-judgments/blob/main/opendata/docs/dataset.md",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 202962,
+  "sha256": "34177ef9b3832ef49772198661590d5073f46fe5f8b0f88f887b8a2440276a58",
+  "characters": 3182,
+  "sections": 6,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-032-1",
+   "public-in-032-2"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://registry.opendata.aws/",
+  "resolved": "https://registry.opendata.aws/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 2581953,
+  "sha256": "1132dee5350647d0dbc81e55d58f2046959378e00b56b438d4ac52c1ddf963a6",
+  "characters": 1186205,
+  "sections": 1491,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-032-2"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://registry.opendata.aws/indian-high-court-judgments/",
+  "resolved": "https://registry.opendata.aws/indian-high-court-judgments/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 6884,
+  "sha256": "178d9e8a5967324857f00af74415fdc65936f10d40d40bffc0a2f53ffb2a3017",
+  "characters": 1409,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-033"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://indiacode.gov.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 500",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-033"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://www.indiacode.nic.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Cannot verify robots policy after redirect",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-034"
+  ],
+  "roles": [
+   "provider",
+   "operation",
+   "workbook",
+   "review"
+  ],
+  "url": "https://indiandataproject.org/open-data",
+  "resolved": "https://indiandataproject.org/open-data",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 47989,
+  "sha256": "e3a113d91af0d48ea1070782fbf373b791174c9596d3cc0376dedb9eee5e7229",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-034"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://github.com/ronit111/indian-data-project",
+  "resolved": "https://github.com/ronit111/indian-data-project",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 310931,
+  "sha256": "f3b4a0f3c664ef02edef38b97bf3b315465af7990f661a65b1b1d3e2279514d4",
+  "characters": 6088,
+  "sections": 13,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-035"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://smartcities.data.gov.in/search/site",
+  "resolved": "https://smartcities.data.gov.in/search/site",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 510390,
+  "sha256": "07314524217a3ac915a7ff44235ba509445b276ab50c22f49a15a53e429c349b",
+  "characters": 11,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-035"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://smartcities.data.gov.in/",
+  "resolved": "https://smartcities.data.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 530449,
+  "sha256": "3e7f2d6769c72330d925db16e86129e03022910032b532d5728ab811d84c089e",
+  "characters": 3013,
+  "sections": 6,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-036-1"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://eprocure.gov.in/cppp/",
+  "resolved": "https://eprocure.gov.in/cppp/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1832,
+  "sha256": "9cb52b7c1d10562d933886baa5e638c19fadfd7b4be870c9e05a6aa5c311c4a3",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-036-1"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://eprocure.gov.in/cppp/sites/default/files/eproc/CPPP-FAQs.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 404",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-036-2"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://bidplus-global.gem.gov.in/",
+  "resolved": "https://bidplus-global.gem.gov.in/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 42881,
+  "sha256": "1d43b790fad38e9c5ae07bece4bdb89de48df24671486b55ae6c062bad0a18a9",
+  "characters": 1759,
+  "sections": 1,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-036-2"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://www.gem.gov.in/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Link is outside the public documentation scope",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-001"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://data.norge.no/en/technical/api/sparql",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "TLS verification failed",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-001"
+  ],
+  "roles": [
+   "support",
+   "workbook"
+  ],
+  "url": "https://data.norge.no/en/docs/finding-data/sparql",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-002"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://swagger-ui.nva.unit.no/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-002"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://github.com/BIBSYSDEV/nva-search-api",
+  "resolved": "https://github.com/BIBSYSDEV/nva-search-api",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 323607,
+  "sha256": "adebb9e912450ab1b283c21879b104393cf8f11bf3aa3dd4adfaf470c5781826",
+  "characters": 7266,
+  "sections": 12,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-002"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://api.nva.unit.no",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-003"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://dbh.hkdir.no/static/files/dokumenter/api/api_dokumentasjon.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTML",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-003"
+  ],
+  "roles": [
+   "support",
+   "workbook"
+  ],
+  "url": "https://dbh.hkdir.no/dbhapiklient/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "world-v3-b00f1b9bf19e74"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://info.dataverse.no/deposit/api/",
+  "resolved": "https://info.dataverse.no/deposit/api/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 42776,
+  "sha256": "73bd1cd1fbc28b6ec9ea413bf6ff958da6f58ed1c673e9404d242826ea075d79",
+  "characters": 4388,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "world-v3-b00f1b9bf19e74"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://guides.dataverse.org/en/latest/api/search.html",
+  "resolved": "https://guides.dataverse.org/en/latest/api/search.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 151281,
+  "sha256": "cc75c9b68da8b97c409103fe0fb7c3f94d787a25135425480c18dcb89f288f04",
+  "characters": 30977,
+  "sections": 14,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "world-v3-b00f1b9bf19e74"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://dataverse.no/api/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 404",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-005-1"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://www.udir.no/om-udir/data/kl06-grep/",
+  "resolved": "https://www.udir.no/om-udir/data/kl06-grep/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 83321,
+  "sha256": "6d27e1a723d4adc215c2021ebe59e272eded28bb533f772e649c8c53fb943f34",
+  "characters": 1596,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-005-1"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://data.udir.no/kl06/swagger/ui/index",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Cannot verify robots policy after redirect",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-005-1",
+   "public-no-005-2"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://data.norge.no",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-005-2"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://apikonsoll.statistikkbanken.udir.no/",
+  "resolved": "https://apikonsoll.statistikkbanken.udir.no/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1987,
+  "sha256": "f6724062957dd8c5622e8a85b9494cc7b30e54cd11e222344127c1e7eedf91da",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0221"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://www.ssb.no/en/api/pxwebapiv2",
+  "resolved": "https://www.ssb.no/en/api/pxwebapiv2",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 170837,
+  "sha256": "62c2cb686ddc2306aec5338d18766219f5bb91fae1b8ff543cb1c11476cfe203",
+  "characters": 4372,
+  "sections": 9,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0216"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html",
+  "resolved": "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 1152053,
+  "sha256": "e498681f01ef99db41c27795c42f6b3de833649b992db655c7c1c444eb298bec",
+  "characters": 122136,
+  "sections": 77,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0216"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/",
+  "resolved": "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 1193147,
+  "sha256": "db12ceb32c50ac81f98c96646b0381e10a8d21d4a281a6891ce905f8515b96bd",
+  "characters": 120094,
+  "sections": 77,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0319"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://docs.dataportal.se/dcat/docs/sparql/",
+  "resolved": "https://docs.dataportal.se/dcat/docs/sparql/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 41492,
+  "sha256": "dd473b7fa40d85c8b5548b71425547dc6c485302ed528179779e4054bf5e7cac",
+  "characters": 762,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0319"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://www.dataportal.se/data-apier",
+  "resolved": "https://www.dataportal.se/data-apier",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 169334,
+  "sha256": "0bbb3036c15dca37f6a414a487666690e2787a7ba2df1ddbb49061d065505495",
+  "characters": 1771,
+  "sections": 6,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-002"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-utbildningstillfallen-susa-navet",
+  "resolved": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-utbildningstillfallen-susa-navet",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 114918,
+  "sha256": "c33a47bed817631201d28f29bbbb0bab0338478cf6c8ff2e19629f7dd58f273a",
+  "characters": 4634,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-002"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://api.skolverket.se/susa-navet/susa-navet-emil3.yaml",
+  "resolved": "https://api.skolverket.se/susa-navet/susa-navet-emil3.yaml",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 48033,
+  "sha256": "eaf64c1c0cc707fa49469f9e76361f0328af7cb4cdc5afc429d188d873c91462",
+  "characters": 38268,
+  "sections": 0,
+  "operations": 7,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-003"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-laroplaner-kurs--och-amnesplaner",
+  "resolved": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-laroplaner-kurs--och-amnesplaner",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 140173,
+  "sha256": "d839e4c498b63b8f554b61465c648ed212c052a74e447e3d14849add2821055f",
+  "characters": 12863,
+  "sections": 17,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-003"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://api.skolverket.se/syllabus/swagger-ui/index.html",
+  "resolved": "https://api.skolverket.se/syllabus/swagger-ui/index.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 734,
+  "sha256": "bb9928afd0ea8c12e124c42fef58fb080f36770389684badb2a4dcf548624eeb",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-004"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://api.skolverket.se/skolenhetsregistret/swagger-ui/index.html",
+  "resolved": "https://api.skolverket.se/skolenhetsregistret/swagger-ui/index.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 734,
+  "sha256": "bb9928afd0ea8c12e124c42fef58fb080f36770389684badb2a4dcf548624eeb",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-004"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://api.skolverket.se/skolenhetsregistret/skolenhetsregistret_v2_openapi.yaml",
+  "resolved": "https://api.skolverket.se/skolenhetsregistret/skolenhetsregistret_v2_openapi.yaml",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 48446,
+  "sha256": "8f2b01a827237d49bfa769859e23f2bb539db0ecc71bfc429a10aa7a3b612eb0",
+  "characters": 40781,
+  "sections": 0,
+  "operations": 9,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-005"
+  ],
+  "roles": [
+   "provider",
+   "workbook"
+  ],
+  "url": "https://api.skolverket.se/planned-educations/swagger-ui/index.html",
+  "resolved": "https://api.skolverket.se/planned-educations/swagger-ui/index.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 734,
+  "sha256": "bb9928afd0ea8c12e124c42fef58fb080f36770389684badb2a4dcf548624eeb",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-005"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://api.skolverket.se/planned-educations/v3/api-docs/--v4-active",
+  "resolved": "https://api.skolverket.se/planned-educations/v3/api-docs/--v4-active",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 211988,
+  "sha256": "49f7aae17c5505d3f377a3b7e74e90c6bf2ef11377313c4f7b5504d2b60b3f55",
+  "characters": 224686,
+  "sections": 0,
+  "operations": 53,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-006-1"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://www.kb.se/namespace/swepub/mods-format-specification/SWP_MODS_3.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Hostname did not resolve",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-006-1",
+   "public-se-006-2"
+  ],
+  "roles": [
+   "support",
+   "provider",
+   "review"
+  ],
+  "url": "https://bibliometri.swepub.kb.se/api/v2/apidocs/",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTML",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-006-1",
+   "public-se-006-2"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://api.libris.kb.se/swepub/oaipmh/SWEPUB",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Link is outside the public documentation scope",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-006-1",
+   "public-se-006-2"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://api.libris.kb.se/sru/swepub",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-006-2"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://bibliometri.swepub.kb.se/apidocs/apispec_bibliometrics_1.json",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-007"
+  ],
+  "roles": [
+   "provider",
+   "workbook",
+   "review"
+  ],
+  "url": "https://docs.researchdata.se/api/",
+  "resolved": "https://docs.researchdata.se/api/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 23853,
+  "sha256": "1a4930cdbd63d5247ca247d0f0d48aaaa63b15e91f6a05fc17018080e587f0c7",
+  "characters": 1881,
+  "sections": 3,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-007"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://api.researchdata.se/oai-pmh?verb=ListSets",
+  "resolved": "https://api.researchdata.se/oai-pmh?verb=ListSets",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "XML response",
+  "bytes": 50414,
+  "sha256": "3cd7cbf439e4308a8ac346c6ba747078621d79ae86ec4407836f30d2e2d0b650",
+  "characters": 21051,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-008"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://www.info.diva-portal.org/w/diva/for-medlemmar/systeminformation/hostning-av-diva/oai-pmh",
+  "resolved": "https://www.info.diva-portal.org/w/diva/for-medlemmar/systeminformation/hostning-av-diva/oai-pmh",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 79983,
+  "sha256": "87bcb7fcfc701dd337ee8937bf7b12808ee9ee216a787e3f040d9317608b9092",
+  "characters": 2116,
+  "sections": 6,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-008"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://www.diva-portal.org/dice/oai?verb=ListSets",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 406",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-008"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://www.diva-portal.org",
+  "resolved": "https://www.diva-portal.org/smash/search.jsf?dswid=-7541",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 19648,
+  "sha256": "0e0b8035f2f834fad7335f49247574d60fb729242b59e8053a72ef8d65ff5494",
+  "characters": 233,
+  "sections": 2,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0255"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://www.scb.se/en/services/open-data-api/pxwebapi/pxwebapi-2.0/",
+  "resolved": "https://www.scb.se/en/services/open-data-api/pxwebapi/pxwebapi-2.0/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 21052,
+  "sha256": "fbf0d184e1095b0f3cdf07d84b26b3abb96e74691450adcb6e191f0aad79149b",
+  "characters": 1945,
+  "sections": 9,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0255"
+  ],
+  "roles": [
+   "support",
+   "workbook"
+  ],
+  "url": "https://statistikdatabasen.scb.se/api/v2",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 404",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-010-1"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://jobsearch.api.jobtechdev.se/",
+  "resolved": "https://jobsearch.api.jobtechdev.se/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 3811,
+  "sha256": "a1dc90af5e72d0ae8a67b328c237f9ab180384a94588a0d4af28db37ee399072",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-010-1"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://data.jobtechdev.se/dataservice/jobsearch",
+  "resolved": "https://data.jobtechdev.se/dataservice/jobsearch",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 6826,
+  "sha256": "5a49d6945f6d27470bd875a2f9bcca0a7d16ac494c84e318bd62392ae5fa9b54",
+  "characters": 459,
+  "sections": 2,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-010-1",
+   "public-se-010-2"
+  ],
+  "roles": [
+   "workbook",
+   "provider"
+  ],
+  "url": "https://links.api.jobtechdev.se/",
+  "resolved": "https://links.api.jobtechdev.se/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 3813,
+  "sha256": "fc1c2e7404b4a0f765f3edf7f10013dbf1c0a32ec7b1077ba848ff830c5d9fb6",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-010-2"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://links.api.jobtechdev.se/swagger.json",
+  "resolved": "https://links.api.jobtechdev.se/swagger.json",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 5207,
+  "sha256": "b71d64d079d2a5eece0f27280262707acf8a01b41cb67a1f59cbcdccab6af301",
+  "characters": 5195,
+  "sections": 0,
+  "operations": 2,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-011"
+  ],
+  "roles": [
+   "provider",
+   "review"
+  ],
+  "url": "https://opendata.smhi.se/metfcst/snow1gv1/examples",
+  "resolved": "https://opendata.smhi.se/metfcst/snow1gv1/examples",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1636,
+  "sha256": "997d0409c7ece8861077df6efb57dd1d123267325eda0f3071137822e9ec7d80",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-011"
+  ],
+  "roles": [
+   "support"
+  ],
+  "url": "https://opendata.smhi.se/metfcst/snow1gv1/",
+  "resolved": "https://opendata.smhi.se/metfcst/snow1gv1/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1636,
+  "sha256": "997d0409c7ece8861077df6efb57dd1d123267325eda0f3071137822e9ec7d80",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-011"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://opendata.smhi.se/",
+  "resolved": "https://opendata.smhi.se/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 1636,
+  "sha256": "997d0409c7ece8861077df6efb57dd1d123267325eda0f3071137822e9ec7d80",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-002"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://research.fi/api/rest/swagger/index.html",
+  "resolved": "https://research.fi/api/rest/swagger/index.html",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 714,
+  "sha256": "0dad8f350030a959d8d52640e9439e91fe5f5069cc512dbd932ee6995237eef0",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-002"
+  ],
+  "roles": [
+   "support",
+   "review"
+  ],
+  "url": "https://wiki.eduuni.fi/spaces/CSCTTV/pages/371311640/Using%2Bthe%2BReading%2BInterface%2Bof%2Bthe%2BResearch%2BInformation%2BHub",
+  "resolved": "https://wiki.eduuni.fi/spaces/CSCTTV/pages/371311640/Using%2Bthe%2BReading%2BInterface%2Bof%2Bthe%2BResearch%2BInformation%2BHub",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 89291,
+  "sha256": "f178dce5df653e18f30a7ae478d66d6d46ab89219e9b858afcdadb5f38177af4",
+  "characters": 8412,
+  "sections": 15,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-002"
+  ],
+  "roles": [
+   "workbook"
+  ],
+  "url": "https://research.fi/en/service-info",
+  "resolved": "https://research.fi/en/service-info",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 118120,
+  "sha256": "22cceeab74ad609853fd458735cbd8d12ca6021185ddc56aab19b857b208768e",
+  "characters": 17623,
+  "sections": 40,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0034"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0038"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.data.gov.in/catalog/company-master-data",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0057"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.data.gov.in/catalog/real-time-air-quality-index",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy unavailable or host rate limited",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0064"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.data.gov.in/help",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0073"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://pypi.org/project/mospi-esankhyiki/",
+  "resolved": "https://pypi.org/project/mospi-esankhyiki/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 114044,
+  "sha256": "c3eac59a525c211cdb6ecce9d20bc1d28e968d4344c26b91a49f35a650c8418b",
+  "characters": 16599,
+  "sections": 56,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0084"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://cdn.apisetu.gov.in/portal/assets/SOP-APISETU.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "api-0164"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://en.ilmatieteenlaitos.fi/open-data-manual",
+  "resolved": "https://en.ilmatieteenlaitos.fi/open-data-manual",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 186030,
+  "sha256": "57b8baac60dd705b4af09e83137ca6eca07ba5c0c5cad005a9e30fb7732016b8",
+  "characters": 5639,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-1096"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://github.com/razorpay/ifsc/wiki/API",
+  "resolved": "https://github.com/razorpay/ifsc/wiki/API",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 168475,
+  "sha256": "b27fe7dbdfd839f6e9c06508e38965629656b9322604a3d3f322b11b3aa524dd",
+  "characters": 2121,
+  "sections": 8,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "community-6"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://github.com/ONDC-Official/ONDC-RET-Specifications",
+  "resolved": "https://github.com/ONDC-Official/ONDC-RET-Specifications",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 203677,
+  "sha256": "993224f8320e327162ba744fea206e575faadbad18cea0b88a75ecb0c8afd6eb",
+  "characters": 2492,
+  "sections": 5,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "in-ondc-mobility"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://github.com/ONDC-Official/mobility-specification",
+  "resolved": "https://github.com/ONDC-Official/mobility-specification",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 223786,
+  "sha256": "8a4d8bbfd4b3e9190819b349e2be437b3ca2237bcd882c49e1d1da435f97347c",
+  "characters": 3050,
+  "sections": 9,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-003"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://metax.fairdata.fi/v3/docs/user-guide/datasets-api/",
+  "resolved": "https://metax.fairdata.fi/v3/docs/user-guide/datasets-api/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 86969,
+  "sha256": "48617f0d05c864633e97f1091fef48e7f6385162d226a8783b6eb905212d221e",
+  "characters": 18255,
+  "sections": 21,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-005"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.kiwi.fi/spaces/Finna/pages/53839221/Finna%2BAPI%2Bin%2BEnglish",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Documentation returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-008-1"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/ptv-tietojen-hyodyntaminen-ja-integraatiot/tekninen-dokumentaatio-integraation-toteuttajalle-versio-12",
+  "resolved": "https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/ptv-tietojen-hyodyntaminen-ja-integraatiot/tekninen-dokumentaatio-integraation-toteuttajalle-versio-12",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 418598,
+  "sha256": "620e4f245a17b414109dcf7eda5f532555fb19ee8a8555fdd508f22bfeb470c5",
+  "characters": 4393,
+  "sections": 11,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-fi-010"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://github.com/Opetushallitus/konfo-backend",
+  "resolved": "https://github.com/Opetushallitus/konfo-backend",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 296450,
+  "sha256": "94cbad9000b59e3a2f758b4facdce17ad3069e89baa74dfc78a5cd9494e7afe2",
+  "characters": 7631,
+  "sections": 17,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-004"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1825145",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 403",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-006"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63268",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Robots policy returned HTTP 418",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-008"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://portal.amfiindia.com/spages/NAVAll.txt",
+  "resolved": "https://portal.amfiindia.com/spages/NAVAll.txt",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Text",
+  "bytes": 1541272,
+  "sha256": "05c24cf31a6f522e1e1fa62c9cd14795d6a0ff6dcc2a7f36536cdc76343e7451",
+  "characters": 1517693,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-011"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://uidai.gov.in/images/E_UIDAI_Annual_Report_24-25.pdf",
+  "resolved": "https://uidai.gov.in/images/E_UIDAI_Annual_Report_24-25.pdf",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "PDF",
+  "bytes": 6262671,
+  "sha256": "809a3ec1ea6886a4d7bfa0670a033b0774a42230351c0519ff446ce2bcb0ca95",
+  "characters": 301832,
+  "sections": 0,
+  "operations": 0,
+  "pages": 179
+ },
+ {
+  "ids": [
+   "public-in-012"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://tinpan.proteantech.in/downloads/online-pan-verification/downloads/PAN%20Verification%20API%20Integration%20document%20V1.2.pdf",
+  "resolved": "https://tinpan.proteantech.in/downloads/online-pan-verification/downloads/PAN%20Verification%20API%20Integration%20document%20V1.2.pdf",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 35940,
+  "sha256": "16f9ad460f04930c6c7f0c49a167259a873e803cc92a8d86900fc1ded7568c7c",
+  "characters": 302,
+  "sections": 1,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-015"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://development.docs.rbihub.in/unified-lending-interface/getting-started/onboarding",
+  "resolved": "https://development.docs.rbihub.in/unified-lending-interface/getting-started/onboarding",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "Thin or script-only",
+  "bytes": 15017,
+  "sha256": "3ea634d545d1987e21190e95a73e5f0fe8be04897845db5ae5155e5d05d7fcca",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-016-3"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.digilocker.gov.in/web/partners/partner-faq",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "TLS verification failed",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-025-3"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://wiki.transportstack.in/docs/models/bus/",
+  "resolved": "https://wiki.transportstack.in/docs/models/bus/",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 42224,
+  "sha256": "21bbb271745ed30604f938125c91575265c6cd9f42e0e84ba9ae07f3230753b5",
+  "characters": 4738,
+  "sections": 15,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-027"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://lokdhaba.ashoka.edu.in/static/media/2022Feb12LokDhabaCodebook.21040cf7.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Fetch failed (ConnectionRefusedError)",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-029"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzPKLkuiExxOKadAHYzWQYglpeBXSsnQZZ9%2F7T4x79iAb%2FMcJO%2FtkcY9OvHliAYouOxmQl8Js94vvlnd69j%2Fttcg%3D%3D",
+  "resolved": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzPKLkuiExxOKadAHYzWQYglpeBXSsnQZZ9%2F7T4x79iAb%2FMcJO%2FtkcY9OvHliAYouOxmQl8Js94vvlnd69j%2Fttcg%3D%3D",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "PDF",
+  "bytes": 509816,
+  "sha256": "1cf3128a7ede2955175a11ac520cd72c9f5118b9d5950bd06338ea2173ffe9b7",
+  "characters": 8264,
+  "sections": 0,
+  "operations": 0,
+  "pages": 4
+ },
+ {
+  "ids": [
+   "public-in-033"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.indiacode.nic.in/help/userGuide.pdf",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "Cannot verify robots policy after redirect",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-in-036-1"
+  ],
+  "roles": [
+   "provider"
+  ],
+  "url": "https://www.eprocure.gov.in/eprocure/app?page=FrontEndAdvancedSearch&service=page",
+  "resolved": "https://www.eprocure.gov.in/eprocure/app?page=FrontEndAdvancedSearch&service=page",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 2582,
+  "sha256": "02c4b47d7dc210c0371408985c50a1e00fda33a43b976d59998b41f1100df15a",
+  "characters": 401,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-no-005-2"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://data.norge.no/nb/data-services/062489ae-3a21-3b07-ac69-62126f9c8b7e/api-for-utdanningsdirektoratets-statistikkbank",
+  "resolved": "",
+  "date": "2026-12-23",
+  "result": "TLS verification failed",
+  "content": "",
+  "bytes": 0,
+  "sha256": "",
+  "characters": 0,
+  "sections": 0,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-004"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-skolenhetsregistret",
+  "resolved": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-skolenhetsregistret",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "HTML",
+  "bytes": 108775,
+  "sha256": "9f7bcf0685809bd803fae559b1f9ec9c20eaf32d2ba81eda53eeb54ffd7b0b5e",
+  "characters": 6620,
+  "sections": 7,
+  "operations": 0,
+  "pages": 0
+ },
+ {
+  "ids": [
+   "public-se-010-1"
+  ],
+  "roles": [
+   "review"
+  ],
+  "url": "https://jobsearch.api.jobtechdev.se/swagger.json",
+  "resolved": "https://jobsearch.api.jobtechdev.se/swagger.json",
+  "date": "2026-12-23",
+  "result": "fetched",
+  "content": "OpenAPI",
+  "bytes": 27348,
+  "sha256": "ff88ec40b2c823af914e05980359a9b3adb44f1a43855de1c1fe688b072b61f0",
+  "characters": 27317,
+  "sections": 0,
+  "operations": 4,
+  "pages": 0
+ }
+]

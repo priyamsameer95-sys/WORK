@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-23",
+  "test": "ChatGPT in-app browser, localhost:8796/checks, default public GET, direct hostedRead and response parsing",
+  "passed": {
+    "public-dk-002": "https://admin.opendata.dk/api/3/action/package_search?q=cykel&rows=1&fl=title,name",
+    "api-0121": "https://api.statbank.dk/v1/data/FOLK1A/JSONSTAT?lang=en&Tid=2024K1&OMR%C3%85DE=000",
+    "api-0119": "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items?parameterId=temp_dry&limit=1&sortorder=observed,DESC",
+    "api-0158": "https://data.europa.eu/sparql?query=SELECT%20%3Fdataset%20WHERE%20%7B%3Fdataset%20a%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23Dataset%3E%7D%20LIMIT%202&format=application%2Fsparql-results%2Bjson",
+    "public-fi-006": "https://api.finto.fi/rest/v1/yso/search?query=koulu*&lang=fi&maxhits=2",
+    "api-0166": "https://pxdata.stat.fi/pxweb/api/v1/en/StatFin/?query=population",
+    "public-fi-008-2": "https://api.hankeikkuna.fi/api/v2/teemat",
+    "api-0164": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Asimple&place=Helsinki&parameters=t2m&timestep=60&starttime=2026-06-01T08%3A00%3A00Z&endtime=2026-06-01T10%3A00%3A00Z",
+    "public-fi-010": "https://opintopolku.fi/konfo-backend/external/search/koulutukset?keyword=matematiikka&size=1&lng=fi",
+    "community-1096": "https://ifsc.razorpay.com/HDFC0CAGSBK",
+    "public-in-010-2": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=IN&page%5Bnumber%5D=1&page%5Bsize%5D=1",
+    "community-2473": "https://api.postalpincode.in/pincode/110001",
+    "public-in-034": "https://indiandataproject.org/data/budget/2025-26/summary.json",
+    "public-no-005-1": "https://data.udir.no/kl06/v201906/laereplaner-lk20/NOR01-06",
+    "api-0221": "https://data.ssb.no/api/pxwebapi/v2/tables?lang=en&pageNumber=1&pageSize=3",
+    "api-0319": "https://admin.dataportal.se/sparql?query=SELECT%20%3Fservice%20WHERE%20%7B%3Fservice%20a%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23DataService%3E%7D%20LIMIT%202",
+    "public-se-003": "https://api.skolverket.se/syllabus/v1/subjects/GRGRMAT01",
+    "public-se-005": "https://api.skolverket.se/planned-educations/v4/compact-education-events?page=0&size=2",
+    "public-se-007": "https://api.researchdata.se/oai-pmh?verb=ListMetadataFormats",
+    "api-0255": "https://statistikdatabasen.scb.se/api/v2/tables?lang=en&query=education&pageNumber=1&pageSize=3",
+    "public-se-010-1": "https://jobsearch.api.jobtechdev.se/search?q=systemutvecklare&limit=0",
+    "public-se-010-2": "https://links.api.jobtechdev.se/joblinks?q=systemutvecklare&limit=0",
+    "public-se-011": "https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/16/lat/58/data.json?timeseries=3&parameters=air_temperature,wind_speed"
+  }
+}

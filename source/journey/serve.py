@@ -24,6 +24,8 @@ FILES = {
     '/index.html': ('index.html', 'text/html'),
     '/datasets.js': ('datasets.js', 'text/javascript'),
     '/preview.js': ('preview.js', 'text/javascript'),
+    '/illustrations/monet-16568.jpg': ('source/journey/artwork_samples/monet-16568.jpg', 'image/jpeg'),
+    '/illustrations/monet-16571.jpg': ('source/journey/artwork_samples/monet-16571.jpg', 'image/jpeg'),
     '/preview.css': ('preview.css', 'text/css'),
     '/artwork.css': ('artwork.css', 'text/css'),
     '/fonts/inter.woff2': ('fonts/inter.woff2', 'font/woff2'),
@@ -77,7 +79,9 @@ def check_url(url):
                 or not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host)
                 or host.endswith(('.local', '.internal', '.localhost', '.lan', '.home.arpa'))
                 or re.search(r'[\x00-\x20\x7f\\{}]', url)
-                or any(k not in ('possession_code','possession_holding_code') and re.search(r'(?i)(?:key|token|secret|password|signature|auth|credential|session)', k)
+                or any(k not in ('possession_code','possession_holding_code')
+                       and not (host == 'opintopolku.fi' and p.path == '/konfo-backend/external/search/koulutukset' and k == 'keyword')
+                       and re.search(r'(?i)(?:key|token|secret|password|signature|auth|credential|session)', k)
                        for k, _ in parse_qsl(p.query, keep_blank_values=True))):
             raise ValueError
         return host
@@ -620,7 +624,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def send_bytes(self, status, body, mime, retry=None):
         self.send_response(status)
-        self.send_header('Content-Type', mime if mime == 'font/woff2' else mime + '; charset=utf-8')
+        self.send_header('Content-Type', mime if mime in ('font/woff2', 'image/jpeg') else mime + '; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')

@@ -1,0 +1,39 @@
+환자 교육정도	educational attainment
+환자수	patient counts
+환자 직업	occupations
+환자 음주여부	alcohol consumption
+환자 현재 흡연 여부	current smoking status
+환자 과거 흡연 여부	prior smoking status
+환자 고혈압 병력 여부	history of high blood pressure
+환자 당뇨병 병력 여부	history of diabetes
+환자 결핵 병력 여부	history of tuberculosis
+환자 간질환 병력 여부	history of liver disease
+환자 암 병력 여부	prior cancer history
+환자 심장질환 병력 여부	history of heart disease
+세부진단 종류별	detailed diagnosis types
+수술 종류별	surgery types
+진단검사 종류별	diagnostic test types
+영상검사 종류별	imaging test types
+항암 치료 주성분별	active ingredients in cancer therapy
+방사선 치료처방 종류별	radiotherapy prescription types
+항암 치료 목적별	treatment goals
+시술검사 종류별	procedure and examination types
+면역병리 종류별	immunopathology categories
+마취 종류별	anesthesia types
+면역병리 HMLH1검사결과	HMLH1 test results
+면역병리 HMSH2 검사결과	HMSH2 test results
+분자병리 MSI 검사결과코드	MSI result codes
+분자병리 KRASMUTATION 검사결과	KRAS mutation test results
+분자병리 NRASMUTATION 검사결과	NRAS mutation test results
+기관지내시경검사 종류별	bronchoscopy types
+폐기능 검사 종류별	lung function tests
+분자병리 종류별	molecular pathology categories
+외과병리 병리학적 병기값	pathological staging
+혈액제제 종류별	blood product types
+항암치료 주성분	active ingredients in cancer therapy
+방사선 치료 종류별	radiotherapy types
+합병증진단합병증 종류별	complication types
+간질환 치료 성분별	ingredients in liver disease treatments
+외과병리검사 구분별	surgical pathology categories
+세포병리 종류별	cytopathology categories
+신경혈관다발보존 종류별	neurovascular bundle preservation categories

@@ -326,7 +326,8 @@ def _headers(i):
     if i == 170:
         return {"User-Agent": "CommonIndices/2.0"}
     if i in (363, 364):
-        return {"PageSize": "3", "PageNumber": "1"}
+        from request_rules import NSW_HEADERS
+        return NSW_HEADERS.copy()
     if i in (156, 193, 353):
         return {"Accept": "application/json"}
     if i == 244:

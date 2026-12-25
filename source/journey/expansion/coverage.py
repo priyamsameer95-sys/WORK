@@ -10,6 +10,7 @@ def summarize(dest,db,extension,additional):
     places=[geo['names'][i] for i in base64.b64decode(geo['api'])]
     countries=defaultdict(Counter)
     counts=Counter()
+    public_items=extension.get('publicItems',{})
     with (dest/'Tester-coverage.csv').open(encoding='utf-8-sig') as f:
         for i,r in enumerate(csv.DictReader(f)):
             if r['Visibility']!='Searchable':continue
@@ -18,11 +19,20 @@ def summarize(dest,db,extension,additional):
                 assert core[i]==key
                 access=db['api'][key][6]
                 labels={places[i]}|{geo['names'][j] for j in geo['secondary']['api'].get(str(i),[])}
+                primary=places[i]
             else:
                 item=additional[i-len(core)]
                 assert item['id']==key
                 labels={item['country'] or 'Unspecified'}
+                primary=item['country'] or 'Unspecified'
                 access='No API key required' if item['auth']=='No key' else 'Other'
+            # Match the reviewed card overlay in expansion/catalog.js. Replacing
+            # the primary country must preserve any secondary country matches.
+            if key in public_items:
+                overlay=public_items[key]
+                access=overlay['access']
+                labels.discard(primary)
+                labels.add(overlay['country'] or 'Unspecified')
             mode=r['Tester']
             for label in labels:
                 c=countries[label or 'Unspecified']

@@ -1,0 +1,577 @@
+{
+  "community-192": {
+    "status": "docs",
+    "url": "https://vedicscriptures.github.io/docs/upanishads/",
+    "date": "2026-12-22",
+    "purpose": "Browse Sanskrit records across the 108 works in the Muktika collection.",
+    "concepts": [
+      [
+        "Isha",
+        "Find the first work in the catalog."
+      ],
+      [
+        "Kena",
+        "Browse the second work in the collection."
+      ]
+    ]
+  },
+  "community-685": {
+    "status": "docs",
+    "url": "https://www.qrtag.net/api/",
+    "date": "2026-12-22",
+    "purpose": "Embed a QR code for a web page.",
+    "inputs": [
+      [
+        "url",
+        "Specify the page the QR code should open."
+      ],
+      [
+        "size",
+        "Choose the size in the image path."
+      ]
+    ],
+    "outputs": [
+      [
+        "PNG",
+        "Request a raster image."
+      ],
+      [
+        "SVG",
+        "Choose a scalable image."
+      ]
+    ],
+    "note": "The API image cache lasts three days according to the provider."
+  },
+  "community-2415": {
+    "status": "docs",
+    "url": "https://fakerapi.it/",
+    "date": "2026-12-22",
+    "purpose": "Fill a prototype with fictional JSON records.",
+    "inputs": [
+      [
+        "_locale",
+        "Set the language of generated content."
+      ],
+      [
+        "_quantity",
+        "Choose the number of rows, up to 1,000."
+      ]
+    ],
+    "note": "The current examples use version 2."
+  },
+  "community-2782": {
+    "status": "docs",
+    "url": "https://kubernetes.io/docs/concepts/overview/kubernetes-api/",
+    "date": "2026-12-22",
+    "purpose": "Understand how Kubernetes identifies a resource before reading its definition.",
+    "concepts": [
+      [
+        "API group",
+        "Choose the group containing the resource."
+      ],
+      [
+        "Resource type",
+        "Identify the kind of object."
+      ],
+      [
+        "Namespace",
+        "Choose a namespace for namespaced objects."
+      ],
+      [
+        "Name",
+        "Locate an individual resource."
+      ]
+    ]
+  },
+  "community-2434": {
+    "status": "docs",
+    "url": "https://robohash.org/",
+    "date": "2026-12-22",
+    "purpose": "Generate illustrated avatars from a short text label.",
+    "concepts": [
+      [
+        "Input",
+        "Use a fictional text label such as demo-42."
+      ],
+      [
+        "Output",
+        "Use the generated image as an avatar."
+      ]
+    ],
+    "note": "Keep private information out of image URLs."
+  },
+  "community-2096": {
+    "status": "docs",
+    "url": "https://newton.vercel.app/",
+    "date": "2026-12-22",
+    "purpose": "Show how a polynomial can be factored.",
+    "inputs": [
+      "operation",
+      "expression"
+    ],
+    "outputs": [
+      "result"
+    ],
+    "sample": {
+      "operation": "factor",
+      "expression": "x^2 - 1",
+      "result": "(x - 1) (x + 1)"
+    },
+    "note": "A worked algebra example from the provider."
+  },
+  "community-1897": {
+    "status": "docs",
+    "url": "https://microlink.io/index.md",
+    "date": "2026-12-22",
+    "purpose": "Choose a format for preserving a web page.",
+    "concepts": [
+      [
+        "Markdown",
+        "Read the page as text with headings."
+      ],
+      [
+        "Screenshot",
+        "Capture the visual layout."
+      ],
+      [
+        "PDF",
+        "Keep a printable copy."
+      ],
+      [
+        "HTML",
+        "Work with the rendered page structure."
+      ]
+    ]
+  },
+  "community-1265": {
+    "status": "docs",
+    "url": "https://docs.pokemontcg.io/api-reference/cards/search-cards/",
+    "date": "2026-12-22",
+    "purpose": "Search for Pokémon cards and control which results appear first.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v2/cards",
+        "title": "Search cards",
+        "inputs": [
+          [
+            "q",
+            "Terms to match."
+          ],
+          [
+            "pageSize",
+            "Maximum of 250 cards per page."
+          ],
+          [
+            "orderBy",
+            "Choose the fields used for sorting."
+          ]
+        ]
+      }
+    ],
+    "note": "The project homepage now identifies the service as part of Scrydex. Confirm current access before connecting."
+  },
+  "community-20": {
+    "status": "docs",
+    "url": "https://alexwohlbruck.github.io/cat-facts/docs/endpoints/facts.html",
+    "date": "2026-12-22",
+    "purpose": "Pick an animal and request one or several facts.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/facts/random",
+        "title": "Draw random facts",
+        "inputs": [
+          [
+            "animal_type",
+            "Choose an animal. The default is cat."
+          ],
+          [
+            "amount",
+            "Request up to 500 facts. One fact returns an object. Several return an array."
+          ]
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/facts/:factID",
+        "title": "Look up one fact",
+        "inputs": [
+          "factID"
+        ]
+      }
+    ]
+  },
+  "community-540": {
+    "status": "docs",
+    "url": "https://cdnjs.com/api",
+    "date": "2026-12-22",
+    "purpose": "Find files for a website from the cdnjs library catalog.",
+    "concepts": [
+      [
+        "JavaScript",
+        "Identify a script dependency."
+      ],
+      [
+        "CSS",
+        "Find stylesheets for the page."
+      ],
+      [
+        "Fonts",
+        "Locate web fonts."
+      ]
+    ],
+    "note": "The public catalog reference indicates no authentication requirement."
+  },
+  "community-677": {
+    "status": "docs",
+    "url": "https://learning.postman.com/docs/developer/postman-api/intro-api/",
+    "date": "2026-12-22",
+    "purpose": "Organize API checks in a development workflow.",
+    "concepts": [
+      [
+        "Collections",
+        "Group requests for one service."
+      ],
+      [
+        "Environments",
+        "Manage settings for different deployments."
+      ],
+      [
+        "Monitors",
+        "Manage recurring checks."
+      ]
+    ]
+  },
+  "community-783": {
+    "status": "docs",
+    "url": "https://github.com/meetDeveloper/freeDictionaryAPI",
+    "date": "2026-12-22",
+    "purpose": "Build a word lookup that separates pronunciation from meaning.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v2/entries/en/{word}",
+        "title": "Look up an English word",
+        "inputs": [
+          [
+            "word",
+            "Enter one word, such as bliss."
+          ]
+        ],
+        "outputs": [
+          [
+            "phonetics",
+            "Pronunciation entries."
+          ],
+          [
+            "meanings",
+            "Definitions grouped by usage."
+          ],
+          [
+            "partOfSpeech",
+            "The grammatical role within a meaning."
+          ]
+        ]
+      }
+    ]
+  },
+  "community-795": {
+    "status": "docs",
+    "url": "https://www.mediawiki.org/wiki/API:Search",
+    "date": "2026-12-22",
+    "purpose": "Find Wiktionary pages by matching a term in titles or page text.",
+    "inputs": [
+      [
+        "srsearch",
+        "Word or phrase to find."
+      ],
+      [
+        "srlimit",
+        "Number of pages to return, ten by default."
+      ],
+      [
+        "sroffset",
+        "Continue a previous search."
+      ]
+    ],
+    "note": "The MediaWiki reference describes the search module. A wiki’s search configuration can affect results."
+  },
+  "community-1208": {
+    "status": "docs",
+    "url": "https://github.com/odota/core",
+    "date": "2026-12-22",
+    "purpose": "See where OpenDota gets its match data.",
+    "concepts": [
+      [
+        "Valve WebAPI",
+        "One source of game data."
+      ],
+      [
+        "Replay files",
+        "Automated analysis of .dem files supplies additional match details."
+      ]
+    ]
+  },
+  "community-1224": {
+    "status": "docs",
+    "url": "https://github.com/genshindev/api",
+    "date": "2026-12-22",
+    "purpose": "Browse static information about game characters and other entities.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/:type",
+        "title": "List available entries",
+        "inputs": [
+          "type"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/:type/all",
+        "title": "Read all entries for a type",
+        "inputs": [
+          "type",
+          "lang"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/:type/:id",
+        "title": "Read one entry",
+        "inputs": [
+          "type",
+          "id"
+        ]
+      }
+    ],
+    "note": "The fan project supplies catalog data and cannot interact with a running game."
+  },
+  "community-1246": {
+    "status": "docs",
+    "url": "https://docs.magicthegathering.io/",
+    "date": "2026-12-22",
+    "purpose": "Look up cards and sets in the legacy Magic card catalog.",
+    "concepts": [
+      [
+        "Cards",
+        "Browse /cards or use /cards/:id for one record."
+      ],
+      [
+        "Sets",
+        "Browse /sets or inspect one set by ID."
+      ]
+    ],
+    "note": "The provider has deprecated this API. Check its migration notice before choosing it for a project."
+  },
+  "community-1292": {
+    "status": "docs",
+    "url": "https://tcgdex.dev/rest/cards",
+    "date": "2026-12-22",
+    "purpose": "Find matching trading cards and browse results in smaller groups.",
+    "concepts": [
+      [
+        "Filter",
+        "Match a card name such as Furret."
+      ],
+      [
+        "Sort",
+        "Choose the order of matching cards."
+      ],
+      [
+        "Pagination",
+        "Move through groups of results."
+      ]
+    ]
+  },
+  "community-1707": {
+    "status": "docs",
+    "url": "https://docs.cohere.com/reference/chat",
+    "date": "2026-12-22",
+    "purpose": "Send a conversation to a model and inspect its response.",
+    "operations": [
+      {
+        "method": "POST",
+        "path": "/v2/chat",
+        "title": "Chat with a model",
+        "inputs": [
+          [
+            "model",
+            "The model to use."
+          ],
+          [
+            "messages",
+            "A series of messages with roles and content."
+          ]
+        ],
+        "outputs": [
+          "id",
+          "message"
+        ]
+      }
+    ]
+  },
+  "community-1967": {
+    "status": "docs",
+    "url": "https://shields.io/badges/static-badge",
+    "date": "2026-12-22",
+    "purpose": "Create a status badge with a message and color.",
+    "concepts": [
+      [
+        "Message only",
+        "Combine a message and color with a dash."
+      ],
+      [
+        "Label and message",
+        "Add a label before the message and color."
+      ],
+      [
+        "Style",
+        "Use the style option to change the badge appearance."
+      ]
+    ]
+  },
+  "community-2094": {
+    "status": "docs",
+    "url": "https://github.com/adsabs/adsabs-dev-api",
+    "date": "2026-12-22",
+    "purpose": "Build a research tool around the ADS literature catalog.",
+    "concepts": [
+      [
+        "Search",
+        "Find records in the literature index."
+      ],
+      [
+        "Metrics",
+        "Look up statistics about publications."
+      ],
+      [
+        "Export",
+        "Prepare records for use in another tool."
+      ],
+      [
+        "Libraries",
+        "Work with saved collections."
+      ]
+    ]
+  },
+  "community-2407": {
+    "status": "docs",
+    "url": "https://wger.readthedocs.io/en/latest/api/api.html",
+    "date": "2026-12-22",
+    "purpose": "Browse available exercises or ingredients for a fitness app.",
+    "concepts": [
+      [
+        "Exercises",
+        "Browse the public list of exercises."
+      ],
+      [
+        "Ingredients",
+        "Review public ingredient entries."
+      ],
+      [
+        "Pagination",
+        "Work through one group of records at a time."
+      ]
+    ],
+    "note": "The version 2 API uses JSON by default. Access to personal records requires authentication."
+  },
+  "community-2461": {
+    "status": "docs",
+    "url": "https://docs.libretranslate.com/api/operations/translate/",
+    "date": "2026-12-22",
+    "purpose": "Translate one phrase or a group of phrases.",
+    "operations": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "title": "Translate text",
+        "inputs": [
+          [
+            "q",
+            "Text to translate, as a string or list."
+          ],
+          [
+            "source",
+            "Language code, or auto for detection."
+          ],
+          [
+            "target",
+            "Language code for the translation."
+          ]
+        ]
+      }
+    ]
+  },
+  "community-2592": {
+    "status": "docs",
+    "url": "https://dev.bitly.com/api-reference/",
+    "date": "2026-12-22",
+    "purpose": "Create a shorter link and keep track of its original destination.",
+    "operations": [
+      {
+        "method": "POST",
+        "path": "/v4/shorten",
+        "title": "Shorten a URL",
+        "inputs": [
+          [
+            "long_url",
+            "The destination URL."
+          ]
+        ],
+        "outputs": [
+          [
+            "link",
+            "Short link."
+          ],
+          [
+            "long_url",
+            "Original destination."
+          ],
+          [
+            "created_at",
+            "When the link was made."
+          ]
+        ]
+      }
+    ],
+    "note": "Reference only. Generating a real link changes the provider account."
+  },
+  "community-2680": {
+    "status": "docs",
+    "url": "https://swapi.dev/documentation",
+    "date": "2026-12-22",
+    "purpose": "Inspect the fictional planet Tatooine and follow links to its residents.",
+    "outputs": [
+      "name",
+      "climate",
+      "diameter",
+      "orbital_period",
+      "residents"
+    ],
+    "sample": {
+      "name": "Tatooine",
+      "climate": "Arid",
+      "diameter": "10465",
+      "orbital_period": "304"
+    },
+    "note": "Selected fields from the provider’s first planet example."
+  },
+  "community-2682": {
+    "status": "docs",
+    "url": "https://github.com/graphql/swapi-graphql",
+    "date": "2026-12-22",
+    "purpose": "Explore the Star Wars API through a GraphQL interface.",
+    "concepts": [
+      [
+        "GraphQL schema",
+        "Inspect available data types."
+      ],
+      [
+        "GraphiQL",
+        "Try a query in the project explorer."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,1041 @@
+{
+  "public-in-019": {
+    "source": "https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/index.html",
+    "title": "Bhoonidhi API Specification",
+    "facts": [
+      "Obtain a token at /auth/token and send it as a bearer token in the Authorization header. Use GET /data/collections to find the collection ID for a satellite product.",
+      "Search /data/search with a date and bounding box over GET. For an irregular boundary, use POST with the collection IDs and a GeoJSON geometry in intersects. The maximum limit is 500."
+    ],
+    "limitation": "A scene in the search results may still require separate permission to download.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-020-1": {
+    "source": "https://nwic.gov.in/uploads/brochure/India-WRIS--WIMS-Pamphletpdf-52076f489a2eab174e8cb9db76c3c372.pdf#page=2",
+    "title": "India-WRIS & WIMS Pamphlet",
+    "facts": [
+      "WIMS collects water observations. India-WRIS displays them on maps and in time series, so you can see how groundwater or reservoir levels change at a location.",
+      "For a water-quality comparison, choose either surface water or groundwater and compare the same measurement, units and dates across stations."
+    ],
+    "limitation": "The NWIC guide describes the dashboards. It gives no general API request for retrieving all station readings.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-020-2": {
+    "source": "https://bhuvan-app1.nrsc.gov.in/gwis/",
+    "title": "About Bhuvan-Bhujal",
+    "facts": [
+      "The groundwater maps use satellite imagery at a scale of 1:50,000. Explore rock types, landforms and faults to understand why prospects differ between locations.",
+      "Check the survey period before using a map to describe present conditions."
+    ],
+    "limitation": "Access to estimated well depths and yields is restricted to authorized users.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "community-2473": {
+    "source": "https://www.postalpincode.in/Api-Details",
+    "title": "Postal PIN Code API",
+    "facts": [
+      "Use GET /pincode/110001 to find offices serving one PIN, or GET /postoffice/{branch} with a URL-encoded branch name to search in the opposite direction.",
+      "Read Status and Message in each response object before looping over PostOffice. Several offices can share a PIN, and an unsuccessful lookup can return a null list."
+    ],
+    "limitation": "This community service describes post offices. An office’s delivery status cannot confirm delivery to an individual address.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0036": {
+    "source": "https://data.gov.in/catalog/all-india-pincode-directory-through-webservice",
+    "title": "All India Pincode Directory (Through WebService)",
+    "facts": [
+      "The Department of Posts directory associates each office with a PIN, office type, delivery status and district or state.",
+      "Keep the circle, region and division when grouping offices. Retain all offices sharing a PIN to avoid discarding branches.",
+      "Read a page of records · Catalog labels include circlename, regionname, divisionname, officename, pincode. Check the API response for the exact spelling."
+    ],
+    "limitation": "The PIN directory shows five named office fields. The saved ID is independently referenced but remains unconfirmed by the current API page.",
+    "status": "guidance",
+    "contract": "unconfirmed",
+    "checked": "2026-12-23"
+  },
+  "public-in-022-1": {
+    "source": "https://lgdirectory.gov.in/",
+    "title": "LGD – Local Government Directory, Government of India",
+    "facts": [
+      "Use location codes to match the same administrative area across government systems even when names vary.",
+      "Use the district reports to connect development blocks to gram panchayats. Check the unmapped villages report when a village has no matching local body."
+    ],
+    "limitation": "The directory provides reports. A public API request for these reports has yet to be verified.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "api-0046": {
+    "source": "https://data.gov.in/catalog/local-government-directory-lgd",
+    "title": "Local Government Directory (LGD) | Open Government Data Platform India",
+    "facts": [
+      "Select the village and PIN code resource to link postal areas with villages. Choose the state or district resource for a higher-level lookup.",
+      "Check whether a record describes a revenue area or a governing body before joining it with another table. The catalog lists local bodies separately.",
+      "Local bodies and administrative coverage · Catalog labels include stateCode, stateNameEnglish, stateNameLocal, stateCensus2011Code, localBodyCode. Check the API response for the exact spelling.",
+      "Villages with PIN codes · Catalog labels include stateCode, stateNameEnglish, districtCode, districtNameEnglish, subdistrictCode. Check the API response for the exact spelling."
+    ],
+    "limitation": "The LGD catalog distinguishes five resources. API field casing is uncertain, particularly for states and districts. Mirrored files differ from the saved names.",
+    "status": "guidance",
+    "contract": "unconfirmed",
+    "checked": "2026-12-23"
+  },
+  "api-0077": {
+    "source": "https://censusindia.gov.in/census.website/en/data/api/documentation",
+    "title": "API Documentation | Government of India",
+    "facts": [
+      "Select the census year and table ID in the request path. For table PC11_C20, geo_level=0,1 selects India and the states. Age is a group code, with 999 describing unstated age.",
+      "Use fields to request a comma-separated list of columns and format to choose JSON or CSV. The default page contains up to 100 observations."
+    ],
+    "limitation": "The reference includes a development host. Confirm the current host before relying on this example in a live application.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0003": {
+    "source": "https://esankhyiki.mospi.gov.in/layout/swagger_user_aishe.yaml",
+    "title": "API for All India Survey on Higher Education (AISHE)",
+    "facts": [
+      "GET /api/aishe/getAisheRecords requires indicator_code from 1 to 9. Choose state_code=37 for the national total. The documented years run from 2017-18 through 2021-22.",
+      "Apply the gender filter only to indicators 3–6 and 9. Treat an asterisk in the result as a missing observation and preserve it separately from numeric zero.",
+      "Pages start at 1 with 10 records by default. The limit can be set from 1 to 200."
+    ],
+    "limitation": "MoSPI documents rate-limited guest access. A browser-origin request returned HTTP 403, so the example uses a saved response.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0028": {
+    "source": "https://esankhyiki.mospi.gov.in/layout/swagger_user_udise.yaml",
+    "title": "API for Unified District Information System for Education Plus (UDISE+)",
+    "facts": [
+      "GET /api/udise/getUdiseRecords requires indicator_code. To examine drinking water in schools, choose indicator_code=45 and select a source_of_drinking_water_code from 1 to 7.",
+      "The documented school years span 2018-19 to 2024-25. Pages start at 1 and default to 10 records. Use limit from 1 to 200 for a bounded page.",
+      "Leave viz_req unset for a paged response. Setting it to true bypasses pagination."
+    ],
+    "limitation": "MoSPI documents rate-limited guest access. A browser-origin request returned HTTP 403, so the example uses a saved response.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-025-1": {
+    "source": "https://static.investindia.gov.in/s3fs-public/2021-05/CoWINAPIGuidelinesFinal240521.pdf",
+    "title": "Guidelines for Integration of Co-WIN with Third-Party Applications",
+    "facts": [
+      "The 2021 guide separates public information lookups from protected services such as managing vaccination appointments.",
+      "The guide describes provider registration and a key for public API integrations. Protected services require additional approval."
+    ],
+    "limitation": "These historical guidelines cannot establish whether registration or appointment requests are available today.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-025-2": {
+    "source": "https://abdm.gov.in/strapicms/uploads/HIP_HIU_Guidelines_f85df336ec.pdf#page=8",
+    "title": "ABDM guidelines for health information providers, repositories, users and personal health record apps",
+    "facts": [
+      "Choose the Healthcare Professionals Registry to identify professionals and the Health Facility Registry to identify facilities. These registries serve different purposes.",
+      "The National Health Authority describes a sequence of applying to the sandbox, testing the integration and completing the review process before exiting the sandbox."
+    ],
+    "limitation": "Sandbox participation gives no permission to retrieve real patient records or use the production service.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-025-3": {
+    "source": "https://wiki.transportstack.in/docs/models/bus/",
+    "title": "Bus Data Ecosystem | Wiki Transport Stack",
+    "facts": [
+      "To build a route timetable, join routes.txt to trips.txt on route_id. Use trip_id to find each trip in stop_times.txt and sort the rows by stop_sequence.",
+      "Look up each stop_id in stops.txt to add the stop name and coordinates to the schedule."
+    ],
+    "limitation": "These files describe scheduled services. A working Delhi download and a live vehicle feed were not verified.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-026": {
+    "source": "https://sansad.in/ls/members",
+    "title": "List of Members · Lok Sabha",
+    "facts": [
+      "Choose the Lok Sabha term, open All Members and filter by name. Compare members by state, constituency, party and number of terms.",
+      "Use the separate list of vacant constituencies to account for seats without a current member."
+    ],
+    "limitation": "The member list is loaded dynamically. An empty initial page cannot establish the number of serving members or a public API address.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-027": {
+    "source": "https://lokdhaba.ashoka.edu.in/static/media/2022Feb12LokDhabaCodebook.21040cf7.pdf#page=3",
+    "title": "Lok Dhaba Codebook v2.0",
+    "facts": [
+      "Use Election_Type to distinguish general elections (GE) and state assembly elections (AE). Keep the state, Assembly_No and Constituency_No together to identify a seat in an election.",
+      "Use Poll_No=0 for the scheduled election. Positive values distinguish by-elections, so counting them separately avoids counting the same seat twice."
+    ],
+    "limitation": "The codebook covers a research dataset with elections from 1962. Check the version and field coverage before comparing affidavit information over time.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-028": {
+    "source": "https://www.myneta.info/LokSabha2024/",
+    "title": "List of Constituencies (State Wise) · Lok Sabha 2024 Election Candidate Information",
+    "facts": [
+      "Choose a state and then a constituency to explore the 2024 candidate disclosures analyzed by the Association for Democratic Reforms.",
+      "The site reports candidates and winners separately. Choose the same group for both the numerator and denominator when calculating a percentage."
+    ],
+    "limitation": "These are historical election disclosures. They do not verify anyone’s current circumstances.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-029": {
+    "source": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzPKLkuiExxOKadAHYzWQYglpeBXSsnQZZ9%2F7T4x79iAb%2FMcJO%2FtkcY9OvHliAYouOxmQl8Js94vvlnd69j%2Fttcg%3D%3D#page=1",
+    "title": "ECI releases granular data of Lok Sabha elections 2024 and four simultaneous state assembly elections",
+    "facts": [
+      "The Election Commission lists 42 statistical reports for the 2024 Lok Sabha election and 14 for each simultaneous assembly election in Andhra Pradesh, Arunachal Pradesh, Odisha and Sikkim.",
+      "Select the election and constituency level before comparing turnout or vote share. A parliamentary constituency and an assembly constituency cover different electorates."
+    ],
+    "limitation": "This release describes published statistical reports. It does not establish an API for live counting trends.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-030": {
+    "source": "https://github.com/tcpd/ias-release",
+    "title": "Indian Administrative Services Dataset v1.2",
+    "facts": [
+      "Use ias-profile.csv to count officers by cohort, ias-education.csv for qualifications and ias-experience.csv for postings. An officer may appear in multiple education or experience rows.",
+      "For the 1951–2020 series, check the exceptions in TCPD-IAS-codebook_v1-2.pdf before interpreting gaps."
+    ],
+    "limitation": "This release was refreshed in December 2021. The project specifies noncommercial use and requests a citation.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-031": {
+    "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2276708&lang=1&reg=48",
+    "title": "IAS e-Civil List 2026",
+    "facts": [
+      "The 2026 release describes cadre, postings, qualifications and professional experience. Grouping records by cadre can help compare administrative staffing.",
+      "Retain the edition alongside any summary. Officers can move between postings after publication."
+    ],
+    "limitation": "This government announcement describes the directory. It provides no verified API or bulk roster download.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-032-1": {
+    "source": "https://registry.opendata.aws/indian-supreme-court-judgments/",
+    "title": "Indian Supreme Court Judgments – Registry of Open Data on AWS",
+    "facts": [
+      "The registry lists the S3 bucket indian-supreme-court-judgments in ap-south-1 with unsigned access. Start with the JSON or Parquet metadata to locate a judgment.",
+      "The 1950–2025 archive includes compressed ZIP files with English and regional language documents. Check the language before selecting a file."
+    ],
+    "limitation": "Dattam Labs maintains this archive. Follow the listed CC BY 4.0 attribution and check the original court record when citing a judgment.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-032-2": {
+    "source": "https://registry.opendata.aws/indian-high-court-judgments/",
+    "title": "Indian High Court Judgments – Registry of Open Data on AWS",
+    "facts": [
+      "The S3 bucket indian-high-court-judgments provides unsigned access to an archive spanning 25 High Courts. Filter the JSON or Parquet metadata by court first.",
+      "Select an individual PDF to read one judgment. TAR archives group documents for larger analyses."
+    ],
+    "limitation": "This is a Dattam Labs archive. Verify the judgment against the issuing court’s record before relying on it.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-033": {
+    "source": "https://www.indiacode.nic.in/help/userGuide.pdf#page=1",
+    "title": "Search Tips for Searching India Code",
+    "facts": [
+      "The default search combines words with AND and checks the text and metadata. Enter “National Waterways Act” in quotation marks to look for that exact phrase.",
+      "Use advanced search to narrow results when a phrase also appears in unrelated legislation."
+    ],
+    "limitation": "The guide explains how to use the website. It does not identify a public search API.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-034": {
+    "source": "https://indiandataproject.org/open-data",
+    "title": "Open Data API — Indian Data Project",
+    "facts": [
+      "The project describes 80 JSON endpoints across 11 subject areas without a login. Start with the Union Budget summary to compare total expenditure with the fiscal deficit.",
+      "For 2025–26, the project gives expenditure in crore rupees and the deficit as a percentage of GDP. Keep those units separate in charts and comparisons."
+    ],
+    "limitation": "The project compiles published government figures. The advertised endpoint count describes its catalog, and individual files may have different coverage.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-035": {
+    "source": "https://smartcities.data.gov.in/search/site",
+    "title": "Search | Smart Cities Mission Data Portal",
+    "facts": [
+      "Browse by city to find releases for one location or by sector to compare several cities. Open a catalog entry to identify its individual data resources.",
+      "Check the resource’s period and geographic coverage before comparing measurements from different city agencies."
+    ],
+    "limitation": "The portal loads results dynamically. A zero in the initial page does not confirm that a city has published no data. A general API remains unverified.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-036-1": {
+    "source": "https://eprocure.gov.in/cppp/sites/default/files/eproc/CPPP-FAQs.pdf#page=6",
+    "title": "FAQs related to CPPP",
+    "facts": [
+      "Use the organization name, city or product category to narrow tender notices on the Central Public Procurement Portal.",
+      "After a purchasing body updates Bid Awards, the award record can show the number of bids, contract value and award date."
+    ],
+    "limitation": "The original search link returned an expired session. The procurement FAQ covers portal searches without confirming a public bulk API.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-036-2": {
+    "source": "https://bidplus-global.gem.gov.in/",
+    "title": "GeM | All Bids on GeM",
+    "facts": [
+      "Search the global tender list by keyword and closing-date range. Use the evaluated or awarded filters to check a later stage of procurement.",
+      "Read closing times in Indian Standard Time. The portal advises allowing up to 15 minutes for changes to appear."
+    ],
+    "limitation": "This view covers global bids. It provides no verified API for the full GeM marketplace.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-dk-001": {
+    "source": "https://datavejviser.dk/om-datavejviser",
+    "title": "Alt om Datavejviser",
+    "facts": [
+      "Read /katalog.jsonld or /katalog.xml. Each page covers 100 datasets.",
+      "Use the page parameter for pagination and fq=publisher_name:Digitaliseringsstyrelsen to narrow the catalog to one publisher."
+    ],
+    "limitation": "Check the distribution link for file access. The catalog includes restricted resources.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0121": {
+    "source": "https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api",
+    "title": "StatBank API – Statistics Denmark",
+    "facts": [
+      "Discover table IDs with /v1/tables, then check their variables in /v1/tableinfo before requesting data.",
+      "The provider recommends a JSON POST. URL-encode selections when using GET."
+    ],
+    "limitation": "Results reflect the latest table revision. Retain a date with your extract.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-dk-005": {
+    "source": "https://forskningsportal.dk/about-data-documentation/download-data/download-publication-metadata/",
+    "title": "Download Publication Metadata – Research Portal Denmark",
+    "facts": [
+      "Choose the consolidated local export for deduplicated publications or export records by institution and year.",
+      "Download JSON arrays for processing or use DDF-MXD XML to retain the source fields."
+    ],
+    "limitation": "JSON includes only a subset of the metadata. The global database permits an export of publication identifiers only.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-dk-003": {
+    "source": "https://api.uddannelsesstatistik.dk/Code",
+    "title": "Uddannelsesstatistik · Code examples",
+    "facts": [
+      "Send the statistics query as a JSON body to POST /Api/v1/statistik.",
+      "The provider’s Python and C# examples pass the key in the Authorization header using the Bearer scheme."
+    ],
+    "limitation": "The walkthrough supplies placeholders. Prepare the query and obtain a provider key separately.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-dk-006-1": {
+    "source": "https://api.kb.dk/data/cop",
+    "title": "API Digital collections",
+    "facts": [
+      "Enter comma-separated search terms in the collection tool. Add earliest and latest dates in YYYY-MM-DD format to narrow the results.",
+      "Copy the generated JSON address for an app, or use the RSS, KML or MODS version for other tools."
+    ],
+    "limitation": "Use the search form to generate an address for the chosen format.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-dk-006-2": {
+    "source": "https://labs.statsbiblioteket.dk/labsapi/api/openapi.yaml",
+    "title": "labsapi · Royal Danish Library",
+    "facts": [
+      "Use /aviser/export/fields to export selected newspaper article fields. Set max=1 for a small first read.",
+      "The archive applies an age filter to the newspaper collection."
+    ],
+    "limitation": "This experimental interface uses OCR. Historical typefaces can introduce transcription mistakes.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0119": {
+    "source": "https://www.dmi.dk/friedata/dokumentation/meteorological-observation-api",
+    "title": "Meteorological Observation API | DMI",
+    "facts": [
+      "Find stations in the station collection. Use the observation collection for measured values.",
+      "For the latest reading, set limit=1 with sortorder=observed,DESC. Follow the next link to page through results."
+    ],
+    "limitation": "The default page limit is 1,000 objects. A response may be shorter than requested.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0089": {
+    "source": "https://data.europa.eu/api/hub/search/",
+    "title": "hub-search – OpenAPI Description",
+    "facts": [
+      "Pass a search term in q. Restrict filters to dataset when you need dataset descriptions instead of publishers or other resources.",
+      "To list datasets for one catalog, use the /datasets resource with the catalogue parameter."
+    ],
+    "limitation": "The search service returns metadata. Individual files are distributed separately.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0158": {
+    "source": "https://data.europa.eu/en/faq",
+    "title": "Frequently Asked Questions | data.europa.eu",
+    "facts": [
+      "Use the SPARQL manager to query the portal’s RDF graph.",
+      "The public service endpoint is https://data.europa.eu/sparql. The graph is synchronized with the catalog."
+    ],
+    "limitation": "A graph query reads the catalog’s descriptions. Follow each dataset’s distribution for its records.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-fi-004": {
+    "source": "https://api.vipunen.fi/api/v3/api-docs",
+    "title": "Vipunen API · v3.0",
+    "facts": [
+      "Request /api/resources first. Take one returned resource name and use it as the path input for that resource’s data request.",
+      "Apply FIQL filters to limit matching rows and use offset to move through large results."
+    ],
+    "limitation": "Dates in the query use UTC. The list of names contains no pupil counts.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-fi-006": {
+    "source": "https://api.finto.fi/rest/v1/swagger.json",
+    "title": "Finto REST API",
+    "facts": [
+      "Use lang=fi to match Finnish labels. Set maxhits to cap the result count and offset to page through matches.",
+      "Use unique=true to avoid counting the same concept twice when several labels match."
+    ],
+    "limitation": "The /{vocid}/search route matches terms inside a vocabulary. The separate /search route also documents labellang for returned labels.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-fi-002": {
+    "source": "https://wiki.eduuni.fi/spaces/CSCTTV/pages/371311640/Using%2Bthe%2BReading%2BInterface%2Bof%2Bthe%2BResearch%2BInformation%2BHub",
+    "title": "Using the Reading Interface of the Research Information Hub",
+    "facts": [
+      "After the registrar approves access, request an OAuth client-credentials token and attach it to the data request.",
+      "The provider returns JSON following the Research Information Hub data model."
+    ],
+    "limitation": "The authorization server changed in June 2024. Use the current address listed in the provider’s guide.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-dk-008": {
+    "source": "https://www.ft.dk/dokumenter/aabne_data",
+    "title": "Åbne data – Folketinget",
+    "facts": [
+      "Browse parliamentary records in the data browser before composing a query.",
+      "Use the OData 3.0 interface at oda.ft.dk to request records directly."
+    ],
+    "limitation": "Check the terms on the parliamentary open data page before redistributing records.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-fi-003": {
+    "source": "https://metax.fairdata.fi/v3/docs/user-guide/datasets-api/",
+    "title": "Datasets API – Fairdata Metax Documentation",
+    "facts": [
+      "Read persistent_identifier to identify a published dataset and access_rights to check its access conditions.",
+      "The actors field lists at least one creator and exactly one publisher."
+    ],
+    "limitation": "Drafts may have only a catalog and title. Metadata does not grant file access.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-fi-008-1": {
+    "source": "https://api.palvelutietovaranto.suomi.fi/swagger/v11/swagger.json",
+    "title": "PTV Open Api version 11",
+    "facts": [
+      "Request /api/v11/ServiceChannel/type/ServiceLocation to find physical service locations.",
+      "Choose Phone, WebPage, EChannel or PrintableForm to find a different way to use a service."
+    ],
+    "limitation": "These channel types refer to version 11. Check the current specification before switching versions.",
+    "status": "documentation",
+    "versionSource": "https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/ptv-tietojen-hyodyntaminen-ja-integraatiot/tekninen-dokumentaatio-integraation-toteuttajalle-versio-12",
+    "checked": "2026-12-23"
+  },
+  "api-0164": {
+    "source": "https://en.ilmatieteenlaitos.fi/open-data-manual",
+    "title": "Open data manual – Finnish Meteorological Institute",
+    "facts": [
+      "Use GetCapabilities to inspect the weather service, then ListStoredQueries with WFS version 2.0.0 to find available queries.",
+      "Choose the download service for machine-readable observations or forecasts."
+    ],
+    "limitation": "ListStoredQueries returns the query catalog. A separate request is needed for observations.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-no-001": {
+    "source": "https://data.norge.no/en/technical/api/sparql",
+    "title": "SPARQL API – Data.norge.no",
+    "facts": [
+      "Send a URL-encoded query parameter using GET or put a longer query in a POST request.",
+      "Use SELECT for rows, ASK for a yes or no result and CONSTRUCT for an RDF graph."
+    ],
+    "limitation": "Choose the production endpoint for catalog lookups. The documentation also shows a demonstration environment.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-no-002": {
+    "source": "https://github.com/BIBSYSDEV/nva-search-api",
+    "title": "BIBSYSDEV/nva-search-api",
+    "facts": [
+      "Search keys are case-insensitive. Different keys must all match a publication.",
+      "Use comma-separated free-text phrases to require more than one phrase in the result."
+    ],
+    "limitation": "The repository documents search behavior. It does not establish access to linked full texts.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-no-003": {
+    "source": "https://dbh.hkdir.no/static/files/dokumenter/api/api_dokumentasjon.pdf",
+    "title": "Dokumentasjon API – DBH",
+    "facts": [
+      "Build the query in the API client and copy the suggested tabell_id for the selected table.",
+      "Use only fields in groupBy for sortBy. Calculated totals cannot be used as filters."
+    ],
+    "limitation": "The public client anonymizes results. Institution-specific access requires a separate authorized integration.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "world-v3-b00f1b9bf19e74": {
+    "source": "https://info.dataverse.no/deposit/api/",
+    "title": "DataverseNO API – Programmatic access to the repository",
+    "facts": [
+      "Use https://dataverse.no/api/ as the base for catalog searches and metadata requests.",
+      "Follow the linked Dataverse API Guide for dataset search, then request files separately if permitted."
+    ],
+    "limitation": "Check the installed version in the repository footer. Account operations generally need an API token.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-no-005-1": {
+    "source": "https://www.udir.no/om-udir/data/kl06-grep/",
+    "title": "Kunnskapsløftet (databasen Grep) – Udir",
+    "facts": [
+      "Look up curriculum plans, subject codes and assessment rules in Grep.",
+      "Choose the REST interface for JSON or XML and the RDF interface for linked data queries."
+    ],
+    "limitation": "Grep covers school curricula. Use the separate statistics bank for school outcomes.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0221": {
+    "source": "https://www.ssb.no/en/api/pxwebapiv2",
+    "title": "Statbank Norway API user guide – SSB",
+    "facts": [
+      "Use a GET request in PxWebApi v2 to share the table selection as a URL.",
+      "Split large selections to keep each extract within 800,000 cells."
+    ],
+    "limitation": "The provider limits traffic to 30 requests per minute per IP address.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0216": {
+    "source": "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html",
+    "title": "Documentation for Open Data from the Central Coordinating Register for Legal Entities (CCR)",
+    "facts": [
+      "Search /api/enheter, then use /api/enheter/{orgnr} to retrieve one entity by organisation number.",
+      "Request /api/enheter/{orgnr}/roller separately for its registered roles."
+    ],
+    "limitation": "The organisations in the example responses are fictional.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0319": {
+    "source": "https://docs.dataportal.se/dcat/docs/sparql/",
+    "title": "SPARQL – Sveriges dataportal",
+    "facts": [
+      "Submit a SPARQL query to admin.dataportal.se/sparql and choose application/sparql-results+json for JSON results.",
+      "The publisher example uses SELECT DISTINCT and a limit of 1,000 to list publishers and their identifiers."
+    ],
+    "limitation": "The endpoint queries catalog metadata. Use each distribution link to get the underlying data.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-002": {
+    "source": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-utbildningstillfallen-susa-navet",
+    "title": "API för utbildningstillfällen (Susa-navet) – Skolverket",
+    "facts": [
+      "Look up education opportunities through the REST interface in JSON.",
+      "The provider refreshes the data daily."
+    ],
+    "limitation": "Use the service launched on 1 April 2026. The previous endpoint no longer receives updates.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-003": {
+    "source": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-laroplaner-kurs--och-amnesplaner",
+    "title": "API för läroplaner, kurs- och ämnesplaner – Skolverket",
+    "facts": [
+      "Retrieve subject, course or programme plans in JSON through the syllabus REST service.",
+      "Check the start date of a revision to choose which version applied to a course."
+    ],
+    "limitation": "A subject can have several published versions under different regulations.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-004": {
+    "source": "https://www.skolverket.se/om-skolverket/oppna-data/api-for-skolenhetsregistret",
+    "title": "API för skolenhetsregistret – Skolverket",
+    "facts": [
+      "Find a school unit and the organisation responsible for it in the daily register.",
+      "The register also includes providers and folk high schools authorized to award grades."
+    ],
+    "limitation": "School organisers supply the information. The register describes the current organisation.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-006-1": {
+    "source": "https://www.kb.se/namespace/swepub/mods-format-specification/SWP_MODS_3.pdf",
+    "title": "Swepub MODS format specification – version 3.0",
+    "facts": [
+      "Swepub collects publication metadata from contributing systems using OAI-PMH.",
+      "Encode MODS records in UTF-8 and omit empty XML elements when mapping local metadata."
+    ],
+    "limitation": "This document defines the record format. Publication lookup uses a separate interface.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-se-007": {
+    "source": "https://docs.researchdata.se/api/",
+    "title": "API for Researchdata.se",
+    "facts": [
+      "Harvest catalog metadata through https://api.researchdata.se/oai-pmh.",
+      "Choose oai_dc for Dublin Core, datacite for DataCite XML or dcat for Swedish DCAT-AP metadata."
+    ],
+    "limitation": "The provider describes its general REST API as under development.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-008": {
+    "source": "https://www.info.diva-portal.org/w/diva/for-medlemmar/systeminformation/hostning-av-diva/oai-pmh",
+    "title": "OAI-PMH – DiVA",
+    "facts": [
+      "Use ListMetadataFormats before harvesting. Select oai_dc for Dublin Core or swepub_mods for Swedish publication metadata.",
+      "Choose a set to narrow the records you harvest."
+    ],
+    "limitation": "Some sets cover individual institutions and others apply across DiVA.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0255": {
+    "source": "https://www.scb.se/en/services/open-data-api/pxwebapi/pxwebapi-2.0/",
+    "title": "PxWebApi v2 – Statistics Sweden",
+    "facts": [
+      "Use GET to save a table selection in the URL, or POST to submit the query.",
+      "Version 2 exposes more metadata and supports more advanced filtering expressions."
+    ],
+    "limitation": "The provider changed its URL structure in version 2. Rebuild requests from version 1.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-010-2": {
+    "source": "https://links.api.jobtechdev.se/swagger.json",
+    "title": "JobAd Links",
+    "facts": [
+      "Use GET /joblinks to search external job adverts by free text or occupation group.",
+      "Use published-after to limit results to ads posted after a chosen time."
+    ],
+    "limitation": "GET /ad/{id} can return 404 when the advert is missing.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-fi-005": {
+    "source": "https://www.kiwi.fi/spaces/Finna/pages/53839221/Finna%2BAPI%2Bin%2BEnglish",
+    "title": "Finna API (in English)",
+    "facts": [
+      "Search Finnish library, archive and museum metadata, including the national bibliography and discography.",
+      "Set facet[]=format with an empty lookfor value and limit=0 to discover format filters without retrieving records."
+    ],
+    "limitation": "Collections are limited to participating organisations. Check Finna’s API terms before reuse.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0166": {
+    "source": "https://stat.fi/media/uploads/org_en/avoindata/px-web_api-help.pdf",
+    "title": "Statistics Finland’s PxWeb API Help",
+    "facts": [
+      "Read /PXWeb/api/v1/en/StatFin to find table groups, then open a group to list its tables.",
+      "Use the .px table address to request a selection as CSV, JSON-stat2 or another supported format."
+    ],
+    "limitation": "The root response lists groups. Choose a table and its variables to see statistical values.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-fi-008-2": {
+    "source": "https://api.hankeikkuna.fi/api/api-docs",
+    "title": "Valtioneuvoston Hankeikkunan julkinen rajapinta 2.0",
+    "facts": [
+      "Use GET /api/v2/teemat to list the government project themes.",
+      "Use GET /api/v2/teemat/uuid/{teemaUuid} to look up one theme by its identifier."
+    ],
+    "limitation": "The theme list contains classifications. Project search is a separate POST operation at /api/v2/kohteet/haku.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-fi-010": {
+    "source": "https://opintopolku.fi/konfo-backend/swagger.yaml",
+    "title": "Studyinfo · External programme search",
+    "facts": [
+      "Use the external programme search with keyword and lng to find courses. Filter by opetuskieli to choose the teaching language.",
+      "Read the application periods of individual study options before showing an open or closed status."
+    ],
+    "limitation": "A programme can include options with different application periods. A search match alone does not establish current availability.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-no-005-2": {
+    "source": "https://data.norge.no/nb/data-services/062489ae-3a21-3b07-ac69-62126f9c8b7e/api-for-utdanningsdirektoratets-statistikkbank",
+    "title": "API for Utdanningsdirektoratets statistikkbank",
+    "facts": [
+      "The provider lists GET /api/rest/v2/Eksport/150/data as an example table export.",
+      "Use the linked query console to construct a query string for the selected table."
+    ],
+    "limitation": "The national catalog entry focuses on pupil surveys. Check the provider console for current table coverage.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-005": {
+    "source": "https://api.skolverket.se/planned-educations/v3/api-docs/--v4-active",
+    "title": "Planned Education API, status active – v4",
+    "facts": [
+      "Retrieve planned programmes with GET /v4/compact-education-events. Use typeOfSchooling to select gy or gyan.",
+      "Follow the page links in the response to see additional school units and study paths."
+    ],
+    "limitation": "Any prior-year statistics describe school units that offered the programme then. They are separate from planned places.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-006-2": {
+    "source": "https://bibliometri.swepub.kb.se/api/v2/apidocs/",
+    "title": "Swepub Bibliometrics API",
+    "facts": [
+      "Pass a Swepub record ID to GET /publications/{record_id} on the bibliometrics service.",
+      "The response describes the deduplicated publication using the Publication schema."
+    ],
+    "limitation": "The provider promises backward compatibility within a major version. Check the schema after a major version change.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-010-1": {
+    "source": "https://jobsearch.api.jobtechdev.se/swagger.json",
+    "title": "JobSearch API – Open AF job ads",
+    "facts": [
+      "Use q to match an advert’s headline, description or employer name.",
+      "Use qfields to include additional fields such as occupation, skill or location."
+    ],
+    "limitation": "The individual /ad/{id} lookup can return 404 when an advert cannot be found.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-se-011": {
+    "source": "https://opendata.smhi.se/metfcst/snow1gv1/examples",
+    "title": "Examples – SMHI Open Data Portal",
+    "facts": [
+      "The point forecast path takes longitude first and latitude second. Try lon/16/lat/58/data.json.",
+      "Use timeseries=3 and parameters=air_temperature,wind_speed for a short temperature and wind forecast."
+    ],
+    "limitation": "Use the polygon endpoint to check the forecast area before selecting coordinates.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-dk-002": {
+    "source": "https://docs.ckan.org/en/latest/api/",
+    "title": "API guide – CKAN",
+    "facts": [
+      "Use package_search with a q value to find catalog entries. Set rows to limit the number of matches returned.",
+      "Use package_show with a selected dataset’s id to read its full metadata."
+    ],
+    "limitation": "This is CKAN protocol guidance. The Danish catalog’s own package_search help could not be read.",
+    "status": "protocol",
+    "checked": "2026-12-23"
+  },
+  "public-fi-001": {
+    "source": "https://docs.ckan.org/en/latest/api/",
+    "title": "API guide – CKAN",
+    "facts": [
+      "Pass a search term in q to package_search. Use rows=0 to inspect counts without listing every match.",
+      "Check the success field even on HTTP 200. Read error when success is false."
+    ],
+    "limitation": "The Finnish catalog did not allow the automated check. These instructions describe the CKAN protocol only.",
+    "status": "protocol",
+    "checked": "2026-12-23"
+  },
+  "api-0064": {
+    "source": "https://www.data.gov.in/help",
+    "title": "Help | Open Government Data (OGD) Platform India",
+    "facts": [
+      "Sign in to generate an API key.",
+      "Choose a dataset that offers API access and use the resource URL provided for that dataset."
+    ],
+    "limitation": "This entry is a reusable OGD guide. No fixed dataset ID is appropriate. A historical official example illustrates the request pattern and response envelope.",
+    "status": "guidance",
+    "contract": "unconfirmed",
+    "checked": "2026-12-23"
+  },
+  "public-in-002-directory": {
+    "source": "https://directory.apisetu.gov.in/",
+    "title": "API Directory | API Setu",
+    "facts": [
+      "Search by service or narrow the directory by organization type, category and location.",
+      "Explore the curated use cases if you know the task but do not know the publisher."
+    ],
+    "limitation": "Finding an API in the directory does not grant permission to call it.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "api-0084": {
+    "source": "https://cdn.apisetu.gov.in/portal/assets/sop-apisetu-v1.pdf#page=30",
+    "title": "API Setu user manual · Consuming APIs",
+    "facts": [
+      "Choose Consume APIs in the partner portal and describe the intended use for consumer approval.",
+      "After approval, subscribe to the specific APIs. The publisher reviews that request separately."
+    ],
+    "limitation": "Check the approved service’s authentication instructions. Publishers can require different credentials.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0073": {
+    "source": "https://esankhyiki.mospi.gov.in/llms.txt",
+    "title": "eSankhyiki · Ministry of Statistics and Programme Implementation",
+    "facts": [
+      "Open the ARD manifest at /.well-known/ard.json to discover the portal’s machine-readable resources.",
+      "Follow the entry for the statistical product you want. For datasets with a Python client, check the product’s indicator definitions and filter codes."
+    ],
+    "limitation": "The manifest describes available resources. It does not contain all survey results.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-004": {
+    "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1825145",
+    "title": "NITI Aayog Launches the National Data & Analytics Platform",
+    "facts": [
+      "NDAP standardizes datasets from different government sectors so you can combine them for analysis.",
+      "Choose datasets covering the same places and periods before comparing their values."
+    ],
+    "limitation": "The government announcement explains the platform. It does not identify a public API endpoint.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "community-6": {
+    "source": "https://github.com/ONDC-Official/ONDC-RET-Specifications",
+    "title": "ONDC-RET-Specifications",
+    "facts": [
+      "Choose the retail model first. The project links B2B version 2.0.2 to release-2.0.2 and B2C exports version 2.0 to b2c_exports_2.0.",
+      "Compare payloads against the branch that matches the participant’s implementation."
+    ],
+    "limitation": "These examples describe protocol versions. The repository does not provide live ordering access.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "in-ondc-mobility": {
+    "source": "https://github.com/ONDC-Official/mobility-specification",
+    "title": "ONDC Mobility Specification",
+    "facts": [
+      "The mobility protocol adapts Beckn to exchanges between travel service buyers and providers.",
+      "Check the release before using a sample. The v1.0.0 entry pairs on-demand ride hailing with Beckn mobility 0.8.2. The project also describes a broader multimodal goal."
+    ],
+    "limitation": "Public specifications describe the exchange. They do not enable bookings.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "in-ondc-finance": {
+    "source": "https://ondc-official.github.io/ONDC-FIS-Specifications/",
+    "title": "ONDC Financial Services Developer Guide",
+    "facts": [
+      "Select the branch and flow, then expand a payload to see each field’s path, type, owner and required status.",
+      "Check the error set for the event and the responsible app, either the buyer app (BAP) or seller app (BPP)."
+    ],
+    "limitation": "The guide is a protocol viewer. No financial transaction or participant connection was tested.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-006": {
+    "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63268",
+    "title": "RBI releases Handbook of Statistics on the Indian Economy 2025-26",
+    "facts": [
+      "Use DBIE to find the time series behind tables in the RBI Handbook and other publications.",
+      "Record the edition, period and unit when comparing a published table with its updated series."
+    ],
+    "limitation": "RBI describes the data source in this release. It does not document a public query endpoint.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "community-1096": {
+    "source": "https://github.com/razorpay/ifsc/wiki/API",
+    "title": "Razorpay IFSC API documentation",
+    "facts": [
+      "Send GET https://ifsc.razorpay.com/{ifsc} with a branch code. A successful browser request returns JSON.",
+      "Handle a 404 for an unknown code and allow empty contact, MICR or SWIFT values."
+    ],
+    "limitation": "The result identifies a bank branch. It cannot verify an account holder.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-008": {
+    "source": "https://portal.amfiindia.com/spages/NAVAll.txt",
+    "title": "AMFI · Complete NAV report",
+    "facts": [
+      "Read the semicolon-separated header and keep rows with numeric scheme codes. Skip blank lines and category or fund-house headings.",
+      "Compare scheme code, plan, option and date alongside the net asset value."
+    ],
+    "limitation": "This is a dated text file. The observed header has eight columns and can change between releases.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "api-0034": {
+    "source": "https://www.data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi",
+    "title": "Current daily price of various commodities from various markets (Mandi)",
+    "facts": [
+      "AGMARKNET reports daily minimum, maximum and modal wholesale prices.",
+      "Filter to the same commodity and date before comparing markets. The modal price is the most common price."
+    ],
+    "limitation": "The catalog identifies daily minimum, maximum and modal wholesale prices. It does not confirm this resource ID or exact JSON keys.",
+    "status": "guidance",
+    "contract": "unconfirmed",
+    "checked": "2026-12-23"
+  },
+  "api-0038": {
+    "source": "https://www.data.gov.in/catalog/company-master-data",
+    "title": "Company Master Data",
+    "facts": [
+      "Use the corporate identification number (CIN) to distinguish companies with similar names. Compare registration state, date, class and company status.",
+      "Keep authorized capital and paid-up capital separate. The catalog reports both in rupees.",
+      "Read a page of records · Catalog labels include CIN, CompanyName, CompanyROCcode, CompanyCategory, CompanySubCategory. Check the API response for the exact spelling."
+    ],
+    "limitation": "The company resource identifies CIN, company name, registry and category fields. The saved resource ID is referenced in a third-party integration.",
+    "status": "guidance",
+    "contract": "unconfirmed",
+    "checked": "2026-12-23"
+  },
+  "public-in-010-2": {
+    "source": "https://www.gleif.org/en/lei-data/gleif-api/",
+    "title": "GLEIF API · LEI Data",
+    "facts": [
+      "Search an entity by name or address. Compare details before using the LEI to join ownership records.",
+      "For India, use filter[entity.legalAddress.country]=IN. The legal address filter is distinct from the incorporation jurisdiction."
+    ],
+    "limitation": "The saved sample covers one page of one record. An address match alone cannot establish incorporation in India.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-011": {
+    "source": "https://uidai.gov.in/images/E_UIDAI_Annual_Report_24-25.pdf#page=44",
+    "title": "UIDAI Annual Report 2024–25 · Aadhaar authentication services",
+    "facts": [
+      "Distinguish yes-or-no authentication through an AUA from e-KYC through a KUA.",
+      "Check which authorized agency role and authentication service connection the integration requires."
+    ],
+    "limitation": "These services require authorized participation. No public identity lookup is documented here.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-012": {
+    "source": "https://tinpan.proteantech.in/downloads/online-pan-verification/downloads/PAN%20Verification%20API%20Integration%20document%20V1.2.pdf#page=3",
+    "title": "Protean · PAN Verification API Integration Document v1.2",
+    "facts": [
+      "The v1.2 interface sends JSON over HTTPS.",
+      "Validate the batch size before making a request. This version allows one to five verification records per call."
+    ],
+    "limitation": "Access is restricted to approved entities. Confirm the applicable version with Protean. No PAN was submitted.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-013": {
+    "source": "https://rbihub.in/projects/unified-lending-interface/whats-new",
+    "title": "What’s New · Unified Lending Interface · RBIH",
+    "facts": [
+      "RBIH lists Equifax, CIBIL, CRIF High Mark and Experian as sources of consumer credit information on ULI.",
+      "Participating lenders request consumer information with consent. Match the borrower type and bureau to an approved service."
+    ],
+    "limitation": "The announcement describes consumer credit. It gives no request schema for accessing someone’s report.",
+    "status": "guidance",
+    "rendered": true,
+    "checked": "2026-12-23"
+  },
+  "public-in-014": {
+    "source": "https://specifications.rebit.org.in/artefacts/NBFC-AA_API_Specification_v2.0.0.pdf",
+    "title": "NBFC-AA API Specifications v2.0.0",
+    "facts": [
+      "Start a consent request with /Consent. Check its status with /Consent/handle before retrieving the approved consent through /Consent/fetch.",
+      "POST /FI/request with the consent ID to get a session ID. Use the session to fetch the information through POST /FI/fetch when ready."
+    ],
+    "limitation": "The customer chooses accounts and approves consent through the Account Aggregator. The flow is for authorized participants.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "public-in-015": {
+    "source": "https://docs.rbihub.in/unified-lending-interface/getting-started/onboarding",
+    "title": "Onboarding · RBIH Docs",
+    "facts": [
+      "Lenders submit institution details, named contacts and the services they need. Data providers explain their relevance to lending and supply evidence of experience and data protection.",
+      "RBIH reviews the application before issuing credentials for service integration."
+    ],
+    "limitation": "Onboarding does not give the directory access to any borrower records.",
+    "status": "guidance",
+    "rendered": true,
+    "checked": "2026-12-23"
+  },
+  "public-in-016-1": {
+    "source": "https://www.npci.org.in/uploads/Product_Booklet_1b11326abc.pdf#page=13",
+    "title": "NPCI · UPI LITE product booklet · Participant roles",
+    "facts": [
+      "For UPI LITE, the bank manages funds and settlement. The payment service provider handles certification tests.",
+      "An authorized third-party app provider integrates the common library and coordinates the transaction flow."
+    ],
+    "limitation": "This example covers UPI LITE. It does not document general UPI onboarding or provide a public payment endpoint.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-016-2": {
+    "source": "https://www.npci.org.in/PDF/npci/knowledge-center/NPCI%20Booklet.pdf#page=23",
+    "title": "NPCI · Harnessing technology · Bharat Bill Payment System",
+    "facts": [
+      "Identify whether the operating unit serves customers, billers or both.",
+      "For the customer journey, include payment confirmation by receipt or SMS."
+    ],
+    "limitation": "This introductory booklet explains the network roles. Confirm current participation requirements before integration.",
+    "status": "guidance",
+    "checked": "2026-12-23"
+  },
+  "public-in-016-3": {
+    "source": "https://www.digilocker.gov.in/web/partners/partner-faq",
+    "title": "Partner FAQs | DigiLocker",
+    "facts": [
+      "Issuers map document types to their repository during onboarding and implement the Pull URI Request API to return matching document references.",
+      "Distinguish issuer-provided documents from files a user uploaded for storage."
+    ],
+    "limitation": "This is an issuer integration. The FAQ does not grant access to personal documents.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0083": {
+    "source": "https://api.imd.gov.in/public/api_reference.html",
+    "title": "IMD API Reference",
+    "facts": [
+      "Find the station code in /api/v1/cityforecast_mapping. The reference uses /api/v1/cityforecast?id=42182 for a seven-day forecast.",
+      "Keep the observed high in Today_Max_temp separate from the predicted high in Todays_Forecast_Max_Temp. Temperatures are in °C."
+    ],
+    "limitation": "The provider documents the fields and example URL. Authenticated access was not tested.",
+    "status": "documentation",
+    "checked": "2026-12-23"
+  },
+  "api-0057": {
+    "source": "https://www.data.gov.in/catalog/real-time-air-quality-index",
+    "title": "Real time Air Quality Index",
+    "facts": [
+      "Compare the same pollutant across monitoring stations. The catalog distinguishes PM10 from PM2.5 and includes sulfur dioxide, nitrogen dioxide, carbon monoxide and ozone.",
+      "Label the pollutant for each observation so a single reading is not mistaken for an overall air quality index.",
+      "Read a page of records · Catalog labels include country, state, city, station, latitude. Check the API response for the exact spelling."
+    ],
+    "limitation": "The provider lists location and station fields for air monitoring. The saved ID is referenced by an independent methodology. The spellings of the pollutant value and time fields are unconfirmed.",
+    "status": "guidance",
+    "contract": "unconfirmed",
+    "checked": "2026-12-23"
+  }
+}

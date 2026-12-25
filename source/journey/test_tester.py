@@ -133,6 +133,7 @@ class Tester(unittest.TestCase):
             with self.assertRaises(Problem):decode(0,sample+b'\n200\timage/jpeg','image')
 
     def test_extension(self):
+        from pathlib import Path
         from expansion.verify import decode
         meta=read('expansion.json')
         new=decode(meta['services'])
@@ -140,7 +141,11 @@ class Tester(unittest.TestCase):
         self.assertGreaterEqual(sum(r['country']=='India' and r['auth']=='No key' for r in new),50)
         for r in new:
             sid=r['id']
-            self.assertEqual(sid in self.plans,r['auth']=='No key',sid)
+            if r['lane']=='public_sources':
+                self.assertEqual(sid in self.plans,sid in json.loads((Path(__file__).parent/'intake/trials.json').read_text()),sid)
+            elif sid=='world-v3-b00f1b9bf19e74':
+                self.assertNotIn(sid,self.plans)
+            else:self.assertEqual(sid in self.plans,r['auth']=='No key',sid)
             if r['lane'].endswith('_v3') and sid in self.plans:
                 self.assertTrue(self.plans[sid][0]['fields'],sid)
             if sid.startswith('in-setu-'):

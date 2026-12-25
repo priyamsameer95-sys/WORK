@@ -11,6 +11,7 @@ function regionIndex(label) {
 }
 function serviceAuth(auth) {
   if (/^(?:no key|none|no API key(?: required)?)$/i.test(auth))return 'No API key required';
+  if(auth==='Check access')return auth;
   if (/api key/i.test(auth))return 'API key required';
   if (/oauth/i.test(auth))return 'OAuth required';
   return auth?'Registration required':'Check access';
@@ -38,6 +39,23 @@ async function extendCatalog(fn) {
     return ['38',+(access==='No API key required'),token(r.id),token(r.name),
       token([r.provider,r.country,r.topic].join(' ')),token(about),token(r.inputs.slice(0,260)+' '+r.outputs.slice(0,260))].join('\t');
   }).join('\n');
+  if(extension.regional)for(const [sid,entry] of Object.entries(extension.regional)){
+    const card=cardIndex.api[sid];
+    if(card){card[5]=entry.purpose||card[5];card[6]=entry.access||card[6]}
+  }
+  if(extension.publicItems)head.forEach(([sid],i)=>{
+    const item=extension.publicItems[sid],card=cardIndex.api[sid];
+    if(!item||!card)return;
+    card[0]=item.topic;
+    card[2]=item.title;
+    card[3]=item.provider;
+    card[4]=item.country;
+    card[5]=item.summary;
+    card[6]=item.access;
+    card[7]=item.format||'Reference';
+    if(typeof plans!=='undefined')card[9]=Number(!!plans[sid]?.length);
+    country[i]=regionIndex(item.country);
+  });
   cardIndex.geo.api=btoa(String.fromCharCode(...country));
   const fn2=await engine(packed.engine,new TextEncoder().encode(terms),0);
   indexer=(query,flags)=>{
@@ -52,7 +70,8 @@ async function extendCatalog(fn) {
   datasetSkin+=atob(extension.labels);
   for (const [end,key,area] of extension.groups) {
     cardIndex.geo.datasets.push([end,regionIndex(area)]);
-    cardIndex.delivery.push([end,'Check access',key==='archive'?'DOI metadata':'Catalog metadata']);
+    const file=key==='public'&&Object.values(extension.publicItems||{}).find(r=>r.datasetPosition===end-1);
+    cardIndex.delivery.push([end,file?.access||'Check access',key==='archive'?'DOI metadata':'Catalog metadata']);
   }
   stats.datasets=coreCounts.datasets+extension.stats.added.datasets;
   stats.services=head.length;
@@ -106,7 +125,9 @@ async function additionalDataset(id){
   const [code,service,asof,publisher,licence,format]=row;
   const escKey=encodeURIComponent(code);
   let docs,source,origin;
-  if(key==='archive') {
+  if(key==='public'){
+    docs=source=row[6];origin=publisher;
+  }else if(key==='archive') {
     docs='https://doi.org/'+code.split('/').map(encodeURIComponent).join('/');
     origin='Google Dataset Search · DOI archive';
     source='https://www.kaggle.com/datasets/googleai/dataset-search-metadata-for-datasets';
@@ -129,7 +150,7 @@ async function additionalDataset(id){
   }
   return {extension:true,family:'dataset',datasetID:id,key,code,service,area,publisher,
     raw:row,originName:origin,asof,snapshot,licence,format,docs_url:docs,source_url:source,
-    access:'Check access',route_role:key==='archive'?'DOI metadata':'Catalog metadata'};
+    access:key==='public'?row[9]:'Check access',route_role:key==='archive'?'DOI metadata':'Catalog metadata'};
 }
 function additionalService(i){
   const r=additionalServices[i-coreCounts.apis];

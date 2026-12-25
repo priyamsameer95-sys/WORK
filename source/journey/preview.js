@@ -9,6 +9,16 @@ function cancelTrial(){
 const foldIcon = () => svg('down');
 function mountView(r,sources){
   cancelTrial();
+  const update=typeof publicEntry==='function'?publicEntry(r):null;
+  if(update?.kind==='api')r={...r,service:update.title,publisher:update.provider,area:update.country,docs_url:update.url,
+    url:plans[update.id]?.[0]?.url||'',method:update.operations[0].method,format:update.format,access:update.access,
+    example:null,description:update.summary};
+  const check=r.documentation?.check;
+  const revised=typeof extension==='undefined'?null:extension.regional?.[r.service_id];
+  if(revised?.access)r={...r,access:revised.access};
+  if(check?.source==='parked')r={...r,docs_url:check.reference,source_url:check.reference,url:'',signup_url:''};
+  else if(check?.source==='retired')r={...r,docs_url:check.reference||r.documentation.url,source_url:check.reference||r.documentation.url,url:'',signup_url:''};
+  else if(check&&['fields','path'].includes(check.source)&&r.documentation.url)r={...r,docs_url:r.documentation.url};
   const guide=pilotGuides[guideKey(r)];
   if(r.service_id===readmeStatsGuide.id && r.family!=='dataset'){
     view={r,sources,provider:r.service_id,options:plans[r.service_id],i:0,controller:null};

@@ -10,6 +10,11 @@ from copy import deepcopy
 # or point to a service outside the text/structured-data tester's remit.
 # Treat as provider-only even when browser-only entry is available elsewhere.
 community_exceptions = {
+    'community-24':'The original Dog Facts URL redirects to another service. See the maintainer’s migration notice.',
+    'community-41':'The Shibe.Online image lookup returned HTTP 404. No replacement has been verified.',
+    'community-54':'Jikan retired its public API. The project can be self-hosted.',
+    'community-1181':'The AmiiboAPI project is archived. Its example character lookup returned HTTP 404.',
+    'community-2637':'The Wheelwise vehicle search returned HTTP 404. No replacement has been verified.',
     'community-381':'The price request returned HTTP 401. Check current access with CryptoCompare.',
     'community-1405':'The Pinball Map example returned HTTP 401. Check provider authentication.',
     'community-454':'The AllRatesToday example returned HTTP 401. Check provider authentication.',
@@ -189,7 +194,6 @@ example(2621, 'FuelEconomy', 'www.fueleconomy.gov/ws/rest/vehicle/menu/make?year
         integer('year', 'Model year', 1984, 2030))
 example(2627, 'NHTSA', 'vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/toyota?format=json',
         slug(3, 'make', 'Vehicle make'))
-example(2637, 'Wheelwise', 'cars.limoja.ai/api/search?q=BMW&limit=1', field('q', 'Vehicle make'), limit())
 
 # Open data catalogues. These search public dataset titles and metadata only.
 # Keep the provider base paths in code: the respective HTML sites often differ.
@@ -264,14 +268,15 @@ example(1487, 'Federal Register', 'www.federalregister.gov/api/v1/documents.json
 example(1583, 'USAspending.gov', 'api.usaspending.gov/api/v2/references/toptier_agencies/')
 example(1605, 'COVID-ID', 'data.covid19.go.id/public/api/prov.json')
 example(1866, 'ConsumerSun Recalls', 'consumersun.com/data/recalls.json')
-example(1594, 'Covid Tracking Project', 'api.covidtracking.com/v2/us/current.json')
+# Closed archive. The former "current" route returns 404.
+example(1594, 'Covid Tracking Project', 'api.covidtracking.com/v2/us/daily/2021-01-02.json',
+        evidence='https://covidtracking.com/data/api/version-2/')
 
 # Books, language and art
 example(3, 'Open Library', 'openlibrary.org/search.json?title=water&limit=5&fields=key,title,author_name,first_publish_year',
         field('title', 'Book title'), limit(), evidence='https://openlibrary.org/dev/docs/api/search')
 example(17, 'The Met Collection', 'collectionapi.metmuseum.org/public/collection/v1/objects/436535',
         path_id(4, 'Object ID'))
-example(54, 'Jikan', 'api.jikan.moe/v4/anime?q=space&sfw=true&limit=3', field('q', 'Anime title'), limit())
 example(63, 'Studio Ghibli', 'ghibliapi.vercel.app/films?limit=3', limit())
 example(87, 'Art Institute of Chicago', 'api.artic.edu/api/v1/artworks/search?q=water&limit=5', query, limit())
 example(96, 'EmojiHub', 'emojihub.yurace.pro/api/random')
@@ -305,7 +310,7 @@ example(1903, 'Nobel Prize', 'api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=
         integer('nobelPrizeYear', 'Award year', 1901, 2100), limit())
 example(2067, 'arXiv', 'export.arxiv.org/api/query?search_query=all:astronomy&max_results=3',
         choice('search_query', 'Topic', 'all:astronomy all:water all:energy all:education'), limit('max_results'), fmt='xml')
-example(2076, 'DataCite', 'api.datacite.org/dois?query=astronomy&page%5Bsize%5D=3',
+example(2076, 'DataCite', 'api.datacite.org/dois?query=astronomy&page%5Bsize%5D=1',
         field('query', 'Topic', 'slug'), limit('page[size]', 5))
 example(2078, 'Europe PMC', 'www.ebi.ac.uk/europepmc/webservices/rest/search?query=water&format=json&pageSize=5',
         field('query', 'Keyword', 'slug'), limit('pageSize'))
@@ -365,14 +370,11 @@ example(2446, 'Yes No', 'yesno.wtf/api')
 
 # Food, animals and daily facts
 example(21, 'Cat Facts', 'catfact.ninja/facts?limit=3', limit())
-example(24, 'Dog Facts', 'dog-api.kinduff.com/api/facts?number=3', limit('number'))
 example(26, 'Dogs', 'dog.ceo/api/breeds/image/random/3', integer('count', 'Images', 1, 10, path=4))
 example(32, 'MeowFacts', 'meowfacts.herokuapp.com/?count=2', limit('count'))
 example(37, 'RandomDog', 'random.dog/woof.json')
 example(38, 'RandomDuck', 'random-d.uk/api/v2/random')
 example(39, 'RandomFox', 'randomfox.ca/floof/')
-example(41, 'Shibe.Online', 'shibe.online/api/shibes?count=3&urls=true&httpsUrls=true',
-        limit('count'), evidence='https://shibe.online/')
 example(295, 'The Calendar', 'the-calendar.net/api/holidays/us-federal/2026.json',
         choice('year', 'Calendar file', '2025.json 2026.json 2027.json 2028.json', path=3))
 example(479, 'Quotelinks Exchange Rates', 'api.quotelinks.com/v1/fx/latest?base=USD',
@@ -397,7 +399,6 @@ example(2001, 'Zen Quotes', 'zenquotes.io/api/today')
 
 # Games, sport and film
 example(950, 'PotterDB', 'api.potterdb.com/v1/books')
-example(1181, 'AmiiboAPI', 'www.amiiboapi.com/api/amiibo/?name=mario', field('name', 'Character name'))
 example(1194, 'CheapShark', 'www.cheapshark.com/api/1.0/games?title=portal&limit=3',
         field('title', 'Game title'), limit())
 example(1195, 'Chess.com', 'api.chess.com/pub/puzzle')
@@ -429,3 +430,63 @@ example(2680, 'SWAPI', 'swapi.dev/api/planets/1/', path_id(2, 'Planet ID'))
 example(2681, 'SWAPI', 'www.swapi.tech/api/planets/1', path_id(2, 'Planet ID'))
 example(2695, 'TVMaze', 'api.tvmaze.com/search/shows?q=earth', field('q', 'Show title'),
         evidence='https://www.tvmaze.com/api')
+
+# Public reads checked with the direct browser transport on 2026-12-23.
+# Keep the lookup key tied to the catalog title and the target to the tested host.
+example(94, 'DummyImage', 'dummyimage.com/320x160/000/fff.png',
+        choice('dimensions', 'Image dimensions', '320x160 160x160 480x240', path=0),
+        fmt='image', evidence='https://dummyimage.com/')
+example(380, 'Crypto Vision', 'cryptocurrency.cv/api/news',
+        evidence='https://cryptocurrency.cv/api-reference')
+example(567, 'Discord Timestamp Generator',
+        'discordtimestampgen.com/api/timestamp?datetime=2025-12-25T09%3A00%3A00-05%3A00&format=F',
+        choice('format', 'Timestamp style', 'F f t T d D R'),
+        evidence='https://discordtimestampgen.com/developers')
+example(941, 'GiggleTime', 'www.giggletime.app/embed/today?lang=en',
+        choice('lang', 'Language (en English, es Spanish)', 'en es'),
+        evidence='https://www.giggletime.app/en/widget')
+example(1196, 'Chuck Norris Database', 'api.chucknorris.io/jokes/categories',
+        evidence='https://api.chucknorris.io/')
+example(1444, 'Bidledger', 'jaydemks.github.io/bidledger/api/c/ITA.json',
+        evidence='https://jaydemks.github.io/bidledger/api.html')
+example(1503, 'Kurtaxe', 'keyset.cloud/kurtaxe/v1/binz.json',
+        evidence='https://keyset.cloud/kurtaxe/api/')
+example(1739, 'Modelfax', 'bytebrujo.github.io/modelfax/data/anthropic.json',
+        evidence='https://bytebrujo.github.io/modelfax/')
+example(1782, 'Genrenator', 'binaryjazz.us/wp-json/genrenator/v1/genre/3',
+        integer('count', 'Number of genres', 1, 5, path=4),
+        evidence='https://binaryjazz.us/genrenator-api/')
+example(1985, 'kanye.rest', 'api.kanye.rest/',
+        evidence='https://github.com/ajzbc/kanye.rest/blob/master/README.md')
+example(2044, 'Profile Photo Specs', 'narkis.ai/api/profile-photo-specs',
+        evidence='https://narkis.ai/developer-resources')
+example(2338, 'Clutch', 'clutchledger.com/data/tonight.json',
+        evidence='https://clutchledger.com/data/')
+example(1049, 'Futures Clock', 'futuresclock.com/data/contracts.json',
+        evidence='https://futuresclock.com/en/data/')
+example(1191, 'CagePixel', 'cagepixel.com/api/daily.json',
+        evidence='https://cagepixel.com/api/')
+example(1307, 'Worth the Rip', 'worththerip.com/ev-snapshot.json',
+        evidence='https://worththerip.com/api/')
+example(1310, 'Zenless Zone Zero Codes', 'zenlesscodes.com/api/codes',
+        evidence='https://zenlesscodes.com/about/')
+example(1686, 'TryHired', 'tryhired.co/api/v1/careers/search?q=nurse',
+        field('q', 'Occupation'), evidence='https://tryhired.co/data/')
+example(1901, 'Namedesk', 'api.namedesk.app/v1/stats/tlds/com/months?limit=3',
+        choice('tld', 'Domain extension', 'com net org', path=3),
+        integer('limit', 'Months per page', 1, 12),
+        evidence='https://namedesk.app/openapi.json')
+
+# These providers returned usable data through the existing loopback tester.
+# configureHostedPlans removes these options from the direct-browser edition.
+example(389, 'Dudelytics', 'dudelytics.com/data/dpmi/current.json',
+        evidence='https://dudelytics.com/en/dpmi/data/')
+example(509, '24 Pull Requests', '24pullrequests.com/pull_requests/meta.json',
+        evidence='https://24pullrequests.com/api')
+example(1178, 'WhiskyHunter', 'whiskyhunter.net/api/auctions_data/',
+        evidence='https://whiskyhunter.net/api/')
+example(1286, 'Sudoku100', 'www.sudoku100.com/sudoku-img?width=320&format=png',
+        integer('width', 'Width in pixels', 300, 600), fmt='image',
+        evidence='https://www.sudoku100.com/api')
+example(1798, 'Openwhyd', 'openwhyd.org/hot?format=json&limit=3',
+        integer('limit', 'Tracks', 1, 10), evidence='https://openwhyd.github.io/openwhyd/API')

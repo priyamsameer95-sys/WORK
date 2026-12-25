@@ -157,7 +157,10 @@ def collect(block,head,n,dest,dry=False):
     if stats['apis']<10000 or stats['datasets']<1000000:
         raise RuntimeError('Staging data incomplete. Keeping previous snapshot. '+str(stats))
     # Compress card labels separately so browsing by topic doesn't require parsing all dataset metadata.
-    pack=dict(stats=stats,suppressed={'s':hidden,'d':removed},services=zip64(extras),
+    # Keep the in-memory keys identical to deserialized manifest keys. Otherwise
+    # a fresh build and a later incremental export suppress different records.
+    pack=dict(stats=stats,suppressed={'s':{str(k):v for k,v in hidden.items()},
+                                     'd':{str(k):v for k,v in removed.items()}},services=zip64(extras),
               labels=base64.b64encode(labels).decode(),groups=offsets,size=BATCH,checksums=chunks)
     enough(dest,len(js(pack)))
     manifest=dest/'expansion.json'
@@ -193,26 +196,49 @@ def build(dest,block,head,n,refresh=False,refresh_apis=False):
     extension['formats'] = format_table(dest, extension['stats']['added']['datasets'])
     return extension
 
-def _build(dest,block,head,n,refresh=False,refresh_apis=False):
+def _build(dest,block,head,n,refresh=False,refresh_apis=False,dry=False):
     file=dest/'expansion.json'
-    if refresh or not file.exists():return collect(block,head,n,dest)
+    if refresh or not file.exists():return collect(block,head,n,dest,dry=dry)
     result=json.loads(file.read_text())
     if (dest/'datasets.js').stat().st_size!=result['stats']['datasetPackBytes'] or result['stats']['original']!={'apis':len(head),'datasets':n}:
         raise RuntimeError('Expansion mismatch. Rebuild from harvested inputs with --refresh')
     if refresh_apis:
         # An API-only refresh leaves the dataset pack and every published deep link intact.
+        from public_sources import MERGED
         current=json.loads(gzip.decompress(base64.b64decode(result['services'])))
         rows,hidden,counts,rejected=apis(block,head)
         available={r['id']:r for r in rows}
-        if {str(k):v for k,v in hidden.items()}!=result['suppressed']['s']:
+        # Public additions are owned by public_sources.sync, not by the harvest.
+        # Aliases that were reviewed after the original harvest are pinned too.
+        retired=result['suppressed']['s']
+        expected={str(k):v for k,v in hidden.items()}
+        for i,h in enumerate(head):
+            if h[0] in MERGED and str(i) in retired:
+                expected[str(i)]=MERGED[h[0]]
+        if expected!=retired:
             raise ValueError('Legacy alias changes require review')
-        previous=[available.pop(r['id']) for r in current]
-        result['services']=zip64(previous+list(available.values()))
+        ordered=[]
+        public_count=0
+        for saved in current:
+            if saved.get('lane')=='public_sources':
+                if saved['id'] in available:raise ValueError('Harvest overlaps public API '+saved['id'])
+                ordered.append(saved)
+                public_count+=1
+            else:
+                if saved['id'] not in available:raise ValueError('Missing published API '+saved['id'])
+                ordered.append(available.pop(saved['id']))
+        if public_count:
+            counts['public_sources']=public_count
+            if available:
+                raise ValueError('Cannot insert harvested APIs before published public links. Review API positions first.')
+        ordered.extend(available.values())
+        result['services']=zip64(ordered)
         stats=result['stats']
-        stats.update(apis=len(head)-len(hidden)+len(rows),apiSources=counts,
-            scope='Searchable listings. Tester inventory includes archived entries separately. Popularity uses recorded public measurements.')
-        stats['added']['apis']=len(rows)
+        stats.update(apis=len(head)-len(retired)+len(ordered),apiSources=counts)
+        stats['added']['apis']=len(ordered)
+        stats['excluded']['coreAPIs']=len(retired)
         stats['excluded']['apiCandidates']=rejected
+        if dry or js(result)==file.read_text():return result
         enough(dest,len(js(result)))
         tmp=file.with_suffix('.json.part')
         tmp.write_text(js(result))
@@ -220,8 +246,16 @@ def _build(dest,block,head,n,refresh=False,refresh_apis=False):
     return result
 if __name__=='__main__':
     from card_parts import catalog,dest
+    import sys
     packed=catalog()
     def block(k):return json.loads(gzip.decompress(base64.b64decode(packed[k])))
     n=sum(int(v['count']) for k,v in block('cats').items() if k not in ('fr','uk','hub','cdr'))
-    print(collect(block,block('head'),n,dest,dry='--dry' in __import__('sys').argv)['stats'])
+    head=block('head')
+    dry='--dry' in sys.argv
+    api_only='--refresh-apis' in sys.argv
+    manifest=_build(dest,block,head,n,refresh=not api_only,refresh_apis=api_only,dry=dry)
+    if not dry:
+        import public_sources
+        public_sources.sync(manifest,head)
+    print(manifest['stats'])
 

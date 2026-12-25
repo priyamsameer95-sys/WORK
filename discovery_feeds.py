@@ -93,7 +93,16 @@ def feeds(catalog, expected):
         yield name,data
     dataset_parts=[]
     parts=[]
-    selected=choose_featured(dataset_records(parts,dataset_parts,reviewed))
+    # Curated workbook records get permanent pages separately from the rotating
+    # selection. This preserves the existing 400 featured records and URLs.
+    curated=[]
+    def candidates():
+        for row in dataset_records(parts,dataset_parts,reviewed):
+            if row["catalog_key"]=="public" and row.get("description") and row.get("source"):
+                curated.append(row)
+            else:
+                yield row
+    selected=choose_featured(candidates())+curated
     records=[r for r in api_rows if "path" in r]
     for r in selected:
         records.append(describe(r,"dataset",reviewed,True))
@@ -147,6 +156,47 @@ def feeds(catalog, expected):
             **{k:{"type":"array","items":{"type":"string"}} for k in
                ("parameters","outputs","tasks","specifications")},
             "kind":{"enum":["api","dataset"]},"position":{"type":"integer","minimum":0},
+            "listingType":{"enum":["Access reference","Documented API","Unverified request template"]},
+            "providerOperations":{"type":"array","description":"Extracted field names for selected routes in the provider specification. Independent of live preview support.",
+                "items":{"type":"object","required":["url","method","route","path","inputs","outputs","codes"],"properties":{
+                    "url":{"type":"string","format":"uri"},"method":{"type":"string"},"route":{"type":"string"},"path":{"type":"string"},
+                    "inputs":{"type":"array","items":{"type":"object","required":["name","location","type","required"]}},
+                    "outputs":{"type":"array","items":{"type":"string"}},"codes":{"type":"array","items":{"type":"string"}}}}},
+            "providerNote":{"type":"object","required":["status","facts","limitation","checked","title"],
+                            "description":"Source review, independent of live testing.",
+                            "properties":{"status":{"enum":["documentation","guidance","protocol"]},
+                                "source":{"type":"string","format":"uri"},
+                                "versionSource":{"type":"string","format":"uri"},
+                                "title":{"type":"string"},"checked":{"type":"string","format":"date"},
+                                "facts":{"type":"array","items":{"type":"string"}},
+                                "rendered":{"type":"boolean"},"contract":{"enum":["unconfirmed"]},
+                                "limitation":{"type":"string"}}},
+            "operationCount":{"type":"integer","minimum":0,"description":"Documented operations. Zero for access references."},
+            "endpointTemplate":{"type":"string","description":"Replace brace-delimited inputs before use."},
+            "exampleCheck":{"type":"object","description":"A single historical public read. Does not establish current availability.",
+                            "required":["at","http","valid"],"properties":{
+                                "at":{"type":"string","format":"date-time"},"http":{"type":"integer"},
+                                "valid":{"type":"boolean"}}},
+            "previewCheck":{"type":"object","required":["result","date"],
+                "description":"Result of a recorded demo check. Server means the localhost tester.",
+                "properties":{
+                    "result":{"enum":["passed","server","failed","unchecked","reference","withdrawn"]},
+                    "date":{"type":"string","format":"date"},
+                    "observedFields":{"type":"array","items":{"type":"string"}}
+                }},
+            "documentedOperations":{"type":"object","required":["source","operations"],
+                "description":"Operations confirmed in the cited provider reference.",
+                "properties":{
+                    "source":{"type":"string","format":"uri"},
+                    "operations":{"type":"array","items":{"type":"object","required":["method","path"],
+                        "properties":{
+                            "method":{"enum":["GET","POST","PUT","DELETE","PATCH","HEAD","OPTIONS"]},
+                            "path":{"type":"string"},
+                            "title":{"type":"string"},
+                            "inputs":{"$ref":"#/$defs/documentedFields"},
+                            "outputs":{"$ref":"#/$defs/documentedFields"}
+                        }}}
+                }},
             "reviewed":{"type":"boolean"},
             "parametersTruncated":{"type":"boolean"},
             "outputsTruncated":{"type":"boolean"},
@@ -156,7 +206,11 @@ def feeds(catalog, expected):
                                         "exampleValue":{"type":"string","description":"Value in the public example URL."},
                                         "min":{"type":"number"},"max":{"type":"number"},
                                         "values":{"type":"array","items":{"type":"string"}}}}}
-        }})
+        },
+        "$defs":{"documentedFields":{"type":"array","items":{"oneOf":[
+            {"type":"string"},
+            {"type":"array","items":{"type":"string"},"minItems":2,"maxItems":2}
+        ]}}}})
     return records,manifest
 
 

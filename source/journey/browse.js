@@ -68,12 +68,16 @@ function search(raw,strict=false,options={}) {
   if(lookupCache?.key!==key) {
     current=term?lookup(term,false,strict):{ids:facets.s.ids,tokens:[],rules:[]};
     lookupCache={key,ids:term?(normalize(term)?null:[]):facets.d.ids};
+    if(typeof publicQuery==='function'&&publicQuery(term))lookupCache.ids=publicData(term);
   }
   const cache=lookupCache;
   const needsDatasets=scope.tab!=='apis' && !scope.try;
   if(needsDatasets && !cache.ids && !cache.loading){
     cache.loading=datasetLookup(current)
-      .then(ids=>{cache.ids=ids})
+      .then(ids=>{
+        const extra=typeof publicData==='function'&&extension.publicItems?publicData(term,true):[];
+        cache.ids=extra.length?Uint32Array.from(new Set([...extra,...ids])):ids;
+      })
       .catch(()=>{cache.failed=true;cache.ids=[]});
   }
   // The API view has no dependency on the dataset worker. In All,
@@ -252,7 +256,7 @@ function groupMarkup(kind,preview) {
   const api=kind==='s', explore=kind==='p';
   const total=explore?matches.p.length:matches[kind].ids.length;
   if(!total) return '';
-  const name=api?'APIs':'Datasets', mode=api?'apis':'datasets';
+  const name=api?(typeof publicQuery==='function'&&publicQuery(active)&&matches.s.ids.some(i=>extension.publicItems[head[i][0]]?.kind==='restricted')?'APIs and access references':'APIs'):'Datasets', mode=api?'apis':'datasets';
   const title=preview?`<div class="group-title"><h2>${name}</h2>${total>3?action('tab:'+mode,'View all '+count(total)+' →'):''}</div>`:'';
   const id=explore?'exploreResults':api?'apiResults':'datasetResults';
   return `<section>${title}<div class="listing-grid" id="${id}"></div>${preview?'':`<button type="button" class="more" id="more-${kind}" data-act="more:${kind}" hidden>More ${explore?(scope.guides?'guides':'results'):api?'APIs':'datasets'} ${svg('down')}</button>`}</section>`;
@@ -272,6 +276,13 @@ function renderCard(kind,id) {
     if(g){
       const description=kind==='s' && id<coreCounts.apis && model.summary ? model.summary : g.outcome;
       model={...model,summary:description,notice:g.notice};
+    }
+    const coverage=typeof extension!=='undefined'&&kind==='s'&&extension.coverageNotes?.[key];
+    if(coverage&&!model.notice)model.notice=coverage;
+    const record=typeof extension!=='undefined'&&extension.publicItems?.[key];
+    if(record?.kind==='restricted'){
+      model.reference=true;
+      model.notice='Access reference · No public endpoint';
     }
     const reason=active && !scope.literal ? searchReason(key,active,model) : '';
     if(reason && reason!==model.summary && reason!==model.title)model.reason=reason;
@@ -415,8 +426,11 @@ async function paintResults(v,options) {
   const preview=tab==='all' && a>0 && needsDatasets;
   const failed=needsDatasets&&active&&!pending&&(!datasetsOK||packError||lookupCache.failed);
   const datasetSummary=pending?'Checking datasets…':failed&&!d?'Datasets unavailable':amount(d,'d');
-  const total=tab==='apis'||(!needsDatasets&&tab!=='datasets')?amount(a,'s'):tab==='datasets'?datasetSummary:
-    amount(a,'s')+' · '+datasetSummary;
+  const refs=typeof extension!=='undefined'&&extension.publicItems?
+    Object.values(extension.publicItems).filter(v=>v.existing&&v.kind==='restricted'&&matches.s.ids.includes(byID.get(v.id))).length:0;
+  const apiSummary=refs?[a>refs?amount(a-refs,'s'):'',count(refs)+' access reference'+(refs===1?'':'s')].filter(Boolean).join(' · '):amount(a,'s');
+  const total=tab==='apis'||(!needsDatasets&&tab!=='datasets')?apiSummary:tab==='datasets'?datasetSummary:
+    apiSummary+' · '+datasetSummary;
   let groups=[];
   const findPlace=late?(el('findPlace')?.value??options.place):options.place;
   let content='';
@@ -435,7 +449,8 @@ async function paintResults(v,options) {
     if(d && tab!=='apis')groups.push('d');
     content=groups.map(k=>groupMarkup(k,preview)).join('');
   }
-  if(!content&&!keepAPIs&&!pending&&!failed)content=emptyResults(a,d);
+  const resources=typeof publicGuides==='function'?publicGuides(active,scope):'';
+  if(!content&&!resources&&!keepAPIs&&!pending&&!failed)content=emptyResults(a,d);
   const correction=current.correction?'<p class="break">Including <strong>'+esc(current.correction.replace(/\bindia\b/g,'India'))+'</strong> · '+action('strict','Search as typed')+'</p>':'';
   const sourceNote=scope.country && tab!=='countries' && tab!=='apis' && d?
     '<p class="scope-note">Country uses the dataset’s source catalog. Individual records can cover other places.</p>':'';
@@ -456,11 +471,16 @@ async function paintResults(v,options) {
   const tested=!scope.try&&tab!=='datasets'&&a&&a===matches.s.live&&!d&&!pending;
   const summary=scope.guides&&!pending&&!failed?count(a+d)+' reviewed '+(a+d===1?'guide':'guides'):
     (tab==='countries'?'Catalog · ':'')+total+(tested?' · Can test here':'');
-  const status=sourceNote+failure;
+  const status=sourceNote+failure+resources;
   if(late){
     el('counts').textContent=summary;
     el('resultFilters').innerHTML=filters;
-    el('sourceNotice').innerHTML=status;
+    const note=el('sourceNotice');
+    const expandedSources=Array.from(note.querySelectorAll('details[open]'),d=>d.dataset.source||'');
+    note.innerHTML=status;
+    if(expandedSources.length)for(const d of note.querySelectorAll('details')){
+      d.open=expandedSources.includes(d.dataset.source||'');
+    }
     if(keepAPIs)el('resultGroups').insertAdjacentHTML('beforeend',content);
     else el('resultGroups').innerHTML=content;
   }else{

@@ -52,7 +52,7 @@ def _link(url):
 
 
 def _lines(value):
-    if value.startswith("["):
+    if value.startswith("[") and not value.startswith("[]."):
         return json.loads(value)
     return [value] if value else []
 
@@ -99,7 +99,7 @@ def _describe_fields(value, key, korean):
     return details
 
 
-def _operation(row, record, sample):
+def _operation(row, record, sample, entry=None):
     method = row["method"]
     if not method:
         return
@@ -112,8 +112,15 @@ def _operation(row, record, sample):
     endpoint = _link(url.partition("?")[0].partition("#")[0])
     if endpoint:
         record["endpoint"] = endpoint
-        if (method == "GET" and row["access"] in _NO_KEY and _link(url)
-                and not re.search(r"[{}]|%(?:7b|7d)", url, re.I)):
+        example = _link(url) and not re.search(r"[{}]|%(?:7b|7d)", url, re.I)
+        if entry:
+            # Public catalog rows also carry bare paths and templates. Never promote
+            # them on the strength of a no-key label. Two fixed SELECTs contain
+            # literal braces and an RDF namespace. Only their exact reviewed URLs qualify.
+            verified = entry.get("checkedURL")==url and entry.get("check",{}).get("valid")
+            fixed = entry["id"] in ("api-0158", "api-0319") and sample.get("url")==url and not sample.get("fields")
+            example = verified and (example or fixed)
+        if method == "GET" and row["access"] in _NO_KEY and example:
             record["exampleUrl"] = url
             # The preview has its own field constraints, separate from provider requirements.
             if sample.get("url") == url and sample.get("fields"):
@@ -139,7 +146,7 @@ def _operation(row, record, sample):
                     record["previewControls"] = controls
 
 
-def _api(row, tester, topics, guide, extra, shared, sample):
+def _api(row, tester, topics, guide, extra, shared, sample, entry=None):
     key = row["id"]
     position = int(row["local_details"].rsplit("&id=", 1)[1])
     if tester["Visibility"] != "Searchable" or not tester["Guide"].endswith("#q=API&view=s&id=" + str(position)):
@@ -162,7 +169,18 @@ def _api(row, tester, topics, guide, extra, shared, sample):
             record["specifications"] = specs
     if row["snapshot"]:
         record["snapshot"] = row["snapshot"]
-    _operation(row, record, sample)
+    _operation(row, record, sample, entry)
+    if entry:
+        record.update(format=entry.get("format") or record.get("format",""),
+                      listingType="Access reference" if entry["kind"]=="restricted" else "Documented API",
+                      tasks=[goal for goal, _ in entry["concepts"]], usage=entry["concepts"][0][1],
+                      caveat=entry.get("note",""), operationCount=len(entry["operations"]))
+        if entry.get("check",{}).get("http"):
+            record["exampleCheck"]={k:entry["check"][k] for k in ("at","http","valid")}
+        if entry.get("endpoint") and "{" in entry["endpoint"]:
+            prefix=entry["endpoint"].partition("{")[0]
+            if _link(prefix) and "?" not in entry["endpoint"]:
+                record["endpointTemplate"]=entry["endpoint"]
     record.update(_describe_fields(row["inputs"], "parameters", key.startswith("kr-")))
     record.update(_describe_fields(row["outputs"], "outputs", key.startswith("kr-")))
     if guide:
@@ -177,10 +195,28 @@ def _api(row, tester, topics, guide, extra, shared, sample):
     return record
 
 
+def provider_notes():
+    data = json.loads((ROOT/"source/journey/intake/provider-notes.json").read_bytes())
+    for note in data.values():
+        if not _link(note.get("source")):
+            # Avoid publishing transient download redirects as reference links.
+            note.pop("source",None)
+        if not _link(note.get("versionSource")):
+            note.pop("versionSource",None)
+    return data
+
+
 def iter_apis():
     """Yield one public record for each visible service, preserving sparse route IDs."""
     report = json.loads((ROOT / "report.json").read_bytes())
     guides = json.loads((ROOT / "pilot-catalog.v1.json").read_bytes())["items"]
+    notes = provider_notes()
+    contracts = json.loads((ROOT/"source/journey/intake/spec-fields.json").read_bytes())
+    intake = {r["id"]:r for r in json.loads((ROOT / "source/journey/intake/records.json").read_bytes())}
+    evidence_dir = ROOT / "source/journey/evidence"
+    checks = json.loads((evidence_dir / "followup.json").read_bytes())["checks"]
+    revision = json.loads((evidence_dir / "second.json").read_bytes())
+    checks.update(revision["checks"])
     samples = json.loads((ROOT / "requests.json").read_bytes())
     encoded = json.loads((ROOT / "expansion.json").read_bytes())["services"]
     credits = {x["id"]: x for x in json.loads(gzip.decompress(base64.b64decode(encoded)))
@@ -194,14 +230,31 @@ def iter_apis():
         raise ValueError("API export is stale or has duplicate IDs")
     for row in rows:
         key = row["id"]
-        yield _api(row, testers[key], report["topics"], guides.get(key), credits.get(key, {}),
-                   summaries[row["summary"].casefold()] > 1, samples.get(key, [{}])[0])
+        result = _api(row, testers[key], report["topics"], guides.get(key), credits.get(key, {}),
+                   summaries[row["summary"].casefold()] > 1, samples.get(key, [{}])[0], intake.get(key))
+        if key in contracts:
+            result["providerOperations"]=[v for v in contracts[key] if _link(v.get("url"))]
+        if key in notes:
+            result["providerNote"]=notes[key]
+            if notes[key].get("contract")=="unconfirmed":
+                result["listingType"]="Unverified request template"
+        if key in checks:
+            check = checks[key]
+            result["previewCheck"] = {"result": check["demo"], "date": check["date"]}
+            if check.get("fields"):
+                result["previewCheck"]["observedFields"] = check["fields"]
+        proof = revision["proof"].get(key)
+        if proof and proof.get("operations") and _link(proof["url"]):
+            result["documentedOperations"] = {"source": proof["url"], "operations": proof["operations"]}
+        yield result
 
 
 def indexable(record):
     """Require useful standalone information beyond a repeated provider template."""
     if not all(record.get(k) for k in ("title", "provider", "source", "description")):
         return False
+    if not record.get("metadataCredit") and record.get("listingType") and record.get("tasks") and record.get("usage") and record.get("caveat"):
+        return True
     if record.get("reviewed"):
         return True
     description = record["description"].strip()

@@ -1,0 +1,440 @@
+{
+  "IN-001": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 5,
+    "name": "data.gov.in Resource API (10,000+ Datasets)"
+  },
+  "IN-002": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 6,
+    "name": "API Setu (8,036 Published APIs)"
+  },
+  "IN-003": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 7,
+    "name": "eSankhyiki Official API + `mospi-esankhyiki` Python SDK"
+  },
+  "IN-004": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 8,
+    "name": "NDAP (National Data & Analytics Platform)"
+  },
+  "IN-005": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 9,
+    "name": "ONDC Open Protocol Specs (B2C 1.2.5, eB2B, Mobility, FIS12)"
+  },
+  "IN-006": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 10,
+    "name": "RBI DBIE (Database on Indian Economy)"
+  },
+  "IN-007": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 11,
+    "name": "Razorpay IFSC Open API & Dataset"
+  },
+  "IN-008": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 12,
+    "name": "AMFI Daily Mutual Fund NAV Text Feed"
+  },
+  "IN-009": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 13,
+    "name": "Daily Mandi Agricultural Commodity Prices"
+  },
+  "IN-010": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 14,
+    "name": "MCA Company Master Data (GODL) & India LEI"
+  },
+  "IN-011": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 15,
+    "name": "Aadhaar Authentication & e-KYC APIs"
+  },
+  "IN-012": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 16,
+    "name": "PAN Verification API (Also on API Setu & ULI)"
+  },
+  "IN-013": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 17,
+    "name": "Retail & Commercial Credit Bureau Score APIs"
+  },
+  "IN-014": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 18,
+    "name": "Account Aggregator (AA) Open Finance APIs"
+  },
+  "IN-015": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 19,
+    "name": "Unified Lending Interface (ULI) — 147 Services"
+  },
+  "IN-016": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 20,
+    "name": "UPI / BBPS Payment Rails & DigiLocker Partner API"
+  },
+  "IN-017": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 21,
+    "name": "IMD API Management Platform (7-Day City Forecast & Obs)"
+  },
+  "IN-018": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 22,
+    "name": "CPCB Real-Time Air Quality Index (Station Readings)"
+  },
+  "IN-019": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 23,
+    "name": "Bhoonidhi STAC API (IRS, EOS-04, Sentinel, NISAR 2026)"
+  },
+  "IN-020": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 24,
+    "name": "India-WRIS (Groundwater/Reservoirs) & Bhuvan Bhujal"
+  },
+  "IN-021": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 25,
+    "name": "India Postal PIN Code Lookup API"
+  },
+  "IN-022": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 26,
+    "name": "LGD (Local Government Directory — Master Codes)"
+  },
+  "IN-023": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 27,
+    "name": "Census of India Tables (2011 + OGD / MoSPI)"
+  },
+  "IN-024": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 28,
+    "name": "AISHE (Higher Ed) & UDISE+ (School Education) APIs"
+  },
+  "IN-025": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 29,
+    "name": "CoWIN Public APIs, ABDM HFR/HPR Sandbox & Delhi OTD GTFS"
+  },
+  "IN-026": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 30,
+    "name": "Digital Sansad — Lok Sabha (543) & Rajya Sabha MP Rosters"
+  },
+  "IN-027": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 31,
+    "name": "Lok Dhaba — Indian Elections & Incumbency Dataset v2.0"
+  },
+  "IN-028": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 32,
+    "name": "MyNeta.info (Lok Sabha 2024, Rajya Sabha, All State MLAs)"
+  },
+  "IN-029": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 33,
+    "name": "ECI Election Results & Statistical Reports"
+  },
+  "IN-030": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 34,
+    "name": "TCPD-IAS Officers Dataset v1.2 (1951–2020, Scraped from SUPREMO)"
+  },
+  "IN-031": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 35,
+    "name": "Official IAS Civil List & SUPREMO ER Sheets (2025/2026)"
+  },
+  "IN-032": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 36,
+    "name": "Indian Supreme Court & High Court Open Judgments Archive"
+  },
+  "IN-033": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 37,
+    "name": "India Code (Central & State Acts Repository)"
+  },
+  "IN-034": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 38,
+    "name": "Indian Data Project Open JSON API (80 Endpoints / 11 Domains)"
+  },
+  "IN-035": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 39,
+    "name": "DataSmart Cities Open Data Portal (100 Smart Cities)"
+  },
+  "IN-036": {
+    "book": "India_Public_API_And_DPI_Master_Architecture.xlsx",
+    "sheet": "02_India_Source_Registry",
+    "row": 40,
+    "name": "Public Procurement & Ministry Tender Datasets (OGD)"
+  },
+  "EU-001": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 5,
+    "name": "EU Open Data Portal (SPARQL + Hub API)"
+  },
+  "SE-001": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 6,
+    "name": "Sveriges Dataportal (DCAT-AP-SE 3.0.1)"
+  },
+  "SE-002": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 7,
+    "name": "Susa-navet v3 (National Education Events API)"
+  },
+  "SE-003": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 8,
+    "name": "Syllabus API (Curricula, Courses & Subjects)"
+  },
+  "SE-004": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 9,
+    "name": "Skolenhetsregistret Open API v2 (School Units)"
+  },
+  "SE-005": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 10,
+    "name": "Planned Educations API v4 (Schools, Programs & Stats)"
+  },
+  "SE-006": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 11,
+    "name": "Swepub REST API v2 & OAI-PMH / SRU"
+  },
+  "SE-007": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 12,
+    "name": "Researchdata.se OAI-PMH & Filtered RSS"
+  },
+  "SE-008": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 13,
+    "name": "DiVA Portal (Digitala Vetenskapliga Arkivet)"
+  },
+  "SE-009": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 14,
+    "name": "SCB PxWebApi v2 (Statistikdatabasen)"
+  },
+  "SE-010": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 15,
+    "name": "JobTech Dev APIs (JobSearch & JobLinks)"
+  },
+  "SE-011": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 16,
+    "name": "SMHI Open Data (SNOW v1 Forecasts & Obs)"
+  },
+  "FI-001": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 17,
+    "name": "Avoindata.fi (CKAN v3 + DCAT-RDF Bulk Dump)"
+  },
+  "FI-002": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 18,
+    "name": "Research.fi (Tutkimustietovaranto / VIRTA API)"
+  },
+  "FI-003": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 19,
+    "name": "Fairdata Metax v3 API"
+  },
+  "FI-004": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 20,
+    "name": "Vipunen API v3 (Education Statistics Finland)"
+  },
+  "FI-005": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 21,
+    "name": "Finna Open REST API"
+  },
+  "FI-006": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 22,
+    "name": "Finto API (Skosmos REST + SPARQL)"
+  },
+  "FI-007": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 23,
+    "name": "StatFin PxWeb API v1"
+  },
+  "FI-008": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 24,
+    "name": "Hankeikkuna API & Suomi.fi PTV Open API"
+  },
+  "FI-009": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 25,
+    "name": "FMI Open Data WFS / REST"
+  },
+  "FI-010": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 26,
+    "name": "Opintopolku / Studyinfo (Degree & Study Registry)"
+  },
+  "NO-001": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 27,
+    "name": "Felles datakatalog (data.norge.no SPARQL + Search + OAI-PMH)"
+  },
+  "NO-002": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 28,
+    "name": "NVA / Cristin Public API"
+  },
+  "NO-003": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 29,
+    "name": "DBH API (Database for Statistics on Higher Education)"
+  },
+  "NO-004": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 30,
+    "name": "DataverseNO API (Dataverse v6.11)"
+  },
+  "NO-005": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 31,
+    "name": "Grep Curriculum API (KL06/LK20) & Udir Stats"
+  },
+  "NO-006": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 32,
+    "name": "StatBank Norway PxWebApi v2"
+  },
+  "NO-007": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 33,
+    "name": "Enhetsregisteret v2 (Central Coordinating Register)"
+  },
+  "DK-001": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 34,
+    "name": "Datavejviser.dk (Danish National Data Portal)"
+  },
+  "DK-002": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 35,
+    "name": "OpenData.dk (CKAN Portal)"
+  },
+  "DK-003": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 36,
+    "name": "Uddannelsesstatistik API"
+  },
+  "DK-004": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 37,
+    "name": "StatBank Denmark API (v1.7)"
+  },
+  "DK-005": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 38,
+    "name": "Research Portal Denmark (Forskningsportal.dk)"
+  },
+  "DK-006": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 39,
+    "name": "KB Open APIs & KB Labs (Historic Corpora)"
+  },
+  "DK-007": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 40,
+    "name": "DMI Open Data (OGC API / REST)"
+  },
+  "DK-008": {
+    "book": "Nordic_Public_API_Scraping_Master_Architecture (1).xlsx",
+    "sheet": "02_Source_Registry",
+    "row": 41,
+    "name": "Folketinget Open Data (ODA OData API)"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "community-1096": {
+    "url": "https://ifsc.razorpay.com/",
+    "purpose": "Look up a bank branch using its Indian Financial System Code.",
+    "inputs": [
+      [
+        "IFSC",
+        "Branch code to look up."
+      ]
+    ],
+    "outputs": [
+      [
+        "BANK",
+        "Bank name."
+      ],
+      [
+        "BRANCH",
+        "Branch name."
+      ],
+      [
+        "CITY",
+        "City in the branch record."
+      ],
+      [
+        "DISTRICT",
+        "District in the branch record."
+      ],
+      [
+        "STATE",
+        "State in the branch record."
+      ]
+    ],
+    "sample": {
+      "BANK": "HDFC BANK",
+      "IFSC": "HDFC0CAGSBK",
+      "CITY": "BANGALORE",
+      "DISTRICT": "BANGALORE URBAN",
+      "STATE": "KARNATAKA"
+    },
+    "note": "Selected fields from Razorpay’s example. Verify current details with the bank.",
+    "status": "docs",
+    "date": "2026-12-22"
+  },
+  "community-1615": {
+    "url": "https://fdc.nal.usda.gov/api-guide/",
+    "purpose": "Find a food in the USDA catalog, then open its nutrient record.",
+    "concepts": [
+      [
+        "Food Search",
+        "Find records matching the food you have in mind."
+      ],
+      [
+        "Food Details",
+        "Inspect one matching food in more detail."
+      ],
+      [
+        "Access",
+        "Include a data.gov key in each request. Keep it on your own server."
+      ]
+    ],
+    "status": "docs",
+    "date": "2026-12-22"
+  },
+  "community-2104": {
+    "url": "https://help.openalex.org/api/",
+    "purpose": "Find research papers and relate them to authors and institutions.",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/works",
+        "title": "Search the research literature"
+      },
+      {
+        "method": "GET",
+        "path": "/authors",
+        "title": "Find a researcher"
+      },
+      {
+        "method": "GET",
+        "path": "/sources",
+        "title": "Find a publication source"
+      }
+    ],
+    "note": "Look up an OpenAlex ID first. Filtering by that ID avoids combining authors with the same name.",
+    "status": "docs",
+    "date": "2026-12-22"
+  }
+}

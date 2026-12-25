@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Common Indices · Listing review</title>
+<style>
+*{box-sizing:border-box}body{max-width:1160px;margin:auto;padding:clamp(16px,4vw,56px);font:16px/1.45 system-ui;color:#0b0e12}nav,.row,.bar,footer{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}nav{padding-bottom:14px;border-bottom:2px solid}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;margin:36px 0 6px}h2{font-size:18px;letter-spacing:-.018em;margin:4px 0}p{margin:4px 0;color:#454c56;max-width:76ch}a{color:inherit;text-underline-offset:4px}input,select,button{font:inherit;background:white;color:inherit;border:1px solid #97a1ad;padding:11px;min-width:0;max-width:100%}button{cursor:pointer}input{flex:2 1 265px}select{flex:1 1 185px}button:hover,button:focus-visible{color:white;background:#0b0e12}button:disabled{opacity:.45}header{padding:20px 0}article{padding:17px 0;border-top:1px solid #cfd5dc;overflow-wrap:anywhere}article small{color:#485360}strong{font-size:14px}aside{margin:18px 0 0;font-size:14px}footer{border-top:1px solid;padding-top:18px}#list{min-height:110px}small{font-size:14px}
+</style>
+<nav><b>Common Indices</b><small>Local review · 23 Dec 2026</small><a href="Follow-up.csv">Listing CSV</a><a href="Source-checks.csv">Source checks</a><a href="API-gaps.csv">Open issues</a></nav>
+<h1>2,063 listings reviewed</h1>
+<p>336 documentation gaps closed. 1,727 remain open. A local preview can work even when the provider cannot be reached. Browser results describe a single check of the default request.</p>
+<header><div class="bar"><input type="search" placeholder="Search titles, providers or IDs" aria-label="Search listings" id="q"><select id="source" aria-label="Documentation"><option value="">All documentation</option><option value="open">Needs follow-up</option><option value="done">Gap closed</option></select><select id="demo" aria-label="Demo"><option value="">All demos</option></select><button id="clear">Reset</button></div><aside aria-live="polite" id="total"></aside></header>
+<section id="list"></section><footer><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></footer>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const text={passed:'Browser passed',server:'Server only',failed:'Live check failed',withdrawn:'Preset removed',reference:'No prepared GET',unchecked:'Live check skipped',fields:'Field reference',path:'Path only',limited:'Limited documentation',metadata:'Metadata sample',blocked:'Access restricted',viewer:'Viewer only',protocol:'Shared protocol',unavailable:'Guide unavailable',template:'Unconfirmed template',retired:'Retired',parked:'Old domain parked'};
+const size=25;
+let n=0;
+function node(t,s,url){
+  const e=document.createElement(t);e.textContent=s;
+  if(url&&/^(https:\/\/|http:\/\/localhost:(8777|8796)\/)/.test(url)){e.href=url;e.rel='noopener noreferrer';e.target='_blank'}
+  return e;
+}
+for(const [id,i] of [['source',3],['demo',5]]){
+  for(const v of [...new Set(data.map(x=>x[i]))].sort()){
+    $(id).add(new Option(text[v]+' · '+data.filter(x=>x[i]===v).length,v));
+  }
+}
+function show(){
+  const term=$('q').value.trim().toLowerCase(),f=$('source').value,m=$('demo').value;
+  const hits=data.filter(row=>(!m||row[5]===m)&&(!f||(f==='done'?!row[4]:f==='open'?!!row[4]:f===row[3]))&&row.slice(0,3).join(' ').toLowerCase().includes(term));
+  const max=Math.max(1,Math.ceil(hits.length/size));
+  n=Math.min(max-1,Math.max(n,0));
+  $('total').textContent=hits.length.toLocaleString('en-US')+' listings · '+hits.filter(x=>x[4]).length.toLocaleString('en-US')+' open';
+  $('list').replaceChildren();
+  for(const [id,title,provider,basis,gap,status,url,src,server,note] of hits.slice(n*size,(n+1)*size)){
+    const row=node('article',''),top=node('div',''),links=node('div','');
+    top.className=links.className='row';
+    const titleBox=node('h2','');titleBox.append(node('a',title,url));
+    top.append(titleBox,node('strong',text[status]));
+    row.append(top,node('small',id+' · '+provider+' · '+text[basis]),node('p',gap||'Documentation gap closed'));
+    if(note)row.append(node('p',note));
+    if(src)links.append(node('a','Reference',src));
+    if(server)links.append(node('a','Try local server',server));
+    row.append(links);$('list').append(row);
+  }
+  if(!hits.length)$('list').append(node('p','No matches. Change a filter or reset the search.'));
+  $('page').textContent=(n+1)+' / '+max;$('prev').disabled=!n;$('next').disabled=n+1>=max;
+}
+for(const id of ['source','demo','q'])$(id).oninput=()=>{n=0;show()};
+$('clear').onclick=()=>{for(const id of ['source','demo','q'])$(id).value='';n=0;show()};
+for(const id of ['next','prev'])$(id).onclick=()=>{n+=id==='next'?1:-1;show();$('q').scrollIntoView()};
+show();
+</script></html>

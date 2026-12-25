@@ -1815,3 +1815,266 @@ body:not(.start) main:has(#detail:not([hidden])){--size:min(1320px,91.6vw)}
 #detail #advancedParams summary::-webkit-details-marker{display:none}
 #detail #advancedParams summary::after{content:"";width:7px;height:7px;margin-inline-end:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 #detail #advancedParams details[open] summary::after{transform:rotate(225deg)}
+
+/* Details, one adaptive reading order across the catalog */
+#detail .flSheet{display:grid;grid-template-columns:218px minmax(0,1fr);grid-template-areas:none;gap:clamp(28px,4vw,62px);align-items:stretch;margin-top:18px;min-height:calc(100svh - 130px)}
+#detail .flSheet [hidden]{display:none!important}
+#detail .flMain,#detail .flPanel,#detail .flSheet .specBody{grid-area:auto;min-width:0;padding:0;border:0;margin:0;max-width:100%;overflow-wrap:anywhere}
+#detail .flPanel{padding:28px 0 38px}
+#detail .flPanel:focus-visible{outline-offset:6px}
+#detail .flNav{padding:4px 10px;background:#f7f8fa;border-right:1px solid var(--ci-hair);min-width:0}
+#detail .flNav .specPath{padding:0 10px;margin:0 0 12px}
+#detail .flMenu{display:grid;position:sticky;top:84px;gap:4px}
+#detail .flMenu button{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;min-height:46px;color:var(--ci-ink);background:transparent;text-align:start;font:500 14px/1.35 var(--ci-body)}
+#detail .flMenu button span{font:400 12px/1 var(--ci-code)}
+#detail .flMenu button:hover{background:var(--ci-hair)}
+#detail .flMenu button[aria-selected=true]{background:var(--ci-ink);color:var(--ci-paper)}
+#detail .flContext,#detail .flRow,#detail .flBar,#detail .flBar button,#detail .flRow a,#detail .flMain .flOpen strong{display:flex;align-items:center;gap:7px}
+#detail .flContext{font:500 14px/1.4 var(--ci-body);min-height:44px;flex-wrap:wrap;gap:5px 11px;color:var(--ci-mute)}
+#detail .flSheet :is(.flContext,.flBar,.flFacts,.flRow,.flPrimary) svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+#detail .flMain header.specTitle{border-bottom-width:1.5px;padding:6px 0 28px;align-items:start}
+#detail .flMain header.specTitle h1{font:650 clamp(32px,3.5vw,48px)/1.13 var(--ci-display);letter-spacing:-.045em;text-wrap:pretty}
+#detail .flMain header.specTitle p{font-size:17px;line-height:1.55;max-width:65ch}
+#detail .flPrimary .run{padding-inline:24px;min-height:48px;margin-top:5px}
+#detail .flFacts{display:grid;grid-template-columns:1fr 1.3fr 1fr 1.17fr;border-bottom:1px solid var(--ci-hair);padding:18px 0}
+#detail .flFacts button{padding:1px 18px;min-height:46px;display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere;border:0;border-inline-start:1px solid var(--ci-hair);background:transparent;text-align:start;color:var(--ci-ink)}
+#detail .flFacts button:first-child{border:0;padding-inline-start:0}
+#detail .flFacts button:last-child{padding-inline-end:0}
+#detail .flFacts button:hover,#detail .flFacts button[aria-expanded=true]{background:var(--ci-mist)}
+#detail .flLabel{display:flex;gap:7px;align-items:center;font:500 12px/1.45 var(--ci-code);text-transform:uppercase;letter-spacing:.065em;color:var(--ci-mute)}
+#detail .flFacts .flLabel svg{width:13px;height:13px;stroke-width:1.25}
+#detail .flFacts strong{font:600 14px/1.45 var(--ci-body);max-width:100%}
+#detail .flFacts .flOpen strong{color:var(--ci-signal-get)}
+#detail .flInfo,#detail .flNotice{padding:14px;background:var(--ci-mist);font:400 14px/1.55 var(--ci-body);color:var(--ci-ink-2)}
+#detail .flSheet .flPanel h2{font:600 23px/1.3 var(--ci-display);letter-spacing:-.035em;margin:0 0 14px}
+#detail .flSheet .flPanel h3{font:600 19px/1.3 var(--ci-display);letter-spacing:-.025em;margin:0 0 9px}
+#detail .flPanel :is(li,p){line-height:1.6;max-width:76ch;overflow-wrap:anywhere}
+#detail .flRow,#detail .flBar{justify-content:space-between;flex-wrap:wrap}
+#detail .flRow{font:400 13px/1.5 var(--ci-body);color:var(--ci-mute);gap:2px 12px}
+#detail .flRow b{color:var(--ci-ink);font-size:14px;font-weight:600}
+#detail .flRow span:has(a){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#detail .flSheet .flRow h2{margin:0}
+#detail .flSheet :is(.flRow,.flReferences,.flReading,.flFoot) :is(a,button),#detail #flPanel-access>a{display:inline-flex;align-items:center;gap:5px;font:500 14px/1.45 var(--ci-body);min-height:44px;color:var(--ci-ink);text-decoration:underline;text-underline-offset:4px;background:none;padding:0;border:0}
+#detail .flTop{margin-bottom:15px}
+#detail .flColumns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+#detail .flCaption{margin:14px 0 0;flex-wrap:nowrap}
+#detail .flCaption>a{flex:none}
+#detail .flSample{border-bottom:1px solid var(--ci-hair);padding-bottom:20px;margin-bottom:24px}
+#detail .flVisual{min-width:0;padding-top:4px}
+#detail .flVisual :is(.flReading,.flRoute,.flFigure,.flLabel,.flConverted){margin-top:14px}
+#detail .flVisual>:first-child{margin-top:0}
+#detail .flVisual label{font:500 14px/1.5 var(--ci-body);color:var(--ci-ink);display:block}
+#detail .flVisual input:not([type=range]){display:block;width:100%;border:1px solid var(--ci-mute);padding:10px 12px;min-height:46px;font:400 16px/1.4 var(--ci-body);margin-top:6px}
+#detail .flMetric{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;color:var(--ci-mute);font:400 14px/1.45 var(--ci-body);margin:13px 0 10px}
+#detail .flMetric strong,#detail .flConverted{display:block;font:600 34px/1.22 var(--ci-display);letter-spacing:-.045em;color:var(--ci-ink);font-variant-numeric:tabular-nums}
+#detail .flConverted{font-size:26px;color:var(--ci-signal-get)}
+#detail .flPlot{position:relative;height:clamp(132px,12vw,174px)}
+#detail .flPlot :is(svg,input){display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;max-width:none}
+#detail .flPlot svg{stroke:none;fill:none}
+#detail .flPlot input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#detail .flPlot:focus-within{outline:2px solid var(--ci-ink);outline-offset:2px}
+#detail .flPlot i{position:absolute;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:var(--ci-signal-get);border:2px solid var(--ci-paper)}
+#detail .flAxis{position:relative;height:1.5em;font:400 12px/1.5 var(--ci-code);color:var(--ci-mute)}
+#detail .flJSON{min-width:0;background:var(--ci-mist);color:var(--ci-ink-2);font-size:14px}
+#detail .flJSON>p{margin:14px 18px}
+#detail .flBar{padding:3px 16px;border-bottom:1px solid var(--ci-hair);gap:0 10px;font:500 13px/1.4 var(--ci-body)}
+#detail .flBar b{font-weight:600;color:var(--ci-ink);padding:8px 0}
+#detail .flBar button{font:500 13px/1.4 var(--ci-body);min-height:44px;color:var(--ci-ink);background:transparent;padding:0;border:0}
+#detail .flBar button:hover,#detail .flFoot button:hover{text-decoration:underline}
+#detail .flJSON pre{padding:14px 16px;margin:0;font:400 13px/1.65 var(--ci-code);white-space:pre-wrap;word-break:break-word;max-height:236px;overflow:auto;display:block;background:transparent;border:0;color:var(--ci-ink)}
+#detail .flString{color:var(--ci-signal-get)}
+#detail .flValue{color:var(--ci-signal-post)}
+#detail .flKey{color:var(--ci-ink-2)}
+#detail .flChoices,#detail .flFields{display:flex;gap:0 14px;flex-wrap:wrap;border-bottom:1px solid var(--ci-hair);margin:0 0 12px}
+#detail .flChoices button{max-width:100%;overflow-wrap:anywhere;white-space:normal;min-width:0;min-height:44px;border:0;border-bottom:2px solid transparent;padding:7px 2px;background:transparent;color:var(--ci-mute);font:500 14px/1.4 var(--ci-body);text-align:start}
+#detail .flChoices button[aria-pressed=true]{border-color:var(--ci-ink);color:var(--ci-ink);font-weight:600}
+#detail .flChoices button:hover{background:var(--ci-mist)}
+#detail .flFields{padding:12px 0;gap:7px;max-height:210px;overflow:auto}
+#detail .flFields code{font:400 13px/1.4 var(--ci-code);padding:5px;background:var(--ci-mist);overflow-wrap:anywhere}
+#detail .flList{flex-direction:column;max-height:210px;overflow:auto}
+#detail .flList button{padding:10px 12px;border:0;border-inline-start:3px solid transparent}
+#detail .flList button[aria-pressed=true]{background:var(--ci-mist);border-color:var(--ci-signal-get)}
+#detail .flReading{overflow-wrap:anywhere;font:400 15px/1.5 var(--ci-body)}
+#detail .flReading strong{font:600 22px/1.35 var(--ci-display);letter-spacing:-.025em}
+#detail .flReading p{margin:4px 0 0}
+#detail .flRoute{font:500 14px/1.4 var(--ci-body);color:var(--ci-signal-get);margin-bottom:8px}
+#detail .flFigure img{display:block;width:100%;height:218px;object-fit:contain;background:var(--ci-mist)}
+#detail .flFigure meter{width:100%;height:28px;accent-color:var(--ci-signal-get)}
+#detail .flContract{height:126px;color:var(--ci-signal-get);display:block}
+#detail .flPalette,#detail .flBars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:0;margin:15px 0}
+#detail .flPalette button,#detail .flBars button{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:10px;font:400 clamp(11px,1vw,13px)/1.4 var(--ci-code);padding:6px 0;color:var(--ci-ink)}
+#detail .flPalette button::before,#detail .flBars button::before{content:"";height:132px;width:100%;background:var(--swatch)}
+#detail .flPalette button:is(:hover,:focus-visible){outline:2px solid var(--ci-ink);outline-offset:1px;z-index:1}
+#detail .flBars{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#detail .flBars button::before{height:var(--h);width:74%;background:#b9ccc6}
+#detail .flBars button[aria-pressed=true]::before{background:var(--ci-signal-get)}
+#detail .flFoot{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
+#detail .flSheet .flFoot button{font-size:13px}
+#detail .flFoot #guideExportScope{flex:1 0 100%}
+#detail .flOriginal{border-block:1px solid var(--ci-hair);margin-top:20px}
+#detail .flOriginal>summary{cursor:pointer;padding:14px 0;font:500 15px/1.4 var(--ci-body)}
+#detail .flUses{margin-bottom:22px}
+#detail .flReferences{margin-bottom:24px}
+#detail .flReferences>div{border-block-start:1px solid var(--ci-hair);padding:6px 0 12px}
+#detail .flReferences p{margin:0;font-size:14px}
+#detail .flSheet .specFacts{position:static;border:0;margin:0 0 22px;padding:0}
+#detail .flSheet .specFacts dl>div{gap:28px}
+#detail .flSheet .specFacts dd{max-width:65ch}
+#detail .flSheet #trial{border:0;padding:0}
+#detail .flTemplate{margin-bottom:18px}
+#detail .flTemplate pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#detail .flSheet .codeBlock{max-width:100%}
+#detail .flSheet .accessPath{margin:12px 0}
+#detail .flSheet .specSummary{margin:16px 0}
+#detail .flSheet :is(.flChoices button,.flMenu button,.flFacts button):focus-visible{outline:2px solid var(--ci-ink);outline-offset:2px}
+@media(max-width:1000px){
+ #detail .flSheet{display:block;margin-top:0}
+ #detail .flNav{padding:0;background:none;border:0}
+ #detail .flNav .specPath{margin:0;padding:0}
+ #detail .flMenu{display:flex;gap:4px;position:static;flex-wrap:wrap;border-block-end:1px solid var(--ci-hair);padding-bottom:6px;margin-bottom:12px}
+ #detail .flMenu button{padding:8px 12px;gap:8px}
+}
+@media(max-width:740px){
+ #detail .flColumns{grid-template-columns:minmax(0,1fr);gap:18px}
+ #detail .flFacts{grid-template-columns:1fr 1fr;gap:14px 0;padding:14px 0}
+ #detail .flFacts button{padding:0 10px}
+ #detail .flFacts button:nth-child(odd){border:0;padding-inline-start:0}
+ #detail .flMenu{display:grid;grid-template-columns:1fr 1fr}
+ #detail .flMenu button{font-size:13px;min-height:44px;gap:7px;padding:8px}
+ #detail .flMenu button:only-child{grid-column:1/-1}
+ #detail .flSheet .flPanel{padding:20px 0}
+ #detail .flMain header.specTitle{padding-bottom:18px}
+ #detail .flMain header.specTitle p{font-size:16px}
+ #detail .flCaption{flex-wrap:wrap}
+ #detail .flSheet .flRow h2{font-size:21px}
+ #detail .flPalette button{font-size:clamp(10px,2.65vw,13px)}
+ #detail .flPlot{height:150px}
+ #detail .flMain .flJSON pre{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #detail .flMenu button,#detail .flChoices button,#detail .flFacts button{transition:background-color var(--ci-dur-micro),color var(--ci-dur-micro)}
+}
+
+#detail .flSwitch{display:none}
+#detail .flMain #statsEditor{border:0;overflow:visible}
+#detail .flMain .specTitle h1[tabindex="-1"]:focus-visible{outline:0;text-decoration:underline;text-decoration-color:var(--ci-hair);text-decoration-thickness:2px;text-underline-offset:6px}
+#detail .flMain .specTitle h1{letter-spacing:-.032em}
+#detail .flMain .flPanel:focus-visible{outline:2px solid var(--ci-ink)}
+#detail .flMain :is(.flFoot,.flReading) button:hover{text-decoration-thickness:2px}
+#detail .flSheet .flMenu button[aria-selected=true]:hover{background:var(--ci-ink-2)}
+#detail .flMain .flOriginal>summary{min-height:44px}
+#detail .flMain .flLabel,#detail .flMain .flRow{color:var(--ci-ink-2)}
+#detail .flMain .flTemplate a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:740px){
+ #detail .flNav{display:flex;gap:5px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--ci-hair);padding:0 0 8px}
+ #detail .flMenu{display:none}
+ #detail .flSwitch{display:block;min-height:44px;max-width:58%;border:1px solid var(--ci-hair);color:var(--ci-ink);background:var(--ci-paper);padding:6px 5px;font:500 14px/1.4 var(--ci-body)}
+ #detail .flNav .back{font-size:13px}
+ #detail .flContext{font-size:13px;gap:4px 9px}
+ #detail .flMain .flFacts button{gap:4px}
+ #detail .flMain .flFacts strong{font-size:13px}
+ #detail .flMain .flPrimary .run{margin:0}
+ #detail .flMain .flTop{margin-bottom:3px}
+ #detail .flSheet .flPanel{padding-top:16px}
+}
+@media(max-width:360px){
+ #detail .flNav .back{font-size:12px}
+ #detail .flSwitch{max-width:55%;font-size:13px}
+}
+
+#detail .flProcess{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:0}
+#detail .flProcess button{position:relative;display:flex;flex-direction:column;min-height:74px;gap:6px;align-items:center;justify-content:center;border:0;padding:4px 0}
+#detail .flProcess button span{position:relative;z-index:1;background:var(--ci-paper);border:1px solid var(--ci-mute);color:var(--ci-ink);font:400 13px/32px var(--ci-code);text-align:center;width:35px;box-sizing:border-box}
+#detail .flProcess button[aria-pressed=true] span{background:var(--ci-ink);border-color:var(--ci-ink);color:var(--ci-paper)}
+#detail .flProcess button:not(:last-child)::after{content:"";position:absolute;left:50%;width:100%;top:calc(50% - 13px);height:1px;background:var(--ci-mute)}
+#detail .flProcess+.flReading{padding:16px;background:var(--ci-mist);max-height:220px;overflow:auto}
+#detail .flProcess+.flReading .flLabel{margin-top:0}
+
+/* Shared controls inherit the same square geometry and monochrome type as the guides. */
+#detail .flSheet .evPicker{display:grid;gap:6px;min-width:0;margin:0 0 14px}
+#detail .evPicker select{width:100%;min-width:0;max-width:100%;min-height:46px;padding:10px 28px 10px 10px;border:1px solid var(--ci-mute);border-radius:0;background-color:var(--ci-paper);color:var(--ci-ink);font:500 15px/1.45 var(--ci-body);text-overflow:ellipsis}
+#detail :is(.evAnswer,.evRequest,.evRoute,.evFieldStage,.evPart,.evFieldName,.evText,.evHeadline){min-width:0;overflow-wrap:anywhere}
+#detail .evAnswer{padding:14px 16px;background:var(--ci-mist);margin-top:12px}
+#detail .evHeadline{font:600 22px/1.24 var(--ci-display);letter-spacing:-.02em;color:var(--ci-ink);margin-bottom:8px}
+#detail .evText{font:400 15px/1.5 var(--ci-body);margin:4px 0 8px}
+#detail .evFields{max-height:238px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border-block:1px solid var(--ci-hair)}
+#detail .flVisual .evField{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:11px 8px;cursor:pointer;box-sizing:border-box}
+#detail .evField+.evField{border-top:1px solid var(--ci-hair)}
+#detail .evField:has(input:checked){background:#eff8f4}
+#detail .evField:is(:hover,:focus-within){background:var(--ci-mist)}
+#detail .evFieldName{line-height:1.42;font-size:15px}
+#detail .evMeaning{color:var(--ci-mute);font-size:14px;font-weight:400;margin-top:2px}
+#detail .evField input[type=checkbox]{width:18px;height:18px;flex:none;min-height:0;margin:1px 0;padding:0;appearance:auto;accent-color:var(--ci-signal-get);cursor:pointer}
+#detail .evSlider input[type=range]{display:block;width:100%;margin:4px 0 12px;min-height:36px;accent-color:var(--ci-signal-get);cursor:ew-resize}
+#detail .evSlider output{font:600 17px var(--ci-body)}
+#detail .evStatus{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 12px;font:500 14px/1.45 var(--ci-body)}
+#detail :is(.evStatus button,.evOther){min-height:44px;background:transparent;color:var(--ci-ink);border:none;text-align:left;text-decoration:underline;text-underline-offset:3px;font:500 14px/1.45 var(--ci-body);padding:6px 1px;max-width:100%;overflow-wrap:anywhere}
+#detail .evOther{display:block;width:100%}
+#detail .evOther+.evOther{border-top:1px solid var(--ci-hair)}
+#detail .evEmpty{padding:12px 4px;font-size:14px}
+#detail .evRoute dl{margin:0 0 20px}
+#detail .evRoute dl>div{border-bottom:1px solid var(--ci-hair);padding:12px 0}
+#detail .evRoute dd{margin:4px 0 0;color:var(--ci-mute)}
+#detail .evRoute code,#detail .evFieldStage .flRoute{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ci-signal-get);font:500 14px/1.5 var(--ci-code)}
+#detail .evReference{margin-bottom:20px}
+#detail .evAnswer .flLabel{padding-top:8px}
+#detail .evPages .flFields{max-height:147px}
+@media(max-width:600px){#detail .evPicker select{font-size:16px}#detail .flSheet .flRow.flCaption{flex-wrap:wrap}}
+#detail .evTasks{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+#detail .evTasks button{background:var(--ci-paper);border:1px solid var(--ci-hair);color:var(--ci-ink);padding:8px 10px;min-height:44px;font:500 14px/1.35 var(--ci-body)}
+#detail .evTasks button:hover{border-color:var(--ci-ink)}
+#detail .evTasks button[aria-pressed=true]{background:var(--ci-ink);color:var(--ci-paper);border-color:var(--ci-ink)}
+#detail .evTrack{height:4px;background:var(--ci-mist)}
+#detail .evLevel{height:100%;background:var(--ci-signal-get)}
+#detail .evBar{display:grid;grid-template-columns:6em 1fr 3.5em;align-items:center;gap:6px}
+#detail .evBar .evTrack{height:18px;background:var(--ci-mist);border-inline-start:2px solid var(--ci-ink)}
+#detail .evAmount{font:500 15px/1.4 var(--ci-code);text-align:right}
+#detail .evPlot{margin:20px 0}
+#detail .evPeriod{display:flex;gap:4px;margin:16px 0}
+#detail .evPeriod div{background:var(--ci-hair);height:16px;flex:1}
+#detail .evPeriod .on{background:var(--ci-signal-get)}
+#detail .evFieldStage .flRoute{margin-top:0}
+#detail .evOptions{margin:12px 0}
+@media(prefers-reduced-motion:no-preference){#detail .evLevel{transition:width var(--ci-dur-micro)}}
+#detail .evChecks{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:baseline;border-block:1px solid var(--ci-hair);margin:12px 0}
+#detail .evChecks .evText::first-letter{text-transform:uppercase}
+#detail .evValue{font:500 14px/1.45 var(--ci-body);text-align:end}
+
+/* Follow the same quiet ink, green and ruled typography as the detail sheet. */
+#detail .psTile{margin:16px 0 10px;border-inline-start:3px solid #087559;padding:15px 18px;background:#f0f8f4;overflow-wrap:anywhere}
+#detail .psTile small{font:500 13px/1.5 var(--ci-code);color:#335b50}
+#detail .psTile strong{display:block;letter-spacing:-.025em;font:600 clamp(19px,2vw,26px)/1.24 var(--ci-body);margin:.45em 0}
+#detail .psTile p,#detail .psPlot p{margin:0;font-size:15px;line-height:1.55}
+#detail .psPlot{padding-block:12px;text-align:center;color:#086b51}
+#detail .psPlot svg{display:block;width:100%;height:auto;overflow:visible}
+#detail .psPlot text{font:500 13px var(--ci-body);text-anchor:middle;fill:var(--ci-ink)}
+#detail .psRequest{min-width:0;border-top:1px solid var(--ci-hair);margin-top:22px;padding-top:18px}
+#detail .psRequest select,#detail .psPanel select{width:100%;min-width:0;max-width:100%}
+#detail .psProof p,#detail .psRequest p,#detail .psProof a{max-width:67ch;overflow-wrap:anywhere}
+#detail .psRequest .flRoute{overflow-wrap:anywhere;white-space:pre-wrap}
+#detail .psRequest .flRoute code{white-space:pre-wrap}
+.psGuides{margin:20px 0;color:var(--ci-ink);font:400 16px/1.55 var(--ci-body);overflow-wrap:anywhere}
+.psGuides summary{cursor:pointer;font-weight:600;min-height:44px;padding:12px 0}
+.psGuides summary:focus-visible,.psGuides a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.psGuides summary:hover,.psGuides summary:hover span{text-decoration:underline;text-underline-offset:4px}
+.psGuides>.psSource{background:var(--ci-mist);padding:4px 18px;border-top:1px solid var(--ci-hair)}
+.psSource[open]{padding-bottom:16px}
+.psSource small{margin-inline-start:12px;color:#49515c;font-weight:400}
+.psSource p,.psSource dl{max-width:72ch;margin:6px 0 14px}
+.psSource dt{font-weight:600}
+.psSource dd{margin:0 0 8px}
+.psSource a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:570px){.psSource small{display:block;margin-left:0}.psGuides>.psSource{padding-inline:12px}}
+
+
+.psNotes{margin-block:18px 4px;border-top:1px solid var(--ci-hair);padding-top:14px;overflow-wrap:anywhere;max-width:72ch}
+.psNotes h3{font:600 17px/1.35 var(--ci-body);margin:0 0 9px}
+.psNotes ul{padding-inline-start:20px;margin:0 0 10px}
+.psNotes li{margin-bottom:6px;line-height:1.5}
+.psNotes small{display:block;margin:7px 0 0;color:#49515c;font-size:14px}
+.psNotes a{overflow-wrap:anywhere;white-space:normal}
+#detail .psNotes p{margin-bottom:12px}
+
+.psSchema{border-top:1px solid var(--ci-hair);margin-top:14px}
+.psSchema summary{padding:14px 0;cursor:pointer;font-weight:600}
+.psSchema p,.psSchema dt,.psSchema code{overflow-wrap:anywhere;white-space:normal}

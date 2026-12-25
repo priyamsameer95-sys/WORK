@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "apis": 11840,
-  "datasets": 1011650,
-  "live": 2768,
-  "presets": 2852,
+  "apis": 11865,
+  "datasets": 1011656,
+  "live": 2795,
+  "presets": 2879,
   "label_sources": {
     "source": 2962,
     "editorial": 685,
@@ -246,7 +246,7 @@
       "datasets": 18
     }
   },
-  "coreLive": 1520,
+  "coreLive": 1535,
   "popularity": {
     "apis": 1081,
     "datasets": 380,
@@ -283,18 +283,18 @@
     "datasets": 337
   },
   "expansion": {
-    "apis": 11840,
-    "datasets": 1011650,
+    "apis": 11865,
+    "datasets": 1011656,
     "original": {
       "apis": 4656,
       "datasets": 210042
     },
     "added": {
-      "apis": 8113,
-      "datasets": 802284
+      "apis": 8147,
+      "datasets": 802290
     },
     "excluded": {
-      "coreAPIs": 929,
+      "coreAPIs": 938,
       "coreDatasets": 676,
       "apiCandidates": {},
       "datasetCandidates": {
@@ -321,7 +321,8 @@
       "welfare": 6,
       "global_v3": 1181,
       "india_extra_v3": 4,
-      "india_v3": 261
+      "india_v3": 261,
+      "public_sources": 34
     },
     "datasetSources": {
       "archive": 220395,
@@ -333,37 +334,38 @@
       "nkod-opendata-cz": 233,
       "plateforme-ouverte-des-donnees-publiques-francaises": 4,
       "zenodo": 7632,
-      "hub": 472861
+      "hub": 472861,
+      "public": 6
     },
     "pages": 196,
-    "datasetPackBytes": 38273468,
-    "scope": "Searchable listings. Tester inventory includes archived entries separately. Popularity uses recorded public measurements."
+    "datasetPackBytes": 38274556,
+    "scope": "Searchable API listings, including references. A prepared request is not proof of uptime."
   },
-  "availableTesterListings": 2107,
+  "availableTesterListings": 2134,
   "tester": {
     "modes": {
-      "Editable": 2648,
-      "Fixed GET": 120,
-      "Provider": 8981,
+      "Editable": 2654,
+      "Provider": 9021,
+      "Fixed GET": 141,
       "Browser POST": 4,
-      "Browser only": 1016
+      "Browser only": 983
     },
     "formats": {
-      "json": 2138,
-      "xml": 616,
+      "json": 2162,
+      "xml": 617,
       "csv": 8,
       "text": 4,
-      "image": 5,
+      "image": 7,
       "svg": 1
     },
-    "inputs": 2646,
+    "inputs": 2652,
     "by_access": {
       "No key": {
-        "Editable": 1748,
-        "Fixed GET": 109,
-        "Provider": 28,
+        "Editable": 1754,
+        "Provider": 52,
+        "Fixed GET": 130,
         "Browser POST": 4,
-        "Browser only": 997
+        "Browser only": 964
       },
       "No key, header": {
         "Editable": 113
@@ -376,19 +378,19 @@
       }
     },
     "active": {
-      "Editable": 1986,
-      "Fixed GET": 117,
-      "Provider": 8744,
+      "Editable": 1992,
+      "Provider": 8781,
+      "Fixed GET": 138,
       "Browser POST": 4,
-      "Browser only": 989
+      "Browser only": 950
     },
     "activeByAccess": {
       "No key": {
-        "Editable": 1730,
-        "Fixed GET": 107,
-        "Provider": 28,
+        "Editable": 1736,
+        "Provider": 52,
+        "Fixed GET": 128,
         "Browser POST": 4,
-        "Browser only": 970
+        "Browser only": 931
       },
       "No key, header": {
         "Editable": 113
@@ -401,11 +403,11 @@
       }
     },
     "displayedNoKey": {
-      "Editable": 1843,
-      "Fixed GET": 107,
-      "Provider": 15,
+      "Editable": 1849,
+      "Provider": 47,
+      "Fixed GET": 128,
       "Browser POST": 4,
-      "Browser only": 966
+      "Browser only": 927
     },
     "countries": {
       "Africa": {
@@ -517,7 +519,7 @@
         "listings": 28,
         "tryNow": 24,
         "editable": 24,
-        "needsUrl": 1,
+        "needsUrl": 0,
         "historicalSetu": 0
       },
       "Benin": {
@@ -689,9 +691,9 @@
         "historicalSetu": 0
       },
       "Denmark": {
-        "listings": 20,
-        "tryNow": 17,
-        "editable": 17,
+        "listings": 26,
+        "tryNow": 18,
+        "editable": 18,
         "needsUrl": 0,
         "historicalSetu": 0
       },
@@ -740,8 +742,8 @@
       "Europe": {
         "listings": 59,
         "tryNow": 36,
-        "editable": 34,
-        "needsUrl": 9,
+        "editable": 33,
+        "needsUrl": 8,
         "historicalSetu": 0
       },
       "European Union": {
@@ -766,10 +768,10 @@
         "historicalSetu": 0
       },
       "Finland": {
-        "listings": 25,
-        "tryNow": 21,
-        "editable": 17,
-        "needsUrl": 3,
+        "listings": 33,
+        "tryNow": 24,
+        "editable": 19,
+        "needsUrl": 2,
         "historicalSetu": 0
       },
       "France": {
@@ -788,9 +790,9 @@
       },
       "Germany": {
         "listings": 58,
-        "tryNow": 39,
+        "tryNow": 40,
         "editable": 38,
-        "needsUrl": 8,
+        "needsUrl": 6,
         "historicalSetu": 0
       },
       "Ghana": {
@@ -804,7 +806,7 @@
         "listings": 96,
         "tryNow": 42,
         "editable": 35,
-        "needsUrl": 13,
+        "needsUrl": 12,
         "historicalSetu": 0
       },
       "Greece": {
@@ -857,9 +859,9 @@
         "historicalSetu": 0
       },
       "India": {
-        "listings": 425,
+        "listings": 426,
         "tryNow": 110,
-        "editable": 108,
+        "editable": 107,
         "needsUrl": 2,
         "historicalSetu": 244
       },
@@ -1110,9 +1112,9 @@
       },
       "Multiple regions": {
         "listings": 12,
-        "tryNow": 5,
+        "tryNow": 6,
         "editable": 4,
-        "needsUrl": 4,
+        "needsUrl": 3,
         "historicalSetu": 0
       },
       "Myanmar": {
@@ -1133,7 +1135,7 @@
         "listings": 33,
         "tryNow": 25,
         "editable": 25,
-        "needsUrl": 2,
+        "needsUrl": 1,
         "historicalSetu": 0
       },
       "New Caledonia": {
@@ -1186,9 +1188,9 @@
         "historicalSetu": 0
       },
       "Norway": {
-        "listings": 24,
-        "tryNow": 17,
-        "editable": 17,
+        "listings": 29,
+        "tryNow": 16,
+        "editable": 15,
         "needsUrl": 3,
         "historicalSetu": 0
       },
@@ -1403,9 +1405,9 @@
         "historicalSetu": 0
       },
       "Sweden": {
-        "listings": 20,
-        "tryNow": 16,
-        "editable": 14,
+        "listings": 31,
+        "tryNow": 23,
+        "editable": 18,
         "needsUrl": 0,
         "historicalSetu": 0
       },
@@ -1488,23 +1490,23 @@
       },
       "United Kingdom": {
         "listings": 309,
-        "tryNow": 34,
-        "editable": 30,
+        "tryNow": 33,
+        "editable": 29,
         "needsUrl": 25,
         "historicalSetu": 0
       },
       "United States": {
         "listings": 212,
-        "tryNow": 59,
-        "editable": 52,
-        "needsUrl": 68,
+        "tryNow": 60,
+        "editable": 53,
+        "needsUrl": 67,
         "historicalSetu": 0
       },
       "Unspecified": {
-        "listings": 2187,
-        "tryNow": 229,
-        "editable": 196,
-        "needsUrl": 746,
+        "listings": 2181,
+        "tryNow": 244,
+        "editable": 199,
+        "needsUrl": 714,
         "historicalSetu": 0
       },
       "Uruguay": {
@@ -1583,7 +1585,29 @@
   },
   "asset_count": 184,
   "edits": 751,
-  "rust_snapshot_sha256": "be852d8cc8673cc1541e33a19d339182bfa0f50f5f85bcc25f0a22809376ea4a",
+  "detail_evidence": {
+    "total": 11865,
+    "sources": {
+      "spec": 338,
+      "docs": 2032,
+      "snapshot": 506,
+      "protocol": 1363,
+      "unavailable": 212,
+      "registry": 7011,
+      "catalog": 151,
+      "blocked": 252
+    },
+    "material": {
+      "operation explorer": 2497,
+      "example": 55,
+      "guide topics": 570,
+      "field explorer": 6956,
+      "catalog comparison": 605,
+      "protocol explorer": 608,
+      "provider metadata": 574
+    }
+  },
+  "rust_snapshot_sha256": "6b0f3ca577e11ac0ae1801eee76799d8c9c079c47d698bd54a0579c442503002",
   "artwork": {
     "ai-1": "d9bb02bccce452f74040759d1189ddbf11b794133d61ea7084364bab040f766c",
     "ai-2": "20927737f8a74a45fb7485bbafb4190a5afe66b107a794bdc5312aba52e246b7",

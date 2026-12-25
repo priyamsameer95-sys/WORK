@@ -15,6 +15,7 @@ def directory_rows():
     packed = catalog()
     approved = json.loads((here / "approved-routes.json").read_text())
 
+    approved['api-0319']=json.loads((here/'intake'/'trials.json').read_text())['api-0319']
     def unpack(key):
         return json.loads(gzip.decompress(base64.b64decode(packed[key])))
 

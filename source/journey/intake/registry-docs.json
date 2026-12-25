@@ -1,0 +1,228 @@
+{
+  "IN-001": [
+    "https://data.gov.in/"
+  ],
+  "IN-002": [
+    "https://apisetu.gov.in/"
+  ],
+  "IN-003": [
+    "https://www.mospi.gov.in/esankhyiki-python-library"
+  ],
+  "IN-004": [
+    "https://ndap.niti.gov.in/"
+  ],
+  "IN-005": [
+    "https://workbench.ondc.tech/developer-guide"
+  ],
+  "IN-006": [
+    "https://data.rbi.org.in"
+  ],
+  "IN-007": [
+    "https://ifsc.razorpay.com/"
+  ],
+  "IN-008": [
+    "https://www.amfiindia.com/net-asset-value/nav-download"
+  ],
+  "IN-009": [
+    "https://data.gov.in/"
+  ],
+  "IN-010": [
+    "https://data.gov.in/"
+  ],
+  "IN-011": [
+    "https://uidai.gov.in/en/ecosystem/authentication-ecosystem.html"
+  ],
+  "IN-012": [
+    "https://apisetu.gov.in/",
+    "https://docs.rbihub.in/unified-lending-interface"
+  ],
+  "IN-013": [
+    "https://docs.rbihub.in/unified-lending-interface"
+  ],
+  "IN-014": [
+    "https://sahamati.org.in/",
+    "https://specifications.rebit.org.in/"
+  ],
+  "IN-015": [
+    "https://rbihub.in/projects/unified-lending-interface"
+  ],
+  "IN-016": [
+    "https://apisetu.gov.in/"
+  ],
+  "IN-017": [
+    "https://api.imd.gov.in/public/api_reference.html"
+  ],
+  "IN-018": [
+    "https://data.gov.in/"
+  ],
+  "IN-019": [
+    "https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/"
+  ],
+  "IN-020": [
+    "https://indiawris.gov.in/wris/"
+  ],
+  "IN-021": [
+    "https://www.postalpincode.in/Api-Details"
+  ],
+  "IN-022": [
+    "https://lgdirectory.gov.in/"
+  ],
+  "IN-023": [
+    "https://censusindia.gov.in/"
+  ],
+  "IN-024": [
+    "https://www.mospi.gov.in/esankhyiki-python-library"
+  ],
+  "IN-025": [
+    "https://github.com/vikaskyadav/Indian-government-API-List"
+  ],
+  "IN-026": [
+    "https://sansad.in/ls/members"
+  ],
+  "IN-027": [
+    "https://lokdhaba.ashoka.edu.in/"
+  ],
+  "IN-028": [
+    "https://www.myneta.info/"
+  ],
+  "IN-029": [
+    "https://eci.gov.in/"
+  ],
+  "IN-030": [
+    "https://github.com/tcpd/ias-release"
+  ],
+  "IN-031": [
+    "https://dopt.gov.in/offerings/initiative"
+  ],
+  "IN-032": [
+    "https://registry.opendata.aws/"
+  ],
+  "IN-033": [
+    "https://www.indiacode.nic.in/"
+  ],
+  "IN-034": [
+    "https://indiandataproject.org/open-data"
+  ],
+  "IN-035": [
+    "https://data.gov.in/"
+  ],
+  "IN-036": [
+    "https://data.gov.in/"
+  ],
+  "EU-001": [
+    "https://data.europa.eu/api/hub/search/",
+    "https://data.europa.eu/api/hub/repo/"
+  ],
+  "SE-001": [
+    "https://docs.dataportal.se/dcat/docs/sparql/"
+  ],
+  "SE-002": [
+    "https://www.skolverket.se/om-skolverket/oppna-data/api-for-utbildningstillfallen-susa-navet"
+  ],
+  "SE-003": [
+    "https://www.skolverket.se/om-skolverket/oppna-data/api-for-laroplaner-kurs--och-amnesplaner"
+  ],
+  "SE-004": [
+    "https://api.skolverket.se/skolenhetsregistret/swagger-ui/index.html"
+  ],
+  "SE-005": [
+    "https://api.skolverket.se/planned-educations/swagger-ui/index.html"
+  ],
+  "SE-006": [
+    "https://api.libris.kb.se/swepub/oaipmh/SWEPUB",
+    "https://api.libris.kb.se/sru/swepub"
+  ],
+  "SE-007": [
+    "https://docs.researchdata.se/api/"
+  ],
+  "SE-008": [
+    "https://www.diva-portal.org"
+  ],
+  "SE-009": [
+    "https://statistikdatabasen.scb.se/api/v2"
+  ],
+  "SE-010": [
+    "https://links.api.jobtechdev.se/"
+  ],
+  "SE-011": [
+    "https://opendata.smhi.se/"
+  ],
+  "FI-001": [
+    "https://www.avoindata.fi/data/en_GB/api/3/action/package_search"
+  ],
+  "FI-002": [
+    "https://research.fi/en/service-info"
+  ],
+  "FI-003": [
+    "https://metax.fairdata.fi/v3/docs/",
+    "https://metax.fairdata.fi/swagger"
+  ],
+  "FI-004": [
+    "https://api.vipunen.fi/api/swagger-ui.html"
+  ],
+  "FI-005": [
+    "https://api.finna.fi/"
+  ],
+  "FI-006": [
+    "https://api.finto.fi/rest/v1/swagger.json",
+    "https://api.finto.fi/sparql"
+  ],
+  "FI-007": [
+    "https://pxdata.stat.fi/api1.html"
+  ],
+  "FI-008": [
+    "https://liityntakatalogi.suomi.fi/en_GB/dataset/avoindata"
+  ],
+  "FI-009": [
+    "https://en.ilmatieteenlaitos.fi/open-data"
+  ],
+  "FI-010": [
+    "https://opintopolku.fi"
+  ],
+  "NO-001": [
+    "https://data.norge.no/en/docs/finding-data/sparql"
+  ],
+  "NO-002": [
+    "https://api.nva.unit.no"
+  ],
+  "NO-003": [
+    "https://dbh.hkdir.no/dbhapiklient/"
+  ],
+  "NO-004": [
+    "https://dataverse.no/api/"
+  ],
+  "NO-005": [
+    "https://data.norge.no"
+  ],
+  "NO-006": [
+    "https://www.ssb.no/en/api/pxwebapiv2"
+  ],
+  "NO-007": [
+    "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html"
+  ],
+  "DK-001": [
+    "https://datavejviser.dk/om-datavejviser"
+  ],
+  "DK-002": [
+    "https://www.opendata.dk"
+  ],
+  "DK-003": [
+    "https://api.uddannelsesstatistik.dk/"
+  ],
+  "DK-004": [
+    "https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api",
+    "https://api.statbank.dk/console"
+  ],
+  "DK-005": [
+    "https://forskningsportal.dk/"
+  ],
+  "DK-006": [
+    "https://labs.kb.dk"
+  ],
+  "DK-007": [
+    "https://opendatadocs.dmi.govcloud.dk"
+  ],
+  "DK-008": [
+    "https://oda.ft.dk"
+  ]
+}

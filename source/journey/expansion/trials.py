@@ -63,6 +63,7 @@ def parameters(sid,url,protocol=''):
 
 def from_listing(r):
     sid=r['id']
+    if r.get('lane')=='public_sources':return []
     if r['auth']!='No key' or r['method']!='GET' or not r.get('url'):return []
     url=r['url']
     if sid=='in-reclaim-cpi':

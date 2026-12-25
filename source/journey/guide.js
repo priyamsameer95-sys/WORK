@@ -159,7 +159,9 @@ function showTaskGuide(root,ctx,g){
       const label=task.action||g.action;
       const saved=drafts.get(task),cancelled=!!ctx.controller;
       const preset=saved?.i??(first?ctx.i:(task.preset??ctx.i));
-      ctx.pickExample?.(preset,task.params||{},saved?.displayValues);
+      const params=cardLive&&g.stableId==='community-0'&&task.key==='temperature'?
+        {...task.params,forecast_hours:'24'}:task.params||{};
+      ctx.pickExample?.(preset,params,saved?.displayValues);
       if(saved){
         ctx.response=saved.response;
         ctx.responseFormat=saved.responseFormat;
