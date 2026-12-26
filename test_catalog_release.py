@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+import lzma
 from pathlib import Path
 import shutil
 import sys
@@ -75,6 +76,8 @@ class OfflineAuditTests(unittest.TestCase):
             self.write(name, value)
         shutil.copytree(self.base, self.candidate)
         self.actual = {(row["kind"], row["id"]): dict(row) for row in self.rows}
+        self.corrupt_private_terms = False
+        self.wrong_ordinal = False
 
     def write(self, path, data):
         target = self.base / path
@@ -88,8 +91,18 @@ class OfflineAuditTests(unittest.TestCase):
                 return json.loads((test.candidate / "catalog/index.json").read_bytes())
             def record(self, kind, identity):
                 return test.actual.get((kind, identity))
+            def record_at(self, ordinal):
+                if test.wrong_ordinal:
+                    return test.rows[1 - ordinal]
+                row = test.rows[ordinal]
+                return test.actual[(row["kind"], row["id"])]
             def read_asset(self, name):
-                return (test.candidate / name).read_bytes()
+                data = (test.candidate / name).read_bytes()
+                if "/search/" in name and "/terms/" in name:
+                    return b"corrupt" if test.corrupt_private_terms else lzma.compress(gzip.decompress(data))
+                if "/search/" in name and "/rows/" in name:
+                    raise AssertionError("Packed search summaries should not be accessed")
+                return data
         with patch.dict(sys.modules, {"catalog_pack": types.SimpleNamespace(open_catalog=lambda _: FakeReader())}):
             return audit.run(self.base, self.candidate, self.pack, self.evidence,
                              expected_counts={"apis": 1, "datasets": 1},
@@ -120,6 +133,16 @@ class OfflineAuditTests(unittest.TestCase):
         search_file = next((self.candidate / "catalog/search").rglob("*.json.gz"))
         search_file.write_bytes(b"corrupt")
         with self.assertRaisesRegex(ValueError, "Asset mismatch"):
+            self.check()
+
+    def test_corrupt_private_search_terms_are_rejected(self):
+        self.corrupt_private_terms = True
+        with self.assertRaisesRegex(ValueError, "Private search term is corrupt"):
+            self.check()
+
+    def test_ordinal_record_mismatch_is_rejected(self):
+        self.wrong_ordinal = True
+        with self.assertRaisesRegex(ValueError, "Ordinal record differs"):
             self.check()
 
     def test_json_type_comparison_is_strict(self):

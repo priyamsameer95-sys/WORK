@@ -1,6 +1,7 @@
 import gzip
 import hashlib
 import json
+import lzma
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,6 +11,8 @@ import zipfile
 from catalog_pack_build import build_pack
 from catalog_records import LocatorBuilder
 from catalog_search import SearchIndexBuilder
+from catalog_pack import open_catalog
+from catalog_search import search
 
 
 def serial(obj):
@@ -74,9 +77,32 @@ class PackTests(unittest.TestCase):
             self.assertIsNone(first["nullable"])
             for name in names:
                 if name.startswith("catalog/"):
-                    self.assertEqual(z.read(name), (self.dist / name).read_bytes())
+                    if name.endswith(".json.xz"):
+                        self.assertEqual(lzma.decompress(z.read(name)), gzip.decompress((self.dist / (name[:-3] + ".gz")).read_bytes()))
+                    else:
+                        self.assertEqual(z.read(name), (self.dist / name).read_bytes())
+            self.assertFalse(any("/rows/" in name for name in names))
         build_pack(self.dist, self.output, block_rows=1)
         self.assertEqual(original, self.output.read_bytes())
+
+    def test_search_parity_without_summary_copies(self):
+        build_pack(self.dist, self.output, block_rows=1)
+        catalog = open_catalog(self.output)
+        read = lambda name: (self.dist / name).read_bytes()
+        try:
+            for query in ("", "q=cafe", "q=caf%C3%A9", "kind=dataset&limit=2",
+                          "q=dataset-1-0", "q=missing"):
+                expected = search(query, read, resolve=catalog.record)
+                actual = search(query, catalog.read_asset, resolve=catalog.record,
+                                resolve_ordinal=catalog.record_at)
+                self.assertEqual(actual, expected)
+                if expected["nextCursor"]:
+                    next_query = query + ("&" if query else "") + "cursor=" + expected["nextCursor"]
+                    self.assertEqual(search(next_query, read, resolve=catalog.record),
+                                     search(next_query, catalog.read_asset, resolve=catalog.record,
+                                            resolve_ordinal=catalog.record_at))
+        finally:
+            catalog.close()
 
     def test_partial_block(self):
         result = build_pack(self.dist, self.output, block_rows=32)

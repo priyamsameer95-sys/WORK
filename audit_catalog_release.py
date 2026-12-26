@@ -4,6 +4,7 @@ from collections import Counter
 import gzip
 import hashlib
 import json
+import lzma
 from pathlib import Path
 import random
 import socket
@@ -144,7 +145,19 @@ def compare_assets(baseline, candidate, reader):
             fail("Public asset file set changed: " + subdir)
         for name in old:
             raw = (baseline / name).read_bytes()
-            if raw != (candidate / name).read_bytes() or raw != reader.read_asset(name):
+            if raw != (candidate / name).read_bytes():
+                fail("Asset mismatch: " + name)
+            if "/search/" in name and "/rows/" in name:
+                # Search summaries are reconstructed from the ordinal record reader.
+                continue
+            private = reader.read_asset(name)
+            if "/search/" in name and "/terms/" in name:
+                try:
+                    if gzip.decompress(raw) != lzma.decompress(private):
+                        fail("Private search term mismatch: " + name)
+                except (OSError, EOFError, lzma.LZMAError) as exc:
+                    fail("Private search term is corrupt: " + name)
+            elif raw != private:
                 fail("Asset mismatch: " + name)
     if ((baseline / "catalog/index.json").read_bytes() != reader.read_asset("catalog/index.json")
             or (baseline / "catalog/index.json").read_bytes() != (candidate / "catalog/index.json").read_bytes()):
@@ -158,12 +171,12 @@ def compare_search(baseline, reader):
              "provider=MoSPI", "access=unknown"]
     for query in cases:
         expected = search(query, old.read_asset, old.record)
-        actual = search(query, reader.read_asset, reader.record)
+        actual = search(query, reader.read_asset, reader.record, resolve_ordinal=reader.record_at)
         if expected != actual:
             fail("Search mismatch: " + query)
         if expected["nextCursor"]:
             follow = query + ("&" if query else "") + "cursor=" + expected["nextCursor"]
-            if search(follow, old.read_asset, old.record) != search(follow, reader.read_asset, reader.record):
+            if search(follow, old.read_asset, old.record) != search(follow, reader.read_asset, reader.record, resolve_ordinal=reader.record_at):
                 fail("Search cursor mismatch: " + query)
 
 
@@ -291,6 +304,9 @@ def run(baseline, candidate, pack, evidence, expected_counts=None, expected_site
             result = reader.record(kind, identity)
             if not same_json(result, row):
                 fail("Record differs: " + kind + " " + identity)
+            ordinal = seen["api"] + seen["dataset"]
+            if not same_json(reader.record_at(ordinal), row):
+                fail("Ordinal record differs: " + kind + " " + identity)
             summary = next(summaries, None)
             if not same_json(summary, [row.get(field) for field in SUMMARY_FIELDS]):
                 fail("Search summary differs: " + kind + " " + identity)

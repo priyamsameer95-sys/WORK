@@ -1,8 +1,10 @@
 from collections import Counter
+import lzma
 import unittest
+from unittest.mock import patch
 from urllib.parse import urlencode
 
-from catalog_search import MANIFEST, ROW_BLOCK, SearchError, SearchIndexBuilder, search
+from catalog_search import MANIFEST, ROW_BLOCK, SearchError, SearchIndexBuilder, search, _asset
 
 
 def record(kind, key, title, position=0, **fields):
@@ -136,6 +138,19 @@ class CatalogSearchTests(unittest.TestCase):
         with self.assertRaises(SearchError) as unavailable:
             search("q=weather", {}.__getitem__)
         self.assertEqual(unavailable.exception.status, 503)
+
+    def test_xz_decompression_is_bounded_and_rejects_damage(self):
+        encoded = lzma.compress(b'{"ok":true}', preset=6)
+        self.assertEqual(_asset(lambda _: encoded, "fixture", compressed=True), {"ok": True})
+        for data in (encoded[:-4], encoded + b"trailing", encoded[:-2] + b"\x00\x00"):
+            with self.subTest(size=len(data)), self.assertRaises(SearchError):
+                _asset(lambda _: data, "fixture", compressed=True)
+        with patch("catalog_search.MAX_ASSET_TEXT", 8):
+            with self.assertRaises(SearchError):
+                _asset(lambda _: encoded, "fixture", compressed=True)
+        with patch("catalog_search.MAX_XZ_MEMORY", 1024 * 1024):
+            with self.assertRaises(SearchError):
+                _asset(lambda _: encoded, "fixture", compressed=True)
 
 
 if __name__ == "__main__":

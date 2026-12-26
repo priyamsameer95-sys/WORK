@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+import lzma
 import os
 from pathlib import Path
 import re
@@ -85,8 +86,9 @@ def build_pack(dist, output, *, block_rows=32):
                         raise ValueError("Invalid search bucket")
                     name = prefix + "/terms/" + bucket + ".json.gz"
                     data = read(name)
-                    json.loads(gzip.decompress(data))
-                    write(name, data)
+                    raw = gzip.decompress(data)
+                    json.loads(raw)
+                    write(name[:-3] + ".xz", lzma.compress(raw, preset=6))
                 total = counts["apis"] + counts["datasets"]
                 for number in range((total + search["rowBlock"] - 1) // search["rowBlock"]):
                     name = prefix + "/rows/%05d.json.gz" % number
@@ -95,7 +97,7 @@ def build_pack(dist, output, *, block_rows=32):
                     expected = min(search["rowBlock"], total - number * search["rowBlock"])
                     if not isinstance(rows, list) or len(rows) != expected:
                         raise ValueError("Search summary row count mismatch")
-                    write(name, data)
+                    # The same summary fields are derived from the record blocks.
                 for kind in ("api", "dataset"):
                     buckets = catalog["lookup"][kind]
                     if len(set(buckets)) != len(buckets):

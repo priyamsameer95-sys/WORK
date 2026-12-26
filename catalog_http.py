@@ -35,6 +35,9 @@ class LazyCatalog:
     def record(self, kind, identity):
         return self._catalog().record(kind, identity)
 
+    def record_at(self, ordinal):
+        return self._catalog().record_at(ordinal)
+
     def browse(self, kind, page):
         return self._catalog().browse(kind, page)
 
@@ -126,7 +129,8 @@ def dispatch(catalog, path, query="", method="GET"):
         if path == "/api/v2/search":
             from catalog_search import SearchError, search
             try:
-                result = search(query,catalog.read_asset,resolve=catalog.record)
+                result = search(query,catalog.read_asset,resolve=catalog.record,
+                                resolve_ordinal=getattr(catalog, 'record_at', None))
             except SearchError as exc:
                 return send_json(exc.status,{"error":str(exc)})
             return send_json(200,result,"public, max-age=0, s-maxage=60")

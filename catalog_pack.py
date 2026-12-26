@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+from bisect import bisect_right
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
@@ -57,6 +58,13 @@ class PackedCatalog:
                 if sum(p['count'] for p in parts) != info['counts'][kind + 's']:
                     raise ValueError('record count mismatch')
             self._catalog = catalog
+            self._part_ends = {}
+            for kind in PART_SIZES:
+                ends, count = [], 0
+                for part in catalog[kind + 's']['parts']:
+                    count += part['count']
+                    ends.append(count)
+                self._part_ends[kind] = ends
             self._addresses = lru_cache(maxsize=64)(self._load_addresses)
             self._lines = lru_cache(maxsize=32)(self._load_lines)
         except (OSError, KeyError, TypeError, ValueError, BadZipFile, EOFError, zlib.error) as exc:
@@ -77,6 +85,10 @@ class PackedCatalog:
     def read_asset(self, name):
         if not isinstance(name, str) or not MEMBER.fullmatch(name) or '..' in name.split('/'):
             raise CatalogStorageError('Invalid catalog asset')
+        if '/terms/' in name and name.endswith('.json.gz'):
+            compressed = name[:-3] + '.xz'
+            if compressed in self.names:
+                return self._read(compressed)
         return self._read(name)
 
     def manifest(self):
@@ -143,6 +155,19 @@ class PackedCatalog:
         if row['id'] != identity:
             raise CatalogStorageError('Catalog snapshot unavailable')
         return row
+
+    def record_at(self, ordinal):
+        """Read by search ordinal, which is API rows followed by dataset rows."""
+        api_count = self._catalog['counts']['apis']
+        total = api_count + self._catalog['counts']['datasets']
+        if type(ordinal) is not int or ordinal < 0 or ordinal >= total:
+            raise CatalogStorageError('Invalid catalog ordinal')
+        kind = 'api' if ordinal < api_count else 'dataset'
+        index = ordinal if kind == 'api' else ordinal - api_count
+        ends = self._part_ends[kind]
+        part = bisect_right(ends, index)
+        offset = index - (ends[part - 1] if part else 0)
+        return self._row(kind, part + 1, offset)
 
     def browse(self, kind, page):
         if kind not in PART_SIZES or not isinstance(page, int) or page < 1:

@@ -8,7 +8,9 @@ from base64 import b64decode, b64encode, urlsafe_b64encode
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import gzip
+import lzma
 from hashlib import blake2b, sha256
 from heapq import merge
 from io import BytesIO
@@ -27,6 +29,7 @@ ROW_BLOCK = 1024
 TERM_BUCKETS = 512
 MAX_QUERY_BYTES = 4096
 MAX_ASSET_TEXT = 32 * 1024 * 1024
+MAX_XZ_MEMORY = 64 * 1024 * 1024
 SUMMARY_FIELDS = (
     "id", "position", "title", "provider", "topic", "country", "format",
     "access", "canonicalUrl", "metadataUrl", "identifier",
@@ -234,16 +237,28 @@ class SearchIndexBuilder:
             self._directory.cleanup()
 
 
+@lru_cache(maxsize=16)
+def _decode_xz(data, max_output, max_memory):
+    decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=max_memory)
+    decoded = decoder.decompress(data, max_length=max_output + 1)
+    if not decoder.eof or decoder.unused_data:
+        raise ValueError("Truncated, oversized, or trailing search asset")
+    return decoded
+
+
 def _asset(read_asset, name, compressed=False):
     try:
         data = read_asset(name)
         if compressed:
-            with gzip.GzipFile(fileobj=BytesIO(data)) as stream:
-                data = stream.read(MAX_ASSET_TEXT + 1)
+            if data.startswith(b'\xfd7zXZ\0'):
+                data = _decode_xz(data, MAX_ASSET_TEXT, MAX_XZ_MEMORY)
+            else:
+                with gzip.GzipFile(fileobj=BytesIO(data)) as stream:
+                    data = stream.read(MAX_ASSET_TEXT + 1)
         if len(data) > MAX_ASSET_TEXT:
             raise ValueError("Asset exceeds the search response limit")
         return json.loads(data)
-    except (OSError, EOFError, ValueError, TypeError, KeyError) as error:
+    except (OSError, EOFError, ValueError, TypeError, KeyError, lzma.LZMAError) as error:
         raise SearchError(503, "The catalog index is temporarily unavailable.") from error
 
 
@@ -390,7 +405,7 @@ def _result_row(summary, kind):
                              if value is not None and value != ""}}
 
 
-def search(query_string, read_asset, resolve=None):
+def search(query_string, read_asset, resolve=None, resolve_ordinal=None):
     """Return JSON-ready results over one release's metadata index.
 
     read_asset(relative_path) returns raw asset bytes and may run concurrently.
@@ -457,13 +472,20 @@ def search(query_string, read_asset, resolve=None):
     else:
         groups = (matching, ())
     selected, more = _page(groups, after, limit)
-    block_size = manifest["rowBlock"]
-    blocks = _parallel(
-        lambda number: _asset(read_asset, f"{prefix}/rows/{number:05d}.json.gz", compressed=True),
-        (row // block_size for _, row in selected),
-    )
-    output["items"] = [_result_row(blocks[row // block_size][row % block_size],
-                                   "api" if row < n_api else "dataset") for _, row in selected]
+    if resolve_ordinal:
+        output["items"] = []
+        for _, ordinal in selected:
+            record = resolve_ordinal(ordinal)
+            output["items"].append(_result_row(tuple(record.get(field) for field in SUMMARY_FIELDS),
+                                               "api" if ordinal < n_api else "dataset"))
+    else:
+        block_size = manifest["rowBlock"]
+        blocks = _parallel(
+            lambda number: _asset(read_asset, f"{prefix}/rows/{number:05d}.json.gz", compressed=True),
+            (row // block_size for _, row in selected),
+        )
+        output["items"] = [_result_row(blocks[row // block_size][row % block_size],
+                                       "api" if row < n_api else "dataset") for _, row in selected]
     if more:
         output["nextCursor"] = urlsafe_b64encode(_json((release, signature, *selected[-1]))).decode().rstrip("=")
     return output
