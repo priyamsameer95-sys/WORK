@@ -14,3 +14,5 @@ target/
 /dist/
 /.ci-build-*/
 /.vercel/
+
+/catalog_runtime/

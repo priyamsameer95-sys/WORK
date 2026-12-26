@@ -9,10 +9,12 @@ from pathlib import Path
 
 import serve
 import discovery
+from catalog_pack_build import build_pack
 from discovery_pages import home
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
+RUNTIME = ROOT / "catalog_runtime"
 
 
 def compile_site():
@@ -90,26 +92,41 @@ def compile_site():
 
 
 def write_site():
-    # Assemble a complete release before replacing the previous generated output.
-    with TemporaryDirectory(prefix=".ci-build-",dir=ROOT) as work:
-        fresh=Path(work)/"dist"
-        backup=Path(work)/"previous"
+    # Build both outputs before swapping either one into place.
+    with TemporaryDirectory(prefix=".ci-build-", dir=ROOT) as work:
+        work = Path(work)
+        fresh, fresh_runtime = work / "dist", work / "catalog_runtime"
+        old, old_runtime = work / "previous-dist", work / "previous-runtime"
         for name, source in compile_site():
-            target=fresh/name
-            target.parent.mkdir(exist_ok=True,parents=True)
-            if isinstance(source,Path):
-                shutil.copyfile(source,target)
+            target = fresh / name
+            target.parent.mkdir(exist_ok=True, parents=True)
+            if isinstance(source, Path):
+                shutil.copyfile(source, target)
             else:
                 target.write_bytes(source)
-        if OUT.exists():
-            OUT.rename(backup)
+        build_pack(fresh, fresh_runtime / "catalog.pack")
+        had_dist, had_runtime = OUT.exists(), RUNTIME.exists()
+        new_dist = new_runtime = False
         try:
+            if had_dist:
+                OUT.rename(old)
+            if had_runtime:
+                RUNTIME.rename(old_runtime)
+            fresh_runtime.rename(RUNTIME)
+            new_runtime = True
             fresh.rename(OUT)
-        except OSError:
-            if backup.exists():
-                backup.rename(OUT)
+            new_dist = True
+        except BaseException:
+            if new_dist:
+                OUT.rename(fresh)
+            if new_runtime:
+                RUNTIME.rename(fresh_runtime)
+            if had_dist and old.exists():
+                old.rename(OUT)
+            if had_runtime and old_runtime.exists():
+                old_runtime.rename(RUNTIME)
             raise
-    print("Published the interactive edition to dist")
+    print("Published the interactive edition and private catalog")
 
 
 if __name__=="__main__":

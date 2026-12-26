@@ -320,15 +320,51 @@ class PublishedDiscovery(unittest.TestCase):
         self.assertIn("Sitemap: " + SITE + "/sitemap.xml", robots.splitlines())
         rules = RobotFileParser()
         rules.parse(robots.splitlines())
-        agents = ("Google-Extended", "Googlebot", "OAI-SearchBot", "ChatGPT-User",
-                  "ClaudeBot", "PerplexityBot", "OtherCrawler")
-        for agent in agents:
-            with self.subTest(agent=agent):
-                self.assertTrue(rules.can_fetch(agent, SITE + "/"))
-                self.assertTrue(rules.can_fetch(agent, SITE + "/directory/apis/community-1868"))
-        for agent in ("Google-Extended", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot"):
-            self.assertIn("User-agent: " + agent + "\nAllow: /", robots)
-        self.assertNotRegex(robots, r"(?im)^\s*disallow\s*:")
+        restricted = ("/record/api/api-0108", "/record/dataset/91fe6d440e7188c8ae194941",
+                      "/browse", "/browse/dataset/2", "/api/v2/records/dataset/123",
+                      "/api/v2/search?q=weather", "/catalog/data/0001.jsonl.gz",
+                      "/catalog/services/0001.json", "/catalog/lookup/dataset/57c.txt.gz",
+                      "/catalog/search/index.json")
+        protected = ("/", "/robots.txt", "/sitemap.xml", "/sitemap-datasets-102.xml.gz",
+                     "/googleb8eb0fb552c3fe7f.html", "/items/community-0", "/directory",
+                     "/directory/apis/community-1868", "/catalog/index.json", "/catalog/pages.json",
+                     "/records/asset.txt", "/llms.txt", "/openapi.json")
+        protected += tuple("/" + path.name for path in sorted(DIST.glob("sitemap-*.xml*")))
+        training = ("ClaudeBot", "GPTBot", "ClaudeBot/1.0", "GPTBot/1.4")
+        allowed = ("Google-Extended", "Googlebot", "Googlebot-Image", "Google-InspectionTool",
+                   "GoogleOther", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot",
+                   "Claude-User", "PerplexityBot", "OtherCrawler", "Common Indices catalog renderer")
+        for agent in training + allowed:
+            for path in restricted + protected:
+                with self.subTest(agent=agent, path=path):
+                    self.assertEqual(rules.can_fetch(agent, SITE + path),
+                                     not (agent in training and path in restricted))
+
+        # Check groups independently of RobotFileParser so duplicate or malformed
+        # directives cannot silently broaden or override the intended policy.
+        groups = {}
+        for section in robots.split("\n\n"):
+            agent = None
+            for line in section.splitlines():
+                key, separator, value = line.partition(":")
+                if not separator:
+                    continue
+                key, value = key.strip().lower(), value.strip()
+                if key == "user-agent":
+                    self.assertNotIn(value.lower(), groups)
+                    agent = value.lower()
+                    groups[agent] = []
+                elif key in ("allow", "disallow"):
+                    self.assertIsNotNone(agent)
+                    groups[agent].append((key, value))
+        expected_denies = [("disallow", path) for path in (
+            "/record/", "/browse", "/api/v2/records/", "/api/v2/search", "/catalog/data/",
+            "/catalog/services/", "/catalog/lookup/", "/catalog/search/")]
+        self.assertEqual(groups["claudebot"], expected_denies)
+        self.assertEqual(groups["gptbot"], expected_denies)
+        for agent, entries in groups.items():
+            if agent not in ("claudebot", "gptbot"):
+                self.assertEqual(entries, [("allow", "/")], agent)
 
 
 if __name__ == "__main__":

@@ -1,14 +1,13 @@
 """Shared production and localhost HTTP behavior for the public catalog."""
 from http import HTTPStatus
-import os
-from pathlib import PurePosixPath
+from pathlib import Path
+from threading import RLock
 import re
-from urllib.error import HTTPError
 from urllib.parse import unquote, unquote_plus
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from catalog_records import Catalog, browse_page, public_html
-from discovery_pages import SITE, as_json
+from catalog_records import browse_page, public_html
+from catalog_pack import open_catalog
+from discovery_pages import as_json
 
 PAGE = re.compile(r"/record/(api|dataset)/([^/]+)")
 METADATA = re.compile(r"/api/v2/records/(api|dataset)/([^/]+)")
@@ -16,47 +15,39 @@ BROWSE = re.compile(r"/browse/(api|dataset)/([1-9][0-9]{0,7})")
 STALE_CACHE = "public, max-age=0, s-maxage=86400, stale-while-revalidate=3600"
 
 
+class LazyCatalog:
+    """Open the snapshot on first use so missing data returns a controlled 503."""
+    def __init__(self, path):
+        self.path = Path(path)
+        self._store = None
+        self._lock = RLock()
+
+    def _catalog(self):
+        if self._store is None:
+            with self._lock:
+                if self._store is None:
+                    self._store = open_catalog(self.path)
+        return self._store
+
+    def manifest(self):
+        return self._catalog().manifest()
+
+    def record(self, kind, identity):
+        return self._catalog().record(kind, identity)
+
+    def browse(self, kind, page):
+        return self._catalog().browse(kind, page)
+
+    def read_asset(self, name):
+        return self._catalog().read_asset(name)
+
+
 def local_catalog(dist):
-    return Catalog(lambda name: (dist / name).read_bytes())
-
-
-class StaticAssetRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
+    return LazyCatalog(Path(dist).resolve().parent / "catalog_runtime" / "catalog.pack")
 
 
 def deployment_catalog():
-    host = os.environ.get("VERCEL_URL", "")
-    trusted_host = re.fullmatch(r"[a-z0-9][a-z0-9-]{0,120}\.vercel\.app", host)
-    homes = [f"https://{host}"] if trusted_host else []
-    if not homes or os.environ.get("VERCEL_ENV") == "production":
-        homes.append(SITE)
-    opener = build_opener(StaticAssetRedirect)
-    home_index = 0
-
-    def read(name):
-        nonlocal home_index
-        path = PurePosixPath(name)
-        if path.is_absolute() or ".." in path.parts or not re.fullmatch(r"[A-Za-z0-9._/-]+", name):
-            raise ValueError("Invalid catalog asset")
-        for index in range(home_index,len(homes)):
-            home = homes[index]
-            request = Request(home+"/"+name, headers={"Accept-Encoding":"identity",
-                                                      "User-Agent":"Common Indices catalog renderer"})
-            try:
-                with opener.open(request, timeout=8) as response:
-                    home_index = max(index,home_index)
-                    return response.read()
-            except HTTPError as exc:
-                if exc.code == 404:
-                    raise FileNotFoundError(name) from exc
-                # Standard Vercel protection can protect deployment URLs while
-                # the production custom domain remains publicly readable.
-                if exc.code not in (302,307,401,403) or index == len(homes)-1:
-                    raise
-        raise OSError("Could not load the deployment's catalog")
-
-    return Catalog(read)
+    return LazyCatalog(Path(__file__).resolve().parent / "catalog_runtime" / "catalog.pack")
 
 
 def original_route(path, query):

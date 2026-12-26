@@ -1,0 +1,167 @@
+"""Release-bound, read-only local catalog snapshot for the hosted renderer."""
+import gzip
+import hashlib
+import json
+from functools import lru_cache
+from io import BytesIO
+from pathlib import Path
+import re
+from threading import RLock
+from zipfile import BadZipFile, ZipFile
+import zlib
+
+from catalog_records import PART_SIZES, PAGE_SIZES, VALID_ID, locator_asset, locator_bucket
+
+MAX_MEMBER = 32 * 1024 * 1024
+MEMBER = re.compile(r"catalog/(?:index\.json|lookup/(?:api|dataset)/[0-9a-f]+\.txt\.gz|search/[A-Za-z0-9_./-]+)")
+
+
+class CatalogStorageError(OSError):
+    """Catalog snapshot is missing, damaged, or internally inconsistent."""
+
+
+class PackedCatalog:
+    def __init__(self, path):
+        self.path = Path(path)
+        self._read_lock = RLock()
+        try:
+            self.archive = ZipFile(self.path, 'r')
+            names = self.archive.namelist()
+            if len(names) != len(set(names)):
+                raise ValueError('duplicate archive member')
+            self.names = frozenset(names)
+            info = json.loads(self._read('pack.json'))
+            self.info = info
+            self.block_rows = info['blockRows']
+            if info['version'] != 1 or type(self.block_rows) is not int or not 1 <= self.block_rows <= 2500:
+                raise ValueError('invalid archive version')
+            catalog_bytes = self._read('catalog/index.json')
+            search_bytes = self._read('catalog/search/index.json')
+            if hashlib.sha256(catalog_bytes).hexdigest() != info['catalogSha256'] or hashlib.sha256(search_bytes).hexdigest() != info['searchSha256']:
+                raise ValueError('snapshot digest mismatch')
+            catalog = json.loads(catalog_bytes)
+            search = json.loads(search_bytes)
+            if catalog['counts'] != info['counts'] or search['release'] != info['searchRelease']:
+                raise ValueError('snapshot release mismatch')
+            if search['api'] != info['counts']['apis'] or search['dataset'] != info['counts']['datasets']:
+                raise ValueError('search count mismatch')
+            for kind in PART_SIZES:
+                parts = catalog[kind + 's']['parts']
+                counts = info['blocks'][kind]
+                if len(parts) != len(counts):
+                    raise ValueError('part count mismatch')
+                for part, count in zip(parts, counts):
+                    expected = (part['count'] + self.block_rows - 1) // self.block_rows
+                    if type(count) is not int or count != expected:
+                        raise ValueError('block count mismatch')
+                if sum(p['count'] for p in parts) != info['counts'][kind + 's']:
+                    raise ValueError('record count mismatch')
+            self._catalog = catalog
+            self._addresses = lru_cache(maxsize=64)(self._load_addresses)
+            self._lines = lru_cache(maxsize=32)(self._load_lines)
+        except (OSError, KeyError, TypeError, ValueError, BadZipFile, EOFError, zlib.error) as exc:
+            if hasattr(self, 'archive'):
+                self.archive.close()
+            raise CatalogStorageError('Catalog snapshot unavailable') from exc
+
+    def _read(self, name):
+        try:
+            entry = self.archive.getinfo(name)
+            if entry.file_size > MAX_MEMBER:
+                raise ValueError('member too large')
+            with self._read_lock:
+                return self.archive.read(entry)
+        except (OSError, KeyError, BadZipFile, EOFError, RuntimeError, zlib.error, ValueError) as exc:
+            raise CatalogStorageError('Catalog snapshot unavailable') from exc
+
+    def read_asset(self, name):
+        if not isinstance(name, str) or not MEMBER.fullmatch(name) or '..' in name.split('/'):
+            raise CatalogStorageError('Invalid catalog asset')
+        return self._read(name)
+
+    def manifest(self):
+        return self._catalog
+
+    def _gunzip(self, encoded):
+        try:
+            with gzip.GzipFile(fileobj=BytesIO(encoded)) as stream:
+                data = stream.read(MAX_MEMBER + 1)
+            if len(data) > MAX_MEMBER:
+                raise ValueError('member too large')
+            return data
+        except (OSError, EOFError, ValueError, zlib.error) as exc:
+            raise CatalogStorageError('Catalog snapshot unavailable') from exc
+
+    def _load_addresses(self, kind, bucket):
+        if bucket not in self._catalog['lookup'][kind]:
+            return {}
+        try:
+            rows = self._gunzip(self._read(locator_asset(kind, bucket))).decode('ascii').splitlines()
+            result = {}
+            for line in rows:
+                identity, part, offset = line.split('\t')
+                if identity in result or not VALID_ID.fullmatch(identity) or locator_bucket(kind, identity) != bucket:
+                    raise ValueError('bad lookup')
+                result[identity] = (int(part), int(offset))
+            return result
+        except (ValueError, UnicodeError, KeyError, TypeError) as exc:
+            raise CatalogStorageError('Catalog snapshot unavailable') from exc
+
+    def _load_lines(self, kind, part, block):
+        try:
+            info = self._catalog[kind + 's']['parts'][part - 1]
+            blocks = self.info['blocks'][kind]
+            if part < 1 or part > len(blocks) or block < 0 or block >= blocks[part - 1]:
+                raise ValueError('invalid block')
+            lines = self._gunzip(self._read(f'blocks/{kind}/{part:04d}/{block:04d}.jsonl.gz')).splitlines()
+            expected = min(self.block_rows, info['count'] - block * self.block_rows)
+            if len(lines) != expected:
+                raise ValueError('invalid block size')
+            return lines
+        except (ValueError, IndexError, KeyError, TypeError) as exc:
+            raise CatalogStorageError('Catalog snapshot unavailable') from exc
+
+    def _row(self, kind, part, offset):
+        try:
+            if part < 1 or offset < 0 or offset >= self._catalog[kind + 's']['parts'][part - 1]['count']:
+                raise ValueError('invalid record offset')
+            block, index = divmod(offset, self.block_rows)
+            row = json.loads(self._lines(kind, part, block)[index])
+            if row['kind'] != kind or not VALID_ID.fullmatch(row['id']):
+                raise ValueError('invalid record')
+            return row
+        except (ValueError, IndexError, KeyError, TypeError, UnicodeError) as exc:
+            raise CatalogStorageError('Catalog snapshot unavailable') from exc
+
+    def record(self, kind, identity):
+        if kind not in PART_SIZES or not isinstance(identity, str) or not VALID_ID.fullmatch(identity):
+            return None
+        address = self._addresses(kind, locator_bucket(kind, identity)).get(identity)
+        if address is None:
+            return None
+        row = self._row(kind, *address)
+        if row['id'] != identity:
+            raise CatalogStorageError('Catalog snapshot unavailable')
+        return row
+
+    def browse(self, kind, page):
+        if kind not in PART_SIZES or not isinstance(page, int) or page < 1:
+            return None
+        count = self._catalog['counts'][kind + 's']
+        size = PAGE_SIZES[kind]
+        pages = (count + size - 1) // size
+        if page > pages:
+            return None
+        first = (page - 1) * size
+        rows = []
+        for pos in range(first, min(first + size, count)):
+            part, offset = divmod(pos, PART_SIZES[kind])
+            rows.append(self._row(kind, part + 1, offset))
+        return rows, first, pages, count
+
+    def close(self):
+        self.archive.close()
+
+
+def open_catalog(pack_path):
+    return PackedCatalog(pack_path)
