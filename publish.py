@@ -13,6 +13,7 @@ from catalog_pack_build import build_pack
 from catalog_records import Catalog, browse_page, part_asset
 from discovery_pages import home
 from hosted_search import build_index, detail_blocks, hosted_client
+from first_search import inline, split_client
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
@@ -32,7 +33,7 @@ def shared_fonts(style):
     return style.encode()
 
 
-def publish_home(prefix, end, runtime, client, worker=None):
+def publish_home(prefix, end, runtime, client, worker=None, critical=None):
     scripts = {}
     for name, body in (("preview", runtime), ("search", client)):
         path = ui_path(name, body, "js")
@@ -65,11 +66,23 @@ def publish_home(prefix, end, runtime, client, worker=None):
                       for key in ("inter", "space-grotesk"))
     original = '<link rel="stylesheet" href="/preview.css">'
     assert prefix.count(original) == 1
-    prefix = prefix.replace(original, preload + f'<link rel="stylesheet" href="/{stylesheet}">')
-    prefix = prefix.replace('<div id="announce"', '<p id="searchBoot" role="status" hidden></p><div id="announce"', 1)
     boot = (ROOT/"home_boot.js").read_text()
-    assert "</script" not in boot.lower() and 'id="searchBoot"' in prefix
     attr = f' data-worker="/{worker}"' if worker else ""
+    early = ""
+    if critical:
+        # Start the public dataset worker in parallel with CSS for search links.
+        entry = boot.index("// Keep plain visits light.")
+        worker_boot, boot = boot[:entry], boot[entry:]
+        assets = {**critical, "scripts": list(scripts.values())}
+        first = (ROOT/"first_load.js").read_text().replace("__START_FILES__", inline(assets))
+        assert "</script" not in (worker_boot + first).lower()
+        early = f'<script{attr}>' + worker_boot + first + '</script>'
+        # The idle homepage only shows one slash. Save JetBrains for code.
+        early += '<style>.field-key{font-family:ui-monospace,monospace}</style>'
+        attr = ""
+    prefix = prefix.replace(original, preload + early + f'<link rel="stylesheet" href="/{stylesheet}">')
+    prefix = prefix.replace('<div id="announce"', '<p id="searchBoot" role="status" hidden></p><div id="announce"', 1)
+    assert "</script" not in boot.lower() and 'id="searchBoot"' in prefix
     script = f'<script data-preview="{scripts["preview"]}" data-search="{scripts["search"]}"{attr}>{boot}</script>'
     yield "index.html", (prefix + script + end).encode()
 
@@ -148,7 +161,11 @@ def compile_site():
     yield worker_path, worker
     expected = json.loads((ROOT/"expansion.json").read_bytes())["stats"]["added"]["datasets"]
     details = yield from detail_blocks(datasets, expected)
-    yield from publish_home(prefix, end, runtime, hosted_client(client, details), worker_path)
+    previous = hosted_client(client, details)
+    yield ui_path("preview", runtime, "js"), runtime
+    yield ui_path("search", previous, "js"), previous
+    runtime, current, critical = yield from split_client(runtime, previous)
+    yield from publish_home(prefix, end, runtime, current, worker_path, critical)
     # Search Console checks this exact root URL on subsequent deployments.
     verification = ROOT / "googleb8eb0fb552c3fe7f.html"
     yield verification.name, verification

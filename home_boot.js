@@ -68,6 +68,7 @@ const hostedDatasets = (() => {
   function start() {
     if (started) return;
     started = true;
+    if (typeof firstLoad !== 'undefined') firstLoad.start();
     for (const name of ['preview', 'search']) {
       const script = document.createElement('script');
       script.async = false;
@@ -148,9 +149,14 @@ const hostedDatasets = (() => {
   }, options);
   window.addEventListener('hashchange', start, options);
   if (location.hash.length > 1 || new URLSearchParams(location.search).has('library') || field.value) {
-    queue(null);
     const state = new URLSearchParams(location.hash.slice(1));
-    if (!state.has('view') && !state.has('try') && state.get('tab') !== 'apis' && !state.has('literal')) {
+    if (state.get('q') || state.has('view') || state.has('tab')) {
+      document.body.classList.remove('start');
+      field.value = (state.get('q') || '').slice(0,200);
+      clear.hidden = !field.value;
+    }
+    queue(null);
+    if (typeof firstLoad==='undefined' && !state.has('view') && !state.has('try') && state.get('tab') !== 'apis' && !state.has('literal')) {
       hostedDatasets.warm(state.get('q'));
     }
   } else if (!matchMedia('(pointer:coarse)').matches) {

@@ -92,6 +92,22 @@ class DeliveryTests(unittest.TestCase):
         rule = next(r for r in CONFIG['headers'] if r['source']=='/records/(.*)')
         self.assertTrue(any(h['key']=='Cache-Control' and 'immutable' in h['value'] for h in rule['headers']))
 
+    def test_search_bootstrap_precedes_css_and_keeps_home_demand_driven(self):
+        source = (ROOT/'index.html').read_text().split('<script id="packed"', 1)[0]
+        critical = dict(metadata='a'*32, rows=['b'*32], labels='c'*32)
+        files = dict(publish_home(home(source), '</body></html>', b'preview', b'search',
+                                  'records/ui/datasets-test.js', critical))
+        doc = files['index.html'].decode()
+        self.assertNotIn('__START_FILES__', doc)
+        self.assertNotIn('src="/records/ui/search-', doc)
+        self.assertNotIn('src="/records/ui/preview-', doc)
+        self.assertEqual(doc.count('const hostedDatasets ='), 1)
+        self.assertLess(doc.index('const firstLoad ='), doc.index('rel="stylesheet"'))
+        self.assertIn('data-worker="/records/ui/datasets-test.js"', doc)
+        self.assertIn('.field-key{font-family:ui-monospace,monospace}', doc)
+        for asset in ('preview','search'):
+            self.assertEqual(doc.count('/records/ui/'+asset+'-'+hashlib.sha256(asset.encode()).hexdigest()[:20]+'.js'),2)
+
     def test_browse_matches_function(self):
         row = dict(title='Example', canonicalUrl='https://commonindices.com/record/api/example')
         files = {'catalog/index.json': b'{"counts":{"apis":1,"datasets":1}}',
