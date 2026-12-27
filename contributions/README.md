@@ -16,6 +16,8 @@ The ignored key file contains CLERK_PUBLISHABLE_KEY=pk_test_…. With the saved 
 
 ## Vercel
 
+Use the existing GitHub integration. The catalog pack and Python dependencies together exceed the standard function bundle size. Keep Fluid compute and `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` enabled for the release branch and production. The Python version is pinned in `.python-version`.
+
 1. Use the Clerk production instance for commonindices.com. Provide CLERK_SECRET_KEY and CLERK_PUBLISHABLE_KEY (or NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) in Production. Enable email verification codes and register production OAuth credentials for Google, GitHub and Microsoft. Use development keys in Preview.
 2. Use a dedicated Neon Free database or branch. Set CI_CONTRIBUTOR_DATABASE_URL or use the linked DATABASE_URL. Preview uses a separate database. The first connection initializes the three contribution tables. The database role needs permission to create them, and the driver requires TLS.
 3. Check /contribute/status on the intended environment, then test sign-in, publication, fresh signed-out public read, edit, optional email withdrawal and unpublication. Verify all three provider callbacks and delivery of a real email code before announcing them.
