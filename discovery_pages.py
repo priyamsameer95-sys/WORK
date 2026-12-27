@@ -160,9 +160,13 @@ def home(doc):
                           "description":HOME[1],"provider":{"@id":SITE+"/#organization"}})
     hook = '<nav aria-label="About Common Indices">'
     assert doc.count(hook)==1
-    doc = doc.replace(hook,hook+'\n    <a class="directory-link" href="/directory">Directory</a>')
+    links = (('/directory', 'Directory'), ('/items', 'API guides'),
+             ('/directory/guides', 'Compare sources'))
+    doc = doc.replace(hook, hook + ''.join(
+        f'\n    <a class="directory-link" href="{path}">{label}</a>' for path, label in links))
     doc = doc.replace("Read the reviewed guides without JavaScript</a>",
-                      'Read the reviewed guides</a> or <a href="/directory">browse the directory without JavaScript</a>')
+                      'Read the reviewed guides</a>, <a href="/directory">browse the directory</a> '
+                      'or <a href="/browse">explore all records without JavaScript</a>')
     return doc
 
 

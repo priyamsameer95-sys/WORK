@@ -10,11 +10,74 @@ from pathlib import Path
 import serve
 import discovery
 from catalog_pack_build import build_pack
+from catalog_records import Catalog, browse_page, part_asset
 from discovery_pages import home
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
 RUNTIME = ROOT / "catalog_runtime"
+
+
+def ui_path(name, body, suffix):
+    # /records/ has immutable browser caching. Never put an unversioned file there.
+    return f'records/ui/{name}-{hashlib.sha256(body).hexdigest()[:20]}.{suffix}'
+
+
+def publish_home(prefix, end, runtime, client):
+    scripts = {}
+    for name, body in (("preview", runtime), ("search", client)):
+        path = ui_path(name, body, "js")
+        scripts[name] = "/" + path
+        yield path, body
+    css = (ROOT/"preview.css").read_text() + """
+.home-footer .directory-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none}
+.home-footer nav{flex-wrap:wrap;justify-content:center;max-width:100%;row-gap:0}
+#searchBoot{text-align:center;font:400 14px/1.5 var(--ci-body);margin:10px auto 0}
+@media(max-width:1000px){.home-footer{flex-direction:column;justify-content:center;gap:0;padding-block:4px}}
+@media(max-width:560px){
+ .home-footer nav{display:grid;grid-template-columns:auto auto auto;gap:0 14px;font-size:13px}
+ .home-footer nav button{justify-self:center}
+}
+@media(max-width:360px){.home-footer nav{gap:0 7px;font-size:12px}#homeIntro{flex-wrap:wrap;justify-content:center}}
+"""
+    fonts = {}
+    for font in sorted((ROOT/"fonts").glob("*.woff2")):
+        body = font.read_bytes()
+        path = ui_path(font.stem, body, "woff2")
+        yield path, body
+        fonts[font.stem] = "/" + path
+        css = css.replace(f'url("fonts/{font.name}")', f'url("/{path}")')
+    if 'url("fonts/' in css:
+        raise ValueError("Unresolved relative font in hosted stylesheet")
+    style = css.encode()
+    stylesheet = ui_path("preview", style, "css")
+    yield stylesheet, style
+    preload = ''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="{fonts[key]}">'
+                      for key in ("inter", "space-grotesk"))
+    original = '<link rel="stylesheet" href="/preview.css">'
+    assert prefix.count(original) == 1
+    prefix = prefix.replace(original, preload + f'<link rel="stylesheet" href="/{stylesheet}">')
+    prefix = prefix.replace('<div id="announce"', '<p id="searchBoot" role="status" hidden></p><div id="announce"', 1)
+    boot = (ROOT/"home_boot.js").read_text()
+    assert "</script" not in boot.lower() and 'id="searchBoot"' in prefix
+    script = f'<script data-preview="{scripts["preview"]}" data-search="{scripts["search"]}">{boot}</script>'
+    yield "index.html", (prefix + script + end).encode()
+
+
+def with_browse_entries(files):
+    # The three entry pages need only the first feed shard of each kind.
+    required = {"catalog/index.json", part_asset("api", 1), part_asset("dataset", 1)}
+    entries = {}
+    for name, body in files:
+        if name in required:
+            entries[name] = body
+        yield name, body
+    catalog = Catalog(entries.__getitem__)
+    for kind in (None, "api", "dataset"):
+        body = browse_page(catalog, kind)
+        if not body:
+            raise ValueError("Missing catalog entry page")
+        yield f"catalog-entry/{kind or 'index'}.html", body
 
 
 def compile_site():
@@ -65,22 +128,12 @@ def compile_site():
     client = client.replace("document.getElementById('packed').remove();", "", 1)
     runtime = (ROOT/"preview.js").read_bytes()
     assert b'hostedRead' in runtime
-    for name, body in (("preview",runtime), ("search",client.encode())):
-        asset = name + "-" + hashlib.sha256(body).hexdigest()[:16] + ".js"
-        yield asset, body
-        prefix += '<script defer src="/' + asset + '"></script>\n'
-    yield "index.html", (prefix+end).encode()
+    yield from publish_home(prefix, end, runtime, client.encode())
     # Search Console checks this exact root URL on subsequent deployments.
     verification = ROOT / "googleb8eb0fb552c3fe7f.html"
     yield verification.name, verification
     for name in ("preview.css", "artwork.css", "datasets.js"):
-        if name == "preview.css":
-            yield name,(ROOT/name).read_bytes()+b"""
-.home-footer .directory-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
-@media(max-width:420px){.home-footer nav{gap:12px;font-size:13px}}
-"""
-        else:
-            yield name, ROOT/name
+        yield name, ROOT/name
     for image in (ROOT/'source/journey/artwork_samples').glob('monet-*.jpg'):
         yield 'illustrations/'+image.name, image
     for font in (ROOT/"fonts").glob("*"):
@@ -88,7 +141,7 @@ def compile_site():
             yield "fonts/"+font.name, font
     catalog = json.loads((ROOT/"pilot-catalog.v1.json").read_bytes())
     attribution = gzip.decompress(base64.b64decode(packed["license"]))
-    yield from discovery.generate(catalog, attribution, serve)
+    yield from with_browse_entries(discovery.generate(catalog, attribution, serve))
 
 
 def write_site():

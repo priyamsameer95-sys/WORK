@@ -133,7 +133,8 @@ def dispatch(catalog, path, query="", method="GET"):
                                 resolve_ordinal=getattr(catalog, 'record_at', None))
             except SearchError as exc:
                 return send_json(exc.status,{"error":str(exc)})
-            return send_json(200,result,"public, max-age=0, s-maxage=60")
+            # Search uses only the immutable snapshot bundled in this deployment.
+            return send_json(200,result,"public, max-age=0, s-maxage=3600")
         match = (METADATA if machine else PAGE).fullmatch(path)
         if match:
             record = catalog.record(*match.groups())

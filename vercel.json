@@ -15,7 +15,15 @@
     },
     {
       "source": "/browse",
-      "destination": "/api/catalog?_route=browse"
+      "destination": "/catalog-entry/index.html"
+    },
+    {
+      "source": "/browse/api/1",
+      "destination": "/catalog-entry/api.html"
+    },
+    {
+      "source": "/browse/dataset/1",
+      "destination": "/catalog-entry/dataset.html"
     },
     {
       "source": "/browse/:kind/:page",
