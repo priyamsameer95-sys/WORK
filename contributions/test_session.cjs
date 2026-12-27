@@ -17,6 +17,7 @@ const response = name => ({
 })
 
 async function openPage({path = '/contribute/mine', signedIn = false, fetch = async () => response(),
+                         strategies = ['oauth_google', 'oauth_github', 'oauth_microsoft'],
                          callbackError, currentTask = null} = {}) {
   let listener, timer
   const calls = {}
@@ -42,6 +43,7 @@ async function openPage({path = '/contribute/mine', signedIn = false, fetch = as
     listener({user:null})
   }
   const Clerk = {
+    __internal_environment: strategies && {userSettings: {authenticatableSocialStrategies: strategies}},
     user: signedIn ? user : null,
     session: signedIn ? session : null,
     async load(options) { calls.load = options },
@@ -103,6 +105,25 @@ test('signed-out dashboard uses the local sign-in screen for all three providers
       strategy:'oauth_' + provider, redirectUrl:dashboard + '?ci_auth=callback', redirectUrlComplete:dashboard
     })
   }
+})
+
+test('email works with no social providers or missing provider metadata', async () => {
+  for (const strategies of [[], null, ['oauth_other']]) {
+    const {get, sendCode, calls} = await openPage({strategies})
+    assert.equal(get('providerButtons').hidden, true)
+    assert.equal(get('providerDivider').hidden, true)
+    await sendCode()
+    assert.equal(calls.create.strategy, 'email_code')
+  }
+})
+
+test('only connected sign-in providers appear', async () => {
+  const {get} = await openPage({strategies: ['oauth_github']})
+  assert.equal(get('providerButtons').hidden, false)
+  assert.equal(get('providerDivider').hidden, false)
+  assert.equal(get('googleSignIn').hidden, true)
+  assert.equal(get('microsoftSignIn').hidden, true)
+  assert.equal(get('githubSignIn').hidden, false)
 })
 
 test('OAuth callbacks resume only the local dashboard, draft or encoded edit', async () => {

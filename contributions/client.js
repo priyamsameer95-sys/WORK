@@ -332,7 +332,7 @@ async function editor() {
       else marker.removeAttribute('aria-current')
     })
     const kind = form.elements.kind.value === 'API' ? 'API' : 'dataset'
-    const action = unavailable ? 'Retry sign-in' : !owner ? 'Sign in to publish' : original?.status === 'Published' ? 'Publish changes' : 'Publish locally'
+    const action = unavailable ? 'Retry sign-in' : !owner ? 'Sign in to publish' : original?.status === 'Published' ? 'Publish changes' : 'Publish listing'
     text('title', [edit ? 'Edit listing' : 'Add a listing', 'Describe the ' + kind, 'Preview your listing'][step])
     text('intro', [
       owner ? 'Help someone decide what to build. Your listing appears immediately after automated checks.'

@@ -126,14 +126,24 @@ const contributorAuth = (() => {
         }
       }
     }
+    // Read only presentation hints from the loaded SDK. If the SDK changes,
+    // email and the built-in sign-in fallback remain available.
+    const strategies = clerk.__internal_environment?.userSettings?.authenticatableSocialStrategies
+    let hasSocial = false
     for (const [key, name] of Object.entries(providers)) {
-      el(key + 'SignIn').onclick = () => run('Opening ' + name + '…', () =>
+      const strategy = 'oauth_' + key
+      const button = el(key + 'SignIn')
+      button.hidden = !Array.isArray(strategies) || !strategies.includes(strategy)
+      if (button.hidden) continue
+      hasSocial = true
+      button.onclick = () => run('Opening ' + name + '…', () =>
         clerk.client.signIn.authenticateWithRedirect({
-          strategy: 'oauth_' + key,
+          strategy,
           redirectUrl: authURL('callback'),
           redirectUrlComplete: destination
         }))
     }
+    el('providerButtons').hidden = el('providerDivider').hidden = !hasSocial
 
     async function sendCode(resend) {
       if (!resend) {
