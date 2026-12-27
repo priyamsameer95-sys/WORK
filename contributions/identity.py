@@ -1,10 +1,13 @@
 """Validate Clerk sessions on the intended application origin."""
 import base64
 import json
+import logging
 import re
+import ssl
 from contextlib import closing
 from http.client import HTTPException, HTTPSConnection
 
+import certifi
 import jwt
 
 from .publication import valid_email
@@ -12,6 +15,8 @@ from .publication import valid_email
 
 KEYCHAIN_SERVICE = 'Common Indices - Clerk development'
 LOGIN_PROXY = 'https://commonindices.com/auth'
+HEADERS = {"User-Agent": "CommonIndices/1.0 (+https://commonindices.com/contribute)", "Accept": "application/json"}
+LOG = logging.getLogger(__name__)
 
 
 def development_secret(issuer):
@@ -44,13 +49,15 @@ class Clerk:
         self.proxy_url = "" if development else LOGIN_PROXY
         self._secret = secret
         self.configured_for_publication = bool(secret) or development
-        # The production issuer is a stable identity, not a public DNS record.
-        # Fetch keys only from this instance, never from URLs in session claims.
-        if not development and secret:
-            self.keys = jwt.PyJWKClient("https://api.clerk.com/v1/jwks", timeout=5,
-                                        headers={"Authorization": "Bearer " + secret})
-        else:
-            self.keys = jwt.PyJWKClient(self.issuer + "/.well-known/jwks.json", timeout=5)
+        # Use the instance's public JWKS advertised by its OpenID configuration.
+        # The production endpoint is fixed. Neither request headers nor token
+        # claims may select it. No backend credential is sent to the proxy.
+        self.tls = ssl.create_default_context(cafile=certifi.where())
+        self.keys = jwt.PyJWKClient((self.proxy_url or self.issuer) + "/.well-known/jwks.json",
+                                    timeout=7, headers=HEADERS, ssl_context=self.tls)
+
+    def has_signing_key(self):
+        return any(key.algorithm_name == "RS256" for key in self.keys.get_signing_keys())
 
     def identify(self, authorization, origin):
         if not authorization.startswith('Bearer ') or len(authorization) > 8192:
@@ -61,7 +68,10 @@ class Clerk:
             issuers = [self.issuer, self.proxy_url] if self.proxy_url else [self.issuer]
             claims = jwt.decode(token, key.key, algorithms=['RS256'], issuer=issuers, leeway=3,
                                 options={'require': ['exp', 'nbf', 'iat', 'sub', 'sid', 'azp']})
-        except jwt.PyJWKClientConnectionError:
+        except jwt.PyJWKClientConnectionError as exc:
+            cause = exc.__cause__
+            LOG.warning("Session public keys unavailable: %s HTTP %s",
+                        type(cause).__name__, getattr(cause, "code", "-"))
             raise
         except (jwt.PyJWTError, TypeError, ValueError):
             return None
@@ -79,8 +89,8 @@ class Clerk:
         if not secret or not re.fullmatch(r'user_[a-zA-Z0-9]+', owner):
             return None
         try:
-            with closing(HTTPSConnection('api.clerk.com', timeout=6)) as conn:
-                conn.request('GET', '/v1/users/' + owner, headers={'Authorization': 'Bearer ' + secret})
+            with closing(HTTPSConnection('api.clerk.com', timeout=6, context=self.tls)) as conn:
+                conn.request('GET', '/v1/users/' + owner, headers={**HEADERS, 'Authorization': 'Bearer ' + secret})
                 response = conn.getresponse()
                 if response.status != 200:
                     return None

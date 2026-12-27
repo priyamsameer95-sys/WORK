@@ -175,7 +175,7 @@ class ContributionApp:
             html = template("terms.html" if path.endswith("terms") else "notice.html")
             return response(html.replace("<!-- Contact form -->", report_form()))
         if path == "/contribute/status":
-            if self.auth and self.auth.configured_for_publication and self.store:
+            if self.auth and self.auth.configured_for_publication and self.store and self.auth.has_signing_key():
                 with self.store.transaction() as db:
                     db("SELECT 1")
                 return response({"ready": True})

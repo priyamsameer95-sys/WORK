@@ -18,6 +18,9 @@ class SignedIn:
     key = "development-key"
     configured_for_publication = True
 
+    def has_signing_key(self):
+        return True
+
     def identify(self, token, origin):
         if origin == ORIGIN:
             return {"Bearer first": "user_first", "Bearer second": "user_second"}.get(token)
@@ -98,6 +101,8 @@ class ContributionIntegration(TestCase):
         self.assertIn('value="' + TERMS_VERSION + '"', html)
         self.assertNotIn("Demo contact", html)
         self.assertEqual(self.request("/contribute/status"), (200, {"ready": True}))
+        self.app.auth.has_signing_key = lambda: False
+        self.assertEqual(self.request("/contribute/status"), (503, {"ready": False}))
         self.assertEqual(self.request("/contribute/mine", method="HEAD"), (200, ""))
 
     def test_signed_out_read_only_and_ownership(self):
