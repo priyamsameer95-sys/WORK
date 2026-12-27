@@ -21,6 +21,13 @@ def postings(*ordinals):
 
 
 class LegacyAssetTests(unittest.TestCase):
+    def test_sitemap_matches_production_gzip_header(self):
+        from discovery import maps
+        group = {"datasets": [f"/record/dataset/{i:05}" for i in range(10001)]}
+        raw = dict(maps(group))["sitemap-datasets-2.xml.gz"]
+        self.assertEqual(raw[9], 3)
+        self.assertIn(b"/record/dataset/10000</loc>", gzip.decompress(raw))
+
     @unittest.skipUnless((Path(__file__).parent / "dist").is_dir(), "Build the site first")
     def test_pinned_discovery_files(self):
         assets.verify_discovery_files(Path(__file__).parent / "dist")

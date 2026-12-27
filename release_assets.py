@@ -33,8 +33,8 @@ _FACETS = {"terms/02a.json.gz": "f:access:key", "terms/119.json.gz": "f:access:a
 
 
 # Fingerprint of the sitemap index, 105 children, robots and Google verification
-# in the local 11622d0 rebuild. Hash filenames and raw bytes, including gzip headers.
-DISCOVERY_TREE = "300c1b3fafa7e093af1ae2d3a76fe069637e2d3eee862569386fce85fee5a710"
+# served by commonindices.com at 11622d0. Hash filenames and raw bytes, including gzip headers.
+DISCOVERY_TREE = "438457647589a0202b26187c6b22b28ed1d2f4aca822d65dffbbd94ebb05fcda"
 
 
 def verify_discovery_files(dist):

@@ -38,7 +38,12 @@ def maps(groups):
                 parts.append(f"<url><loc>{esc(SITE+path)}</loc></url>")
             text = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="'+NS+'">\n'
             payload=(text+"\n".join(parts)+"\n</urlset>\n").encode()
-            yield name,gzip.compress(payload,compresslevel=5,mtime=0) if index else payload
+            if index:
+                # Preserve the gzip OS byte in the live 11622d0 files. Python
+                # versions disagree on whether to write Unix (3) or unknown (255).
+                compressed = gzip.compress(payload, compresslevel=5, mtime=0)
+                payload = compressed[:9] + b"\x03" + compressed[10:]
+            yield name,payload
     root = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="'+NS+'">\n'
     root += "".join("<sitemap><loc>"+esc(loc)+"</loc></sitemap>\n" for loc in children)
     yield "sitemap.xml",(root+"</sitemapindex>\n").encode()
