@@ -3,9 +3,13 @@
   "outputDirectory": "dist",
   "functions": {
     "api/catalog.py": {
-      "excludeFiles": "{dist/**,artwork/**,fonts/**,source/**,.git/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/*.sqlite*,catalog_runtime/scale-run.json}",
+      "excludeFiles": "{dist/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/*.sqlite*,catalog_runtime/scale-run.json}",
       "maxDuration": 30,
       "includeFiles": "catalog_runtime/catalog.pack"
+    },
+    "api/auth.mjs": {
+      "maxDuration": 20,
+      "excludeFiles": "{dist/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
     }
   },
   "rewrites": [
@@ -64,6 +68,10 @@
     {
       "source": "/directory/:section/:id",
       "destination": "/discovery/:section/:id.html"
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "/api/auth?__ci_path=:path*"
     }
   ],
   "headers": [

@@ -1,0 +1,7 @@
+{
+  "name": "common-indices-auth",
+  "private": true,
+  "dependencies": {
+    "@clerk/backend": "3.41.0"
+  }
+}
