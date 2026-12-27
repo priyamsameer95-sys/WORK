@@ -28,6 +28,13 @@ export default {
     if (url.pathname !== proxyPath && !url.pathname.startsWith(proxyPath + '/')) return plain(404)
 
     const headers = new Headers(request.headers)
+    // Our private request cookies do not belong at the external login provider.
+    if (headers.has('cookie')) {
+      const remaining = headers.get('cookie').split(';').filter(pair =>
+        !/^__Host-ci-(admin|requests)=/.test(pair.trim())).join(';')
+      if (remaining.trim()) headers.set('cookie', remaining)
+      else headers.delete('cookie')
+    }
     const ip = (headers.get('x-vercel-forwarded-for') || headers.get('x-real-ip') ||
       headers.get('x-forwarded-for') || '').split(',')[0].trim()
     if (!isIP(ip)) return plain(400)

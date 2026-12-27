@@ -18,6 +18,7 @@ DIST = ROOT / "dist"
 SITE = "https://commonindices.com"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 RULES = json.loads((ROOT / "vercel.json").read_bytes())["rewrites"]
+PUBLIC_CONTRIBUTION_ROUTES = {"/contribute", "/contribute/notice", "/contribute/terms"}
 
 
 @lru_cache(maxsize=None)
@@ -148,11 +149,11 @@ class PublishedDiscovery(unittest.TestCase):
         self.assertIn("body.start :is(main,.home-footer,.home-nav){display:none}", fallback)
         self.assertNotIn("<button", fallback)
         anchors = Document(fallback).anchors
-        self.assertTrue({"/directory", "/items", "/directory/sources", "/catalog/schema.json",
-                         "/catalog/index.json"}.issubset(anchors))
-        self.assertIn("/contribute", anchors)
+        self.assertTrue({"/browse", "/directory/sources", "/catalog/schema.json",
+                         "/catalog/index.json", *PUBLIC_CONTRIBUTION_ROUTES}.issubset(anchors))
+        self.assertFalse({"/directory", "/items", "/directory/guides", "/directory/guides#compare"} & anchors)
         for link in anchors:
-            if link.startswith("/") and link != "/contribute":
+            if link.startswith("/") and link not in PUBLIC_CONTRIBUTION_ROUTES:
                 self.assertTrue(resolve(link).is_file(), link)
 
     def test_metadata(self):
@@ -226,8 +227,9 @@ class PublishedDiscovery(unittest.TestCase):
                 if dest.hostname != "commonindices.com":
                     continue
                 self.assertEqual(dest.scheme, "https", (url, href))
-                if dest.path == "/contribute":
-                    self.assertTrue(any(rule["source"] == "/contribute" for rule in RULES))
+                if dest.path in PUBLIC_CONTRIBUTION_ROUTES:
+                    self.assertTrue(any(re.fullmatch(rule["source"].replace(":path(", "("), dest.path)
+                                        for rule in RULES if rule["destination"].startswith("/api/contribute?")))
                     continue
                 if dest.path.startswith(("/browse/","/api/v2/","/record/")):
                     self.assertEqual(dispatch(self.catalog,dest.path,dest.query)[0],200,dest.path)
@@ -249,7 +251,8 @@ class PublishedDiscovery(unittest.TestCase):
                         self.assertIn(unquote(dest.fragment), self.urls[target_url].ids, (url, href))
                     edges[url].add(target_url)
         start = SITE + "/"
-        self.assertIn(SITE + "/directory", edges[start])
+        self.assertIn(SITE + "/directory/sources", edges[start])
+        self.assertIn(SITE + "/directory", edges[SITE + "/directory/sources"])
         queue, reached = deque([start]), {start}
         while queue:
             new = edges[queue.popleft()] - reached

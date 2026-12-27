@@ -12,7 +12,7 @@
       "excludeFiles": "{dist/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
     },
     "api/contribute.py": {
-      "excludeFiles": "{dist/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/test_*.py,contributions/test_*.cjs,contributions/.env*,contributions/*.sqlite*}",
+      "excludeFiles": "{dist/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/test_*.py,contributions/test_*.cjs,contributions/cases/test_*,contributions/.env*,contributions/*.sqlite*}",
       "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,header.html,form.html,terms.html,notice.html}",
       "maxDuration": 20
     }
@@ -77,6 +77,22 @@
     {
       "source": "/auth/:path*",
       "destination": "/api/auth?__ci_path=:path*"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/contribute?_ci_support=admin"
+    },
+    {
+      "source": "/admin/:section",
+      "destination": "/api/contribute?_ci_support=admin&_ci_section=:section"
+    },
+    {
+      "source": "/requests",
+      "destination": "/api/contribute?_ci_support=requests"
+    },
+    {
+      "source": "/requests/:section",
+      "destination": "/api/contribute?_ci_support=requests&_ci_section=:section"
     },
     {
       "source": "/contribute",

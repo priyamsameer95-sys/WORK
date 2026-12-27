@@ -20,3 +20,4 @@ target/
 
 # Local contribution test storage
 /contributions/*.sqlite3*
+/local_cases/

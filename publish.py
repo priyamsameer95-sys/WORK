@@ -178,6 +178,8 @@ def compile_site():
             yield "fonts/"+font.name, font
     for asset in ("style.css", "auth.js", "client.js"):
         yield "contribute/"+asset, ROOT/"contributions"/asset
+    for asset in ("design.css","live.js","signin.js"):
+        yield "contribute/cases/"+asset, ROOT/"contributions"/"cases"/asset
     catalog = json.loads((ROOT/"pilot-catalog.v1.json").read_bytes())
     attribution = gzip.decompress(base64.b64decode(packed["license"]))
     yield from with_browse_entries(discovery.generate(catalog, attribution, serve))

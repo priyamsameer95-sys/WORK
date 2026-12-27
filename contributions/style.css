@@ -103,13 +103,60 @@ small{line-height:1.5}
 .operation code{flex:1 1 55%;overflow-wrap:anywhere}
 .operation button{padding:4px 0}
 footer{border-top:1px solid var(--line);line-height:1.9}
-.legal{width:min(90%,745px);line-height:1.66;overflow-wrap:anywhere}
-.legal p{margin:12px 0;color:#2c323b}
-.legal h2{margin:32px 0 10px;font-size:24px;line-height:1.25}
-.legal li{margin:9px 0}
-.legal ul,.legal ol{padding-left:23px}
-.legal a{color:var(--blue)}
-.legal .version{font:550 14px Inter,system-ui;color:var(--mute)}
+.policy header{max-width:100%;gap:18px;padding-block:0;min-height:76px}
+.policy .brand{padding-block:14px;white-space:nowrap}
+.policy header nav{gap:24px;align-self:stretch;flex-wrap:nowrap}
+.policy header nav a{display:flex;align-items:center;align-self:stretch;color:var(--mute);min-height:46px;text-decoration:none;border-bottom:2px solid transparent;padding-top:2px}
+.policy header nav a[aria-current],.policy header nav a:hover{border-bottom-color:currentColor;color:var(--ink)}
+.skip-policy{position:absolute;top:-10rem;left:1rem;background:white;padding:12px}
+.skip-policy:focus{top:1rem}
+.legal{width:min(91%,1070px);display:grid;grid-template-columns:minmax(210px,265px) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);margin:clamp(32px,6vh,72px) auto 80px;line-height:1.7;overflow-wrap:anywhere}
+.legal .intro,.legal .policy-text{grid-column:2}
+.legal .intro{grid-row:1}
+.legal h1{font-size:clamp(34px,4.2vw,54px);margin:0 0 18px;text-wrap:balance}
+.legal .version{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--mute);font-size:13px;font-weight:500;margin:0 0 14px}
+.legal .version span{margin-inline:3px}
+.legal aside{grid-column:1;grid-row:1/3;align-self:start;position:sticky;top:22px;max-height:calc(100dvh - 44px);overflow:auto;padding:4px}
+.legal aside nav{display:block}
+.legal aside strong,.mobile-index summary{font-size:14px;font-weight:650}
+.legal ol{position:relative;list-style:none;margin:12px 0 16px;padding:0}
+.legal ol li{margin:0}
+.legal ol a,.legal .help{display:block;line-height:1.4;font-size:14px;font-weight:450;text-decoration:none;color:var(--mute);padding:7px 0}
+.legal .help{font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding:15px 0}
+.legal .help span{margin-left:6px}
+.legal ol a:hover,.legal .help:hover{color:var(--ink);text-decoration:underline}
+.policy-text{min-width:0}
+.policy-text p,.policy-text li{color:#2c323b}
+.policy-text p{margin:14px 0}
+.policy-text .lead{margin:0 0 18px;font-size:clamp(18px,1.55vw,21px);line-height:1.52;color:#343e49;letter-spacing:-.015em}
+.policy-text section{border-top:1px solid var(--line);margin:32px 0 0;padding-top:28px;scroll-margin-top:12px}
+.policy-text h2{margin:0 0 14px;font-size:clamp(22px,2.15vw,27px);line-height:1.2;text-wrap:balance}
+.policy-text ul{padding-left:22px}
+.policy-text li{margin:10px 0;padding-left:4px}
+.policy-text strong{color:var(--ink);font-weight:630}
+.policy-text a{color:var(--blue)}
+.policy-text .test-note{padding:12px 16px;border-left:3px solid var(--ink);background:#f2f5f6;font-size:14px}
+.policy-text footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+.policy-text form{margin:22px 0 0}
+.mobile-index,.mobile-contact{display:none}
+#auth .account-notice{font-size:14px;line-height:1.55;margin:-8px 0 21px}
+@media(max-width:840px){
+ .policy .mobile-contact{display:inline-flex;align-items:center;min-height:44px;font:550 14px Inter,system-ui;margin-left:auto}
+ .policy header{gap:10px}
+ .legal{display:block;width:min(89%,680px);margin-top:30px}
+ .legal aside{display:none}
+ .mobile-index{display:block;border-block:1px solid var(--line);margin:4px 0 22px;padding:0}
+ .mobile-index summary{cursor:pointer;padding-block:11px}
+ .mobile-index ol{margin-top:0}
+ .legal .mobile-index a{padding-block:11px}
+}
+@media(max-width:620px){
+ .policy header{padding:0 5.5%;gap:0;display:flex;flex-wrap:wrap}
+ .policy header nav{width:100%;gap:20px;justify-content:flex-start;flex-wrap:wrap}
+ .policy header .brand{font-size:20px;justify-content:flex-start;padding-bottom:4px}
+ .legal .version{font-size:12px;gap:4px}
+ .policy-text section{margin-top:26px;padding-top:22px}
+}
 @media(max-width:580px){
   .local{margin-bottom:19px}#steps li{font-size:13px}
   #steps{margin-bottom:22px}#operation{grid-template-columns:1fr;gap:18px}
@@ -121,10 +168,11 @@ footer{border-top:1px solid var(--line);line-height:1.9}
 }
 @media print{
   header,nav,footer,.local{display:none}
-  .legal{width:100%;margin:0;font-size:10.5pt}
+  .legal{display:block;width:100%;margin:0;font-size:10.5pt}
+  .legal aside,.mobile-index,.skip-policy,.legal form{display:none}
   h1,h2,h3{break-after:avoid}
   p,li{orphans:3;widows:3}
-  .legal section+section{break-before:page}
+  .policy-text section{padding-top:12px;margin-top:14px}
 }
 /* Keep all three social providers readable on the narrowest sign-in card. */
 #login .cl-socialButtons{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}

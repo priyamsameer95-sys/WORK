@@ -171,30 +171,23 @@ def home(doc):
     doc = enhance(doc,"/",*HOME,website=True,alternate=MANIFEST,
                   entity={"@type":"DataCatalog","name":BRAND,
                           "description":HOME[1],"provider":{"@id":SITE+"/#organization"}})
-    # Use the existing guide index and a fragment. Search stays the primary task.
-    for marker in ('<nav class="home-nav" aria-label="Contributions">', '<nav class="result-tools" aria-label="Page tools">'):
-        start = doc.index(marker)
-        end = doc.index('</a>', start) + 4
-        doc = doc[:end] + '<a class="compare-entry" href="/directory/guides#compare">Compare</a>' + doc[end:]
+    # Compare belongs with the results. Keep the starting screen for search.
+    start = doc.index('<nav class="result-tools" aria-label="Page tools">')
+    end = doc.index('</a>', start) + 4
+    doc = doc[:end] + '<a class="compare-entry" href="/directory/guides#compare">Compare</a>' + doc[end:]
     doc = doc.replace('class="home-nav" aria-label="Contributions"', 'class="home-nav" aria-label="Main"')
     doc = doc.replace('</head>', """<style>
-.home-nav a.compare-entry{margin-inline-start:24px}
+.home-footer .policy-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none}
+.home-footer .policy-link:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){body.start .home-footer nav{grid-template-columns:auto auto;column-gap:18px;justify-items:center}}
+@media(max-width:365px){body.start #q::placeholder{font-size:14px}}
 .source-actions{position:relative;z-index:3;display:inline-flex;align-items:center;gap:16px;flex:none}
 .source-actions a{display:inline-flex;align-items:center;color:var(--ci-ink);min-height:42px;font:550 14px/1.35 var(--ci-body);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a1a8ad}
 .source-actions a:hover,.source-actions a:focus-visible{text-decoration-color:currentColor}
 #results .rc-foot:has(.source-actions){flex-wrap:wrap}
 #detail .above:has(.source-actions){flex-wrap:wrap;gap:6px 18px}
-@media(max-width:720px){.source-actions{gap:12px}.source-actions a{font-size:13px}.home-nav a.compare-entry{margin-inline-start:10px}}
+@media(max-width:720px){.source-actions{gap:12px}.source-actions a{font-size:13px}}
 </style></head>""", 1)
-    hook = '<nav aria-label="About Common Indices">'
-    assert doc.count(hook)==1
-    links = (('/directory', 'Directory'), ('/items', 'API guides'),
-             ('/directory/guides', 'API answers'))
-    doc = doc.replace(hook, hook + ''.join(
-        f'\n    <a class="directory-link" href="{path}">{label}</a>' for path, label in links))
-    doc = doc.replace("Read the reviewed guides without JavaScript</a>",
-                      'Read the reviewed guides</a>, <a href="/directory">browse the directory</a> '
-                      'or <a href="/browse">explore all records without JavaScript</a>')
     return doc
 
 

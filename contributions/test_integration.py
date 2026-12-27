@@ -1,6 +1,7 @@
 """Cover publication, privacy and authorization at the same WSGI entry point Vercel uses."""
 from io import BytesIO
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -159,6 +160,59 @@ class ContributionIntegration(TestCase):
             saved, = db("SELECT reply_to FROM ci_reports").fetchall()
         self.assertEqual(saved["reply_to"], report["reply"])
         self.assertIn("Contact Common Indices", self.request("/contribute/notice")[1])
+
+    def test_public_policies_without_signin_or_database(self):
+        self.app.auth = self.app.store = None
+        for name, title in (("terms", "Terms &amp; Conditions"), ("notice", "Privacy Policy")):
+            path = "/contribute/" + name
+            status, doc = self.request(path)
+            self.assertEqual(status, 200)
+            self.assertIn("<h1>" + title + "</h1>", doc)
+            self.assertIn("never monetise", doc)
+            self.assertIn("noindex,follow", doc)
+            self.assertIn('href="/contribute/notice#contact"', doc)
+            self.assertNotIn("<script", doc)
+            self.assertNotIn("<!-- Contact form -->", doc)
+            self.assertNotIn("pk_test_", doc)
+            self.assertEqual(self.request(path, method="HEAD"), (200, ""))
+            ids = re.findall(r' id="([^"]+)"', doc)
+            self.assertEqual(len(ids), len(set(ids)))
+            for anchor in re.findall(r'href="#([^"]+)"', doc):
+                self.assertIn(anchor, ids)
+            if name == "notice":
+                self.assertEqual(doc.count('action="/contribute/report"'), 1)
+                self.assertIn("Hide email", doc)
+            else:
+                self.assertIn("laws of India", doc)
+                self.assertIn('id="liability"', doc)
+                self.assertIn('id="claims"', doc)
+            self.app.preview = False
+            rewritten = self.request("/api/contribute?_ci_route=" + name)[1]
+            self.assertIn("<h1>" + title + "</h1>", rewritten)
+            self.assertNotIn("Preview draft", rewritten)
+            self.assertNotIn("Use fictional details", rewritten)
+            self.app.preview = True
+
+    def test_updated_agreement_and_private_request_confirmation(self):
+        self.assertEqual(self.request("/contribute", dict(self.payload, terms="2026-12-27"), token="first")[0], 422)
+        invalid = dict(reason="privacy", detail="Wrong email in the entry reader@example.org")
+        code, response = self.request("/contribute/report", invalid, accept="text/html")
+        self.assertEqual(code, 422)
+        self.assertIn("Report not sent", response)
+        self.assertIn("/contribute/notice#contact", response)
+        self.assertNotIn("reader@example.org", response)
+        self.assertIsInstance(self.request("/contribute/report", invalid)[1], dict)
+        for reason in ("urgent", "appeal", "correction", "privacy"):
+            details = dict(reason=reason, detail="Please check the attribution on this entry.", reply="reader@example.org")
+            status, body = self.request("/contribute/report", details, accept="text/html")
+            self.assertEqual(status, 200)
+            self.assertRegex(body, r"CI-[0-9A-F]{12}")
+            self.assertNotIn(details["reply"], body)
+            self.assertNotIn(details["detail"], body)
+            self.assertIn("No live report was sent", body)
+            self.assertEqual(self.request("/contribute/report", details, accept="text/html")[1], body)
+        with self.store.transaction() as db:
+            self.assertEqual(db("SELECT COUNT(*) FROM ci_reports").fetchone()[0], 4)
 
     def test_environment_or_origin_cannot_be_selected_by_request(self):
         self.assertEqual(release_origin({"HTTP_HOST": "commonindices.com"},

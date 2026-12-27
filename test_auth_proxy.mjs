@@ -21,7 +21,8 @@ test('the login proxy only forwards production sign-in traffic and keeps session
     return res
   })
   const site = 'https://commonindices.com'
-  const headers = {'x-vercel-forwarded-for':'192.0.2.25', 'x-vercel-id':'private'}
+  const headers = {'x-vercel-forwarded-for':'192.0.2.25', 'x-vercel-id':'private',
+    cookie:'__Host-ci-requests=private; __Host-ci-admin=private; provider=ok'}
   for (const url of [site+'/api/auth', site+'/record', 'https://example.org/auth/v1/environment']) {
     assert.equal((await handler.fetch(new Request(url, {headers}))).status,404)
   }
@@ -34,6 +35,7 @@ test('the login proxy only forwards production sign-in traffic and keeps session
   assert.equal(calls[0].options.headers.get('clerk-proxy-url'),site+'/auth')
   assert.equal(calls[0].options.headers.get('x-forwarded-for'),'192.0.2.25')
   assert.equal(calls[0].options.headers.has('x-vercel-id'),false)
+  assert.equal(calls[0].options.headers.get('cookie').trim(),'provider=ok')
   assert.equal(response.headers.get('location'),site+'/auth/v1/next')
   assert.equal(response.headers.getSetCookie().length,2)
   assert.match(response.headers.get('cache-control'),/no-store/)

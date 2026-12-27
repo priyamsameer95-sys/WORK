@@ -76,13 +76,23 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(doc.count('data-search="/records/ui/'), 1)
         self.assertEqual(doc.count('id="searchBoot"'), 1)
         self.assertEqual(doc.count('rel="canonical" href="https://commonindices.com/"'), 1)
-        self.assertEqual(doc.count('href="/directory/guides#compare"'), 2)
+        self.assertEqual(doc.count('href="/directory/guides#compare"'), 1)
+        initial = doc.split('<nav class="home-nav"', 1)[1].split('</nav>', 1)[0]
+        self.assertIn('href="/contribute"', initial)
+        self.assertNotIn('Compare', initial)
+        tools = doc.split('<nav class="result-tools"', 1)[1].split('</nav>', 1)[0]
+        self.assertIn('href="/directory/guides#compare"', tools)
         self.assertEqual(doc.count('href="/contribute"'), 3)
         self.assertNotIn("Suggest%20an%20index", doc)
         self.assertIn('data-catalog-actions', doc)
         footer = doc.split('<footer class="home-footer">')[1].split('</footer>')[0]
-        for path in ('/items', '/directory/guides', '/directory'):
+        for path in ('/items', '/directory/guides', '/directory', '/directory/guides#compare'):
+            self.assertNotIn('href="' + path + '"', footer)
+        for path in ('/contribute/terms', '/contribute/notice'):
             self.assertIn('href="' + path + '"', footer)
+        self.assertNotIn('data-home-panel="privacy"', footer)
+        for title in ('About', 'Index coverage', 'Terms &amp; Conditions', 'Privacy Policy'):
+            self.assertIn(title, footer)
         css = next(data.decode() for name, data in files.items() if name.endswith('.css'))
         for path, body in files.items():
             self.assertTrue(path.startswith('records/ui/'))

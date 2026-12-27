@@ -60,6 +60,10 @@ class Clerk:
         return any(key.algorithm_name == "RS256" for key in self.keys.get_signing_keys())
 
     def identify(self, authorization, origin):
+        claims = self.verified_claims(authorization, origin)
+        return claims["sub"] if claims else None
+
+    def verified_claims(self, authorization, origin):
         if not authorization.startswith('Bearer ') or len(authorization) > 8192:
             return None
         token = authorization[7:]
@@ -80,7 +84,7 @@ class Clerk:
                 or not isinstance(claims['sub'], str)
                 or not re.fullmatch(r'user_[a-zA-Z0-9]+', claims['sub'])):
             return None
-        return claims['sub']
+        return claims
 
     def verified_email(self, owner):
         # Only the authenticated user ID determines the request. Generic email_verified

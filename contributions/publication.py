@@ -4,7 +4,7 @@ import re
 import unicodedata
 from urllib.parse import unquote, urlsplit
 
-TERMS_VERSION = '2026-12-27'
+TERMS_VERSION = '2026-12-28-IN-1'
 ACCESS = ('Open access', 'Free registration', 'API key', 'OAuth', 'Restricted', 'Paid', 'Other', 'Unknown')
 METHODS = ('GET', 'POST', 'PUT', 'PATCH', 'DELETE')
 LIMITS = dict(role=11, display=80, name=140, provider=140, url=1500, description=1200,

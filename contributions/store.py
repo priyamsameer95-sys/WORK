@@ -85,7 +85,11 @@ class Store:
                     fingerprint TEXT NOT NULL UNIQUE, received BIGINT NOT NULL
                 )""")
                 db("""CREATE INDEX IF NOT EXISTS ci_reports_day ON ci_reports (listing, day)""")
+                self._additional_schema(db,identifier)
             self._ready = True
+
+    def _additional_schema(self,db,identifier):
+        """Allow optional private request storage in the same schema transaction."""
 
     @contextmanager
     def transaction(self, lock=None):
@@ -178,7 +182,7 @@ class Store:
                (identity, owner, "unpublish" if unpublish else "hide-email", now))
             return True
 
-    def report(self, listing, reason, detail, reply_to=""):
+    def report(self, listing, reason, detail, reply_to="", *, on_create=None):
         now = int(time())
         day = now // 86_400
         # Repeated reports are idempotent. Cap the inbox independently of auth.
@@ -191,7 +195,12 @@ class Store:
                        (listing or 0, day)).fetchone()["n"]
             if count >= (30 if listing else 100):
                 raise Limited("The inbox has reached its daily limit. Please try again tomorrow.")
-            db("""INSERT INTO ci_reports (listing, day, reason, detail, reply_to, fingerprint, received)
-                  VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (fingerprint) DO NOTHING""",
-               (listing, day, reason, detail, reply_to, signature, now))
-            return True
+            row = db("""INSERT INTO ci_reports (listing, day, reason, detail, reply_to, fingerprint, received)
+                        VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (fingerprint) DO NOTHING RETURNING id""",
+                     (listing, day, reason, detail, reply_to, signature, now)).fetchone()
+            if row and on_create:
+                # A local preview can attach a private thread atomically. Never attach
+                # a second submitter to an existing report, even for identical text.
+                on_create(db, row["id"], now)
+            # A private inbox reference only. No public lookup or authorisation uses this value.
+            return "CI-" + signature[:12].upper()

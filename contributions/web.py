@@ -74,13 +74,53 @@ def page(title, body, *, citations=False, canonical="", auth=None):
 <meta name="robots" content="noindex,follow"><title>{escape(title)} · Common Indices</title>
 <link rel="stylesheet" href="/contribute/style.css">{reference}{assets}</head><body>
 {header}
-<main>{body}<footer><a href="/contribute/terms">Contributor terms</a> · <a href="/contribute/notice">Privacy and contact</a></footer></main></body></html>"""
+<main>{body}<footer><a href="/contribute/terms">Terms &amp; Conditions</a> · <a href="/contribute/notice">Privacy Policy</a> · <a href="/contribute/notice#contact">Contact</a></footer></main></body></html>"""
+
+
+def policy_page(path, preview):
+    """Serve the public documents without loading the sign-in client or accessing the database."""
+    terms = path == "/contribute/terms"
+    title = "Terms &amp; Conditions" if terms else "Privacy Policy"
+    body = template("terms.html" if terms else "notice.html")
+    headings = re.findall(r'<section id="([a-z-]+)">\s*<h2>([^<]+)</h2>', body)
+    links = "".join(f'<li><a href="#{fragment}">{heading}</a></li>' for fragment, heading in headings)
+    contents = f'<ol>{links}</ol>'
+    policies = "".join(
+        f'<a href="{href}"' + (' aria-current="page"' if path == href else '') + f'>{name}</a>'
+        for href, name in (("/contribute/terms", "Terms &amp; Conditions"), ("/contribute/notice", "Privacy Policy")))
+    if not terms:
+        info = '<p class="test-note">Preview only. Use fictional details. This form saves a test report without sending it to the live service.</p>' if preview else ''
+        body = body.replace("<!-- Contact form -->", info + report_form())
+    edition = "Preview draft" if preview else "Last updated"
+    other = ('<a href="/contribute/notice">Read the Privacy Policy</a>' if terms else
+             '<a href="/contribute/terms">Read the Terms &amp; Conditions</a>')
+    return f"""<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · Common Indices</title><meta name="robots" content="noindex,follow">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/contribute/style.css"></head>
+<body class="policy" id="top">
+<a class="skip-policy" href="#document">Skip to {title}</a>
+<header><a class="brand" href="/"><img src="/mark.svg" width="25" height="27" alt="">Common Indices</a>
+<a class="mobile-contact" href="/contribute/notice#contact">Contact</a>
+<nav aria-label="Policies">{policies}</nav></header>
+<main class="legal" id="document">
+<div class="intro"><p class="version">India <span>·</span> {edition} <span>·</span> <time datetime="{TERMS_VERSION[:10]}">28 December 2026</time></p>
+<h1>{title}</h1></div>
+<aside><nav aria-label="On this page"><strong>On this page</strong>{contents}</nav>
+<a class="help" href="/contribute/notice#contact">Report a concern <span aria-hidden="true">↗</span></a></aside>
+<details class="mobile-index"><summary>On this page</summary>{contents}</details>
+<div class="policy-text">{body}
+<footer>{other}<a href="#top">Back to top ↑</a></footer></div>
+</main></body></html>"""
 
 
 def report_form(identity=None):
     if identity is None:
-        options = (("privacy", "Privacy or removal request"), ("rights", "Rights or attribution"),
-                   ("contact", "Contact Common Indices"))
+        options = (("privacy", "Personal data, consent or account request"),
+                   ("urgent", "Urgent privacy, impersonation or safety concern"),
+                   ("rights", "Copyright, licence or attribution"),
+                   ("correction", "Correction or removal of a catalogue entry"),
+                   ("appeal", "Request a review of a decision"), ("contact", "Contact Common Indices"))
         subject = '<label for="listingRef">Listing number <span>(optional)</span></label><input id="listingRef" name="id" inputmode="numeric" maxlength="16">'
     else:
         options = (("contact", "Identity or email used without permission"),
@@ -88,14 +128,15 @@ def report_form(identity=None):
                    ("incorrect", "Incorrect information or broken link"))
         subject = f'<input type="hidden" name="id" value="{identity}">'
     choices = "".join(f'<option value="{value}">{label}</option>' for value, label in options)
-    return f"""<form action="/contribute/report" method="post">
+    return f"""<p>Replies appear in <a href="/requests">My requests</a> in this browser for up to 30 days. Use a private browser profile and keep its site data.</p>
+<form action="/contribute/report" method="post">
 {subject}<label for="reportReason">Reason</label>
 <select id="reportReason" name="reason" required><option value="">Choose a reason</option>{choices}</select>
 <label for="reportDetail">Details</label><textarea id="reportDetail" name="detail" required minlength="10"
 maxlength="500" rows="4" placeholder="Describe the issue. Leave out credentials and private information."></textarea>
 <label for="replyTo">Email for a private reply <span>(optional)</span></label>
 <input id="replyTo" type="email" name="reply" maxlength="254" autocomplete="email">
-<small>This address goes to the Common Indices inbox and never appears on a listing.</small>
+<small>This address is only for your request. It never appears on a listing. <a href="/contribute/notice#contact">How we handle reports</a></small>
 <div class="actions"><button class="primary">Send report</button></div></form>"""
 
 
@@ -182,8 +223,7 @@ class ContributionApp:
         if filename in FILE_TYPES and path.startswith("/contribute/"):
             return 200, FILE_TYPES[filename] + "; charset=utf-8", template(filename).encode()
         if path in ("/contribute/terms", "/contribute/notice"):
-            html = template("terms.html" if path.endswith("terms") else "notice.html")
-            return response(html.replace("<!-- Contact form -->", report_form()))
+            return response(policy_page(path, self.preview))
         if path == "/contribute/status":
             if self.auth and self.auth.configured_for_publication and self.store and self.auth.has_signing_key():
                 with self.store.transaction() as db:
@@ -291,20 +331,26 @@ class ContributionApp:
         reason, detail, reply = data.get("reason"), data.get("detail", ""), data.get("reply", "")
         if data.get("id") and not identity:
             return error("Invalid listing number.", 400)
-        if reason not in ("privacy", "rights", "contact", "unsafe", "incorrect") or (
+        if reason not in ("privacy", "rights", "contact", "urgent", "correction", "appeal", "unsafe", "incorrect") or (
                 reason in ("unsafe", "incorrect") and not identity):
             return error("Choose a reason.", 422)
         if not 10 <= len(detail) <= 500 or sensitive(detail) or (reply and not valid_email(reply)):
             return error("Provide up to 500 characters without private details and a valid optional reply address.", 422)
-        if not self.store.report(identity, reason, detail, reply):
+        receipt = self.store.report(identity, reason, detail, reply)
+        if not receipt:
             return error("This listing is unavailable.", 404)
         if "text/html" in environ.get("HTTP_ACCEPT", ""):
             back = f"/contribute/listing/{identity}" if identity else "/contribute/notice"
-            return response(page("Report received", f'<h1>Report received</h1><a href="{back}">Return to Common Indices</a>'))
+            message = ("Saved as a test in this preview. No live report was sent." if self.preview else
+                       "We saved your request in our private inbox. Keep this reference for any follow-up.")
+            return response(page("Report received", f'<h1>Report received</h1><p>{message}</p>'
+                                 f'<p>Reference <strong>{escape(receipt)}</strong></p>'
+                                 f'<a href="{back}">Return to Common Indices</a>'))
         return response({"ok": True})
 
     def __call__(self, environ, start_response):
         method = environ.get("REQUEST_METHOD", "GET").upper()
+        path = ""
         try:
             params = read_form(environ.get("QUERY_STRING", ""), max_fields=32)
             path = rewrite_path(environ.get("PATH_INFO", ""), params)
@@ -326,6 +372,14 @@ class ContributionApp:
             # Stop on upstream errors without leaking request or database credentials.
             LOG.warning("Contribution service error: %s", type(problem).__name__)
             status, mime, body = error("The service is temporarily unavailable. Please try again.", 503)
+        if (path == "/contribute/report" and method == "POST" and status >= 400
+                and mime.startswith("application/json") and "text/html" in environ.get("HTTP_ACCEPT", "")):
+            # Never echo a complaint, email or rejected credential into the page.
+            message = escape(json.loads(body)["error"])
+            status, mime, body = response(page("Report not sent", f"""<h1>Report not sent</h1>
+<p role="alert">{message}</p>
+<p>If a listing is no longer public, leave the listing number blank and identify the page in the details.</p>
+<a href="/contribute/notice#contact">Return to the private form</a>"""), status)
         issuer = self.auth.issuer if self.auth else ""
         external = f" {issuer}" if issuer and not getattr(self.auth, "proxy_url", "") else ""
         # Clerk Protect verifies browser registrations with a worker, a frame
@@ -386,5 +440,8 @@ def deployment_app():
         except ValueError:
             LOG.warning("Contributor sign-in is misconfigured")
     uri = urlsplit(dsn) if dsn else None
-    store = Store(dsn) if uri and uri.scheme in ("postgres", "postgresql") and uri.hostname else None
-    return ContributionApp(store, auth, lambda env: release_origin(env, os.environ), preview=mode == "preview")
+    from .cases.inbox import Inbox
+    from .cases.service import Support
+    store = Inbox(dsn) if uri and uri.scheme in ("postgres", "postgresql") and uri.hostname else None
+    app = ContributionApp(store, auth, lambda env: release_origin(env, os.environ), preview=mode == "preview")
+    return Support(app, secret, os.getenv("CI_ADMIN_EMAIL",""))

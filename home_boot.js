@@ -62,7 +62,7 @@ const hostedDatasets = (() => {
   function fail() {
     failed = true;
     message.hidden = false;
-    message.innerHTML = 'Search could not load. <a href="/">Reload</a> or <a href="/directory">browse the directory</a>.';
+    message.innerHTML = 'Search could not load. <a href="/">Reload</a> or <a href="/browse">browse the catalog</a>.';
   }
 
   function start() {
