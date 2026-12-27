@@ -20,7 +20,11 @@ export default {
     if (url.pathname === '/api/auth' && url.searchParams.has('__ci_path')) {
       url.pathname = proxyPath + '/' + url.searchParams.get('__ci_path')
     }
-    if (url.searchParams.has('__ci_path')) url.searchParams.delete('__ci_path')
+    // Vercel also passes the named :path* capture as a query field. Clerk
+    // rejects that routing metadata on POST, including OAuth starts.
+    for (const param of ['__ci_path','path']) {
+      if (url.searchParams.has(param)) url.searchParams.delete(param)
+    }
     if (url.pathname !== proxyPath && !url.pathname.startsWith(proxyPath + '/')) return plain(404)
 
     const headers = new Headers(request.headers)

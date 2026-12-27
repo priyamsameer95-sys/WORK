@@ -26,7 +26,7 @@ test('the login proxy only forwards production sign-in traffic and keeps session
     assert.equal((await handler.fetch(new Request(url, {headers}))).status,404)
   }
   assert.equal(calls.length,0)
-  const response = await handler.fetch(new Request(site+'/api/auth?__ci_path=v1%2Fclient&test=1', {
+  const response = await handler.fetch(new Request(site+'/api/auth?__ci_path=v1%2Fclient&test=1&path=v1%2Fclient', {
     method:'POST', body:'example', headers
   }))
   assert.equal(calls[0].url,'https://frontend-api.clerk.dev/v1/client?test=1')
@@ -38,6 +38,6 @@ test('the login proxy only forwards production sign-in traffic and keeps session
   assert.equal(response.headers.getSetCookie().length,2)
   assert.match(response.headers.get('cache-control'),/no-store/)
   assert.equal(response.headers.has('clerk-secret-key'),false)
-  await handler.fetch(new Request(site+'/auth/v1/oauth_callback?state=fixture',{headers}))
+  await handler.fetch(new Request(site+'/auth/v1/oauth_callback?state=fixture&path=v1%2Foauth_callback',{headers}))
   assert.equal(calls[1].url,'https://frontend-api.clerk.dev/v1/oauth_callback?state=fixture')
 })

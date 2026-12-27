@@ -40,11 +40,15 @@ class Store:
         else:
             import psycopg
             from psycopg.rows import dict_row
-            connection = psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=5,
-                                         sslmode="require",
-                                         options="-c statement_timeout=5000 -c lock_timeout=3000")
+            # Neon uses a transaction pooler. Session options in the startup
+            # packet are not portable across pooled PostgreSQL connections.
+            connection = psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=8,
+                                         sslmode="require", prepare_threshold=None)
         try:
             with connection:
+                if not self.sqlite:
+                    connection.execute("SET LOCAL statement_timeout = '5s'")
+                    connection.execute("SET LOCAL lock_timeout = '3s'")
                 def execute(statement, values=()):
                     sql = statement if self.sqlite else statement.replace("?", "%s")
                     return connection.execute(sql, values)

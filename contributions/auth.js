@@ -52,7 +52,7 @@ const contributorAuth = (() => {
     if (code === 'verification_expired') return 'That code expired. Request a new code.'
     if (code === 'form_identifier_invalid' || code === 'form_param_format_invalid') return 'Check your email address and try again.'
     if (error.status === 429 || code === 'too_many_requests') return 'Too many attempts. Wait a few minutes before trying again.'
-    return 'We couldn’t complete sign-in. Try again or choose “Trouble signing in?” for more options.'
+    return 'We couldn’t complete sign-in. Try again or use another sign-in option.'
   }
 
   // Only use the two known editor routes. Never accept a return URL from the query string.
