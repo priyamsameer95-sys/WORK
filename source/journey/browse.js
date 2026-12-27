@@ -62,8 +62,14 @@ function search(raw,strict=false,options={}) {
   clear.hidden=!term;
   document.body.classList.remove('start');
   placeholder();
-  results.hidden=false;
   detail.hidden=true;
+  // Back restores the full search through navigate(). Don't load both dataset
+  // indexes or render cards for a results page that is immediately hidden.
+  if(options.directMatch){
+    results.hidden=true;
+    return openPage(options.directMatch.kind||'s',options.directMatch.i);
+  }
+  results.hidden=false;
   document.title=(term||(scope.guides?'Reviewed guides':modes[scope.tab]))+' · '+productTitle;
   if(!options.restore) window.scrollTo(0,0);
 

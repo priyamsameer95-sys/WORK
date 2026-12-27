@@ -233,6 +233,10 @@ def iter_apis():
         key = row["id"]
         result = _api(row, testers[key], report["topics"], guides.get(key), credits.get(key, {}),
                    summaries[row["summary"].casefold()] > 1, samples.get(key, [{}])[0], intake.get(key))
+        # The exported service label covers other operations. This listing
+        # documents the public GET /search/companies endpoint specifically.
+        if key == "community-1579" and result["source"].endswith("/search/search-companies"):
+            result["access"] = "API key required"
         if key in contracts:
             result["providerOperations"]=[v for v in contracts[key] if _link(v.get("url"))]
         if key in notes:

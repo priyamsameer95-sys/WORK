@@ -16,7 +16,7 @@ catalog = local_catalog(DIST)
 
 def route(path):
     for rule in rules:
-        pattern = re.sub(r":(\w+)", r"(?P<\1>[A-Za-z0-9_-]+)", rule["source"])
+        pattern = re.sub(r":(\w+)", r"(?P<\1>[A-Za-z0-9_.:-]+)", rule["source"])
         match = re.fullmatch(pattern, path)
         if match:
             return re.sub(r":(\w+)", lambda m: match[m[1]], rule["destination"])

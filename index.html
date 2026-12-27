@@ -1359,9 +1359,8 @@ function choose(i) {
   const s = suggestions[i];
   if (!s) return;
   if (s.d) {
-    const term = q.value.trim();
-    search(term, false);
-    openPage(s.d.kind || 's', s.d.i);
+    // Preserve the search in history, but open only the chosen record for now.
+    search(q.value, false, {directMatch: s.d, browse: true});
   } else {
     rememberTopic(s.label);
     search(s.label);
@@ -1750,6 +1749,9 @@ async function extendCatalog(fn) {
     return ['38',+(access==='No API key required'),token(r.id),token(r.name),
       token([r.provider,r.country,r.topic].join(' ')),token(about),token(r.inputs.slice(0,260)+' '+r.outputs.slice(0,260))].join('\t');
   }).join('\n');
+  // Match the public Companies House search operation in the catalog.
+  const companySearch=extension.regional?.['community-1579'];
+  if(companySearch?.url?.endsWith('/search/search-companies'))companySearch.access='API key required';
   if(extension.regional)for(const [sid,entry] of Object.entries(extension.regional)){
     const card=cardIndex.api[sid];
     if(card){card[5]=entry.purpose||card[5];card[6]=entry.access||card[6]}
@@ -1826,11 +1828,17 @@ async function additionalDataset(id){
     if(cache.size>=36)cache.delete(cache.keys().next().value);
     const checksum=extension.checksums[index];
     const prefix=packed.files?.extendedDatasetPrefix;
-    const data=prefix?fetch(prefix+checksum+'.txt').then(response=>{
+    // Text search already loaded every compressed page. Reuse its copy, but
+    // never wait for the full download to open a detail link on its own.
+    const shard=async()=>{
+      const response=await fetch(prefix+checksum+'.txt');
       if(!response.ok)throw Error('Unable to load this dataset shard.');
-      return response.text();
-    }):loadPages().then(pages=>pages[index]);
-    const read=data.then(chunk=>readPage(chunk,checksum)).catch(error=>{
+      return readPage(await response.text(),checksum);
+    };
+    const loaded=prefix && pagesReady && !packError && globalThis.ciPages?.[index];
+    const data=!prefix ? loadPages().then(pages=>readPage(pages[index],checksum))
+      : loaded ? readPage(loaded,checksum).catch(shard) : shard();
+    const read=data.catch(error=>{
       if(cache.get(cacheKey)===read)cache.delete(cacheKey);
       throw error;
     });
@@ -2520,8 +2528,14 @@ function search(raw,strict=false,options={}) {
   clear.hidden=!term;
   document.body.classList.remove('start');
   placeholder();
-  results.hidden=false;
   detail.hidden=true;
+  // Back restores the full search through navigate(). Don't load both dataset
+  // indexes or render cards for a results page that is immediately hidden.
+  if(options.directMatch){
+    results.hidden=true;
+    return openPage(options.directMatch.kind||'s',options.directMatch.i);
+  }
+  results.hidden=false;
   document.title=(term||(scope.guides?'Reviewed guides':modes[scope.tab]))+' · '+productTitle;
   if(!options.restore) window.scrollTo(0,0);
 

@@ -1,4 +1,7 @@
 """Server-rendered discovery pages. HTML and structured data share the same facts."""
+import citations
+import reach_notes
+import catalog_guidance
 import hashlib
 import html
 import json
@@ -96,7 +99,7 @@ def breadcrumbs(path, title, parent):
 
 def head(path, title, summary, *, entity=None, parent=None, alternate=None,
          website=False, collection=False, article=False, page_title=None,
-         meta_description=None):
+         meta_description=None, language="en", guidance=None):
     url = SITE+path
     kind = "CollectionPage" if collection else "WebPage"
     graph = [{"@type":"Organization","@id":SITE+"/#organization","name":BRAND,
@@ -104,7 +107,17 @@ def head(path, title, summary, *, entity=None, parent=None, alternate=None,
              {"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":BRAND,
               "publisher":{"@id":SITE+"/#organization"},"inLanguage":"en"}]
     page = {"@type":kind,"@id":url+"#page","url":url,"name":title,"description":summary,
-            "isPartOf":{"@id":SITE+"/#site"},"inLanguage":"en"}
+            "isPartOf":{"@id":SITE+"/#site"},"inLanguage":language}
+    note = reach_notes.NOTES.get(entity.get("identifier")) if entity and entity.get("@type")=="WebAPI" else None
+    if note and path.startswith(("/record/api/","/directory/apis/")):
+        page["hasPart"] = {"@type":"WebPageElement", "@id":url+"#answer", "name":note[3],
+                           "text":note[4], "isBasedOn":note[8],
+                           "author":{"@id":SITE+"/#organization"}}
+    elif guidance:
+        page["hasPart"] = {"@type":"WebPageElement", "@id":url+"#answer", "name":guidance["question"],
+                           "text":guidance["answer"], "author":{"@id":SITE+"/#organization"}}
+        if guidance.get("source"):
+            page["hasPart"]["isBasedOn"] = guidance["source"]
     if entity:
         graph.append(dict(entity, **{"@id":url+"#entity","url":url}))
         page["mainEntity"]={"@id":url+"#entity"}
@@ -158,10 +171,25 @@ def home(doc):
     doc = enhance(doc,"/",*HOME,website=True,alternate=MANIFEST,
                   entity={"@type":"DataCatalog","name":BRAND,
                           "description":HOME[1],"provider":{"@id":SITE+"/#organization"}})
+    # Use the existing guide index and a fragment. Search stays the primary task.
+    for marker in ('<nav class="home-nav" aria-label="Contributions">', '<nav class="result-tools" aria-label="Page tools">'):
+        start = doc.index(marker)
+        end = doc.index('</a>', start) + 4
+        doc = doc[:end] + '<a class="compare-entry" href="/directory/guides#compare">Compare</a>' + doc[end:]
+    doc = doc.replace('class="home-nav" aria-label="Contributions"', 'class="home-nav" aria-label="Main"')
+    doc = doc.replace('</head>', """<style>
+.home-nav a.compare-entry{margin-inline-start:24px}
+.source-actions{position:relative;z-index:3;display:inline-flex;align-items:center;gap:16px;flex:none}
+.source-actions a{display:inline-flex;align-items:center;color:var(--ci-ink);min-height:42px;font:550 14px/1.35 var(--ci-body);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a1a8ad}
+.source-actions a:hover,.source-actions a:focus-visible{text-decoration-color:currentColor}
+#results .rc-foot:has(.source-actions){flex-wrap:wrap}
+#detail .above:has(.source-actions){flex-wrap:wrap;gap:6px 18px}
+@media(max-width:720px){.source-actions{gap:12px}.source-actions a{font-size:13px}.home-nav a.compare-entry{margin-inline-start:10px}}
+</style></head>""", 1)
     hook = '<nav aria-label="About Common Indices">'
     assert doc.count(hook)==1
     links = (('/directory', 'Directory'), ('/items', 'API guides'),
-             ('/directory/guides', 'Compare sources'))
+             ('/directory/guides', 'API answers'))
     doc = doc.replace(hook, hook + ''.join(
         f'\n    <a class="directory-link" href="{path}">{label}</a>' for path, label in links))
     doc = doc.replace("Read the reviewed guides without JavaScript</a>",
@@ -193,7 +221,7 @@ def details_entity(r):
     return row
 
 
-def guide(doc, item):
+def guide(doc, item, *, record_id=None):
     desc = " ".join((item["outcome"].rstrip(".")+".",item["audience"],item["caveat"]))
     row = dict(item,description=desc,id=item["stableId"])
     entity = details_entity(row)
@@ -201,6 +229,8 @@ def guide(doc, item):
         entity["provider"]={"@type":"Person","name":item["provider"]}
     body = enhance(doc,item["canonicalUrl"],item["title"],desc,entity=entity,
                    alternate=item["metadataUrl"],parent=("Reviewed guides","/items"))
+    body = body.replace("</head>",citations.ASSETS+citations.meta(item["title"],SITE+item["canonicalUrl"])+"</head>",1)
+    body = body.replace("</h1>", "</h1>" + citations.record_controls(dict(row,id=record_id or row["id"]),guide=True), 1)
     return body.replace("</footer>",'<a href="/directory">Directory</a><a href="/directory/guides">Compare sources</a></footer>')
 
 
@@ -214,6 +244,10 @@ def directory_page(path,title,summary,content, *, parent=None, **opts):
     trail = breadcrumbs(path,title,parent)[:-1]
     meta = head(path,title,summary,parent=parent,**opts)
     nav = ' <span aria-hidden="true">/</span> '.join(link(url,name) for name,url in trail)
+    if 'id="ci-references"' in content:
+        # Bibliographic tools should cite this catalog entry. Keep the
+        # provider as the creator of the underlying Dataset or WebAPI.
+        meta += citations.ASSETS + citations.meta(title+" [Catalog record]", SITE+path)
     title_lang, title_body = label_text(title)
     return f"""<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -222,7 +256,7 @@ def directory_page(path,title,summary,content, *, parent=None, **opts):
 <link rel="stylesheet" href="/directory.css"></head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="/"><img src="/mark.svg" width="28" height="30" alt="">{BRAND}</a>
-<nav aria-label="Main"><a href="/items">Guides</a><a href="/">Search</a></nav></header>
+<nav aria-label="Main"><a href="/directory/guides">API answers</a><a href="/items">Guides</a><a href="/">Search</a></nav></header>
 <main id="content" tabindex="-1">
 <nav aria-label="Breadcrumb">{nav}</nav>
 <h1 dir="auto"{title_lang}>{title_body}</h1><p class="summary" dir="auto">{prose(summary)}</p>
@@ -417,8 +451,43 @@ def specifications(r):
     return result
 
 
+def dataset_summary(r):
+    """Summarize supplied metadata without inferring coverage, rights or availability."""
+    title = f'“{r["title"]}”'
+    provider = r["provider"]
+    catalog = r.get("catalog")
+    if r.get("catalog_key") == "archive":
+        intro = f'The Google Dataset Search archive credits {provider} for {title}.'
+    elif catalog and catalog != provider and not catalog.startswith("data.europa.eu · "):
+        intro = f'{catalog} lists {title} from {provider}.'
+    else:
+        intro = f'{title} is a dataset from {provider}.'
+
+    # Prefer details that help readers decide whether to follow the source.
+    facts = [intro]
+    if r.get("format") not in (None, "", "Check access", "Other or unconfirmed"):
+        formats = re.sub(r",(?=\S)", ", ", r["format"])
+        facts.append(f"Reported formats include {formats}.")
+    if r.get("task"):
+        tasks = re.sub(r",(?=\S)", ", ", r["task"].replace("-", " ").replace("_", " "))
+        facts.append(f'The source tags this dataset for {tasks}.')
+    elif r.get("access") == "API key for records":
+        facts.append("You need an API key to retrieve records.")
+    elif r.get("catalog_key") == "archive" and r.get("identifier"):
+        facts.append(f'Find the source using DOI {r["identifier"]}.')
+    elif r.get("catalog_key") == "wb" and r.get("identifier"):
+        # The source identifier can include the database number before the code.
+        code = r["identifier"].rsplit(" / ", 1)[-1]
+        facts.append(f'Use indicator code {code} to look up the series.')
+    elif r.get("topic") and len(facts) == 1:
+        facts.append(f'Common Indices groups it under {r["topic"]}.')
+    return " ".join(facts)
+
+
 def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_description=None):
     dataset = r["kind"]=="dataset"
+    task = reach_notes.NOTES.get(r["id"]) if not dataset else None
+    guidance = None if task else dict(catalog_guidance.explain(r),source=catalog_guidance.clean_source(r.get("source")))
     if not r.get("description"):
         kind_label = "Dataset" if dataset else "API reference"
         summary = f'{kind_label} from {r["provider"]}'
@@ -428,6 +497,9 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
         if r.get("identifier"):
             summary += f' Source identifier {r["identifier"]}.'
         r = dict(r, description=summary)
+        if dataset:
+            meta_description = meta_description or summary
+            r = dict(r, description=dataset_summary(r))
     group = ("Datasets",DIRECTORY+"/datasets") if dataset else ("APIs",DIRECTORY+"/apis")
     destination=r["interactiveUrl"].removeprefix(SITE)+"&from="+quote(r["path"],safe="")
     label="Edit preview inputs →" if r.get("previewControls") else "Open interactive details →"
@@ -436,7 +508,8 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
     if r.get("source"):
         actions.append(link(r["source"],refs.pop(r["source"],"View original source")))
     actions.append(link(r["metadataPath"],"JSON metadata"))
-    content='<div class="actions">'+"".join(actions)+'</div>'
+    intro = reach_notes.answer_block(task) if task else catalog_guidance.block(guidance)
+    content=intro+citations.record_controls(r, compare=not task)+'<div class="actions">'+"".join(actions)+'</div>'
     fields = [("Published by","provider"),("Catalog","catalog"),("Topic","topic"),
               ("Catalog region" if dataset else "Coverage","country"),("Access","access"),
               ("Format","format"),("Method","method"),("Source identifier","identifier"),
@@ -489,5 +562,5 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
     if r["provider"] and r["provider"].casefold() not in title.casefold() and len(title)<70:
         title+=" · "+clip(r["provider"],48)
     return directory_page(r["path"],r["title"],r["description"],content,parent=group,page_title=title,
-                          entity=details_entity(r),alternate=r["metadataPath"],
+                          entity=details_entity(r),alternate=r["metadataPath"],guidance=guidance,
                           meta_description=meta_description)

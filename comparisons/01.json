@@ -1,0 +1,38 @@
+{
+  "slug": "uk-france-company-ids",
+  "topic": "Company IDs",
+  "title": "How do I match UK and French suppliers with similar names?",
+  "answer": "Use a UK company number or a French SIREN to identify the registered business. Keep a separate SIRET for each French establishment. Store all identifiers as text alongside their issuing register so that prefixes and leading zeros survive imports.",
+  "date": "2026-12-27",
+  "options": [
+    {
+      "id": "community-1579",
+      "label": "Companies House",
+      "country": "United Kingdom",
+      "when": "An invoice gives a trading name that matches several registered companies.",
+      "how": "Search GET /search/companies with the name in q and authenticate with your API key. Compare the title, registered address and status of each candidate. Confirm the company number against the invoice or registration document before linking the account.",
+      "reference": "https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/resources/companysearch",
+      "sample": "items[].title · items[].company_number · items[].company_status",
+      "note": "Keep the number as the company key when the displayed name changes."
+    },
+    {
+      "id": "api-0170",
+      "label": "Recherche d’Entreprises",
+      "country": "France",
+      "when": "Two depots invoice you separately under the same French business name.",
+      "how": "Search by name or address, then compare the nine-digit SIREN of each candidate with the supplier’s records. For deliveries, keep the 14-digit SIRET attached to the matching establishment and check its address.",
+      "reference": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+      "sample": "GET /search?q=La%20Poste&per_page=2&page=1",
+      "note": "This asks for up to two matches. Several establishments may share one SIREN."
+    }
+  ],
+  "rows": [
+    ["First search", "Company name in the q parameter", "Business name, address, SIREN or SIRET"],
+    ["Business key", "The company_number returned for the registered company", "The nine-digit SIREN of the legal unit"],
+    ["Site detail", "Store delivery locations separately from the company number", "Keep the 14-digit SIRET for each establishment"],
+    ["Access", "Public company search requires an API key", "Public search works without an API key"],
+    ["Import check", "Retain any letters and leading zeros as text", "Keep both identifiers as separate text columns"]
+  ],
+  "caution": "Suppose two supplier rows both say “Atlas”. Different UK company numbers mean the records should stay separate. Two French sites with different SIRETs but the same SIREN can share a supplier account while keeping separate delivery addresses.",
+  "basis": "Documentation"
+}

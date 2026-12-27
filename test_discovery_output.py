@@ -123,6 +123,18 @@ class PublishedDiscovery(unittest.TestCase):
                 files.add(file)
                 cls.urls[url] = Document(file.read_text(encoding="utf-8"))
 
+        # Include these pages in the same link, schema and reachability checks
+        # as the original directory, while enforcing the sitemap boundary.
+        from comparison_pages import INDEX, pilot_guides
+        from reach_locales import LOCALES, localized_path
+        new_paths = [INDEX + "/" + q["slug"] for q in pilot_guides()]
+        new_paths.extend(localized_path(slug) for slug in LOCALES)
+        cls.unlisted = {SITE + path for path in new_paths}
+        if len(cls.unlisted) != 10 or cls.unlisted.intersection(cls.urls):
+            raise ValueError("Unexpected change to unlisted guides or existing sitemap")
+        for path in new_paths:
+            cls.urls[SITE+path] = Document(resolve(path).read_text(encoding="utf-8"))
+
     @staticmethod
     def public_path(url):
         path = urlsplit(url).path
@@ -147,7 +159,11 @@ class PublishedDiscovery(unittest.TestCase):
         for url, page in self.urls.items():
             with self.subTest(url=url):
                 self.assertEqual(page.canonicals, [url])
-                self.assertFalse(page.robots & {"noindex", "nofollow", "none"})
+                if url in self.unlisted:
+                    self.assertTrue({"noindex", "follow"} <= page.robots)
+                    self.assertFalse(page.robots & {"index", "nofollow", "none"})
+                else:
+                    self.assertFalse(page.robots & {"noindex", "nofollow", "none"})
                 for fields in (page.titles, page.descriptions):
                     self.assertEqual(len(fields), 1)
                     self.assertTrue(fields[0].strip())
@@ -201,6 +217,8 @@ class PublishedDiscovery(unittest.TestCase):
 
     def test_internal_links_and_reachability(self):
         edges = {}
+        identifiers = {r["canonicalUrl"]:r["kind"]+":"+r["id"]
+                       for r in json.loads(resolve("/catalog/pages.json").read_bytes())["records"]}
         for url, page in self.urls.items():
             edges[url] = set()
             for href in page.anchors | page.assets:
@@ -208,7 +226,7 @@ class PublishedDiscovery(unittest.TestCase):
                 if dest.hostname != "commonindices.com":
                     continue
                 self.assertEqual(dest.scheme, "https", (url, href))
-                if dest.path.startswith(("/browse/","/api/v2/")):
+                if dest.path.startswith(("/browse/","/api/v2/","/record/")):
                     self.assertEqual(dispatch(self.catalog,dest.path,dest.query)[0],200,dest.path)
                     continue
                 if dest.path=="/browse":
@@ -221,7 +239,10 @@ class PublishedDiscovery(unittest.TestCase):
                 if href in page.anchors and target.suffix == ".html":
                     target_url = SITE + (dest.path or "/")
                     self.assertTrue(target_url in self.urls, f"Unlisted page from {url}: {target_url}")
-                    if dest.fragment and dest.path != "/":
+                    if dest.path == "/directory/guides" and dest.fragment.startswith("build="):
+                        self.assertIn("cmp-builder", self.urls[target_url].ids)
+                        self.assertEqual(unquote(dest.fragment), "build=" + identifiers[url], href)
+                    elif dest.fragment and dest.path != "/":
                         self.assertIn(unquote(dest.fragment), self.urls[target_url].ids, (url, href))
                     edges[url].add(target_url)
         start = SITE + "/"
@@ -333,7 +354,7 @@ class PublishedDiscovery(unittest.TestCase):
         training = ("ClaudeBot", "GPTBot", "ClaudeBot/1.0", "GPTBot/1.4")
         allowed = ("Google-Extended", "Googlebot", "Googlebot-Image", "Google-InspectionTool",
                    "GoogleOther", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot",
-                   "Claude-User", "PerplexityBot", "OtherCrawler", "Common Indices catalog renderer")
+                   "Claude-User", "Claude-Agent", "Perplexity-User", "PerplexityBot", "OtherCrawler", "Common Indices catalog renderer")
         for agent in training + allowed:
             for path in restricted + protected:
                 with self.subTest(agent=agent, path=path):
@@ -365,6 +386,24 @@ class PublishedDiscovery(unittest.TestCase):
         for agent, entries in groups.items():
             if agent not in ("claudebot", "gptbot"):
                 self.assertEqual(entries, [("allow", "/")], agent)
+
+    def test_comparisons_from_relevant_topics_and_machine_guides(self):
+        from discovery_pages import slug
+        questions = json.loads((ROOT / "discovery_guides.json").read_bytes())
+        rows = json.loads(resolve("/catalog/pages.json").read_bytes())["records"]
+        topics = {r["canonicalUrl"]: slug(r["topic"]) for r in rows if "/items/" in r["canonicalUrl"]}
+        brief, full = [resolve(path).read_text(encoding="utf-8") for path in ("/llms.txt", "/llms-full.txt")]
+        for q in questions:
+            path = "/directory/guides/"+q["slug"]
+            self.assertTrue(resolve(path).is_file())
+            for guide in (brief, full):
+                self.assertIn(SITE+path, guide)
+                self.assertIn(q["answer"], guide)
+            self.assertIn(q["caution"], full)
+            for option in q["options"]:
+                self.assertIn(option["how"], full)
+                hub = "/directory/topics/"+topics[SITE+"/items/"+option["id"]]
+                self.assertIn(path, Document(resolve(hub).read_text(encoding="utf-8")).anchors)
 
 
 if __name__ == "__main__":

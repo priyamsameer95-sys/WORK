@@ -1,0 +1,38 @@
+{
+  "slug": "kenya-south-africa-survey-access",
+  "topic": "Household surveys",
+  "title": "Which household survey questions can I compare in Kenya and South Africa?",
+  "answer": "Start with housing. Kenya’s 2015–16 household budget survey and South Africa’s 2022 household survey both cover dwellings. Read the questionnaires and variable definitions before requesting records. Compare the wording, household coverage and reference periods before treating answers as equivalent.",
+  "date": "2026-12-27",
+  "options": [
+    {
+      "id": "world-v3-37f6ec4036ed53",
+      "label": "KeNADA",
+      "country": "Kenya",
+      "when": "You want to check whether the budget survey distinguishes ownership from renting.",
+      "how": "Open the Kenya Integrated Household Budget Survey in study 13. In its data dictionary, select HH_Information and compare the dwelling questions with the questionnaire under Related Materials. Consult Access policy for the KNBS contact and file conditions before requesting records.",
+      "reference": "https://statistics.knbs.or.ke/nada/index.php/catalog/13",
+      "sample": "HH_Information · i01 · i02",
+      "note": "The first variable describes the dwelling type. The second asks about ownership or rental arrangements."
+    },
+    {
+      "id": "world-v3-05a151e1b1debc",
+      "label": "DataFirst",
+      "country": "South Africa",
+      "when": "You need to see how the 2022 General Household Survey defines housing conditions.",
+      "how": "Open study 945 and compare the questionnaire with the metadata document under Related Materials. Check the household file and its weights before calculating household shares. Read Data Access and follow Get Microdata for the file steps.",
+      "reference": "https://www.datafirst.uct.ac.za/dataportal/index.php/catalog/945",
+      "sample": "zaf-statssa-ghs-2022-v1",
+      "note": "This identifies version 1 of the 2022 survey. DataFirst lists public access under CC BY and gives a citation for this release."
+    }
+  ],
+  "rows": [
+    ["Study", "Kenya Integrated Household Budget Survey, 2015–16", "South African General Household Survey, 2022"],
+    ["Observation units", "Households, their individual members and local communities", "Households and individuals with separately calibrated weights"],
+    ["Housing detail", "Check dwelling type and ownership in HH_Information", "Check dwelling type and home ownership for households"],
+    ["Before file access", "Read the data dictionary and relevant questionnaire", "Read the questionnaire and the 2022 metadata document"],
+    ["Access terms", "Check the KNBS access policy for this study", "Public access under CC BY for this release"]
+  ],
+  "caution": "A household of five appears once in a household file and can appear five times in a person file. To estimate the share of households renting, select the household records and appropriate weights. Report the survey years separately because the fieldwork periods differ.",
+  "basis": "Documentation"
+}

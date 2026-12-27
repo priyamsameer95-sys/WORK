@@ -6,7 +6,7 @@ import re
 from functools import lru_cache
 from urllib.parse import urlsplit
 
-from discovery_pages import directory_page, link, record_page
+from discovery_pages import DIRECTORY, directory_page, link, record_page, slug
 
 PART_SIZES = {"api": 100, "dataset": 2500}
 PAGE_SIZES = {"api": 100, "dataset": 500}
@@ -120,12 +120,29 @@ class Catalog:
         return self.rows(kind, part+1)[offset:offset+size], first, pages, count
 
 
+# The function bundle has no access to dist. Only link to topic pages verified
+# against the published directory in test_ai_record_context.
+DATASET_TOPIC_HUBS = frozenset("""
+agriculture ai-language air-quality animals arts-culture books-words business climate
+commerce communication crypto-blockchain data-catalogs developer-tools disasters-alerts
+economy education energy environment film-video finance food-drink games-comics
+government health housing-land industry jobs law lifestyle maps-places music news oceans
+people-society photography productivity satellite-data science security space
+sports-fitness statistics transport travel water weather
+""".split())
+
+
 def public_html(record):
     path = urlsplit(record["canonicalUrl"]).path
     if not path.startswith("/record/"):
         return None, path
     row = dict(record, path=path, metadataPath=urlsplit(record["metadataUrl"]).path)
-    return record_page(row, (), None), None
+    topic_url = None
+    if row["kind"] == "dataset" and row.get("topic"):
+        topic = slug(row["topic"])
+        if topic in DATASET_TOPIC_HUBS:
+            topic_url = DIRECTORY + "/topics/" + topic
+    return record_page(row, (), topic_url), None
 
 
 def browse_page(catalog, kind=None, page=1):

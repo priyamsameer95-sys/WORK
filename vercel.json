@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/catalog.py": {
-      "excludeFiles": "{dist/**,artwork/**,fonts/**,source/**,.git/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py}",
+      "excludeFiles": "{dist/**,artwork/**,fonts/**,source/**,.git/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/*.sqlite*,catalog_runtime/scale-run.json}",
       "maxDuration": 30,
       "includeFiles": "catalog_runtime/catalog.pack"
     }

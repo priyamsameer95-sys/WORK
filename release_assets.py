@@ -1,0 +1,129 @@
+"""Recreate 11622d0's immutable files for older tabs from this release's build.
+
+Run in publish.py's staging directory after packing the current search snapshot.
+This compatibility copy never touches the current manifest or the runtime pack.
+Both outputs are pinned to the original bytes. A future incompatible release
+must explicitly extend this recipe or supply an approved historical archive.
+"""
+from array import array
+from base64 import b64decode, b64encode
+from bisect import bisect_left
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+PREVIOUS = "v2-18d546cff24814c56ad715ed"
+CURRENT = "v2-d213b9a719f462d3dd489759"
+OLD_TREE = "d4171bb8c31f3dab6fa66a2b511e416cb14427f86e80043c93221f8824a5d125"
+OLD_JS = "5fefdba67e857e61f697e71002d07327158cf1fad49c2512763d0902dc82e6aa"
+NEW_JS = "574545bde536e98028dbaa7182c5d68949156a53b7c163ae81d8c993f637544f"
+# Zero-based half-open ranges in the pinned client. Apply from the end.
+_EDITS = (
+    (667, 669, b"    const term = q.value.trim();\n    search(term, false);\n    openPage(s.d.kind || 's', s.d.i);\n"),
+    (1057, 1060, b""),
+    (1136, 1140, b"    const data=prefix?fetch(prefix+checksum+'.txt').then(response=>{\n"),
+    (1141, 1147, b"      return response.text();\n    }):loadPages().then(pages=>pages[index]);\n"
+                 b"    const read=data.then(chunk=>readPage(chunk,checksum)).catch(error=>{\n"),
+    (1836, 1836, b"  results.hidden=false;\n"),
+    (1837, 1844, b""),
+)
+_FACETS = {"terms/02a.json.gz": "f:access:key", "terms/119.json.gz": "f:access:account"}
+
+
+# Fingerprint of the sitemap index, 105 children, robots and Google verification
+# in the local 11622d0 rebuild. Hash filenames and raw bytes, including gzip headers.
+DISCOVERY_TREE = "300c1b3fafa7e093af1ae2d3a76fe069637e2d3eee862569386fce85fee5a710"
+
+
+def verify_discovery_files(dist):
+    paths = list(dist.glob("sitemap*")) + [dist/"robots.txt", dist/"googleb8eb0fb552c3fe7f.html"]
+    digest = sha256()
+    for path in sorted(paths):
+        if not path.is_file() or path.is_symlink():
+            raise ValueError("Missing or invalid site control: " + path.name)
+        digest.update(path.name.encode() + b"\0" + sha256(path.read_bytes()).digest())
+    if digest.hexdigest() != DISCOVERY_TREE:
+        raise ValueError("Sitemaps, robots or Google verification differ from the 11622d0 baseline")
+
+
+def _client(current):
+    if sha256(current).hexdigest() != NEW_JS:
+        raise ValueError("Unexpected current search client")
+    lines = current.splitlines(keepends=True)
+    for start, end, original in reversed(_EDITS):
+        lines[start:end] = [original]
+    prior = b"".join(lines)
+    if sha256(prior).hexdigest() != OLD_JS:
+        raise ValueError("Previous search client mismatch")
+    return prior
+
+
+def _legacy_block(name, raw):
+    """Restore only community-1579 in the old namespace at zero-based ordinal 1152."""
+    if name not in _FACETS and name != "rows/00001.json.gz":
+        return raw
+    data = json.loads(gzip.decompress(raw))
+    if name in _FACETS:
+        key = _FACETS[name]
+        ids = array("I")
+        ids.frombytes(b64decode(data[key], validate=True))
+        if sys.byteorder != "little":
+            ids.byteswap()
+        idx = bisect_left(ids, 1152)
+        if key == "f:access:key":
+            if idx == len(ids) or ids[idx] != 1152:
+                raise ValueError("Unexpected Companies House key facet")
+            del ids[idx]
+        else:
+            if idx < len(ids) and ids[idx] == 1152:
+                raise ValueError("Unexpected Companies House account facet")
+            ids.insert(idx, 1152)
+        if sys.byteorder != "little":
+            ids.byteswap()
+        data[key] = b64encode(ids.tobytes()).decode("ascii")
+    else:
+        row = data[128]
+        if row[0] != "community-1579" or row[7] != "API key required":
+            raise ValueError("Unexpected Companies House summary")
+        row[7] = "OAuth required"
+    packed = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+    return gzip.compress(packed, compresslevel=4, mtime=0)
+
+
+def _historical_header(raw):
+    # Python 3.11–3.12 can emit the host OS byte instead of 255 with mtime=0.
+    # Only normalize this byte in the historical copy. The tree hash still
+    # rejects any differences in the compressed payload or other fields.
+    if raw.startswith(b"\x1f\x8b\x08\x00") and raw[9:10] != b"\xff":
+        return raw[:9] + b"\xff" + raw[10:]
+    return raw
+
+
+def restore_assets(dist: Path):
+    """Write the retired URLs in a fresh staging directory. Fail before the swap."""
+    search = dist / "catalog/search"
+    manifest = json.loads((search / "index.json").read_bytes())
+    if f'v{manifest["version"]}-{manifest["release"]}' != CURRENT:
+        raise ValueError("Unexpected search version for legacy asset restoration")
+    ui = dist / "records/ui"
+    prior = _client((ui / f"search-{NEW_JS[:20]}.js").read_bytes())
+    old = search / PREVIOUS
+    old.mkdir()
+    for name in ("terms", "rows"):
+        (old / name).mkdir()
+    # Hash relative file names and their SHA-256 digests in sorted order.
+    tree = sha256()
+    src = search / CURRENT
+    for file in sorted(src.rglob("*")):
+        if not file.is_file():
+            continue
+        name = file.relative_to(src).as_posix()
+        block = _historical_header(_legacy_block(name, file.read_bytes()))
+        tree.update(name.encode() + b"\0" + sha256(block).digest())
+        (old / name).write_bytes(block)
+    if tree.hexdigest() != OLD_TREE:
+        raise ValueError("Previous search files differ from 11622d0")
+    with (ui / f"search-{OLD_JS[:20]}.js").open("xb") as target:
+        target.write(prior)

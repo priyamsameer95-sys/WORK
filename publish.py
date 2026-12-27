@@ -158,6 +158,12 @@ def write_site():
             else:
                 target.write_bytes(source)
         build_pack(fresh, fresh_runtime / "catalog.pack")
+        if (fresh/"catalog/index.json").is_file():
+            from release_assets import restore_assets, verify_discovery_files
+            verify_discovery_files(fresh)
+            from scale_pipeline import build
+            build(fresh, fresh_runtime, OUT, RUNTIME)
+            restore_assets(fresh)
         had_dist, had_runtime = OUT.exists(), RUNTIME.exists()
         new_dist = new_runtime = False
         try:

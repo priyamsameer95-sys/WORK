@@ -1,0 +1,38 @@
+{
+  "slug": "chiang-rai-pacitan-data-files",
+  "topic": "Local data portals",
+  "title": "How do I find a CSV in Chiang Rai or Pacitan?",
+  "answer": "Search the local catalog, open the dataset and choose a resource marked CSV. Check the download destination, column headings, dates and license before importing. The catalog’s search response describes available resources, even when a file has moved or cannot be opened.",
+  "date": "2026-12-27",
+  "options": [
+    {
+      "id": "world-v3-18c85d892a7206",
+      "label": "Chiang Rai local catalog",
+      "country": "Thailand",
+      "when": "You need a table of schools under Mae Sai municipal administration.",
+      "how": "Search for สถานศึกษา and open the Mae Sai municipal education entry. Under ข้อมูลและทรัพยากร choose CSV, then ดาวน์โหลด to follow the external download link. Confirm the coverage year and check the terms behind the “Open Data Common” label.",
+      "reference": "https://chiangrai-local.gdcatalog.go.th/dataset/tbmaesai-educational-institution",
+      "sample": "result.results[].resources[].format · result.results[].resources[].url",
+      "note": "The entry lists CSV and XLSX options. The CSV link points to catalog.citydata.in.th and the latest data year is blank."
+    },
+    {
+      "id": "world-v3-0e752ff8355fb8",
+      "label": "Satu Data Pacitan",
+      "country": "Indonesia",
+      "when": "You need the annual count of documents covering early childhood education permits.",
+      "how": "Search for Perizinan PAUD and open the education department’s entry on permit oversight. Choose the CSV resource under Data and Resources, then use Preview to inspect headings before Download. Retain the publisher credit and confirm the license version at the source.",
+      "reference": "https://opendata.pacitankab.go.id/dataset/dokumen-pengendalian-dan-pengawasan-perizinan-paud",
+      "sample": "GET /api/3/action/package_search?q=Perizinan%20PAUD&rows=5",
+      "note": "The query requests up to five catalog matches. The permit entry lists CSV, PDF and XLSX resources and a Creative Commons Attribution label."
+    }
+  ],
+  "rows": [
+    ["Search term", "Use สถานศึกษา and check the Mae Sai publisher", "Use Perizinan PAUD and check the education department"],
+    ["What it counts", "Educational institutions under the Mae Sai municipality", "Permit oversight documents compiled for the regency"],
+    ["File choices", "Select CSV from the CSV and XLSX resources", "Choose CSV among the CSV, PDF and XLSX options"],
+    ["Reuse check", "Confirm the terms behind Open Data Common", "Check which Creative Commons Attribution version applies"],
+    ["Coverage check", "The latest data year field is blank", "Check the annual reporting period inside the file"]
+  ],
+  "caution": "A search that returns five matches tells you nothing about the number of schools. Follow the selected resource URL and confirm that it returns tabular data. Record the final link and retrieval date only after a successful download. File availability remains unconfirmed for both examples.",
+  "basis": "Documentation"
+}

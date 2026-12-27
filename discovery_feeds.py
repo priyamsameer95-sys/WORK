@@ -30,10 +30,10 @@ def describe(record, kind, reviewed, featured):
     record["kind"] = kind
     view = "s" if kind == "api" else "d"
     record["interactiveUrl"]=SITE+"/#view="+view+"&id="+str(record["position"])
-    guide = reviewed.get((kind,record["position"]))
+    guide = reviewed.get((kind,record["id"]))
     if guide:
         if record["interactiveUrl"]!=SITE+guide["interactiveUrl"]:
-            raise ValueError("Wrong interactive record for "+guide["title"])
+            raise ValueError("Refresh the interactive link for stable guide "+guide["title"])
         record["path"]=guide["canonicalUrl"]
         record["metadataPath"]=guide["metadataUrl"]
         record["reviewed"]=True
@@ -74,9 +74,14 @@ def featured_datasets():
     return {row["id"]:row for row in choose_featured(candidates())+curated}
 
 
-def feeds(catalog, expected):
+def feeds(catalog, expected, *, selected_apis=None):
     """Yield the whole public catalog and preserve richer existing page URLs."""
-    reviewed={(r["kind"],int(r["position"])):r for r in catalog["items"].values()}
+    # Older satellite guides have human-readable slugs distinct from the catalog ID.
+    aliases={"sat-ndvi:MOD13Q1":"df8ad425e1cf87b1620dd425",
+             "sat-3simg_l2b_cmk:3SIMG_L2B_CMK":"a0d3eea34d6a9b9129a65182"}
+    reviewed={(r["kind"],aliases.get(key,key)):r for key,r in catalog["items"].items()}
+    if len(reviewed) != len(catalog["items"]):
+        raise ValueError("Duplicate reviewed catalog ID")
     prior=json.loads((ROOT/"catalog-canonicals.json").read_bytes())
     old_apis, old_datasets = set(prior["api"]), set(prior["dataset"])
     selected=featured_datasets()
@@ -85,6 +90,12 @@ def feeds(catalog, expected):
     records=[]
     lookup={}
     api_rows=[describe(r,"api",reviewed,r["id"] in old_apis or indexable(r)) for r in iter_apis()]
+    # Capture only the requested comparisons, even when a source is dynamic.
+    if selected_apis is not None:
+        selected_apis.update({r["id"]: r for r in api_rows if r["id"] in selected_apis})
+        missing = [k for k, v in selected_apis.items() if not v]
+        if missing:
+            raise ValueError("Missing comparison APIs: " + ", ".join(missing))
     api_rows.sort(key=lambda r: (r["topic"].casefold(),r["id"]))
     api_parts=[]
     api_locator=LocatorBuilder("api")
@@ -135,6 +146,8 @@ def feeds(catalog, expected):
     yield from dataset_locator.assets()
     yield from search.assets()
 
+    if { (r["kind"],r["id"]) for r in records if r.get("reviewed") } != set(reviewed):
+        raise ValueError("Missing stable ID for a reviewed guide")
     if len({r["path"] for r in records})!=len(records):
         raise ValueError("Duplicate canonical path")
     if {r["path"] for r in records if r.get("reviewed")} != {r["canonicalUrl"] for r in reviewed.values()}:
@@ -161,6 +174,7 @@ def feeds(catalog, expected):
         "browse":SITE+"/browse","search":SITE+"/api/v2/search",
         "sitemap":SITE+"/sitemap.xml","lookup":lookup,
         "recordPath":SITE+"/api/v2/records/{kind}/{id}",
+        "guidance":SITE+"/catalog/guidance.json",
         "schema":SITE+"/catalog/schema.json","documentation":SITE+"/llms.txt",
         "openapi":SITE+"/openapi.json",
         "apis":{"format":"JSON object with records array","parts":api_parts},
@@ -267,6 +281,9 @@ def openapi(records):
             entry["responses"]["404"]={"description":"No such published record or part"}
         paths[path]={"get":entry}
     add("/catalog/index.json","getManifest","Read the full catalog counts, available parts, attribution and checksums")
+    add("/catalog/guidance.json","getGuidanceIndex","Download the index of compressed catalog guidance with attribution")
+    add("/catalog/answers.json","getAnswers","Read documented examples and permanent source links")
+    add("/catalog/citations.json","getCitations","Read comparison and guide citations with original provider references")
     add("/catalog/pages.json","getDirectory","List the featured and reviewed collection with HTML and JSON links")
     add("/catalog/schema.json","getSchema","Read the schema for a bulk record")
     add("/catalog/services/{part}.json","getApiPart","Read one page of API metadata listed in the manifest","0001")
@@ -278,6 +295,8 @@ def openapi(records):
     add("/api/v2/records/{kind}/{id}","getCatalogRecord","Read any active record using kind and its stable catalog ID")
     record=paths["/api/v2/records/{kind}/{id}"]["get"]
     record["parameters"]=[
+        {"name":"include","in":"query","description":"Return usage guidance and attribution instead of the full metadata.",
+         "schema":{"type":"string","enum":["guidance"]}},
         {"name":"kind","in":"path","required":True,"schema":{"enum":["api","dataset"]},"example":"dataset"},
         {"name":"id","in":"path","required":True,
          "schema":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$"},"example":example("dataset")},

@@ -1,0 +1,95 @@
+"""The same evidence and guidance for catalog HTML, JSON and compressed bulk files."""
+from html import escape
+import re
+from urllib.parse import urlsplit
+
+import reach_notes
+
+
+LEVELS = ("editorial","detailed","reference")
+SITE = "https://commonindices.com"
+BLANK = {"", "check access", "other or unconfirmed", "unknown", "unspecified", "check with provider"}
+CREDENTIAL = re.compile(r"(?:[?&](?:access_token|token|api[-_]?key|signature|password|session|secret|auth)=|://[^/\s]*@)", re.I)
+
+
+def acceptable(value):
+    return isinstance(value,str) and value.strip().lower() not in BLANK
+
+
+def clean_source(value):
+    if not isinstance(value,str) or not value.startswith(("https://","http://")):
+        return ""
+    if any(c in value for c in ("\n","\r","\t","\\","<",">",'"')) or CREDENTIAL.search(value):
+        return ""
+    try:
+        url = urlsplit(value)
+        if not url.hostname or url.username is not None or " " in url.netloc:
+            return ""
+    except ValueError:
+        return ""
+    return value
+
+
+def automatic(row):
+    if row["kind"] == "api":
+        from scale_api import api_notes
+        return api_notes(row)
+    if row["kind"] == "dataset":
+        from scale_dataset import dataset_notes
+        return dataset_notes(row)
+    raise ValueError("Unsupported catalog kind")
+
+
+def explain(row):
+    """Editorial content always wins. Never turn unknowns into service claims."""
+    task = reach_notes.NOTES.get(row["id"]) if row["kind"] == "api" else None
+    if row.get("reviewed"):
+        return dict(level="editorial",rule="reviewed-guide",question=row["title"],
+                    answer=row["description"],facts=[],action="Read the examples and access notes in the guide.",
+                    caution=row.get("caveat") or "Saved examples describe an earlier snapshot.")
+    if task:
+        return dict(level="editorial",rule="written-answer",question=task[3],answer=task[4],
+                    facts=[["Example",task[5]],["Fields",task[6]]],
+                    action="Follow the provider reference to check the documented example.",caution=task[7])
+    note = automatic(row)
+    if note["level"] not in ("detailed","reference") or not re.fullmatch(r"[a-z0-9-]+",note["rule"]):
+        raise ValueError("Invalid guidance rule")
+    if any(not isinstance(note.get(k),str) or not note[k].strip() for k in ("question","answer","action","caution")):
+        raise ValueError("Incomplete guidance for "+row["id"])
+    if len(note["facts"]) > 4 or any(len(pair)!=2 or not all(isinstance(v,str) and v.strip() for v in pair)
+                                     for pair in note["facts"]):
+        raise ValueError("Invalid guidance fields for "+row["id"])
+    return note
+
+
+def entry(row):
+    primary = row["canonicalUrl"]
+    if not primary.startswith(SITE+"/") or "#" in primary or "?" in primary:
+        raise ValueError("Unstable catalog link")
+    note = explain(row)
+    task = reach_notes.NOTES.get(row["id"]) if row["kind"] == "api" else None
+    result = {"kind":row["kind"],"id":row["id"],"title":row["title"],
+              "canonicalUrl":primary,"provider":row.get("provider",""),
+              "source":clean_source(row.get("source")) or None, **note}
+    if task:
+        result["reference"]=task[8]
+    for key in ("license","identifier"):
+        if acceptable(row.get(key)):
+            result[key]=row[key]
+    return result
+
+
+def block(note):
+    """Readable without JS. Reference records stay concise and avoid generic questions."""
+    esc = escape
+    items = "".join(f'<div><dt>{esc(k)}</dt><dd dir="auto">{esc(v)}</dd></div>' for k,v in note["facts"])
+    facts = f'<dl>{items}</dl>' if items else ""
+    label = "Source reference" if note["level"]=="reference" else "How to use this source"
+    return f"""<section id="answer" class="auto-notes" aria-labelledby="usage-question">
+<div class="sa-label">{label}</div>
+<h2 id="usage-question" dir="auto">{esc(note["question"])}</h2>
+<p dir="auto">{esc(note["answer"])}</p>{facts}
+<p class="next-action"><strong>Next step</strong> {esc(note["action"])}</p>
+<p class="sa-limit">{esc(note["caution"])}</p>
+<div class="sa-credit">Common Indices · Generated from catalog metadata · No live verification</div>
+</section>"""

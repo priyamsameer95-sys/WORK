@@ -379,9 +379,8 @@ function choose(i) {
   const s = suggestions[i];
   if (!s) return;
   if (s.d) {
-    const term = q.value.trim();
-    search(term, false);
-    openPage(s.d.kind || 's', s.d.i);
+    // Preserve the search in history, but open only the chosen record for now.
+    search(q.value, false, {directMatch: s.d, browse: true});
   } else {
     rememberTopic(s.label);
     search(s.label);
