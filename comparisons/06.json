@@ -1,0 +1,38 @@
+{
+  "slug": "canada-mexico-exchange-rates",
+  "topic": "Exchange rates",
+  "title": "How do I align historical US dollar rates for Canada and Mexico?",
+  "answer": "Use FXUSDCAD for Canadian dollars per US dollar and SF43718 for Mexican pesos per US dollar. Match Canada’s daily average to Mexico’s FIX determination date. Keep a separate column for each currency and mark dates missing from either series.",
+  "date": "2026-12-27",
+  "options": [
+    {
+      "id": "ca-valet",
+      "label": "Bank of Canada",
+      "country": "Canada",
+      "when": "Use Valet for a history of daily Canadian dollar exchange rates.",
+      "how": "Check the FXUSDCAD series label for the currency order. Request a date range using start_date and end_date. Read the date from d and parse FXUSDCAD.v as a decimal.",
+      "reference": "https://www.bankofcanada.ca/rates/exchange/background-information-on-foreign-exchange-rates/",
+      "sample": "/valet/observations/FXUSDCAD/json?start_date=2024-06-10&end_date=2024-06-14",
+      "note": "The example requests one working week. Each returned rate expresses the Canadian dollar cost of one US dollar."
+    },
+    {
+      "id": "mx-banxico-sie",
+      "label": "Banco de México",
+      "country": "Mexico",
+      "when": "Use the SIE historical series to obtain the daily peso FIX rate.",
+      "how": "Select SF43718 and supply your token privately in the Bmx-Token header. Use the dated datos path and pair each fecha with its dato. Parse dates as day, month and year, and flag nonnumeric entries as missing.",
+      "reference": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp",
+      "sample": "/SieAPIRest/service/v1/series/SF43718/datos/2024-06-10/2024-06-14",
+      "note": "The FIX determination date and the official gazette publication date can differ. Use Fecha FIX for this comparison."
+    }
+  ],
+  "rows": [
+    ["Series", "FXUSDCAD gives the Canadian dollar daily average", "SF43718 gives the peso FIX reference rate"],
+    ["Quote", "Canadian dollars for one US dollar", "Mexican pesos for one US dollar"],
+    ["Access", "Valet accepts requests without an access key", "SIE requires a token in the request header"],
+    ["Join example", "Keep 2024-06-12 as the date key", "Convert 12/06/2024 to the key 2024-06-12"],
+    ["Gaps", "Preserve dates missing from the Canadian series", "Check the Mexican banking calendar independently"]
+  ],
+  "caution": "Joining by row number shifts every later pair when only one bank observes a holiday. Join each series to a calendar by date. Keep missing values blank and use only matched dates for a comparison. The two banks calculate their rates differently.",
+  "basis": "Documentation"
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "ajman-kapsarc-catalog-search",
+  "topic": "Open data search",
+  "title": "Can one search collect dataset listings from Ajman and KAPSARC?",
+  "answer": "Yes. Both portals document the Explore v2.1 catalog interface. Use the same path on each host and save the hostname with every dataset ID. Check the publisher, coverage, update date and reuse terms separately for each collection.",
+  "date": "2026-12-27",
+  "options": [
+    {
+      "id": "world-v3-368537f7a1fc67",
+      "label": "Ajman Data",
+      "country": "United Arab Emirates",
+      "when": "Start here to inventory local public services, such as road infrastructure in Ajman.",
+      "how": "Read the results array and save each dataset_id with its title. Inspect the dataset metadata for publisher, modified and license. Open the collection page to check the available files and any attribution requirements.",
+      "reference": "https://data.ajman.ae/api-console/explore/v2.1/",
+      "sample": "https://data.ajman.ae/api/explore/v2.1/catalog/datasets?limit=10&offset=0",
+      "note": "The first page requests up to ten catalog entries. The total_count field describes matching datasets."
+    },
+    {
+      "id": "world-v3-358726e6445060",
+      "label": "KAPSARC",
+      "country": "Saudi Arabia",
+      "when": "Use this portal to find energy data by country, region or period.",
+      "how": "Repeat the catalog request on datasource.kapsarc.org and advance offset by the number of results returned. Inspect each collection’s description and field definitions. Record the geographic area and years covered, leaving unknowns blank.",
+      "reference": "https://datasource.kapsarc.org/api-console/explore/v2.1/",
+      "sample": "https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets?limit=10&offset=0",
+      "note": "A catalog entry identifies a collection. Its dataset_id lets you open that collection and inspect the records separately."
+    }
+  ],
+  "rows": [
+    ["Identity", "Pair data.ajman.ae with each dataset_id", "Pair datasource.kapsarc.org with each dataset_id"],
+    ["Publisher", "Capture the named department in the publisher field", "Record the publisher and any credited original source"],
+    ["Coverage", "Verify the area and years in the description", "Check country and period fields within the collection"],
+    ["Freshness", "Save modified with the catalog entry", "Compare modified with the latest period covered"],
+    ["Reuse", "Keep the license and required attribution together", "Check source terms before redistributing any files"]
+  ],
+  "caution": "KAPSARC hosts a collection on crude oil imports across the Middle East. Assigning Saudi Arabia to every row would erase other countries. Keep portal location separate from geographic coverage. A missing license leaves reuse rights unresolved.",
+  "basis": "Documentation"
+}

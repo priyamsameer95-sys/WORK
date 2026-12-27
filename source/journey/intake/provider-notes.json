@@ -1,4 +1,37 @@
 {
+  "community-1579": {
+    "source": "https://developer.company-information.service.gov.uk/authentication/",
+    "title": "Companies House authentication",
+    "facts": [
+      "To distinguish two companies with similar names, call GET /search/companies with the name in q. Compare the title, company_number and company_status on each match. Keep company_number as text so leading zeros survive a spreadsheet import.",
+      "Public company search uses an API key. With HTTP Basic authentication, put the key in the username field and leave the password empty."
+    ],
+    "limitation": "A name match alone cannot identify the right company. Check the registration number against the original document before joining records.",
+    "status": "documentation",
+    "checked": "2026-12-27"
+  },
+  "community-1720": {
+    "source": "https://ai.google.dev/api/generate-content",
+    "title": "Gemini generateContent response reference",
+    "facts": [
+      "If a generateContent response contains no candidates, inspect promptFeedback.blockReason first. Report a blocked prompt separately from a network or HTTP error.",
+      "If a candidate exists, read its finishReason before displaying the output. A MAX_TOKENS result can leave a summary incomplete. Keep that state visible to anyone using the result."
+    ],
+    "limitation": "These fields describe the generateContent API. An SDK may expose different property names.",
+    "status": "documentation",
+    "checked": "2026-12-27"
+  },
+  "us-govinfo": {
+    "source": "https://www.govinfo.gov/features/api",
+    "title": "GovInfo collections and package examples",
+    "facts": [
+      "To build a Congressional Record change tracker, request the CREC collection from a UTC modification timestamp. Start with pageSize=10 and offsetMark=*. Follow nextPage while it is present.",
+      "Save packageId and lastModified together. When a package reappears with a later modification time, update the stored entry and follow packageLink for its summary."
+    ],
+    "limitation": "The modification time can change after publication. Use the publication date when grouping issues by the day they appeared.",
+    "status": "documentation",
+    "checked": "2026-12-27"
+  },
   "public-in-019": {
     "source": "https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/index.html",
     "title": "Bhoonidhi API Specification",

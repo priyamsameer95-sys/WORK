@@ -1,0 +1,38 @@
+{
+  "slug": "brazil-argentina-place-codes",
+  "topic": "Place codes",
+  "title": "How do I join Brazilian states and Argentine provinces to a map?",
+  "answer": "Use each country’s official code for the matching administrative level. Keep the raw value and build a separate text key with a country prefix. Join the map on that key and display the original Portuguese or Spanish name, including accents.",
+  "date": "2026-12-27",
+  "options": [
+    {
+      "id": "community-1358",
+      "label": "IBGE",
+      "country": "Brazil",
+      "when": "Your table uses Brazilian state abbreviations and your map uses IBGE codes.",
+      "how": "List the states with GET /api/v1/localidades/estados. Match the abbreviation in sigla, keep nome for the map label and convert id to text for the join. Confirm the map layer uses the same state codes.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados/sp/",
+      "sample": "São Paulo · SP · 35 → BR-35",
+      "note": "IBGE assigns code 35 to the state of São Paulo. BR-35 is a local key for this example."
+    },
+    {
+      "id": "ar-georef",
+      "label": "Georef",
+      "country": "Argentina",
+      "when": "A spreadsheet mixes province names with codes that have lost leading zeros.",
+      "how": "Use the provincias resource to look up the name and inspect the returned matches. Confirm the intended province, then import its id as text and keep nombre as the label. If a spreadsheet already removed a zero, recover the code from the original record.",
+      "reference": "https://datosgobar.github.io/georef-ar-api/quick-start/",
+      "sample": "Buenos Aires · 06 → AR-06",
+      "note": "The province code includes a leading zero. AR-06 is a local key for the province, distinct from the autonomous city."
+    }
+  ],
+  "rows": [
+    ["Map level", "Use the IBGE state or federal unit layer", "Select province boundaries in the Argentine map"],
+    ["Lookup", "Match sigla to an IBGE state record", "Find the province and check its nombre"],
+    ["Display label", "Retain the Portuguese nome, including São Paulo", "Retain the Spanish nombre, including Córdoba"],
+    ["Text key", "Store 35 and build BR-35 separately", "Preserve 06 and build AR-06 separately"],
+    ["Join check", "Exclude municipality codes from a state lookup", "Distinguish Buenos Aires province from the autonomous city"]
+  ],
+  "caution": "If a spreadsheet turns 06 into 6, adding a prefix gives AR-6 and leaves the province unmatched. Recover 06 from Georef and apply the same key rule to both tables. For maps that require ISO subdivision codes, use a separate verified crosswalk.",
+  "basis": "Documentation"
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "singapore-australia-statistical-tables",
+  "topic": "Statistics",
+  "title": "How do I retrieve actual figures from Singapore and Australia’s statistics APIs?",
+  "answer": "Find the table or dataflow first, then make a data request. SingStat puts period values inside each series row. The Australian Bureau of Statistics uses an ordered set of dimension codes to select a series. Save the period and unit alongside every value.",
+  "date": "2026-12-27",
+  "options": [
+    {
+      "id": "sg-singstat",
+      "label": "SingStat",
+      "country": "Singapore",
+      "when": "Use table M700001 to track the currency in circulation at each month’s end.",
+      "how": "Find Currency in Circulation in Table Builder and request the table by ID. In Data.row, find Gross Circulation using rowText and check uoM. Read the period key and value from each entry in columns.",
+      "reference": "https://www.tablebuilder.singstat.gov.sg/view-api/for-developers",
+      "sample": "/api/table/tabledata/M700001",
+      "note": "Gross Circulation is a month-end amount in millions of Singapore dollars. The month identifies when the amount was measured."
+    },
+    {
+      "id": "api-0337",
+      "label": "Australian Bureau of Statistics",
+      "country": "Australia",
+      "when": "Use RES_DWELL to count transfers of established houses in Greater Sydney by quarter.",
+      "how": "Find RES_DWELL in the dataflow list and inspect the linked structure and code lists. Select measure 1, region 1GSYD and frequency Q in that order. Request CSV data and read TIME_PERIOD with OBS_VALUE.",
+      "reference": "https://www.abs.gov.au/statistics/application-programming-interfaces-apis/data-api-user-guide/worked-examples",
+      "sample": "/rest/data/ABS,RES_DWELL/1.1GSYD.Q?startPeriod=2019-Q4&endPeriod=2020-Q1",
+      "note": "The request selects two quarters for one region. Each value counts transfers of established houses."
+    }
+  ],
+  "rows": [
+    ["Discovery", "Find M700001 in the Table Builder catalog", "Find RES_DWELL in the dataflow list"],
+    ["Series selection", "Choose the Gross Circulation row by label", "Combine measure, region and frequency as 1.1GSYD.Q"],
+    ["First values", "Read key and value in the row’s columns", "Read OBS_VALUE from the data response in CSV"],
+    ["Period", "Each key identifies one month-end observation", "Each TIME_PERIOD identifies one calendar quarter"],
+    ["Unit", "Millions of Singapore dollars in circulation", "Number of established house transfers in Greater Sydney"]
+  ],
+  "caution": "Adding three month-end balances counts currency repeatedly. To show a quarter-end balance, select the final month. House transfers already count events over a quarter. These examples illustrate two ways to retrieve data and measure different things.",
+  "basis": "Documentation"
+}

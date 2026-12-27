@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-issuer="$issuer" data-key="$key">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Contribute · Common Indices</title>
+<link rel="stylesheet" href="/contribute/style.css">
+<script defer src="/contribute/auth.js"></script>
+<script defer src="/contribute/client.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/"><svg width="25" height="27" viewBox="0 0 34 36" aria-hidden="true"><path d="M0 5h21v5H0zM7 15.5h20v5H7zM13 26h21v5H13zM16 2h2v32h-2z"/></svg>Common Indices</a>
+<nav><a href="/contribute/listings">Community listings</a><a href="/contribute/mine" id="mine">My listings</a><div id="account" hidden>
+<button id="accountOpen" type="button" aria-controls="accountPanel" aria-expanded="false">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 6 0 0 1 16 0v2"/></svg>Account</button>
+<div id="accountPanel" hidden>
+<div class="who"><strong id="accountName"></strong><small id="accountAddress"></small></div>
+<a href="/contribute/mine">My listings</a>
+<button type="button" id="accountSettings">Account settings</button>
+<button type="button" id="logout">Sign out</button>
+<div role="alert" id="logoutError"></div>
+</div></div></nav>
+</header>
+<main>
+$preview
+<noscript>Enable JavaScript to contribute, or <a href="/contribute/listings">browse community listings</a>.</noscript>
+<div id="loading" role="status"></div>
+<section id="auth" hidden aria-labelledby="authTitle">
+<h1 id="authTitle" tabindex="-1">Finish your listing</h1>
+<p id="authIntro">Sign in to publish. Your draft is saved in this tab.</p>
+<div id="authOptions">
+<div class="providers" role="group" aria-label="Sign in with an existing account">
+<button type="button" id="googleSignIn">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.08-1.92 3.27-4.74 3.27-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.22 1.06-3.71 1.06-2.87 0-5.31-1.94-6.19-4.55H2.14v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.81 14.09A6.6 6.6 0 0 1 5.46 12c0-.73.12-1.44.35-2.09V7.07H2.14a11 11 0 0 0 0 9.86Z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.52 10.52 0 0 0 12 1a11 11 0 0 0-9.86 6.07l3.67 2.84C6.69 7.3 9.13 5.36 12 5.36Z"/></svg>
+Continue with Google</button>
+<button type="button" id="githubSignIn">
+<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+Continue with GitHub</button>
+<button type="button" id="microsoftSignIn">
+<svg viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M11 0h10v10H11z"/><path fill="#00a4ef" d="M0 11h10v10H0z"/><path fill="#ffb900" d="M11 11h10v10H11z"/></svg>
+Continue with Microsoft</button>
+</div>
+<div class="or">or</div>
+<form id="emailEntry" method="post">
+<label for="signinEmail">Email address</label>
+<input id="signinEmail" type="email" autocomplete="email" autocapitalize="none" required maxlength="254" placeholder="you@example.com">
+<button class="primary" id="sendCode">Email me a code</button>
+</form>
+<small>New here? Signing in creates your Common Indices account. Your email stays private unless you choose to share it.</small>
+</div>
+<form id="codeEntry" hidden method="post">
+<label for="signinCode">6-digit verification code</label>
+<input id="signinCode" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="000000">
+<button class="primary" id="verifyCode">Verify and continue</button>
+<div class="row"><button type="button" class="link" id="changeEmail">Use another email</button>
+<button type="button" class="link" id="resendCode">Resend code</button></div>
+</form>
+<div id="clerk-captcha"></div>
+<div id="authProgress" role="status"></div>
+<div id="authError" role="alert"></div>
+<div id="login" hidden></div>
+<div class="authFooter"><a id="authBack" href="/contribute">Back to the editor</a>
+<button id="secureSignIn" type="button" class="link">Trouble signing in?</button></div>
+</section>
+$content
+<section id="library" hidden>
+<h1>My listings</h1>
+<p id="summary"></p>
+<a class="primary" href="/contribute">Add a listing</a>
+<div id="result" role="status"></div>
+<div id="history"></div>
+</section>
+<footer><a href="/contribute/terms" target="_blank" rel="noopener">Contributor terms</a> · <a href="/contribute/notice" target="_blank" rel="noopener">Privacy and contact</a>
+</footer>
+</main>
+</body></html>

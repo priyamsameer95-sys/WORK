@@ -1,0 +1,86 @@
+<section id="editor" hidden>
+<ol id="steps" aria-label="Listing steps"><li>Source</li><li>Details</li><li>Publish</li></ol>
+<h1 tabindex="-1" id="title">Add a listing</h1>
+<p id="intro"></p>
+<form id="listing" novalidate autocomplete="off">
+<fieldset id="source">
+<legend>What are you adding?</legend>
+<div class="options">
+<label class="choice"><input type="radio" name="kind" value="API" required checked>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+<strong>API</strong><span>Call an endpoint</span></label>
+<label class="choice"><input type="radio" name="kind" value="Dataset" required>
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18"/><path d="M2 9h20M2 15h20M9 9v12"/></svg>
+<strong>Dataset</strong><span>Explore or download data</span></label>
+</div>
+<div class="row"><label for="url" id="urlLabel">API documentation URL</label>
+<button id="example" class="link" type="button" hidden>Try an example</button></div>
+<input id="url" name="url" type="url" required maxlength="1500" placeholder="https://" aria-describedby="urlHelp">
+<small id="urlHelp"></small>
+<label for="role">What’s your connection?</label>
+<select id="role" name="role" required>
+<option value="">Choose your role</option>
+<option value="creator">I created it or represent the creator</option>
+<option value="recommender">I found it and want to share it</option></select>
+<small id="roleHelp">Only creators and their authorized representatives can add a public contact.</small>
+<div id="sampleNote" class="notice" hidden>Fictional example loaded. The links are placeholders. <button class="link" id="resetExample" type="button">Clear example</button></div>
+</fieldset>
+<fieldset id="details" hidden>
+<legend class="sr">Listing details</legend>
+<div class="pair">
+<div><label for="name" id="nameLabel">API name</label><input id="name" name="name" required maxlength="140"></div>
+<div><label for="provider">Provider</label><input id="provider" name="provider" required maxlength="140" placeholder="Organization or creator"></div>
+</div>
+<div id="operation" class="pair">
+<div><label for="method">Method</label><select id="method" name="method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></div>
+<div><label for="endpoint" id="endpointLabel">Example endpoint</label>
+<input id="endpoint" name="endpoint" type="url" pattern="https://.+" maxlength="1500" placeholder="https://api.example.org/v1/stops/{id}" aria-describedby="endpointHelp"></div>
+</div>
+<small id="endpointHelp">Use a public HTTPS template. Replace real IDs with {id}. Never paste credentials.</small>
+<div id="dataset" hidden>
+<label for="identifier">Dataset ID or DOI <span>(optional)</span></label>
+<input id="identifier" name="identifier" maxlength="160" placeholder="e.g. transit-stops-2026">
+</div>
+<label for="access">How do people get access?</label>
+<select id="access" name="access" required><option value="">Choose access</option>
+<option>Open access</option><option>Free registration</option><option>API key</option><option>OAuth</option><option>Paid</option><option>Restricted</option><option>Other</option><option>Unknown</option></select>
+<label for="description">Who would use this and why?</label>
+<textarea id="description" name="description" required minlength="10" maxlength="1200" rows="2"></textarea>
+<label for="build">What could someone build?</label>
+<textarea id="build" name="build" required minlength="10" maxlength="800" rows="2"></textarea>
+<label for="notes" id="notesLabel">Response, limits and caveats (optional)</label>
+<textarea id="notes" name="notes" rows="2" maxlength="800"></textarea>
+<small>Use only public information. Omit emails, personal data, tokens and passwords.</small>
+</fieldset>
+<fieldset id="publish" hidden>
+<legend class="sr">Preview and publication settings</legend>
+<div id="preview"></div>
+<label for="display">Public credit <span>(optional)</span></label>
+<input id="display" name="display" maxlength="80" placeholder="Name or team" aria-describedby="creditHint">
+<small id="creditHint">Leave blank to show only your role. Your account name stays private.</small>
+<div id="signedOut" hidden class="notice">Sign in to publish and manage this listing. You can confirm your choices after sign-in.</div>
+<div id="consents" hidden>
+<div id="creatorContact" class="group" hidden>
+<h2>Public contact <span>(optional)</span></h2>
+<small id="contactInfo"></small>
+<label class="check" id="optIn" hidden><input id="contact" type="checkbox"><span id="contactLabel"></span></label>
+<small id="risks">Anyone can copy the address or send unwanted mail. Hide it in My listings at any time. Copies elsewhere may remain.</small>
+</div>
+<div class="group">
+<h2>Before you publish</h2>
+<small>Common Indices doesn’t test or approve listings. You’re responsible for what you publish. <a href="/contribute/notice" target="_blank" rel="noopener">How we use your data</a></small>
+<label class="check"><input type="checkbox" name="authority" id="authority" value="yes" required><span id="authorityLabel"></span></label>
+<label class="check"><input type="checkbox" name="terms" id="terms" value="$terms" required>
+<span>I agree to the <a href="/contribute/terms" target="_blank" rel="noopener">Contributor Terms and Conditions</a>, including the responsibility and liability provisions.</span></label>
+
+</div>
+</div>
+</fieldset>
+<p role="alert" id="error"></p>
+<div class="actions">
+<a id="cancel" href="/">Cancel</a>
+<button type="button" class="link" id="back" hidden>Back</button>
+<button type="submit" id="next" class="primary">Continue</button>
+</div>
+</form>
+</section>

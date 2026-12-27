@@ -16,3 +16,6 @@ target/
 /.vercel/
 
 /catalog_runtime/
+
+# Local contribution test storage
+/contributions/*.sqlite3*

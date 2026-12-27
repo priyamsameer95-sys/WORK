@@ -1,0 +1,38 @@
+{
+  "slug": "us-india-groundwater-depth",
+  "topic": "Groundwater",
+  "title": "Can I compare groundwater depths in the US and India?",
+  "answer": "Compare wells only when both measurements use the same reference point and direction. USGS code 72019 measures depth below land surface in feet. India’s quarterly records use metres. Confirm the Indian well’s measuring reference before combining the series.",
+  "date": "2026-12-27",
+  "options": [
+    {
+      "id": "water-005",
+      "label": "USGS",
+      "country": "United States",
+      "when": "Use field measurements to trace the depth to water at a particular US well.",
+      "how": "Filter by monitoring_location_id and parameter_code 72019. Retain the time, reported unit and quality flags for each reading. Multiply feet by 0.3048 to express depth in metres.",
+      "reference": "https://waterservices.usgs.gov/docs/groundwater-levels/groundwater-levels-details/",
+      "sample": "monitoring_location_id, parameter_code, time, value, unit_of_measure, qualifier",
+      "note": "The code identifies the quantity being measured. An elevation above a datum has a different zero point."
+    },
+    {
+      "id": "water-001",
+      "label": "Central Ground Water Board",
+      "country": "India",
+      "when": "Use quarterly observations to compare the same Rajasthan well across years.",
+      "how": "Choose the Rajasthan resource for each year range. Match the station, district and coordinates, then compare readings taken in the same season. Check station notes for the measurement reference and how the dates are written.",
+      "reference": "https://nwdp.nwic.gov.in/dataset/gwl-manual-quarterly-central-ground-water-board-department",
+      "sample": "Station, District, Data Acquisition Time, Groundwater Level Quarterly Manual (meter)",
+      "note": "The field specifies metres. Its name alone cannot establish whether the measurement starts at ground level or at a point on the well."
+    }
+  ],
+  "rows": [
+    ["Well identity", "Keep the USGS monitoring location identifier", "Match station, district and coordinates across files"],
+    ["Measurement", "Code 72019 gives depth below land surface", "Confirm the reference point in station documentation"],
+    ["Unit", "Multiply the reported feet by 0.3048", "Keep the quarterly measurement in metres"],
+    ["Timing", "Choose a field visit in the comparison window", "Use the recorded date within each quarter"],
+    ["Missing visits", "Flag unmatched dates and retain measurement qualifiers", "Leave a gap for a missing quarter"]
+  ],
+  "caution": "A reading taken from the top of a raised casing can exceed the depth measured from the ground. Subtract the documented casing height only if the depth still uses that raised reference. Leave unresolved readings separate and compare seasonal changes within each well.",
+  "basis": "Documentation"
+}

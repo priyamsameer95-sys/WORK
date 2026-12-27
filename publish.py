@@ -139,6 +139,8 @@ def compile_site():
     for font in (ROOT/"fonts").glob("*"):
         if font.suffix in (".woff2", ".txt"):
             yield "fonts/"+font.name, font
+    for asset in ("style.css", "auth.js", "client.js"):
+        yield "contribute/"+asset, ROOT/"contributions"/asset
     catalog = json.loads((ROOT/"pilot-catalog.v1.json").read_bytes())
     attribution = gzip.decompress(base64.b64decode(packed["license"]))
     yield from with_browse_entries(discovery.generate(catalog, attribution, serve))
@@ -158,6 +160,12 @@ def write_site():
             else:
                 target.write_bytes(source)
         build_pack(fresh, fresh_runtime / "catalog.pack")
+        if (fresh/"catalog/index.json").is_file():
+            from release_assets import restore_assets, verify_discovery_files
+            verify_discovery_files(fresh)
+            from scale_pipeline import build
+            build(fresh, fresh_runtime, OUT, RUNTIME)
+            restore_assets(fresh)
         had_dist, had_runtime = OUT.exists(), RUNTIME.exists()
         new_dist = new_runtime = False
         try:

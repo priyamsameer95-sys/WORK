@@ -25,6 +25,11 @@ from urllib.parse import parse_qsl
 
 MANIFEST = "catalog/search/index.json"
 VERSION = 2
+# Only this transition preserves every ordinal and search key except the
+# access facet of UK Companies House (community-1579). Other releases expire.
+PREVIOUS_RELEASE = "18d546cff24814c56ad715ed"
+CORRECTED_RELEASE = "d213b9a719f462d3dd489759"
+COMPANIES_HOUSE_ORDINAL = 1152
 ROW_BLOCK = 1024
 TERM_BUCKETS = 512
 MAX_QUERY_BYTES = 4096
@@ -308,7 +313,7 @@ def _query(query_string):
 
 def _cursor(value, release, signature):
     if value is None:
-        return None
+        return release, None
     if not re.fullmatch(r"[A-Za-z0-9_-]{10,160}", value):
         raise SearchError(400, "Invalid catalog search cursor.")
     try:
@@ -320,11 +325,28 @@ def _cursor(value, release, signature):
             raise ValueError
     except (ValueError, TypeError, UnicodeDecodeError) as error:
         raise SearchError(400, "Invalid catalog search cursor.") from error
-    if version != release:
+    if version != release and (version, release) != (PREVIOUS_RELEASE, CORRECTED_RELEASE):
         raise SearchError(409, "The catalog changed. Restart this search without its previous cursor.")
     if scope != signature:
         raise SearchError(400, "Use a cursor with the same search and filters.")
-    return group, row
+    return version, (group, row)
+
+
+def _restore_previous_access(postings, access):
+    """Restore a request-local posting list before counting, ranking and validating the cursor."""
+    if access not in ("account", "key"):
+        return
+    rows = postings.get("f:access:" + access)
+    if rows is None:
+        raise SearchError(503, "The catalog access index is unavailable.")
+    index = bisect_left(rows, COMPANIES_HOUSE_ORDINAL)
+    present = index < len(rows) and rows[index] == COMPANIES_HOUSE_ORDINAL
+    if present != (access == "key"):
+        raise SearchError(503, "The catalog access index does not match this release.")
+    if present:
+        del rows[index]
+    else:
+        rows.insert(index, COMPANIES_HOUSE_ORDINAL)
 
 
 def _parallel(function, keys):
@@ -416,7 +438,7 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None):
     release = manifest["release"]
     if manifest["version"] != VERSION or not re.fullmatch(r"[0-9a-f]{24}", release):
         raise SearchError(503, "The catalog index formats do not match.")
-    after = _cursor(cursor, release, signature)
+    cursor_release, after = _cursor(cursor, release, signature)
     n_api = manifest["api"]
     n_dataset = manifest["dataset"]
     start = n_api if kind == "dataset" else 0
@@ -424,7 +446,7 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None):
     prefix = f"catalog/search/v{VERSION}-{release}"
     filters_keys = [f"f:{key}:{value}" for key, value in filters.items()]
     output = {"items": [], "total": 0, "counts": {"apis": 0, "datasets": 0}, "nextCursor": None,
-              "release": release, "limit": limit}
+              "release": cursor_release, "limit": limit}
 
     direct_kind = None
     if kind != "api" and DATASET_ID.fullmatch(q):
@@ -448,6 +470,8 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None):
     keyless = ["f:access:keyless", "f:access:open"] if no_key else []
     postings = _load_postings(read_asset, prefix, set(manifest["termBuckets"]),
                               words + titles + filters_keys + keyless)
+    if cursor_release != release:
+        _restore_previous_access(postings, filters.get("access"))
     required = [postings.get(key, ()) for key in filters_keys]
     for word_key, title_key in zip(words, titles):
         word_rows, title_rows = postings.get(word_key, ()), postings.get(title_key, ())
@@ -486,6 +510,10 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None):
         )
         output["items"] = [_result_row(blocks[row // block_size][row % block_size],
                                        "api" if row < n_api else "dataset") for _, row in selected]
+    if cursor_release != release:
+        for item in output["items"]:
+            if item["kind"] == "api" and item["id"] == "community-1579":
+                item["access"] = "OAuth required"
     if more:
-        output["nextCursor"] = urlsafe_b64encode(_json((release, signature, *selected[-1]))).decode().rstrip("=")
+        output["nextCursor"] = urlsafe_b64encode(_json((cursor_release, signature, *selected[-1]))).decode().rstrip("=")
     return output

@@ -73,6 +73,20 @@ class DiscoveryAPIs(unittest.TestCase):
         self.assertEqual(retired["previewCheck"]["result"], "withdrawn")
         self.assertNotIn("exampleUrl", retired)
 
+    def test_documentation_for_common_search_tasks(self):
+        uk = self.by_id["community-1579"]
+        self.assertEqual(uk["access"], "API key required")
+        self.assertTrue(uk["source"].endswith("/search/search-companies"))
+        for key, field in (("community-1579", "company_number"),
+                           ("community-1720", "promptFeedback.blockReason"),
+                           ("us-govinfo", "offsetMark=*")):
+            row = self.by_id[key]
+            note = row["providerNote"]
+            self.assertIn(field, " ".join(note["facts"]))
+            self.assertTrue(note["source"].startswith("https://"))
+            self.assertFalse(row["reviewed"])
+            self.assertNotIn("exampleUrl", row)
+
     def test_eligibility_and_provenance(self):
         self.assertTrue(discovery.indexable(self.by_id["community-0"]))
         self.assertTrue(discovery.indexable(self.by_id["api-0001"]))

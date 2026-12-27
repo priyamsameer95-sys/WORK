@@ -58,7 +58,7 @@ function coveragePanel(){
       html='<div class="packList">'+visit('#','Home','Start over with an empty search')+
         visit(tabURL('apis'),'APIs')+visit(tabURL('datasets'),'Datasets')+visit(tabURL('countries'),'Countries')+
         visit(tabURL('explore'),'Explore')+visit(tabURL('explore',true),'Reviewed guides')+
-        (contribution?visit(contribution.href,'Contribute on GitHub'):'')+'</div>';
+        (contribution?visit(contribution.href,'Contribute'):'')+'</div>';
     }else return;
     body.innerHTML=html;
     dialog.removeAttribute('data-navigate');

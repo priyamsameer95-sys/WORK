@@ -119,11 +119,17 @@ async function additionalDataset(id){
     if(cache.size>=36)cache.delete(cache.keys().next().value);
     const checksum=extension.checksums[index];
     const prefix=packed.files?.extendedDatasetPrefix;
-    const data=prefix?fetch(prefix+checksum+'.txt').then(response=>{
+    // Text search already loaded every compressed page. Reuse its copy, but
+    // never wait for the full download to open a detail link on its own.
+    const shard=async()=>{
+      const response=await fetch(prefix+checksum+'.txt');
       if(!response.ok)throw Error('Unable to load this dataset shard.');
-      return response.text();
-    }):loadPages().then(pages=>pages[index]);
-    const read=data.then(chunk=>readPage(chunk,checksum)).catch(error=>{
+      return readPage(await response.text(),checksum);
+    };
+    const loaded=prefix && pagesReady && !packError && globalThis.ciPages?.[index];
+    const data=!prefix ? loadPages().then(pages=>readPage(pages[index],checksum))
+      : loaded ? readPage(loaded,checksum).catch(shard) : shard();
+    const read=data.catch(error=>{
       if(cache.get(cacheKey)===read)cache.delete(cacheKey);
       throw error;
     });

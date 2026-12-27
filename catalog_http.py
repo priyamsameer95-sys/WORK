@@ -3,7 +3,7 @@ from http import HTTPStatus
 from pathlib import Path
 from threading import RLock
 import re
-from urllib.parse import unquote, unquote_plus
+from urllib.parse import parse_qs, unquote, unquote_plus
 
 from catalog_records import browse_page, public_html
 from catalog_pack import open_catalog
@@ -141,6 +141,9 @@ def dispatch(catalog, path, query="", method="GET"):
             if record is None:
                 return error(404,"This ID does not match an active public record.",machine)
             if machine:
+                if query and parse_qs(query,keep_blank_values=True).get("include") == ["guidance"]:
+                    from catalog_guidance import entry
+                    return send_json(200,entry(record),STALE_CACHE)
                 return send_json(200,record,STALE_CACHE)
             body, canonical = public_html(record)
             if canonical:
