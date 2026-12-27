@@ -84,7 +84,7 @@ class LegacyAssetTests(unittest.TestCase):
             self.assertEqual(assets._historical_header(raw[:9] + b"\x03" + raw[10:]), historical)
             tree = sha256(name.encode() + b"\0" + sha256(historical).digest()).hexdigest()
             old = sha256(b"previous\n").hexdigest()
-            with patch.multiple(assets, NEW_JS=digest, OLD_JS=old, OLD_TREE=tree,
+            with patch.multiple(assets, NEW_JS=digest, CATALOG_JS=digest, OLD_JS=old, OLD_TREE=tree,
                                 _EDITS=((0, 1, b"previous\n"),)):
                 assets.restore_assets(root)
                 self.assertEqual((search / assets.PREVIOUS / name).read_bytes(), historical)

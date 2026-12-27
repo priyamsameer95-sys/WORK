@@ -18,7 +18,8 @@ PREVIOUS = "v2-18d546cff24814c56ad715ed"
 CURRENT = "v2-d213b9a719f462d3dd489759"
 OLD_TREE = "d4171bb8c31f3dab6fa66a2b511e416cb14427f86e80043c93221f8824a5d125"
 OLD_JS = "5fefdba67e857e61f697e71002d07327158cf1fad49c2512763d0902dc82e6aa"
-NEW_JS = "574545bde536e98028dbaa7182c5d68949156a53b7c163ae81d8c993f637544f"
+CATALOG_JS = "574545bde536e98028dbaa7182c5d68949156a53b7c163ae81d8c993f637544f"
+NEW_JS = "f791917c595bc1b0b4a34c9d0f47834db7bfa15aeaee34b40dadd487cd9ba158"
 # Zero-based half-open ranges in the pinned client. Apply from the end.
 _EDITS = (
     (667, 669, b"    const term = q.value.trim();\n    search(term, false);\n    openPage(s.d.kind || 's', s.d.i);\n"),
@@ -48,10 +49,19 @@ def verify_discovery_files(dist):
         raise ValueError("Sitemaps, robots or Google verification differ from the 11622d0 baseline")
 
 
-def _client(current):
+def _catalog_client(current):
     if sha256(current).hexdigest() != NEW_JS:
         raise ValueError("Unexpected current search client")
-    lines = current.splitlines(keepends=True)
+    # Keep the immutable client used by tabs opened on the catalog-only release.
+    catalog = current.replace(b"visit(contribution.href,'Contribute')",
+                              b"visit(contribution.href,'Contribute on GitHub')", 1)
+    if sha256(catalog).hexdigest() != CATALOG_JS:
+        raise ValueError("Catalog search client mismatch")
+    return catalog
+
+
+def _client(current):
+    lines = _catalog_client(current).splitlines(keepends=True)
     for start, end, original in reversed(_EDITS):
         lines[start:end] = [original]
     prior = b"".join(lines)
@@ -108,7 +118,11 @@ def restore_assets(dist: Path):
     if f'v{manifest["version"]}-{manifest["release"]}' != CURRENT:
         raise ValueError("Unexpected search version for legacy asset restoration")
     ui = dist / "records/ui"
-    prior = _client((ui / f"search-{NEW_JS[:20]}.js").read_bytes())
+    current = (ui / f"search-{NEW_JS[:20]}.js").read_bytes()
+    prior = _client(current)
+    if CATALOG_JS != NEW_JS:
+        with (ui / f"search-{CATALOG_JS[:20]}.js").open("xb") as target:
+            target.write(_catalog_client(current))
     old = search / PREVIOUS
     old.mkdir()
     for name in ("terms", "rows"):

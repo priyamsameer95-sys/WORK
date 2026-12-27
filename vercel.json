@@ -3,13 +3,18 @@
   "outputDirectory": "dist",
   "functions": {
     "api/catalog.py": {
-      "excludeFiles": "{dist/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/*.sqlite*,catalog_runtime/scale-run.json}",
+      "excludeFiles": "{dist/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/*.sqlite*,catalog_runtime/scale-run.json,contributions/**}",
       "maxDuration": 30,
       "includeFiles": "catalog_runtime/catalog.pack"
     },
     "api/auth.mjs": {
       "maxDuration": 20,
       "excludeFiles": "{dist/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
+    },
+    "api/contribute.py": {
+      "excludeFiles": "{dist/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/test_*.py,contributions/test_*.cjs,contributions/.env*,contributions/*.sqlite*}",
+      "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,form.html,terms.html,notice.html}",
+      "maxDuration": 20
     }
   },
   "rewrites": [
@@ -72,6 +77,18 @@
     {
       "source": "/auth/:path*",
       "destination": "/api/auth?__ci_path=:path*"
+    },
+    {
+      "source": "/contribute",
+      "destination": "/api/contribute?_ci_route=editor"
+    },
+    {
+      "source": "/contribute/:path(listings|mine|terms|notice|history|contact|status|check|report|hide-email|unpublish)",
+      "destination": "/api/contribute?_ci_route=:path"
+    },
+    {
+      "source": "/contribute/:view(listing|public|owned)/:id",
+      "destination": "/api/contribute?_ci_route=:view&_ci_id=:id"
     }
   ],
   "headers": [

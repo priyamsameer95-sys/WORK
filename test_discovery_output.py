@@ -150,9 +150,9 @@ class PublishedDiscovery(unittest.TestCase):
         anchors = Document(fallback).anchors
         self.assertTrue({"/directory", "/items", "/directory/sources", "/catalog/schema.json",
                          "/catalog/index.json"}.issubset(anchors))
-        self.assertTrue(any(x.startswith("https://github.com/") for x in anchors))
+        self.assertIn("/contribute", anchors)
         for link in anchors:
-            if link.startswith("/"):
+            if link.startswith("/") and link != "/contribute":
                 self.assertTrue(resolve(link).is_file(), link)
 
     def test_metadata(self):
@@ -226,6 +226,9 @@ class PublishedDiscovery(unittest.TestCase):
                 if dest.hostname != "commonindices.com":
                     continue
                 self.assertEqual(dest.scheme, "https", (url, href))
+                if dest.path == "/contribute":
+                    self.assertTrue(any(rule["source"] == "/contribute" for rule in RULES))
+                    continue
                 if dest.path.startswith(("/browse/","/api/v2/","/record/")):
                     self.assertEqual(dispatch(self.catalog,dest.path,dest.query)[0],200,dest.path)
                     continue

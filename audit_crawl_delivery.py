@@ -46,7 +46,7 @@ def check_deployment():
     for rule in config["rewrites"][len(expected):]:
         if rule == {"source": "/auth/:path*", "destination": "/api/auth?__ci_path=:path*"}:
             continue
-        require(rule["source"].startswith(("/items", "/api/v1/", "/directory"))
+        require(rule["source"].startswith(("/items", "/api/v1/", "/directory", "/contribute"))
                 and "catalog.pack" not in rule["destination"], "Review additional rewrite")
     for rule in config["headers"]:
         require(rule["source"] in {"/records/(.*)", "/catalog/(.*)", "/api/v1/(.*)",

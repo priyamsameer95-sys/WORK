@@ -26,6 +26,8 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(doc.count('id="searchBoot"'), 1)
         self.assertEqual(doc.count('rel="canonical" href="https://commonindices.com/"'), 1)
         self.assertEqual(doc.count('href="/directory/guides#compare"'), 2)
+        self.assertEqual(doc.count('href="/contribute"'), 3)
+        self.assertNotIn("Suggest%20an%20index", doc)
         self.assertIn('data-catalog-actions', doc)
         footer = doc.split('<footer class="home-footer">')[1].split('</footer>')[0]
         for path in ('/items', '/directory/guides', '/directory'):

@@ -1,0 +1,132 @@
+"""Cover publication, privacy and authorization at the same WSGI entry point Vercel uses."""
+from io import BytesIO
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from urllib.parse import urlencode, urlsplit
+
+from .publication import TERMS_VERSION
+from .store import Store
+from .web import ContributionApp, release_origin
+
+ORIGIN = "http://localhost:8798"
+
+
+class SignedIn:
+    issuer = "https://common-indices-test.clerk.accounts.dev"
+    key = "development-key"
+    configured_for_publication = True
+
+    def identify(self, token, origin):
+        if origin == ORIGIN:
+            return {"Bearer first": "user_first", "Bearer second": "user_second"}.get(token)
+
+    def verified_email(self, owner):
+        return "creator@example.org" if owner == "user_first" else None
+
+
+class ContributionIntegration(TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.database = Path(temp.name) / "local.sqlite3"
+        self.store = Store(str(self.database), sqlite=True)
+        self.app = ContributionApp(self.store, SignedIn(), lambda e: ORIGIN,
+                                   preview=True)
+        self.payload = dict(kind="API", url="https://example.org/docs", role="creator",
+            name="Test transit guide", provider="Transit test team",
+            access="API key", endpoint="https://example.org/v1/stops/{stop_id}/arrivals",
+            method="GET", description="Find the next bus departures for a public stop.",
+            build="Build a departures screen with a next-arrival time.",
+            notes="Check the provider for quotas and rate limits.", display="Transit test team",
+            authority="yes", terms=TERMS_VERSION, contactMode="none")
+
+    def request(self, uri, data=None, *, token="", origin=ORIGIN, method=None, accept=""):
+        path = urlsplit(uri)
+        body = urlencode(data).encode() if data is not None else b""
+        seen = {}
+        def start(status, headers):
+            seen.update(status=int(status[:3]), headers=dict(headers))
+        result = b"".join(self.app({
+            "PATH_INFO": path.path, "QUERY_STRING": path.query, "HTTP_ACCEPT": accept,
+            "HTTP_AUTHORIZATION": "Bearer " + token, "HTTP_ORIGIN": origin,
+            "REQUEST_METHOD": method or ("GET" if data is None else "POST"),
+            "CONTENT_TYPE": "application/x-www-form-urlencoded",
+            "CONTENT_LENGTH": str(len(body)), "wsgi.input": BytesIO(body),
+        }, start))
+        self.assertIn("no-store", seen["headers"]["Cache-Control"])
+        if result and "application/json" in seen["headers"]["Content-Type"]:
+            result = json.loads(result)
+        else:
+            result = result.decode()
+        return seen["status"], result
+
+    def test_on_site_editor_and_sign_in_methods(self):
+        status, html = self.request("/api/contribute?_ci_route=editor")
+        self.assertEqual(status, 200)
+        for option in ("Continue with Google", "Continue with GitHub", "Continue with Microsoft", "Email me a code"):
+            self.assertIn(option, html)
+        self.assertIn('value="' + TERMS_VERSION + '"', html)
+        self.assertNotIn("Demo contact", html)
+        self.assertEqual(self.request("/contribute/status"), (200, {"ready": True}))
+        self.assertEqual(self.request("/contribute/mine", method="HEAD"), (200, ""))
+
+    def test_signed_out_read_only_and_ownership(self):
+        self.assertEqual(self.request("/contribute", self.payload)[0], 401)
+        self.assertEqual(self.request("/contribute", self.payload, token="first", origin="https://example.net")[0], 403)
+        status, result = self.request("/contribute", self.payload, token="first")
+        self.assertEqual(status, 201)
+        identity = result["id"]
+        # New worker instances see the same durable data.
+        self.app.store = Store(str(self.database), sqlite=True)
+        status, html = self.request(f"/api/contribute?_ci_route=listing&_ci_id={identity}")
+        self.assertEqual(status, 200)
+        self.assertIn("Test transit guide", html)
+        self.assertIn("What you could build", html)
+        self.assertIn("Cite this listing", html)
+        self.assertNotIn("user_first", html)
+        self.assertNotIn("creator@example.org", html)
+        self.assertIn("Test transit guide", self.request("/contribute/listings")[1])
+        self.assertEqual(self.request("/contribute/history", token="second")[1]["items"], [])
+        self.assertEqual(self.request(f"/contribute/owned/{identity}", token="second")[0], 404)
+        self.assertEqual(self.request("/contribute/unpublish", {"id": identity}, token="second")[0], 404)
+
+    def test_verified_contact_withdrawal_and_stale_revision(self):
+        opt_in = dict(self.payload, contactMode="verified", contactConsent="yes", contactAddress="creator@example.org")
+        self.assertEqual(self.request("/contribute", dict(opt_in, contactAddress="wrong@example.org"), token="first")[0], 422)
+        self.assertEqual(self.request("/contribute", opt_in, token="second")[0], 422)
+        result = self.request("/contribute", opt_in, token="first")[1]
+        identity = result["id"]
+        path = "/contribute/listing/" + identity
+        self.assertIn("mailto:creator@example.org", self.request(path)[1])
+        self.assertEqual(self.request("/contribute/hide-email", {"id": identity}, token="first")[0], 200)
+        self.assertNotIn("creator@example.org", self.request(path)[1])
+        self.assertEqual(self.request("/contribute", dict(opt_in, edit=identity, revision="1"), token="first")[0], 409)
+        self.assertEqual(self.request("/contribute/unpublish", {"id": identity}, token="first")[0], 200)
+        self.assertEqual(self.request(path)[0], 404)
+        self.assertNotIn("Test transit guide", self.request("/contribute/listings")[1])
+
+    def test_term_version_duplicates_and_private_reports(self):
+        self.assertEqual(self.request("/contribute", dict(self.payload, terms="old"), token="first")[0], 422)
+        self.assertEqual(self.request("/contribute", dict(self.payload, contactMode="demo"), token="first")[0], 422)
+        identity = self.request("/contribute", self.payload, token="first")[1]["id"]
+        self.assertEqual(self.request("/contribute", self.payload, token="second")[0], 409)
+        report = dict(id=identity, reason="rights", detail="Please check the owner attribution.", reply="reporter@example.org")
+        status, html = self.request("/contribute/report", report, accept="text/html")
+        self.assertEqual(status, 200)
+        self.assertIn("Report received", html)
+        self.assertNotIn(report["reply"], html)
+        self.assertEqual(self.request("/contribute/report", report)[0], 200)
+        with self.store.transaction() as db:
+            saved, = db("SELECT reply_to FROM ci_reports").fetchall()
+        self.assertEqual(saved["reply_to"], report["reply"])
+        self.assertIn("Contact Common Indices", self.request("/contribute/notice")[1])
+
+    def test_environment_or_origin_cannot_be_selected_by_request(self):
+        self.assertEqual(release_origin({"HTTP_HOST": "commonindices.com"},
+                                       {"VERCEL_ENV": "production"}), "https://commonindices.com")
+        self.assertIsNone(release_origin({"HTTP_HOST": "example.org"},
+                                         {"VERCEL_ENV": "production"}))
+        self.assertIsNone(release_origin({"HTTP_HOST": "work.vercel.app"},
+                                         {"VERCEL_ENV": "preview"}))

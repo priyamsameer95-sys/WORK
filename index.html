@@ -613,9 +613,9 @@ td:first-child {
 <link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>
 <body class="start">
 <nav class="home-nav" aria-label="Contributions">
-  <a href="https://github.com/priyamsameer95-sys/WORK/issues/new?title=Suggest%20an%20index&amp;body=Name%20of%20API%20or%20dataset%3A%20%0AProvider%20and%20public%20URL%3A%20%0AWhat%20it%20helps%20people%20do%3A%20%0AAccess%20requirements%3A%20" rel="noreferrer" title="Suggest an API or dataset on GitHub">Contribute<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <a href="/contribute">Contribute</a>
 </nav>
-<noscript><style>body.start :is(main,.home-footer,.home-nav){display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p><nav class="noJS" aria-label="Catalog resources"><a href="/directory/sources">Sources and coverage</a> · <a href="/catalog/index.json">Catalog manifest (JSON)</a> · <a href="/catalog/schema.json">Record schema (JSON)</a> · <a href="https://github.com/priyamsameer95-sys/WORK/issues/new">Contribute on GitHub</a></nav></noscript><main>
+<noscript><style>body.start :is(main,.home-footer,.home-nav){display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p><nav class="noJS" aria-label="Catalog resources"><a href="/directory/sources">Sources and coverage</a> · <a href="/catalog/index.json">Catalog manifest (JSON)</a> · <a href="/catalog/schema.json">Record schema (JSON)</a> · <a href="/contribute">Contribute</a></nav></noscript><main>
 <div id="dock">
 
 <div class="home-intro">
@@ -656,7 +656,7 @@ td:first-child {
   <button type="button" data-query="groundwater in India">Groundwater in India</button>
 </div>
 
-<nav class="result-tools" aria-label="Page tools"><a href="https://github.com/priyamsameer95-sys/WORK/issues/new?title=Suggest%20an%20index&amp;body=Name%20of%20API%20or%20dataset%3A%20%0AProvider%20and%20public%20URL%3A%20%0AWhat%20it%20helps%20people%20do%3A%20%0AAccess%20requirements%3A%20" rel="noreferrer" title="Suggest an API or dataset on GitHub">Contribute<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="pageMenu" type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>
+<nav class="result-tools" aria-label="Page tools"><a href="/contribute">Contribute</a><button id="pageMenu" type="button" data-home-panel="menu" aria-haspopup="dialog">Menu</button></nav>
 </div>
 <div id="announce" role="status" class="sr" aria-live="polite" aria-atomic="true"></div>
 <section id="results" aria-label="Search results" tabindex="-1" hidden></section>
@@ -4272,7 +4272,7 @@ function coveragePanel(){
       html='<div class="packList">'+visit('#','Home','Start over with an empty search')+
         visit(tabURL('apis'),'APIs')+visit(tabURL('datasets'),'Datasets')+visit(tabURL('countries'),'Countries')+
         visit(tabURL('explore'),'Explore')+visit(tabURL('explore',true),'Reviewed guides')+
-        (contribution?visit(contribution.href,'Contribute on GitHub'):'')+'</div>';
+        (contribution?visit(contribution.href,'Contribute'):'')+'</div>';
     }else return;
     body.innerHTML=html;
     dialog.removeAttribute('data-navigate');

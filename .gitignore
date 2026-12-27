@@ -17,3 +17,6 @@ target/
 /node_modules/
 
 /catalog_runtime/
+
+# Local contribution test storage
+/contributions/*.sqlite3*
