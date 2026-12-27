@@ -24,8 +24,13 @@ const firstLoad = (() => {
     work.catch(()=>{ if (pending.get(hash)===work) pending.delete(hash); });
     return work;
   }
-  let started=false;
-  function start() {
+  let started=false,early;
+  function snapshot(raw) {
+    if(!raw || !assets.manifest)return;
+    const term=raw.trim().toLowerCase().replace(/\s+/g,' ');
+    return Object.hasOwn(assets.manifest,term) ? assets.manifest[term] : undefined;
+  }
+  function start(input) {
     if (started) return;
     started=true;
     for (const url of assets.scripts) {
@@ -35,15 +40,23 @@ const firstLoad = (() => {
       link.href=url;
       document.head.append(link);
     }
-    for (const hash of [assets.metadata,...assets.rows]) read(hash).catch(()=>{});
-    read(assets.labels,'bytes').catch(()=>{});
+    read(assets.metadata).catch(()=>{});
+    const selected=!route.has('view') && !route.has('literal') && !library && snapshot(route.get('q')||input);
+    if(selected){
+      early=Promise.all([read(selected,'bytes'),read(assets.outline)]);
+      early.catch(()=>{});
+    }else{
+      for (const hash of assets.rows) read(hash).catch(()=>{});
+      read(assets.labels,'bytes').catch(()=>{});
+    }
   }
   const route=new URLSearchParams(location.hash.slice(1));
-  if (route.get('q') || route.has('view') || route.has('tab') || new URLSearchParams(location.search).has('library')) {
+  const library=new URLSearchParams(location.search).has('library');
+  if (route.get('q') || route.has('view') || route.has('tab') || library) {
     start();
-    if (!route.has('view') && !route.has('try') && route.get('tab')!=='apis' && !route.has('literal')) {
+    if (!early && !route.has('view') && !route.has('try') && route.get('tab')!=='apis' && !route.has('literal')) {
       hostedDatasets.warm(route.get('q'));
     }
   }
-  return {start,read};
+  return {start,read,snapshot,get early(){return early;}};
 })();

@@ -198,6 +198,9 @@ def write_site():
                 shutil.copyfile(source, target)
             else:
                 target.write_bytes(source)
+        if (fresh/"index.html").is_file():
+            from ranked_search import publish_ranked
+            publish_ranked(fresh)
         build_pack(fresh, fresh_runtime / "catalog.pack")
         if (fresh/"catalog/index.json").is_file():
             from release_assets import restore_assets, verify_discovery_files

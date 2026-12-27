@@ -68,7 +68,7 @@ const hostedDatasets = (() => {
   function start() {
     if (started) return;
     started = true;
-    if (typeof firstLoad !== 'undefined') firstLoad.start();
+    if (typeof firstLoad !== 'undefined') firstLoad.start(field.value);
     for (const name of ['preview', 'search']) {
       const script = document.createElement('script');
       script.async = false;
@@ -94,7 +94,8 @@ const hostedDatasets = (() => {
     message.textContent = 'Loading the search index…';
     message.hidden = false;
     start();
-    if (button?.id === 'go' || button?.dataset.query) hostedDatasets.warm(field.value);
+    if ((button?.id === 'go' || button?.dataset.query) &&
+        (typeof firstLoad==='undefined' || !firstLoad.snapshot(field.value))) hostedDatasets.warm(field.value);
   }
 
   form.addEventListener('submit', event => {
