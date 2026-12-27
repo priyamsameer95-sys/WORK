@@ -72,6 +72,23 @@ class ContributionIntegration(TestCase):
         status, html = self.request("/contribute?ci_auth=start")
         self.assertEqual(status, 200)
         self.assertIn('data-proxy="https://commonindices.com/auth"', html)
+        directives = dict(entry.split(" ", 1) for entry in self.headers["Content-Security-Policy"].split("; "))
+        for field in ("script-src", "frame-src"):
+            self.assertIn("https://*.protect.clerk.com", directives[field].split())
+        self.assertIn("https://*.protect.clerk.com:*", directives["connect-src"].split())
+        self.assertEqual(directives["worker-src"], "'self' blob:")
+        self.assertNotIn("'unsafe-inline'", directives["script-src"])
+
+    def test_directory_is_public_but_account_data_requires_sign_in(self):
+        status, html = self.request("/contribute/listings")
+        self.assertEqual(status, 200)
+        self.assertIn("No community listings yet", html)
+        self.assertIn('href="/contribute">Add a listing', html)
+        self.assertIn('href="/browse"', html)
+        self.assertIn('id="logout"', html)
+        self.assertNotIn('id="editor"', html)
+        self.assertEqual(self.request("/contribute/history")[0], 401)
+        self.assertEqual(self.request("/contribute/check", {"url": self.payload["url"], "kind":"API"})[0], 401)
 
     def test_on_site_editor_and_sign_in_methods(self):
         status, html = self.request("/api/contribute?_ci_route=editor")

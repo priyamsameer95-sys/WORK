@@ -137,14 +137,25 @@ main:has(#auth:not([hidden])){max-width:420px}
 #auth h1{font-size:clamp(31px,4vw,38px)}
 .providers{display:grid;gap:10px}
 .providers button,#account button{display:flex;align-items:center;gap:10px;background:white;border:1px solid #9da5af;color:inherit;cursor:pointer;font:550 15px Inter,system-ui}
-.providers button{position:relative;justify-content:center;padding:12px 34px;min-height:48px}
+.providers button{position:relative;justify-content:center;padding:12px 34px;min-height:52px}
 .providers svg{position:absolute;left:16px;width:19px;height:19px}
 .providers button:hover,#account button:hover,#accountPanel a:hover{background:#f5f6f7;border-color:var(--ink)}
 .or{display:flex;gap:16px;align-items:center;margin:16px 0;color:var(--mute);font-size:14px}
 .or:before,.or:after{content:'';flex:1;height:1px;background:var(--line)}
 #auth label{margin-top:0}
 #auth .primary{width:100%;margin:12px 0 6px}
-#authOptions small{font-size:13px}
+#authOptions small{font-size:14px;margin-top:18px;line-height:1.6}
+#authOptions .providers:not(:has(button:not([hidden]) ~ button:not([hidden]))) button{background:var(--ink);color:white;border-color:var(--ink)}
+#authOptions .providers:not(:has(button:not([hidden]) ~ button:not([hidden]))) button:hover{background:#30343a}
+#authOptions .providers button#githubSignIn svg{fill:currentColor}
+#logout{padding:10px 0;font-size:14px}
+#logoutError:not(:empty){max-width:680px;margin:14px auto;padding:12px 18px;font-size:14px;color:#921e13}
+.emptyListings{border-top:1px solid var(--line);margin-top:36px;padding-top:22px}
+.emptyListings h2{font-size:24px}
+.emptyListings p{max-width:56ch;margin-bottom:22px}
+.emptyListings a{display:inline-block;margin:0 20px 12px 0;font-size:15px}
+header nav{flex-wrap:wrap}
+@media(max-width:730px){header{flex-wrap:wrap}header nav{gap:14px}header:has(#account:not([hidden])) nav{width:100%;justify-content:flex-start}#account{margin-left:auto}}
 #auth input#signinCode{font:500 23px JetBrains,monospace;letter-spacing:.25em;text-align:center}
 #codeEntry .row{margin-top:9px}
 #codeEntry .link{padding:8px 0}
@@ -159,7 +170,6 @@ main:has(#auth:not([hidden])) footer{margin-top:15px}
 #accountPanel .who{padding:10px 12px 14px;margin-bottom:4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .who small{margin-top:2px}
 #accountPanel a,#accountPanel button{display:block;text-align:left;padding:13px 12px;width:100%;border:0;text-decoration:none;font:500 15px Inter,system-ui}
-#logoutError:not(:empty){font-size:14px;margin:10px}
 @media(max-width:580px){
   #accountOpen{padding:7px 9px;font-size:14px;gap:6px}
   nav:has(#account:not([hidden])) #mine{display:none}

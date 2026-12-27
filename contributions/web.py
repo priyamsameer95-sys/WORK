@@ -42,22 +42,29 @@ def response(data, status=200):
     return status, "application/json; charset=utf-8", json.dumps(data, ensure_ascii=False).encode()
 
 
-@lru_cache(maxsize=6)
+@lru_cache(maxsize=10)
 def template(name):
     return (ROOT / name).read_text(encoding="utf-8")
 
 
-def page(title, body, *, citations=False, canonical=""):
+def page(title, body, *, citations=False, canonical="", auth=None):
     assets = '<link rel="stylesheet" href="/citations.css"><script defer src="/citations.js"></script>' if citations else ""
     reference = f'<link rel="canonical" href="{SITE}{escape(canonical, quote=True)}">' if canonical else ""
+    session = ""
+    header = '<header><a class="brand" href="/">Common Indices</a><a href="/contribute">Contribute</a></header>'
+    if auth:
+        session = (f' data-issuer="{escape(auth.issuer, quote=True)}" data-key="{escape(auth.key, quote=True)}"'
+                   f' data-proxy="{escape(getattr(auth, "proxy_url", ""), quote=True)}"')
+        assets += '<script defer src="/contribute/auth.js"></script><script defer src="/contribute/client.js"></script>'
+        header = template("header.html")
+        if not canonical:
+            header = header.replace('href="/contribute/listings">Community listings', 'href="/contribute">Contribute')
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"{session}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,follow"><title>{escape(title)} · Common Indices</title>
 <link rel="stylesheet" href="/contribute/style.css">{reference}{assets}</head><body>
-<header><a class="brand" href="/">Common Indices</a><nav aria-label="Contributions">
-<a href="/contribute/listings">Community listings</a><a href="/contribute/mine">My listings</a></nav></header>
-<main>{body}</main><footer><a href="/contribute">Contribute</a>
- · <a href="/contribute/terms">Terms</a> · <a href="/contribute/notice">Privacy and contact</a></footer></body></html>"""
+{header}
+<main>{body}<footer><a href="/contribute/terms">Contributor terms</a> · <a href="/contribute/notice">Privacy and contact</a></footer></main></body></html>"""
 
 
 def report_form(identity=None):
@@ -82,7 +89,7 @@ maxlength="500" rows="4" placeholder="Describe the issue. Leave out credentials 
 <div class="actions"><button class="primary">Send report</button></div></form>"""
 
 
-def listing_page(item, path):
+def listing_page(item, path, auth=None):
     from citations import markup, references, work
 
     def section(label, value):
@@ -119,20 +126,24 @@ def listing_page(item, path):
 </article><details class="group" id="reportPanel"><summary>Report a problem</summary>
 {report_form(item['id'])}</details>
 <div class="actions"><a href="/contribute">Add a listing</a><a href="/contribute/mine">Manage my listings</a></div>"""
-    return page(item["name"], content, citations=True, canonical=path)
+    return page(item["name"], content, citations=True, canonical=path, auth=auth)
 
 
-def listing_index(items, next_page):
+def listing_index(items, next_page, auth=None):
     cards = "".join(
         f'<article class="listingCard"><div class="meta">{escape(item["kind"])} · {escape(item["access"])}</div>'
         f'<h2><a href="/contribute/listing/{item["id"]}">{escape(item["name"])}</a></h2>'
         f'<div class="byline">{escape(item["provider"])}</div><p>{escape(item["description"])}</p></article>'
         for item in items
-    ) or "<p>Published community listings will appear here.</p>"
+    ) or """<section class="emptyListings"><h2>No community listings yet</h2>
+<p>Share an API or dataset you use. Include a public link, an example and what someone could build with it.</p>
+<a class="primary" href="/contribute">Add a listing</a>
+<a href="/browse">Browse the full catalog</a></section>"""
     older = f'<div class="actions"><a href="?before={next_page}">Older listings →</a></div>' if next_page else ""
+    create = '<div class="actions"><a class="primary" href="/contribute">Add a listing</a></div>' if items else ""
     return page("Community listings", f"""<h1>Community listings</h1>
-<p>APIs and datasets shared by their creators and the Common Indices community.</p>
-<div class="actions"><a class="primary" href="/contribute">Add a listing</a></div>{cards}{older}""")
+<p>APIs and datasets shared by creators and other contributors.</p>
+{create}{cards}{older}""", auth=auth)
 
 
 def release_origin(environ, settings):
@@ -176,6 +187,7 @@ class ContributionApp:
 <div class="actions"><a href="/contribute/listings">Browse community listings</a><a href="/browse">Browse the catalog</a></div>"""), 503)
             content = template("form.html").replace("$terms", TERMS_VERSION)
             html = Template(template("page.html")).substitute(
+                header=template("header.html"),
                 issuer=escape(self.auth.issuer, quote=True), key=escape(self.auth.key, quote=True),
                 proxy=escape(getattr(self.auth, "proxy_url", ""), quote=True),
                 content=content, preview=('<div class="local">Test environment <span>Use fictional listing data</span></div>'
@@ -190,13 +202,13 @@ class ContributionApp:
             item = self.store.one(int(match[2]))
             if match[1] == "public":
                 return response({"item": item}) if item else error("This listing is unavailable.", 404)
-            return response(listing_page(item, path)) if item else response(
+            return response(listing_page(item, path, self.auth)) if item else response(
                 page("Listing unavailable", '<h1>Listing unavailable</h1><a href="/contribute/listings">Browse community listings</a>'), 404)
         before = number(params.get("before")) if "before" in params else FIRST
         if before is None:
             return error("Invalid page cursor.", 400)
         if path == "/contribute/listings":
-            return response(listing_index(*self.store.page(before)))
+            return response(listing_index(*self.store.page(before), auth=self.auth))
         owner = self._identify(environ, origin)
         if not owner:
             return error("Please sign in again.", 401)
@@ -305,10 +317,13 @@ class ContributionApp:
             status, mime, body = error("The service is temporarily unavailable. Please try again.", 503)
         issuer = self.auth.issuer if self.auth else ""
         external = f" {issuer}" if issuer and not getattr(self.auth, "proxy_url", "") else ""
-        csp = (f"default-src 'self'; script-src 'self'{external} https://challenges.cloudflare.com; "
+        # Clerk Protect verifies browser registrations with a worker, a frame
+        # and connections to its protection hosts on multiple TLS ports.
+        protection = " https://*.protect.clerk.com"
+        csp = (f"default-src 'self'; script-src 'self'{external}{protection} https://challenges.cloudflare.com; "
                f"style-src 'self' 'unsafe-inline'{external}; img-src 'self' data: https:; "
-               f"connect-src 'self'{external} https://clerk-telemetry.com https://challenges.cloudflare.com; "
-               f"frame-src 'self'{external} https://challenges.cloudflare.com; "
+               f"connect-src 'self'{external}{protection}:* https://clerk-telemetry.com https://challenges.cloudflare.com; "
+               f"frame-src 'self'{external}{protection} https://challenges.cloudflare.com; worker-src 'self' blob:; "
                "frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'")
         headers = [("Content-Type", mime), ("Content-Length", str(len(body))),
                    ("Cache-Control", "private, no-store"), ("X-Robots-Tag", "noindex, follow"),

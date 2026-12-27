@@ -3,14 +3,13 @@
 const get = id => document.getElementById(id)
 const text = (id, value) => { get(id).textContent = value }
 const form = get('listing')
-const route = location.pathname
+const route = location.pathname.replace(/\/$/, '')
 const edit = new URLSearchParams(location.search).get('edit')
 const editable = ['kind','url','role','name','provider','endpoint','method','identifier',
                   'access','description','build','notes','display']
 const values = () => Object.fromEntries(new FormData(form))
 let owner
 let contactRequest = 0
-let unavailable = false
 let verifiedAddress = ''
 
 function add(parent, tag, value, className = '') {
@@ -54,8 +53,8 @@ function script(file, key) {
   })
 }
 async function identify() {
-  await script('ui@1/dist/ui.browser.js')
-  await script('clerk-js@6/dist/clerk.browser.js', document.documentElement.dataset.key)
+  await Promise.all([script('ui@1/dist/ui.browser.js'),
+    script('clerk-js@6/dist/clerk.browser.js', document.documentElement.dataset.key)])
   const clerk = window.Clerk
   await clerk.load({
     ...(loginProxy ? {proxyUrl: loginProxy} : {}),
@@ -73,13 +72,20 @@ async function identify() {
     if (user?.id === owner) return
     // Clerk emits an empty session before sign-out finishes. Navigating here
     // can abort revocation. Hide the old account and let Clerk redirect.
-    get('editor').hidden = get('library').hidden = true
+    if (form) {
+      get('editor').hidden = get('library').hidden = true
+      form.reset()
+      get('preview').replaceChildren()
+      get('history').replaceChildren()
+    }
     closeAccount()
     owner = null
     contactRequest++
     verifiedAddress = ''
-    text('loading', 'Your session has changed. ')
-    add(get('loading'), 'a', 'Return to the editor').href = '/contribute'
+    if (form) {
+      text('loading', 'You’re signed out. ')
+      add(get('loading'), 'a', 'Sign in again').href = '/contribute'
+    }
   })
 }
 function signIn(mode) {
@@ -279,7 +285,7 @@ function saveDraft(step) {
 function validate(step) {
   const panel = get(['source','details','publish'][step])
   for (const input of panel.querySelectorAll('input,textarea,select')) {
-    if (input.disabled || (!owner && ['authority','terms'].includes(input.id))) continue
+    if (input.disabled) continue
     if (input.type !== 'checkbox' && input.type !== 'radio') input.value = input.value.trim()
     input.setCustomValidity('')
     if (input.value && input.minLength > 0 && input.value.length < input.minLength) {
@@ -325,8 +331,6 @@ async function editor() {
     step = index
     labels()
     get('terms').checked = get('authority').checked = get('contact').checked = false
-    get('consents').hidden = !owner
-    get('signedOut').hidden = !!owner
     panels.forEach((id, i) => {
       get(id).hidden = step !== i
       const marker = get('steps').children[i]
@@ -335,15 +339,13 @@ async function editor() {
       else marker.removeAttribute('aria-current')
     })
     const kind = form.elements.kind.value === 'API' ? 'API' : 'dataset'
-    const action = unavailable ? 'Retry sign-in' : !owner ? 'Sign in to publish' : original?.status === 'Published' ? 'Publish changes' : 'Publish listing'
+    const action = original?.status === 'Published' ? 'Publish changes' : 'Publish listing'
     text('title', [edit ? 'Edit listing' : 'Add a listing', 'Describe the ' + kind, 'Preview your listing'][step])
     text('intro', [
-      owner ? 'Help someone decide what to build. Your listing appears immediately after automated checks.'
-        : 'Help someone decide what to build. Preview before signing in, then publish immediately after automated checks.',
+      'Help someone decide what to build. Your listing appears immediately after automated checks.',
       'Give a real use case and one concrete idea someone could build. Be specific about access and limits.',
       'This is what readers will see. Choose your public credit below. There’s no approval queue.'
     ][step])
-    if (unavailable) text('signedOut', 'Sign-in is unavailable. You can preview now and retry when connected.')
     text('next', ['Continue', 'Preview listing', action][step])
     text('back', step === 2 ? 'Edit details' : 'Back')
     text('error', '')
@@ -390,21 +392,13 @@ async function editor() {
       }
     }
     if (!validate(step)) return
-    if (step === 2 && !owner) {
-      if (unavailable) { location.reload(); return }
-      if (!saveDraft(step)) {
-        text('error', 'Couldn’t save a draft for sign-in. Remove credentials and email addresses, and allow storage in this tab.')
-        return
-      }
-      signIn()
-      return
-    }
+    if (!owner) return location.replace('/contribute')
     const next = get('next')
     const label = next.textContent
     busy = next.disabled = get('back').disabled = true
     text('error', '')
     try {
-      if (step === 0 && owner) {
+      if (step === 0) {
         next.textContent = 'Checking link…'
         const data = new URLSearchParams({kind:form.elements.kind.value, url:get('url').value})
         get('source').disabled = true
@@ -444,25 +438,29 @@ async function editor() {
 }
 
 async function start() {
-  text('loading', 'Opening Common Indices…')
+  // Public listings are server rendered. Never block them on identity services.
+  if (!form) {
+    try { await identify() } catch {}
+    return
+  }
+  text('loading', 'Checking your sign-in…')
   const mode = new URLSearchParams(location.search).get('ci_auth')
   try { await identify() } catch {
-    if (route !== '/contribute' || edit || mode) throw Error('Sign-in couldn’t load. Check your connection and reload.')
-    unavailable = true
+    text('loading', 'Sign-in couldn’t load. ')
+    add(get('loading'), 'a', 'Try again').href = route
+    return
   }
   text('loading', '')
-  if (mode === 'callback') return signIn(mode)
-  if (!unavailable && window.Clerk.session?.currentTask) return signIn('secure')
-  if (!owner && !unavailable && (route === '/contribute/mine' || edit || mode === 'start' || mode === 'secure' || location.hash.startsWith('#/'))) {
-    return signIn(mode)
-  }
+  if (mode === 'callback' && !owner) return signIn(mode)
+  if (window.Clerk.session?.currentTask) return signIn('secure')
+  if (!owner) return signIn(mode)
   if (route === '/contribute/mine') return library()
-  if (!owner && !unavailable) {
-    get('mine').href = '/contribute?ci_auth=start'
-    text('mine', 'Sign in')
-  }
   return editor()
 }
 
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload() })
-start().catch(error => text('loading', error.message))
+start().catch(error => {
+  if (!get('loading')) return
+  text('loading', error.message + ' ')
+  add(get('loading'), 'a', 'Try again').href = route
+})

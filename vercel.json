@@ -13,7 +13,7 @@
     },
     "api/contribute.py": {
       "excludeFiles": "{dist/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/test_*.py,contributions/test_*.cjs,contributions/.env*,contributions/*.sqlite*}",
-      "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,form.html,terms.html,notice.html}",
+      "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,header.html,form.html,terms.html,notice.html}",
       "maxDuration": 20
     }
   },

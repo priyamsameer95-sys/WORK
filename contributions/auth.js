@@ -9,13 +9,14 @@ const contributorAuth = (() => {
     const trigger = el('accountOpen')
     const panel = el('accountPanel')
     el('account').hidden = false
+    el('logout').hidden = false
+    el('mine').hidden = false
     function toggle(open) {
       trigger.setAttribute('aria-expanded', String(open))
       panel.hidden = !open
       const user = open && clerk.user
       message('accountName', user ? user.fullName || user.username || 'Your account' : '')
       message('accountAddress', user ? user.primaryEmailAddress?.emailAddress || '' : '')
-      message('logoutError', '')
     }
     trigger.onclick = () => toggle(panel.hidden)
     document.addEventListener('click', event => {
@@ -32,17 +33,23 @@ const contributorAuth = (() => {
       clerk.openUserProfile()
     }
     el('logout').onclick = async () => {
+      toggle(false)
+      message('logoutError', '')
       el('logout').disabled = true
+      message('logout', 'Signing out…')
       try {
         await clerk.signOut({redirectUrl: location.origin + '/contribute'})
       } catch {
         message('logoutError', 'Couldn’t sign out. Please try again.')
+        message('logout', 'Sign out')
         el('logout').disabled = false
       }
     }
     return () => {
       toggle(false)
       el('account').hidden = true
+      el('logout').hidden = true
+      el('mine').hidden = true
     }
   }
 
@@ -52,7 +59,7 @@ const contributorAuth = (() => {
     if (code === 'verification_expired') return 'That code expired. Request a new code.'
     if (code === 'form_identifier_invalid' || code === 'form_param_format_invalid') return 'Check your email address and try again.'
     if (error.status === 429 || code === 'too_many_requests') return 'Too many attempts. Wait a few minutes before trying again.'
-    return 'We couldn’t complete sign-in. Try again or use another sign-in option.'
+    return 'We couldn’t complete sign-in. Please try again.'
   }
 
   // Only use the two known editor routes. Never accept a return URL from the query string.
@@ -61,14 +68,10 @@ const contributorAuth = (() => {
     const destination = location.origin + route + (edit ? '?edit=' + encodeURIComponent(edit)
       : manage ? '' : '?resume=1')
     const authURL = mode => destination + (destination.includes('?') ? '&' : '?') + 'ci_auth=' + mode
-    const title = manage ? 'Manage your listings' : mode === 'start' ? 'Sign in to Common Indices' : 'Finish your listing'
+    const title = manage ? 'Sign in to manage your listings' : 'Sign in to contribute'
     const intro = manage ? 'Sign in with the account you used to publish on Common Indices.'
-      : mode === 'start' ? 'Create, publish and manage your API and dataset listings.'
-      : 'Sign in to publish on Common Indices. Your draft is saved in this tab.'
-    if (!manage) {
-      el('mine').href = '/contribute/mine'
-      message('mine', 'My listings')
-    }
+      : 'Publish an API or dataset and manage your listings in one place.'
+    el('mine').hidden = true
     const providers = {google: 'Google', github: 'GitHub', microsoft: 'Microsoft'}
     const controls = ['sendCode', 'verifyCode', 'changeEmail', 'resendCode', 'secureSignIn',
       'signinEmail', 'signinCode', ...Object.keys(providers).map(key => key + 'SignIn')]
@@ -79,16 +82,10 @@ const contributorAuth = (() => {
     const code = el('signinCode')
     el('auth').hidden = false
     el('editor').hidden = el('library').hidden = true
-    if (manage) {
-      el('mine').href = '/contribute'
-      message('mine', 'Contribute')
-      message('authBack', 'Back to Common Indices')
-      el('authBack').href = '/'
-    }
     function view(step, heading, copy) {
       el('authOptions').hidden = step !== 'options'
       el('codeEntry').hidden = step !== 'code'
-      el('secureSignIn').hidden = step === 'secure' || step === 'callback'
+      el('secureSignIn').hidden = !!document.documentElement.dataset.proxy || step === 'secure' || step === 'callback'
       message('authTitle', heading)
       message('authIntro', copy)
       message('authProgress', '')
@@ -154,7 +151,6 @@ const contributorAuth = (() => {
     const useFullEmail = !!document.documentElement.dataset.proxy
     el('emailEntry').hidden = useFullEmail
     el('providerDivider').hidden = !hasSocial || useFullEmail
-    if (useFullEmail) message('secureSignIn', 'Other sign-in options')
 
     async function sendCode(resend) {
       if (!resend) {
@@ -212,9 +208,11 @@ const contributorAuth = (() => {
       return clerk.handleRedirectCallback({
         signInUrl: authURL('secure'), signUpUrl: authURL('secure') + '#/create',
         signInForceRedirectUrl: destination, signUpForceRedirectUrl: destination
-      }).catch(() => {
+      }).catch(error => {
         options()
-        message('authError', 'Sign-in didn’t finish. Choose a method to try again.')
+        const blocked = error?.errors?.some(e => e.code === 'action_blocked')
+        message('authError', blocked ? 'Browser verification didn’t finish. Allow the security check, then try again.'
+          : 'Sign-in didn’t finish. Please try again.')
       })
     }
     if (mode === 'secure' || location.hash.startsWith('#/') || (useFullEmail && !hasSocial)) return secure()

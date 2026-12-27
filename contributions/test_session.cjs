@@ -6,7 +6,7 @@ const vm = require('node:vm')
 const read = file => fs.readFileSync(__dirname + '/' + file, 'utf8')
 const auth = read('auth.js')
 const client = read('client.js')
-const markup = read('page.html').replace('$content', read('form.html'))
+const markup = read('page.html').replace('$header', read('header.html')).replace('$content', read('form.html'))
 const origin = 'http://localhost:8786'
 const dashboard = origin + '/contribute/mine'
 const email = 'author@example.test'
@@ -17,7 +17,7 @@ const response = name => ({
 })
 
 async function openPage({path = '/contribute/mine', signedIn = false, fetch = async () => response(),
-                         proxy = '',
+                         proxy = '', scriptFailure = false, publicPage = false,
                          strategies = ['oauth_google', 'oauth_github', 'oauth_microsoft'],
                          callbackError, currentTask = null} = {}) {
   let listener, timer
@@ -25,16 +25,17 @@ async function openPage({path = '/contribute/mine', signedIn = false, fetch = as
   const nav = []
   const elements = new Map()
   const element = () => ({
-    dataset: {}, value: '', append() {}, replaceChildren() {}, focus() {}, select() {},
+    dataset: {}, value: '', append() {}, replaceChildren() {}, focus() {}, select() {}, reset() {},
     setAttribute(name, value) { this[name] = value }
   })
-  for (const [tag, id] of markup.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)) {
+  const page = publicPage ? read('header.html') : markup
+  for (const [tag, id] of page.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)) {
     elements.set(id, {...element(), hidden: /\bhidden\b/.test(tag)})
   }
   const get = id => elements.get(id)
   const document = {
     documentElement: {dataset:{issuer:'https://test.clerk.accounts.dev', key:'pk_test_example', proxy}},
-    head: {append(tag) { (calls.scripts ??= []).push(tag); tag.onload() }},
+    head: {append(tag) { (calls.scripts ??= []).push(tag); scriptFailure ? tag.onerror() : tag.onload() }},
     getElementById: get, createElement: element, addEventListener() {}
   }
   const user = {id:'user_A', fullName:'Example Author', primaryEmailAddress:{emailAddress:email}}
@@ -93,6 +94,38 @@ async function openPage({path = '/contribute/mine', signedIn = false, fetch = as
   return {get, nav, done, calls, signOut, sendCode, verify, ...Clerk.client, expireCooldown: () => timer()}
 }
 
+test('Contribute requires sign-in before showing any form, including on direct links', async () => {
+  for (const path of ['/contribute', '/contribute?resume=1', '/contribute?edit=123', '/contribute/mine']) {
+    const {get, done} = await openPage({path, proxy:'https://commonindices.com/auth', strategies:['oauth_github']})
+    await done
+    assert.equal(get('auth').hidden, false)
+    for (const id of ['editor','library','mine','account','logout','secureSignIn','googleSignIn','microsoftSignIn','emailEntry']) {
+      assert.equal(get(id).hidden, true, id)
+    }
+    assert.equal(get('githubSignIn').hidden, false)
+    assert.equal(get('community').hidden, false)
+  }
+})
+
+test('an unavailable identity service cannot open the form or block the public directory', async () => {
+  const {get, done} = await openPage({path:'/contribute', scriptFailure:true})
+  await done
+  assert.equal(get('editor').hidden, true)
+  assert.equal(get('library').hidden, true)
+  assert.match(get('loading').textContent, /couldn’t load/)
+  for (const scriptFailure of [false, true]) {
+    const view = await openPage({path:'/contribute/listings', publicPage:true, scriptFailure, signedIn:true})
+    await view.done
+    assert.equal(view.get('community').hidden, false)
+    assert.equal(view.get('logout').hidden, scriptFailure)
+    assert.equal(view.get('mine').hidden, scriptFailure)
+    if (!scriptFailure) {
+      await view.get('logout').onclick()
+      assert.equal(view.get('logout').hidden, true)
+    }
+  }
+})
+
 test('signed-out dashboard uses the local sign-in screen for all three providers', async () => {
   const {get, calls, done} = await openPage({path:'/contribute/mine?redirect_url=https://outside.example'})
   await done
@@ -117,7 +150,7 @@ test('direct sign-in keeps all provider requests and the draft return on Common 
   assert.ok(calls.scripts.every(s => s.src.startsWith(proxy + '/npm/')))
   assert.equal(calls.scripts[1].dataset.clerkProxyUrl, proxy)
   assert.equal(get('emailEntry').hidden, true)
-  assert.equal(get('authTitle').textContent, 'Sign in to Common Indices')
+  assert.equal(get('authTitle').textContent, 'Sign in to contribute')
   for (const provider of ['google','github','microsoft']) {
     assert.equal(get(provider + 'SignIn').hidden, false)
     await get(provider + 'SignIn').onclick()
@@ -251,11 +284,13 @@ test('sign-out clears the account and hides private views without interrupting t
   const {get, done, calls, nav} = await openPage({signedIn:true})
   await done
   assert.equal(get('library').hidden, false)
+  assert.equal(get('logout').hidden, false)
   get('accountOpen').onclick()
   assert.equal(get('accountAddress').textContent, email)
   await get('logout').onclick()
   assert.equal(get('accountAddress').textContent, '')
   assert.equal(get('account').hidden, true)
+  assert.equal(get('logout').hidden, true)
   assert.equal(get('library').hidden, true)
   assert.equal(get('editor').hidden, true)
   assert.equal(calls.load.afterSignOutUrl, origin + '/contribute')
