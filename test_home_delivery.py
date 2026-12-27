@@ -1,21 +1,72 @@
 """Offline regression tests for the hosted home shell and static catalog entries."""
+import base64
 import gzip
 import hashlib
 import json
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import unittest
 
 from catalog_http import dispatch
 from catalog_records import Catalog, part_asset
 from discovery_pages import home
-from publish import publish_home, with_browse_entries
+from publish import publish_home, shared_fonts, with_browse_entries
+from hosted_search import PAGE_SIZE, detail_blocks, hosted_client, worker_source
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT/'vercel.json').read_text())
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_static_caches_never_match_sessions_or_private_pages(self):
+        rules = [r['source'] for r in CONFIG['headers'] if any(
+            h['key']=='Cache-Control' and 'public' in h['value'] for h in r['headers'])]
+        for path in ['/contribute', '/contribute/history', '/contribute/mine', '/contribute/contact',
+                     '/contribute/check', '/contribute/listings', '/auth/v1/client', '/api/contribute']:
+            self.assertFalse(any(re.fullmatch(rule, path) for rule in rules), path)
+        for path in ['/', '/records/lookup/example.bin', '/directory/guides', '/browse',
+                     '/comparison.js', '/contribute/style.css', '/directory.css']:
+            self.assertTrue(any(re.fullmatch(rule, path) for rule in rules), path)
+
+    def test_common_fonts_reuse_the_home_cache(self):
+        font = ROOT/'fonts/inter.woff2'
+        digest = hashlib.sha256(font.read_bytes()).hexdigest()[:20]
+        for name in ('directory.css', 'contributions/style.css'):
+            text = shared_fonts((ROOT/name).read_text()).decode()
+            self.assertIn('/records/ui/inter-' + digest + '.woff2', text)
+            self.assertNotIn('/fonts/', text)
+
+    def test_hosted_detail_order_and_integrity(self):
+        rows = [[i, "जल"] for i in range(PAGE_SIZE*2+1)]
+        def page(block):
+            return b'"'+base64.b64encode(gzip.compress(json.dumps(block).encode()))+b'",\n'
+        with TemporaryDirectory() as tmp:
+            data = Path(tmp)/'rows.js'
+            data.write_bytes(page(rows[:96])+page(rows[96:]))
+            blocks = list(detail_blocks(data, len(rows)))
+            self.assertEqual(len(blocks), 3)
+            result = []
+            for name, body in blocks:
+                self.assertEqual(name, 'records/'+hashlib.sha256(body).hexdigest()+'.txt')
+                result.extend(json.loads(gzip.decompress(base64.b64decode(body))))
+            self.assertEqual(result, rows)
+            with self.assertRaises(ValueError):
+                list(detail_blocks(data, len(rows)+1))
+
+    def test_online_client_retains_recovery_and_exact_id_paths(self):
+        source = (ROOT/'index.html').read_text().split('<script src="/preview.js"></script><script>')[1]
+        client = hosted_client(source, ['a'*64]).decode()
+        self.assertLess(client.index('await publishedDataset('), client.index('await hostedDatasets.lookup('))
+        self.assertLess(client.index('await hostedDatasets.lookup('), client.index('allSettled([coreLookup('))
+        self.assertIn('const {ids}=await datasetLookup(lookup(typed))', client)
+        self.assertIn('small||(await cache.get(cacheKey))', client)
+        self.assertNotIn('Uint32Array.from({length:n}', client)
+        worker = worker_source(source, '{}')
+        self.assertIn(b'function datasetTerms(', worker)
+        self.assertIn(b'function prepare(', worker)
+        self.assertNotIn(b'/api/v2/search', worker)
+
     def test_home(self):
         source = (ROOT/'index.html').read_text().split('<script id="packed"', 1)[0]
         files = dict(publish_home(home(source), '</body></html>', b'preview', b'search'))

@@ -1,3 +1,52 @@
+// Reuse in-flight and recent lookups on this page only. No search text is
+// persisted or sent to a server. Fall back to the original indexes on error.
+const hostedDatasets = (() => {
+  const source = document.currentScript.dataset.worker;
+  let worker, serial = 0;
+  const pending = new Map(), recent = new Map();
+  function stop() {
+    worker?.terminate();
+    worker = undefined;
+    for (const resolve of pending.values()) resolve(null);
+    pending.clear();
+    recent.clear();
+  }
+  function open() {
+    if (worker) return worker;
+    const client = new Worker(source);
+    client.onerror = stop;
+    client.onmessageerror = stop;
+    client.onmessage = ({data:{n,result}}) => {
+      pending.get(n)?.(result || null);
+      pending.delete(n);
+    };
+    return worker = client;
+  }
+  return {
+    warm(raw) {
+      if (!source || !raw?.trim()) return;
+      try { open().postMessage({raw:raw.trim().slice(0,200)}); } catch { stop(); }
+    },
+    lookup({query,flags}) {
+      if (!source || (flags&2)) return null;
+      const key = JSON.stringify([query,flags]);
+      if (recent.has(key)) return recent.get(key);
+      const work = new Promise(resolve => {
+        const n = ++serial;
+        const timer = setTimeout(stop, 18000);
+        pending.set(n, result => { clearTimeout(timer); resolve(result); });
+        try { open().postMessage({n,query,flags}); } catch { stop(); }
+      });
+      if (recent.size >= 6) recent.delete(recent.keys().next().value);
+      recent.set(key,work);
+      work.then(result => {
+        if ((!result || result.ids.length > 100000) && recent.get(key) === work) recent.delete(key);
+      });
+      return work;
+    }
+  };
+})();
+
 // Keep plain visits light. Both classic scripts share globals, so run them in order.
 (() => {
   const assets = document.currentScript.dataset;
@@ -44,6 +93,7 @@
     message.textContent = 'Loading the search index…';
     message.hidden = false;
     start();
+    if (button?.id === 'go' || button?.dataset.query) hostedDatasets.warm(field.value);
   }
 
   form.addEventListener('submit', event => {
@@ -66,6 +116,13 @@
     start();
   }
   field.addEventListener('input', edit, options);
+  // Start while the pointer approaches a search action, but never on page
+  // load or desktop autofocus. Keep metered and touch visits demand-driven.
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !navigator.connection?.saveData) {
+    for (const target of [form,...document.querySelectorAll('.examples [data-query]')]) {
+      target.addEventListener('pointermove', start, {...options,once:true});
+    }
+  }
   field.addEventListener('pointerdown', start, options);
   field.addEventListener('click', () => {
     if (!pending) pending = field;
@@ -92,6 +149,10 @@
   window.addEventListener('hashchange', start, options);
   if (location.hash.length > 1 || new URLSearchParams(location.search).has('library') || field.value) {
     queue(null);
+    const state = new URLSearchParams(location.hash.slice(1));
+    if (!state.has('view') && !state.has('try') && state.get('tab') !== 'apis' && !state.has('literal')) {
+      hostedDatasets.warm(state.get('q'));
+    }
   } else if (!matchMedia('(pointer:coarse)').matches) {
     field.focus({preventScroll:true});
   }

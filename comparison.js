@@ -65,7 +65,18 @@
     if (!response.ok) throw new Error('Catalog unavailable');
     return response.json();
   }
-  async function lookup(key) {
+  const records = new Map();
+  function lookup(key) {
+    if (records.has(key)) return records.get(key);
+    if (records.size >= 12) records.delete(records.keys().next().value);
+    const request = loadRecord(key).catch(error => {
+      if (records.get(key) === request) records.delete(key);
+      throw error;
+    });
+    records.set(key,request);
+    return request;
+  }
+  async function loadRecord(key) {
     if (!valid.test(key)) throw new Error('Invalid ID');
     const row = await getJSON('/api/v2/records/' + key.replace(':','/'));
     const url = new URL(row.canonicalUrl);
@@ -165,7 +176,7 @@
         } catch {
           if (!signal.aborted) show([], 'Search is unavailable. Try again or choose a guide below.');
         }
-      }, 220);
+      }, 160);
     }
     input.oninput = () => {
       initialKind = '';

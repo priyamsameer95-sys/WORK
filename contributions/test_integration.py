@@ -75,6 +75,9 @@ class ContributionIntegration(TestCase):
         status, html = self.request("/contribute?ci_auth=start")
         self.assertEqual(status, 200)
         self.assertIn('data-proxy="https://commonindices.com/auth"', html)
+        self.assertEqual(html.count('rel="preload" as="script" crossorigin="anonymous"'), 2)
+        self.assertIn('href="/auth/npm/@clerk/clerk-js@6/dist/clerk.browser.js"', html)
+        self.assertIn('href="/auth/npm/@clerk/ui@1/dist/ui.browser.js"', html)
         directives = dict(entry.split(" ", 1) for entry in self.headers["Content-Security-Policy"].split("; "))
         for field in ("script-src", "frame-src"):
             self.assertIn("https://*.protect.clerk.com", directives[field].split())
@@ -96,6 +99,7 @@ class ContributionIntegration(TestCase):
     def test_on_site_editor_and_sign_in_methods(self):
         status, html = self.request("/api/contribute?_ci_route=editor")
         self.assertEqual(status, 200)
+        self.assertNotIn('/auth/npm/', html)
         for option in ("Continue with Google", "Continue with GitHub", "Continue with Microsoft", "Email me a code"):
             self.assertIn(option, html)
         self.assertIn('value="' + TERMS_VERSION + '"', html)

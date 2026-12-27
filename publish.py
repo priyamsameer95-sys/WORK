@@ -12,6 +12,7 @@ import discovery
 from catalog_pack_build import build_pack
 from catalog_records import Catalog, browse_page, part_asset
 from discovery_pages import home
+from hosted_search import build_index, detail_blocks, hosted_client
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
@@ -23,7 +24,15 @@ def ui_path(name, body, suffix):
     return f'records/ui/{name}-{hashlib.sha256(body).hexdigest()[:20]}.{suffix}'
 
 
-def publish_home(prefix, end, runtime, client):
+def shared_fonts(style):
+    """Reuse the homepage's immutable fonts on other public routes."""
+    for font in (ROOT/"fonts").glob("*.woff2"):
+        path = ui_path(font.stem, font.read_bytes(), "woff2")
+        style = style.replace("/fonts/" + font.name, "/" + path)
+    return style.encode()
+
+
+def publish_home(prefix, end, runtime, client, worker=None):
     scripts = {}
     for name, body in (("preview", runtime), ("search", client)):
         path = ui_path(name, body, "js")
@@ -60,7 +69,8 @@ def publish_home(prefix, end, runtime, client):
     prefix = prefix.replace('<div id="announce"', '<p id="searchBoot" role="status" hidden></p><div id="announce"', 1)
     boot = (ROOT/"home_boot.js").read_text()
     assert "</script" not in boot.lower() and 'id="searchBoot"' in prefix
-    script = f'<script data-preview="{scripts["preview"]}" data-search="{scripts["search"]}">{boot}</script>'
+    attr = f' data-worker="/{worker}"' if worker else ""
+    script = f'<script data-preview="{scripts["preview"]}" data-search="{scripts["search"]}"{attr}>{boot}</script>'
     yield "index.html", (prefix + script + end).encode()
 
 
@@ -89,6 +99,7 @@ def compile_site():
     # Retain a small synchronous search index. Fetch service/dataset details
     # only when requested. Content names keep older tabs from mixing versions.
     refs = {}
+    core = packed["datasets"].encode("ascii")
     for key in list(packed):
         if key in ("engine", "head", "services", "cats", "license"):
             continue
@@ -128,7 +139,16 @@ def compile_site():
     client = client.replace("document.getElementById('packed').remove();", "", 1)
     runtime = (ROOT/"preview.js").read_bytes()
     assert b'hostedRead' in runtime
-    yield from publish_home(prefix, end, runtime, client.encode())
+    # Keep all former script URLs available, including the predecessor used by
+    # release_assets to rebuild older editions. Only new visits get this worker.
+    legacy = client.encode()
+    yield ui_path("search", legacy, "js"), legacy
+    worker = yield from build_index(core, datasets, client)
+    worker_path = ui_path("datasets", worker, "js")
+    yield worker_path, worker
+    expected = json.loads((ROOT/"expansion.json").read_bytes())["stats"]["added"]["datasets"]
+    details = yield from detail_blocks(datasets, expected)
+    yield from publish_home(prefix, end, runtime, hosted_client(client, details), worker_path)
     # Search Console checks this exact root URL on subsequent deployments.
     verification = ROOT / "googleb8eb0fb552c3fe7f.html"
     yield verification.name, verification
@@ -155,6 +175,8 @@ def write_site():
         for name, source in compile_site():
             target = fresh / name
             target.parent.mkdir(exist_ok=True, parents=True)
+            if name in {"directory.css", "contribute/style.css"}:
+                source = shared_fonts(source.read_text())
             if isinstance(source, Path):
                 shutil.copyfile(source, target)
             else:

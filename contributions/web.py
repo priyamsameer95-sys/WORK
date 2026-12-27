@@ -47,6 +47,15 @@ def template(name):
     return (ROOT / name).read_text(encoding="utf-8")
 
 
+def login_preloads(auth):
+    if getattr(auth, "proxy_url", "") != SITE + "/auth":
+        return ""
+    return "".join(
+        f'<link rel="preload" as="script" crossorigin="anonymous" href="/auth/npm/@clerk/{file}">'
+        for file in ("ui@1/dist/ui.browser.js", "clerk-js@6/dist/clerk.browser.js")
+    )
+
+
 def page(title, body, *, citations=False, canonical="", auth=None):
     assets = '<link rel="stylesheet" href="/citations.css"><script defer src="/citations.js"></script>' if citations else ""
     reference = f'<link rel="canonical" href="{SITE}{escape(canonical, quote=True)}">' if canonical else ""
@@ -55,6 +64,7 @@ def page(title, body, *, citations=False, canonical="", auth=None):
     if auth:
         session = (f' data-issuer="{escape(auth.issuer, quote=True)}" data-key="{escape(auth.key, quote=True)}"'
                    f' data-proxy="{escape(getattr(auth, "proxy_url", ""), quote=True)}"')
+        assets += login_preloads(auth)
         assets += '<script defer src="/contribute/auth.js"></script><script defer src="/contribute/client.js"></script>'
         header = template("header.html")
         if not canonical:
@@ -188,6 +198,7 @@ class ContributionApp:
             content = template("form.html").replace("$terms", TERMS_VERSION)
             html = Template(template("page.html")).substitute(
                 header=template("header.html"),
+                preload=login_preloads(self.auth),
                 issuer=escape(self.auth.issuer, quote=True), key=escape(self.auth.key, quote=True),
                 proxy=escape(getattr(self.auth, "proxy_url", ""), quote=True),
                 content=content, preview=('<div class="local">Test environment <span>Use fictional listing data</span></div>'

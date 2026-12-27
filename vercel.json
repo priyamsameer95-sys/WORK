@@ -93,6 +93,30 @@
   ],
   "headers": [
     {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=60, stale-while-revalidate=60" }
+      ]
+    },
+    {
+      "source": "/(directory\\.css|citations\\.css|citations\\.js|comparison\\.css|comparison\\.js|contribute/style\\.css|preview\\.css|artwork\\.css)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=600, stale-while-revalidate=60" }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    },
+    {
+      "source": "/(browse|browse/api/1|browse/dataset/1|directory|directory/.*|items|items/.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=120, stale-while-revalidate=60" }
+      ]
+    },
+    {
       "source": "/records/(.*)",
       "headers": [
         {

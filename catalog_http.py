@@ -12,7 +12,7 @@ from discovery_pages import as_json
 PAGE = re.compile(r"/record/(api|dataset)/([^/]+)")
 METADATA = re.compile(r"/api/v2/records/(api|dataset)/([^/]+)")
 BROWSE = re.compile(r"/browse/(api|dataset)/([1-9][0-9]{0,7})")
-STALE_CACHE = "public, max-age=0, s-maxage=86400, stale-while-revalidate=3600"
+STALE_CACHE = "public, max-age=300, s-maxage=86400, stale-while-revalidate=3600"
 
 
 class LazyCatalog:
@@ -134,7 +134,7 @@ def dispatch(catalog, path, query="", method="GET"):
             except SearchError as exc:
                 return send_json(exc.status,{"error":str(exc)})
             # Search uses only the immutable snapshot bundled in this deployment.
-            return send_json(200,result,"public, max-age=0, s-maxage=3600")
+            return send_json(200,result,"public, max-age=60, s-maxage=3600")
         match = (METADATA if machine else PAGE).fullmatch(path)
         if match:
             record = catalog.record(*match.groups())
