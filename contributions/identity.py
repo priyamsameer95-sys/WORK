@@ -11,6 +11,7 @@ from .publication import valid_email
 
 
 KEYCHAIN_SERVICE = 'Common Indices - Clerk development'
+LOGIN_PROXY = 'https://commonindices.com/auth'
 
 
 def development_secret(issuer):
@@ -40,9 +41,16 @@ class Clerk:
         if secret and not re.fullmatch(f"sk_{stage}_" + r"[A-Za-z0-9_-]+", secret):
             raise ValueError("Expected a Clerk secret key for this environment")
         self.key, self.issuer = key, "https://" + host
+        self.proxy_url = "" if development else LOGIN_PROXY
         self._secret = secret
         self.configured_for_publication = bool(secret) or development
-        self.keys = jwt.PyJWKClient(self.issuer + "/.well-known/jwks.json", timeout=5)
+        # The production issuer is a stable identity, not a public DNS record.
+        # Fetch keys only from this instance, never from URLs in session claims.
+        if not development and secret:
+            self.keys = jwt.PyJWKClient("https://api.clerk.com/v1/jwks", timeout=5,
+                                        headers={"Authorization": "Bearer " + secret})
+        else:
+            self.keys = jwt.PyJWKClient(self.issuer + "/.well-known/jwks.json", timeout=5)
 
     def identify(self, authorization, origin):
         if not authorization.startswith('Bearer ') or len(authorization) > 8192:
@@ -50,7 +58,8 @@ class Clerk:
         token = authorization[7:]
         try:
             key = self.keys.get_signing_key_from_jwt(token)
-            claims = jwt.decode(token, key.key, algorithms=['RS256'], issuer=self.issuer, leeway=3,
+            issuers = [self.issuer, self.proxy_url] if self.proxy_url else [self.issuer]
+            claims = jwt.decode(token, key.key, algorithms=['RS256'], issuer=issuers, leeway=3,
                                 options={'require': ['exp', 'nbf', 'iat', 'sub', 'sid', 'azp']})
         except jwt.PyJWKClientConnectionError:
             raise

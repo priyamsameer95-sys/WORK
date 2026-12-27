@@ -40,14 +40,16 @@ async function request(path, data) {
 }
 
 // Load the identity client only on contributor account pages.
+const loginProxy = document.documentElement.dataset.proxy
 function script(file, key) {
   return new Promise((resolve, reject) => {
     const tag = document.createElement('script')
     tag.crossOrigin = 'anonymous'
     if (key) tag.dataset.clerkPublishableKey = key
+    if (key && loginProxy) tag.dataset.clerkProxyUrl = loginProxy
     tag.onload = resolve
     tag.onerror = () => reject(Error('Sign-in couldn’t load. Check your connection and reload.'))
-    tag.src = document.documentElement.dataset.issuer + '/npm/@clerk/' + file
+    tag.src = (loginProxy || document.documentElement.dataset.issuer) + '/npm/@clerk/' + file
     document.head.append(tag)
   })
 }
@@ -56,6 +58,7 @@ async function identify() {
   await script('clerk-js@6/dist/clerk.browser.js', document.documentElement.dataset.key)
   const clerk = window.Clerk
   await clerk.load({
+    ...(loginProxy ? {proxyUrl: loginProxy} : {}),
     ui: {ClerkUI: window.__internal_ClerkUICtor},
     afterSignOutUrl: location.origin + '/contribute',
     appearance: {options: {socialButtonsVariant: 'blockButton'}},
@@ -308,12 +311,12 @@ async function editor() {
   }
   const resume = !!owner && !edit && new URLSearchParams(location.search).has('resume')
   try {
-    const key = resume ? draftKey(null) : draftKey()
+    const key = resume && sessionStorage.getItem(draftKey(null)) ? draftKey(null) : draftKey()
     const saved = JSON.parse(sessionStorage.getItem(key))
     if (saved) {
       fill(saved.fields)
       step = [0,1,2].includes(saved.step) ? saved.step : 0
-      if (resume && saveDraft(step)) discard(key)
+      if (resume && key !== draftKey() && saveDraft(step)) discard(key)
     }
   } catch {}
   if (resume) history.replaceState(null, '', route)
@@ -450,10 +453,14 @@ async function start() {
   text('loading', '')
   if (mode === 'callback') return signIn(mode)
   if (!unavailable && window.Clerk.session?.currentTask) return signIn('secure')
-  if (!owner && !unavailable && (route === '/contribute/mine' || edit || mode === 'secure' || location.hash.startsWith('#/'))) {
+  if (!owner && !unavailable && (route === '/contribute/mine' || edit || mode === 'start' || mode === 'secure' || location.hash.startsWith('#/'))) {
     return signIn(mode)
   }
   if (route === '/contribute/mine') return library()
+  if (!owner && !unavailable) {
+    get('mine').href = '/contribute?ci_auth=start'
+    text('mine', 'Sign in')
+  }
   return editor()
 }
 

@@ -17,6 +17,7 @@ const response = name => ({
 })
 
 async function openPage({path = '/contribute/mine', signedIn = false, fetch = async () => response(),
+                         proxy = '',
                          strategies = ['oauth_google', 'oauth_github', 'oauth_microsoft'],
                          callbackError, currentTask = null} = {}) {
   let listener, timer
@@ -32,8 +33,8 @@ async function openPage({path = '/contribute/mine', signedIn = false, fetch = as
   }
   const get = id => elements.get(id)
   const document = {
-    documentElement: {dataset:{issuer:'https://test.clerk.accounts.dev', key:'pk_test_example'}},
-    head: {append(tag) { tag.onload() }},
+    documentElement: {dataset:{issuer:'https://test.clerk.accounts.dev', key:'pk_test_example', proxy}},
+    head: {append(tag) { (calls.scripts ??= []).push(tag); tag.onload() }},
     getElementById: get, createElement: element, addEventListener() {}
   }
   const user = {id:'user_A', fullName:'Example Author', primaryEmailAddress:{emailAddress:email}}
@@ -105,6 +106,30 @@ test('signed-out dashboard uses the local sign-in screen for all three providers
       strategy:'oauth_' + provider, redirectUrl:dashboard + '?ci_auth=callback', redirectUrlComplete:dashboard
     })
   }
+})
+
+test('direct sign-in keeps all provider requests and the draft return on Common Indices', async () => {
+  const proxy = 'https://commonindices.com/auth'
+  const {get, calls, done} = await openPage({proxy, path:'/contribute?ci_auth=start'})
+  await done
+  assert.equal(calls.load.proxyUrl, proxy)
+  assert.equal(calls.scripts.length, 2)
+  assert.ok(calls.scripts.every(s => s.src.startsWith(proxy + '/npm/')))
+  assert.equal(calls.scripts[1].dataset.clerkProxyUrl, proxy)
+  assert.equal(get('emailEntry').hidden, true)
+  assert.equal(get('authTitle').textContent, 'Sign in to Common Indices')
+  for (const provider of ['google','github','microsoft']) {
+    assert.equal(get(provider + 'SignIn').hidden, false)
+    await get(provider + 'SignIn').onclick()
+    assert.equal(calls.redirect.strategy, 'oauth_' + provider)
+    assert.equal(calls.redirect.redirectUrlComplete, origin + '/contribute?resume=1')
+  }
+})
+
+test('production uses the full sign-in screen when the provider list is unavailable', async () => {
+  const {get, calls} = await openPage({proxy:'https://commonindices.com/auth',strategies:null})
+  assert.equal(get('login').hidden, false)
+  assert.equal(calls.login.forceRedirectUrl,dashboard)
 })
 
 test('email works with no social providers or missing provider metadata', async () => {

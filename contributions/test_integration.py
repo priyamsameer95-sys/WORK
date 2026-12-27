@@ -60,7 +60,18 @@ class ContributionIntegration(TestCase):
             result = json.loads(result)
         else:
             result = result.decode()
+        self.headers = seen["headers"]
         return seen["status"], result
+
+    def test_production_sign_in_uses_canonical_origin_and_proxy(self):
+        self.app.auth.proxy_url = "https://commonindices.com/auth"
+        self.app.origin = lambda env: "https://www.commonindices.com"
+        self.assertEqual(self.request("/api/contribute?_ci_route=editor&ci_auth=start&return=unused")[0], 307)
+        self.assertEqual(self.headers["Location"], "https://commonindices.com/contribute?ci_auth=start")
+        self.app.origin = lambda env: "https://commonindices.com"
+        status, html = self.request("/contribute?ci_auth=start")
+        self.assertEqual(status, 200)
+        self.assertIn('data-proxy="https://commonindices.com/auth"', html)
 
     def test_on_site_editor_and_sign_in_methods(self):
         status, html = self.request("/api/contribute?_ci_route=editor")

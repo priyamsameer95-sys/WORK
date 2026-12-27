@@ -61,9 +61,14 @@ const contributorAuth = (() => {
     const destination = location.origin + route + (edit ? '?edit=' + encodeURIComponent(edit)
       : manage ? '' : '?resume=1')
     const authURL = mode => destination + (destination.includes('?') ? '&' : '?') + 'ci_auth=' + mode
-    const title = manage ? 'Manage your listings' : 'Finish your listing'
+    const title = manage ? 'Manage your listings' : mode === 'start' ? 'Sign in to Common Indices' : 'Finish your listing'
     const intro = manage ? 'Sign in with the account you used to publish on Common Indices.'
+      : mode === 'start' ? 'Create, publish and manage your API and dataset listings.'
       : 'Sign in to publish on Common Indices. Your draft is saved in this tab.'
+    if (!manage) {
+      el('mine').href = '/contribute/mine'
+      message('mine', 'My listings')
+    }
     const providers = {google: 'Google', github: 'GitHub', microsoft: 'Microsoft'}
     const controls = ['sendCode', 'verifyCode', 'changeEmail', 'resendCode', 'secureSignIn',
       'signinEmail', 'signinCode', ...Object.keys(providers).map(key => key + 'SignIn')]
@@ -143,7 +148,13 @@ const contributorAuth = (() => {
           redirectUrlComplete: destination
         }))
     }
-    el('providerButtons').hidden = el('providerDivider').hidden = !hasSocial
+    el('providerButtons').hidden = !hasSocial
+    // Production keeps its password requirement. Let the full sign-in
+    // component handle any extra factors rather than starting a code-only signup.
+    const useFullEmail = !!document.documentElement.dataset.proxy
+    el('emailEntry').hidden = useFullEmail
+    el('providerDivider').hidden = !hasSocial || useFullEmail
+    if (useFullEmail) message('secureSignIn', 'Other sign-in options')
 
     async function sendCode(resend) {
       if (!resend) {
@@ -206,7 +217,7 @@ const contributorAuth = (() => {
         message('authError', 'Sign-in didn’t finish. Choose a method to try again.')
       })
     }
-    if (mode === 'secure' || location.hash.startsWith('#/')) return secure()
+    if (mode === 'secure' || location.hash.startsWith('#/') || (useFullEmail && !hasSocial)) return secure()
     options()
   }
   return {show, account}

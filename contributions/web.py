@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 import re
 from string import Template
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from .identity import Clerk
 from .publication import TERMS_VERSION, sensitive, valid_email, valid_link, validate, validate_source
@@ -177,6 +177,7 @@ class ContributionApp:
             content = template("form.html").replace("$terms", TERMS_VERSION)
             html = Template(template("page.html")).substitute(
                 issuer=escape(self.auth.issuer, quote=True), key=escape(self.auth.key, quote=True),
+                proxy=escape(getattr(self.auth, "proxy_url", ""), quote=True),
                 content=content, preview=('<div class="local">Test environment <span>Use fictional listing data</span></div>'
                                           if self.preview else ""))
             return response(html)
@@ -284,7 +285,14 @@ class ContributionApp:
         try:
             params = read_form(environ.get("QUERY_STRING", ""), max_fields=32)
             path = rewrite_path(environ.get("PATH_INFO", ""), params)
-            status, mime, body = self._serve(environ, method, path, params, self.origin(environ))
+            origin = self.origin(environ)
+            if origin == "https://www.commonindices.com" and method in ("GET", "HEAD") and path in EDITOR:
+                # Keep OAuth, session storage and draft restoration on one origin.
+                query = urlencode({k:v for k,v in params.items() if k in ("edit", "resume", "ci_auth")})
+                target = "https://commonindices.com" + path + ("?" + query if query else "")
+                start_response("307 Temporary Redirect", [("Location", target), ("Cache-Control", "private, no-store")])
+                return [b""]
+            status, mime, body = self._serve(environ, method, path, params, origin)
         except (ValueError, UnicodeError):
             status, mime, body = error("Invalid request.", 400)
         except Conflict:
@@ -296,7 +304,7 @@ class ContributionApp:
             LOG.warning("Contribution service error: %s", type(problem).__name__)
             status, mime, body = error("The service is temporarily unavailable. Please try again.", 503)
         issuer = self.auth.issuer if self.auth else ""
-        external = f" {issuer}" if issuer else ""
+        external = f" {issuer}" if issuer and not getattr(self.auth, "proxy_url", "") else ""
         csp = (f"default-src 'self'; script-src 'self'{external} https://challenges.cloudflare.com; "
                f"style-src 'self' 'unsafe-inline'{external}; img-src 'self' data: https:; "
                f"connect-src 'self'{external} https://clerk-telemetry.com https://challenges.cloudflare.com; "
