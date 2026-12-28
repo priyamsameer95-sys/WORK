@@ -81,3 +81,6 @@ class PublicDeliveryTests(unittest.TestCase):
             hashes.append("'sha256-" + base64.b64encode(digest).decode() + "'")
         print("Hosted bootstrap hashes:", " ".join(hashes))
         self.assertGreaterEqual(len(hashes), 2)
+        for path in ("/", "/index.html"):
+            policy = next(h["value"] for h in headers(path) if h["key"] == POLICY)
+            self.assertCountEqual(re.findall(r"'sha256-[A-Za-z0-9+/=]+'", policy), hashes)

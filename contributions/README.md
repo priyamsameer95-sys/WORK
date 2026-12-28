@@ -28,6 +28,8 @@ Configure `CI_ADMIN_EMAIL` as a server-only production secret containing one Gma
 
 The private contact form and listing reports open a thread in `/requests` using a secure browser cookie. The receipt reference alone cannot open it. Earlier reports stay owner-only. The admin inbox records alerts on new requests and follow-ups. Keep it open or check it regularly. There is no outgoing email service. Verify the requester’s authority before changing visibility or discussing private information. Resolving a case does not change a listing. Hiding an email and unpublishing are separate audited operations.
 
+The visible owner inbox checks for updates every four seconds. A hidden inbox checks once a minute and rechecks when it returns to view. Browsers with Web Locks and BroadcastChannel share polls across tabs viewing the same inbox revision. Only change and expiry signals pass between tabs. Other admin screens retain their 30-second checks. Run `node --test contributions/cases/test_live.cjs` to verify timers, tab coordination and sign-out.
+
 The existing database is extended with private case, event, alert, owner and session tables using the existing schema lock. No public catalogue or sitemap migration is required. A rollback can leave these tables intact. Verify the signed-out gate, then sign in with the approved account and check the inbox and sign-out. Run `python3 -B -m unittest contributions.cases.test_support` and `node --test contributions/cases/test_signin.cjs test_auth_proxy.mjs` before release.
 
 [Clerk production setup](https://clerk.com/docs/guides/development/deployment/production) · [Vercel Marketplace storage](https://vercel.com/docs/marketplace-storage)

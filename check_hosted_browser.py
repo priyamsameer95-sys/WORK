@@ -20,6 +20,7 @@ class HostedBrowser(unittest.TestCase):
         self.addCleanup(self.context.close)
         self.files, self.errors = Counter(), []
         self.fault = self.block = None
+        self.tag_down = False
         self.context.route("**/*", self.serve)
         self.context.add_init_script("""
             window.observed = [];
@@ -38,6 +39,8 @@ class HostedBrowser(unittest.TestCase):
             return route.abort()
         path = url.path
         self.files[path] += 1
+        if self.tag_down and path == "/ci-analytics.js":
+            return route.fulfill(status=503, body="")
         if path.startswith("/records/lookup/"):
             self.block = self.block or path
             if self.block == path and self.fault:
@@ -69,6 +72,7 @@ class HostedBrowser(unittest.TestCase):
         self.assertNotIn("/datasets.js", self.files)
         self.assertNotIn("/api/v2/search", self.files)
         self.assertEqual(self.errors, [])
+        self.assertEqual(self.page.evaluate("window.observed"), [])
         self.assertEqual(self.page.locator('#results [data-act^="retryRow:"]').count(), 0)
 
     def test_recovery_and_ranking(self):
@@ -116,6 +120,18 @@ class HostedBrowser(unittest.TestCase):
         }""")
         self.page.wait_for_function("observed.some(([mode,rule,uri]) => mode==='report' && rule.startsWith('script-src') && uri==='inline')")
         self.assertTrue(self.page.evaluate("window.reportOnlyMarker"))
+
+    def test_search_and_detail_still_work_without_analytics(self):
+        self.tag_down = True
+        self.open("#q=weather")
+        before = self.results()
+        self.page.locator("#apiResults .rc-next").first.click()
+        self.page.wait_for_selector('#detail:not([hidden]) h1')
+        self.page.wait_for_selector('#detail .source-actions a[href^="/record/api/"]', state="attached")
+        self.page.go_back()
+        self.assertEqual(self.results(), before)
+        self.assertEqual(self.files["/ci-analytics.js"], 1)
+        self.assert_small()
 
     def test_provider_text_copy_table_and_json(self):
         self.open("#q=weather")
