@@ -1,12 +1,11 @@
 /* Common Indices 2027. The same Register Mark identifies search and the home link. */
-body:not(.start) :is(.home-intro,.examples), body.start .home-link{display:none}
+body:not(.start) :is(.home-intro,.home-discovery), body.start .home-link{display:none}
 .home-intro{text-align:center}
 body.start .home-intro h1,.home-link{display:flex;align-items:center;justify-content:center;max-width:100%;padding:0;white-space:nowrap}
 .home-intro p{margin:15px auto 24px;text-wrap:balance}
 .examples{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 22px;margin-top:12px}
 .examples button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
 .examples svg{width:17px;height:17px}
-#searchForm:has(#box.open)+.examples{visibility:hidden}
 #box.open{z-index:3}
 #go{width:48px;height:48px}
 .start .bar{padding-right:9px}

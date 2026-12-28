@@ -40,6 +40,19 @@ function coveragePanel(){
 }
 (function(){
   const dialog=el('homePanel'),title=el('panelTitle'),body=el('panelBody');
+  if(location.protocol==='file:'){
+    const terms=document.querySelector('.home-footer a[href="/contribute/terms"]');
+    if(terms)terms.href='https://commonindices.com/contribute/terms';
+    const privacy=document.querySelector('.home-footer a[href="/contribute/notice"]');
+    if(privacy){
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.homePanel='privacy';
+      button.setAttribute('aria-haspopup','dialog');
+      button.textContent=privacy.textContent;
+      privacy.replaceWith(button);
+    }
+  }
   const visit=(link,label,summary='')=>'<a href="'+esc(link)+'"><span>'+esc(label)+(summary?'<small>'+esc(summary)+'</small>':'')+'</span><span aria-hidden="true">→</span></a>';
   function openPanel(key){
     closeList();

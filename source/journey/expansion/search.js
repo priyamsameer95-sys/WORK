@@ -22,6 +22,12 @@ function datasetKeylessFlags(delivery,offset,length) {
 function datasetAccessMatches(id,flags) {
   return !(flags&1)||datasetKeyless(facets.values.access[facets.d.access[id]]);
 }
+function weatherForecast({query,flags}) {
+  return !(flags&4) && /\bweather\b/.test(query) && /\bforecasts?\b/.test(query);
+}
+function weatherDataset(id) {
+  return ['weather','climate'].includes(topicKeys[facets.d.topic[id]]);
+}
 function scoredDatasets(ids,rows,offset,query) {
   const terms=datasetTerms(query);
   const words=terms.map(t=>' '+t+' ');
@@ -161,6 +167,7 @@ function mergeDatasetHits(left,right,pair) {
   // Exact code and title matches outrank even an explicit task match.
   const a=left?.ids||[],b=right?.ids||[],tasks=[];
   const query=pair.base||pair.query;
+  const forecast=weatherForecast(pair);
   for(const [key] of reviewedTasks()){
     if(!key.startsWith('d:'))continue;
     const id=Number(key.slice(2));
@@ -176,7 +183,8 @@ function mergeDatasetHits(left,right,pair) {
     const useLeft=j>=b.length||i<a.length&&left.scores[i]>=right.scores[j];
     const score=useLeft?left.scores[i]:right.scores[j];
     const id=useLeft?a[i++]:b[j++];
-    if(hiddenData.has(id))continue;
+    // A weather forecast must match the subject or the full phrase in the title.
+    if(hiddenData.has(id)||forecast && score<60*4294967296 && !weatherDataset(id))continue;
     if(tasks.length&&!inserted&&score<63*4294967296){
       ids.set(tasks,n);n+=tasks.length;inserted=true;
     }

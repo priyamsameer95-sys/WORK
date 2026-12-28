@@ -21,6 +21,12 @@ def postings(*ordinals):
 
 
 class LegacyAssetTests(unittest.TestCase):
+    def test_archived_production_client_matches_its_pinned_hash(self):
+        current = gzip.decompress(assets.CLIENT_ARCHIVE.read_bytes())
+        self.assertEqual(sha256(current).hexdigest(), assets.NEW_JS)
+        self.assertEqual(sha256(assets._catalog_client(current)).hexdigest(), assets.CATALOG_JS)
+        self.assertEqual(sha256(assets._client(current)).hexdigest(), assets.OLD_JS)
+
     def test_sitemap_matches_production_gzip_header(self):
         from discovery import maps
         group = {"datasets": [f"/record/dataset/{i:05}" for i in range(10001)]}
@@ -97,6 +103,40 @@ class LegacyAssetTests(unittest.TestCase):
                 with patch.object(assets, "PREVIOUS", "another-staging-target"):
                     with self.assertRaisesRegex(ValueError, "files differ"):
                         assets.restore_assets(root)
+
+    def test_missing_production_client_uses_only_the_validated_archive(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ui = root / "records/ui"
+            ui.mkdir(parents=True)
+            script = b"current\n"
+            digest = sha256(script).hexdigest()
+            archive = root / "client.js.gz"
+            archive.write_bytes(gzip.compress(script, mtime=0))
+            search = root / "catalog/search"
+            current = search / assets.CURRENT
+            (current / "rows").mkdir(parents=True)
+            (search / "index.json").write_text(json.dumps(
+                {"version": 2, "release": assets.CURRENT.split("-")[1]}))
+            name = "rows/00000.json.gz"
+            raw = packed([1])
+            (current / name).write_bytes(raw)
+            historical = assets._historical_header(raw)
+            tree = sha256(name.encode() + b"\0" + sha256(historical).digest()).hexdigest()
+            old = sha256(b"previous\n").hexdigest()
+            with patch.multiple(assets, CLIENT_ARCHIVE=archive, NEW_JS=digest,
+                                CATALOG_JS=digest, OLD_JS=old, OLD_TREE=tree,
+                                _EDITS=((0, 1, b"previous\n"),)):
+                assets.restore_assets(root)
+                self.assertEqual((ui / f"search-{digest[:20]}.js").read_bytes(), script)
+                self.assertEqual((ui / f"search-{old[:20]}.js").read_bytes(), b"previous\n")
+
+            (ui / f"search-{digest[:20]}.js").unlink()
+            archive.write_bytes(gzip.compress(b"changed", mtime=0))
+            with patch.multiple(assets, CLIENT_ARCHIVE=archive, NEW_JS=digest):
+                with self.assertRaisesRegex(ValueError, "current search client"):
+                    assets.restore_assets(root)
+                self.assertFalse((ui / f"search-{digest[:20]}.js").exists())
 
 
 if __name__ == "__main__":
