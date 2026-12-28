@@ -40,7 +40,7 @@ function fixture(t) {
     assert.equal(createHash('sha256').update(body).digest('hex'),key);
     return gunzipSync(body).toString();
   };
-  return {rules,manifest,load,reads,read:datasetReader(rules,manifest,load,terms)};
+  return {root,rules,manifest,load,reads,read:datasetReader(rules,manifest,load,terms)};
 }
 
 test('partial reads preserve exact IDs, title precedence, repeated terms, stemming and languages',async t=>{
@@ -92,3 +92,36 @@ test('invalid filenames and corrupted bytes cannot be mistaken for zero hits',as
   assert.equal(await loadDatasetShard(digest),gunzipSync(bytes).toString());
   await assert.rejects(loadDatasetShard('0'.repeat(64)),/match this release/);
 });
+
+const staged = process.env.CI_STAGED_SITE;
+test('a missing ranking block preserves the other collection and retries only that block',
+  {skip:!staged}, async t => {
+    const {root,rules,manifest,read} = fixture(t);
+    const doc = fs.readFileSync(path.join(staged,'index.html'),'utf8');
+    const url = doc.match(/data-worker="\/([^"]+)"/)[1];
+    const worker = fs.readFileSync(path.join(staged,url),'utf8');
+    const program = worker.slice(0,worker.lastIndexOf('serveDatasetSearch('));
+    let result, down = true;
+    const self = {postMessage(message) { result = message.result; }};
+    const missing = manifest['*c'];
+    const calls = [];
+    const fetch = async (url,options) => {
+      const id = url.match(/^\/records\/lookup\/([0-9a-f]{64})\.bin$/)[1];
+      calls.push([id,options.cache]);
+      if (down && id === missing) return new Response(null,{status:503});
+      return new Response(fs.readFileSync(path.join(root,id+'.bin')));
+    };
+    const serve = new Function('self','fetch',program+'\nreturn serveDatasetSearch;')(self,fetch);
+    serve({rules,manifest});
+    const request = n => self.onmessage({data:{n,query:'weather',flags:4}});
+    await request(1);
+    assert.equal(result.partial,true);
+    assert.deepEqual([...result.ids].sort((a,b)=>a-b),[4,6,7]);
+    assert.deepEqual(calls.filter(([k])=>k===missing).map(([,mode])=>mode),['default','reload']);
+    calls.length = 0;
+    down = false;
+    await request(2);
+    assert.equal(result.partial,false);
+    assert.deepEqual(result.ids,(await read('weather',4)).ids);
+    assert.deepEqual(calls,[[missing,'default']]);
+  });

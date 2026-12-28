@@ -11,6 +11,10 @@ def search_client(source):
     # preserve API, reviewed task and public-source hits and use the existing
     # partial-results notice and Retry datasets action. Never start either bulk
     # download. The offline edition still has its complete indexes.
+    source = substitute(source, "  if(fast){\n    if(pair.flags&1){",
+                        """  if(fast){
+    if(fast.partial)unavailable.push('Part of the dataset index');
+    if(pair.flags&1){""")
     start = source.index("  const settled=await Promise.allSettled([coreLookup(pair),searchMetadata(pair)]);")
     end = source.index("  return {ids:mergeDatasetHits(...hits,pair),unavailable};", start)
     return substitute(source, source[start:source.index("\n", end)], """  unavailable.push('Dataset search');
@@ -27,6 +31,30 @@ def search_worker(source):
     signal: AbortSignal.timeout(retry ? 5000 : 12000),
     cache: retry ? 'reload' : 'default'
   })""")
+    # A failed posting list is empty for this query only. A missing required
+    # term cannot broaden a match. Keep verified matches from the other
+    # lists, mark counts incomplete and never reuse a partial result.
+    source = substitute(source, "    const rows = new Map();\n    await Promise.all([...keys].map(async key => {",
+                        """    const rows = new Map();
+    let partial = false;
+    await Promise.all([...keys].map(async key => {""")
+    source = substitute(source, "      const text = await read(manifest['@'+key] ? '@'+key : bucket(key));",
+                        """      let text;
+      try { text = await read(manifest['@'+key] ? '@'+key : bucket(key)); }
+      catch {
+        partial = true;
+        rows.set(key, []);
+        return;
+      }""")
+    source = substitute(source, "    return rows;\n  }\n  const variants",
+                        "    return {rows, partial};\n  }\n  const variants")
+    source = substitute(source, "    const rows = await postings(keys);",
+                        "    const {rows, partial} = await postings(keys);")
+    source = substitute(source, "          let previous = start;",
+                        """          if (hashes && !hashes.length) continue;
+          let previous = start;""")
+    source = substitute(source, "return {ids:Uint32Array.from(hits), scores:",
+                        "return {partial, ids:Uint32Array.from(hits), scores:")
     return substitute(source, "  const find = datasetReader(rules,manifest,loadDatasetShard,datasetTerms);",
                       """  async function readShard(digest) {
     try { return await loadDatasetShard(digest); }

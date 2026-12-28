@@ -1,11 +1,10 @@
 """Run against a staged release using the runner's Chrome. Intercept every URL."""
 from collections import Counter
-from pathlib import Path
 from urllib.parse import urlsplit
 import unittest
 
 from playwright.sync_api import sync_playwright
-from test_hosted_delivery import SITE, headers, POLICY
+from test_hosted_delivery import SITE, headers
 
 
 class HostedBrowser(unittest.TestCase):
@@ -70,6 +69,7 @@ class HostedBrowser(unittest.TestCase):
         self.assertNotIn("/datasets.js", self.files)
         self.assertNotIn("/api/v2/search", self.files)
         self.assertEqual(self.errors, [])
+        self.assertEqual(self.page.locator('#results [data-act^="retryRow:"]').count(), 0)
 
     def test_recovery_and_ranking(self):
         # Literal mode exercises the worker instead of the precomputed snapshot.
