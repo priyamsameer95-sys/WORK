@@ -64,6 +64,23 @@ const normalize = (s) =>
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
     .trim();
 const requestCache = new Map();
+const typedFormats = {
+  csv:'CSV', tsv:'TSV', json:'JSON', jsonl:'JSONL', ndjson:'JSONL', geojson:'GeoJSON', xml:'XML',
+  xls:'XLS', xlsx:'XLSX', pdf:'PDF', zip:'ZIP', parquet:'Parquet', gml:'GML', kml:'KML',
+  kmz:'KMZ', shapefile:'Shapefile', geopackage:'GeoPackage',
+};
+function formatIntent(raw) {
+  const text = raw.trim();
+  // Use unambiguous file labels at the end of a topic. Quoted names,
+  // filenames and standalone format names can still be searched as text.
+  const suffix = /\s+(?:(?:in|as|format:?)\s+)?([a-z]+)$/i.exec(text);
+  if (!suffix) return null;
+  const label = suffix[1].toLowerCase();
+  if (!Object.hasOwn(typedFormats,label)) return null;
+  const term = text.slice(0, suffix.index).trim();
+  if (!normalize(term) || /^(?:in|as|format)$/i.test(term)) return null;
+  return { term, type: typedFormats[label] };
+}
 function prepare(raw) {
   let term = normalize(raw),
     noKey = false;

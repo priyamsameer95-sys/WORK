@@ -42,12 +42,13 @@ def browser_client(script):
         ),
         (
             "cache.ids=extra.length?Uint32Array.from(new Set([...extra,...ids])):ids;",
-            """cache.ids=intake.merge('d',extra.length?Uint32Array.from(new Set([...extra,...ids])):ids,term,pair.flags);""",
+            """cache.ids=intake.merge('d',extra.length?Uint32Array.from(new Set([...extra,...ids])):ids,topic,pair.flags);
+        if(weatherForecast(pair))cache.ids=cache.ids.filter(id=>!intake.row('d',id)||weatherDataset(id));""",
         ),
         (
-            "if(typeof publicQuery==='function'&&publicQuery(term))lookupCache.ids=publicData(term);",
-            """if(intake.collection(term))lookupCache.ids=intake.merge('d',[],term,0);
-    else if(typeof publicQuery==='function'&&publicQuery(term))lookupCache.ids=publicData(term);""",
+            "if(typeof publicQuery==='function'&&publicQuery(topic))lookupCache.ids=publicData(topic);",
+            """if(intake.collection(topic))lookupCache.ids=intake.merge('d',[],topic,0);
+    else if(typeof publicQuery==='function'&&publicQuery(topic))lookupCache.ids=publicData(topic);""",
         ),
         (
             "if(kind==='s')return asCard(modelForApi",
@@ -114,9 +115,11 @@ def build(*, hosted=False):
         + (HERE / "detail.css").read_text()
         + "</style></head>",
     )
-    doc = doc.replace(
-        '<button type="button" data-query="weather without a key">Weather without a key</button>',
-        '<button type="button" data-query="new sources">New sources</button>',
+    footer_nav = '<nav aria-label="About Common Indices">'
+    doc = substitute(
+        doc,
+        footer_nav,
+        footer_nav + '<a class="directory-link" href="/#q=new+sources">New sources</a>',
     )
     if not hosted and (HERE / "review.json.gz").exists():
         doc = doc.replace(

@@ -27,6 +27,7 @@ class BrowseTests(unittest.TestCase):
             + section(ctl, "const cardLive=", "\n")
             + section(ctl, "const cardIndex=", "const safeScene")
             + section(shell, "const modes =", "function remember()")
+            + section(shell, "function resolveSearchScope(", "function search(raw,")
             + section(shell, "function amount(", "function countryMarkup(")
             + section(shell, "function discoverOrder(", "async function paintResults(")
             + section(shell, "function browseAction(", "\n}")
@@ -218,6 +219,31 @@ assert.deepEqual(readScope(new URLSearchParams('tab=datasets&try=1')),
 scope={...freshScope(),tab:'apis',try:true,country:'New Zealand'};
 assert.equal(tabURL('datasets'),'#tab=datasets&country=New+Zealand');
 assert.equal(tabURL('apis'),'#tab=apis&country=New+Zealand&try=1');
+""")
+
+    def test_typed_format_roundtrip_and_literal_search(self):
+        self.check_js("""
+const query='Population in CSV';
+const formatted=formatIntent(query);
+assert.deepEqual(formatted,{term:'Population',type:'CSV'});
+assert.deepEqual(formatIntent('exchange rates ndjson'),{term:'exchange rates',type:'JSONL'});
+for(const raw of ['CSV','"Population CSV"','population.csv','population CSV downloads']){
+  assert.equal(formatIntent(raw),null);
+}
+const inferred=resolveSearchScope(query,freshScope());
+const explicit=resolveSearchScope('Population',{...freshScope(),type:'CSV'},true);
+assert.equal(inferred.type,explicit.type);
+assert.ok(inferred.inferredType);
+for(const kind of ['s','d']){
+  const rows=facets[kind].ids;
+  assert.deepEqual(narrow(kind,rows,inferred).ids,narrow(kind,rows,explicit).ids);
+}
+const params=new URLSearchParams(routeURL(query,'','',inferred).slice(1));
+assert.equal(params.get('q'),query);
+assert.equal(params.get('type'),null);
+assert.deepEqual(resolveSearchScope(params.get('q'),readScope(params)),inferred);
+assert.equal(resolveSearchScope('Population',inferred).type,'');
+assert.equal(resolveSearchScope(query,{...inferred,literal:true}).type,'');
 """)
 
     def test_dataset_result_count_distinguishes_incomplete_search(self):

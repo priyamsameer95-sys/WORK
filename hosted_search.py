@@ -124,9 +124,6 @@ async function originalDataset(id,small){""")
     return {ids:mergeDatasetHits(fast,null,pair),unavailable};
   }
 """ + marker)
-    replace("const ids=await datasetLookup(lookup(typed));",
-            "const {ids}=await datasetLookup(lookup(typed));")
-
     # Avoid creating a million boxed numbers and then allocating another copy.
     replace("ids:Uint32Array.from({length:n},(_,i)=>i)", "ids:new Uint32Array(n)")
     replace("const row=cardIndex.api[id];\n    s.topic[i]", "s.ids[i]=i;\n    const row=cardIndex.api[id];\n    s.topic[i]")

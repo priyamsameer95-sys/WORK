@@ -60,7 +60,7 @@ class DeliveryTests(unittest.TestCase):
         client = hosted_client(source, ['a'*64]).decode()
         self.assertLess(client.index('await publishedDataset('), client.index('await hostedDatasets.lookup('))
         self.assertLess(client.index('await hostedDatasets.lookup('), client.index('allSettled([coreLookup('))
-        self.assertIn('const {ids}=await datasetLookup(lookup(typed))', client)
+        self.assertIn('const {ids} = await datasetLookup(lookup(term))', client)
         self.assertIn('small||(await cache.get(cacheKey))', client)
         self.assertNotIn('Uint32Array.from({length:n}', client)
         worker = worker_source(source, '{}')

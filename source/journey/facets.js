@@ -79,6 +79,7 @@ function makeFacets() {
       if(formats.length)d.type[offset+i]=formats[0];
     }
   }
+  for(const label of Object.values(typedFormats))code('type',label);
   return {values,s,d};
 }
 
@@ -126,7 +127,8 @@ function supportsFilters(kind,state){
     if(!state[key])continue;
     const code=facets.values[key].indexOf(state[key]);
     if(table[key].includes(code))continue;
-    if(key==='type'&&table.formats?.groups.some(group=>group.includes(code)))continue;
+    if(key==='type'&&(table.formats?.groups.some(group=>group.includes(code)) ||
+      [...(table.otherFormats?.values()||[])].some(group=>group.includes(code))))continue;
     return false;
   }
   return true;
