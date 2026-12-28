@@ -121,6 +121,24 @@ class HostedBrowser(unittest.TestCase):
         self.page.wait_for_function("observed.some(([mode,rule,uri]) => mode==='report' && rule.startsWith('script-src') && uri==='inline')")
         self.assertTrue(self.page.evaluate("window.reportOnlyMarker"))
 
+    def test_native_close_never_submits_a_guide(self):
+        self.open()
+        self.page.evaluate("""() => {
+          window.exportsAttempted = 0;
+          document.getElementById('exportGuide').addEventListener('submit', event => {
+            event.preventDefault();
+            window.exportsAttempted++;
+          });
+        }""")
+        for dialog in ("info", "terms"):
+            self.page.evaluate("name => document.getElementById(name).showModal()", dialog)
+            self.page.locator(f'#{dialog} button[aria-label="Close"]').click()
+            self.assertFalse(self.page.locator(f"#{dialog}").evaluate("dialog => dialog.open"))
+        self.assertEqual(self.page.evaluate("window.exportsAttempted"), 0)
+        self.assertFalse(self.page.locator("#exportGuide").evaluate("form => form.checkValidity()"))
+        self.assertEqual(self.page.evaluate("window.observed"), [])
+        self.assertEqual(self.errors, [])
+
     def test_search_and_detail_still_work_without_analytics(self):
         self.tag_down = True
         self.open("#q=weather")

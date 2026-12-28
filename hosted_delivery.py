@@ -85,10 +85,23 @@ function manualTrial(help,seed='',advanced=false){""")
                       fmt==='JSON'?status.rawJSON:undefined);""")
 
 
+def native_dialog_buttons(doc):
+    # Keep the existing focus order and icon layout. Explicit form ownership
+    # lets Close bypass the required checkbox and the guide export handler.
+    for name, button in (("terms", '<button type="button"'), ("info", "<button")):
+        dialog = f'<dialog id="{name}" aria-labelledby="{name}Title">'
+        form = f'<form method="dialog" id="close-{name}" hidden></form>'
+        doc = substitute(doc, dialog, dialog + form)
+        old = button + """ class="icon" aria-label="Close" onclick="this.closest('dialog').close()">"""
+        new = f'<button type="submit" form="close-{name}" class="icon" aria-label="Close">'
+        doc = substitute(doc, old, new)
+    return doc
+
+
 def publish_delivery(site):
     """Patch the final ranked edition and both references to each preload."""
     home = site / "index.html"
-    doc = home.read_text()
+    doc = native_dialog_buttons(home.read_text())
     entry = re.search(r'const assets = (\{.+\});', doc)
     assets = json.loads(entry[1])
     for kind, transform in (("worker", search_worker), ("search", search_client),

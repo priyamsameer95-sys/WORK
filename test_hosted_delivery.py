@@ -7,7 +7,7 @@ import re
 import unittest
 
 from catalog_http import PUBLIC_SCRIPT_POLICY, send_html, send_json
-from hosted_delivery import preview_client, search_client, search_worker
+from hosted_delivery import native_dialog_buttons, preview_client, search_client, search_worker
 from hosted_search import hosted_client, worker_source
 
 ROOT = Path(__file__).resolve().parent
@@ -44,6 +44,17 @@ class PublicDeliveryTests(unittest.TestCase):
         self.assertIn("'wasm-unsafe-eval'", PUBLIC_SCRIPT_POLICY)
         self.assertNotIn("'unsafe-inline'", PUBLIC_SCRIPT_POLICY)
         self.assertNotIn("report-uri", PUBLIC_SCRIPT_POLICY)
+
+    def test_native_close_controls(self):
+        shell = (ROOT / "index.html").read_text().split('<script id="packed"', 1)[0]
+        page = native_dialog_buttons(shell)
+        self.assertNotRegex(page, r"(?i)\son[a-z]+\s*=")
+        for name in ("terms", "info"):
+            fragment = page.split(f'<dialog id="{name}"', 1)[1].split("</dialog>", 1)[0]
+            self.assertIn(f'<form method="dialog" id="close-{name}" hidden></form>', fragment)
+            self.assertIn(f'<button type="submit" form="close-{name}"', fragment)
+        self.assertIn('<form id="exportGuide">', page)
+        self.assertIn('<input id="agree" type="checkbox" required>', page)
 
     def test_only_new_hosted_assets_change(self):
         source = (ROOT / "index.html").read_text().split('<script src="/preview.js"></script><script>')[1]
