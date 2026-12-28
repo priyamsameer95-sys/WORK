@@ -1,0 +1,17 @@
+name: Public production smoke check
+on:
+  push:
+    branches:
+      - codex/common-indices-production-smoke
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check public production endpoints
+        run: python3 .github/scripts/production_smoke.py
