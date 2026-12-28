@@ -84,6 +84,8 @@ def publish_home(prefix, end, runtime, client, worker=None, critical=None):
     prefix = prefix.replace('<div id="announce"', '<p id="searchBoot" role="status" hidden></p><div id="announce"', 1)
     assert "</script" not in boot.lower() and 'id="searchBoot"' in prefix
     script = f'<script data-preview="{scripts["preview"]}" data-search="{scripts["search"]}"{attr}>{boot}</script>'
+    nav = '<nav aria-label="About Common Indices">'
+    prefix = prefix.replace(nav, nav + '<a class="directory-link" href="/agents">For agents</a>', 1)
     yield "index.html", (prefix + script + end).encode()
 
 
@@ -169,6 +171,8 @@ def compile_site():
     # Search Console checks this exact root URL on subsequent deployments.
     verification = ROOT / "googleb8eb0fb552c3fe7f.html"
     yield verification.name, verification
+    for name in ("index.html", "openapi.json", "quickstart.py"):
+        yield "agents/" + name, ROOT / "agents" / name
     for name in ("preview.css", "artwork.css", "datasets.js"):
         yield name, ROOT/name
     for image in (ROOT/'source/journey/artwork_samples').glob('monet-*.jpg'):
@@ -210,6 +214,8 @@ def write_site():
             from scale_pipeline import build
             build(fresh, fresh_runtime, OUT, RUNTIME)
             restore_assets(fresh)
+            from verify_agents import verify
+            verify(fresh_runtime / "catalog.pack")
         had_dist, had_runtime = OUT.exists(), RUNTIME.exists()
         new_dist = new_runtime = False
         try:

@@ -2,6 +2,8 @@
 
 Find public APIs and datasets by topic, place or provider. The v2 catalog contains 11,865 API listings and 1,012,229 dataset records. A listing can be a restricted reference. Only supported examples can run in the browser.
 
+[Connect an agent](https://commonindices.com/agents) via read-only MCP, Python or OpenAPI. See the [agent examples](agents/README.md).
+
 Search for `public sources` to browse the India and Nordic collection. You can also search for an individual registry ID such as `IN-034` or `SE-011`. The [workbook review](Catalog-coverage.md) separates documented paths, testable examples, datasets and source guides.
 
 **Final brand reference** · [2027 Master Edition (13-page PDF)](brand/common-indices-master-brand-audit-and-ux-blueprint.pdf) · [Design rules and QA](DESIGN.md) · [Page index and file integrity](brand/README.md)
