@@ -14,7 +14,10 @@ assert 'common-indices-' in page
 s=page.split('<script>')[-1].split('</script>')[0]
 controller=(dest/'preview.js').read_text()
 examples=re.findall(r'data-query="([^"]+)"',page)
-assert len(set(examples))==4
+assert examples==['air quality in India','government spending','school enrollment']
+protein_preview=re.search(r'<p class="protein-preview">(.*?)</p>',page,re.S).group(1)
+assert 'Protein Index' in protein_preview and 'Coming soon' in protein_preview
+assert not re.search(r'<(?:a|button)\b|\b(?:href|tabindex|data-query|data-act)=',protein_preview)
 assert 'id="quickFilters"' in page and 'id="searchHelp"' in page
 assert 'aria-keyshortcuts="/"' in page
 home_nav=re.search(r'<nav class="home-nav"[^>]*>(.*?)</nav>',page,re.S).group(1)
@@ -26,8 +29,11 @@ assert 'home-art' not in page+styles and page.count('class="ci-mark"')==2
 assert 'prefers-reduced-motion:reduce' in styles and 'ci-arrive' in styles
 assert 'What data do you need today?' in page
 assert page.count('viewBox="0 0 34 36"')==2 and 'square-land' not in styles
+# Production adds the reviewed intake during publication. The standalone
+# homepage contains the prior catalog until that publication step runs.
+source_counts=report.get('priorCatalog',report)
 for group,label in [('apis','API listings'),('datasets','datasets')]:
-    assert f'data-catalog="{group}">{report[group]:,} {label}</button>' in page
+    assert f'data-catalog="{group}">{source_counts[group]:,} {label}</button>' in page
 assert 'id="go"' in page
 mock="""
 const assert =require('node:assert/strict');

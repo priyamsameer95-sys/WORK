@@ -40,6 +40,7 @@ function app(hash = '') {
     mergeDatasetHits:()=>[42]
   })
   vm.runInContext([
+    section('const typedFormats =', 'function prepare(raw)'),
     section('function choose(', 'function setOption('),
     section('const modes =','function accessGroup('),
     section('async function datasetLookup(', '\n}\n') + '\n}',
@@ -93,6 +94,19 @@ test('switching from APIs to datasets and submitting a normal suggestion still s
   other.suggestions.push({label:'weather'})
   other.choose(0)
   assert.deepEqual(other.calls,['core','metadata','pending'])
+})
+
+test('typed CSV is applied while preserving the original search and supports an explicit filter', () => {
+  const ui=app()
+  ui.search('population CSV')
+  assert.equal(ui.location.hash,'#q=population+CSV')
+  assert.equal(vm.runInContext('scope.type',ui),'CSV')
+  assert.equal(vm.runInContext('scope.inferredType',ui),true)
+  assert.equal(vm.runInContext('current.query',ui),'population')
+  ui.refine({type:'CSV'})
+  assert.equal(ui.location.hash,'#q=population&type=CSV')
+  assert.equal(vm.runInContext('scope.type',ui),'CSV')
+  assert.equal(vm.runInContext('scope.inferredType',ui),false)
 })
 
 test('supplemental details reuse verified loaded pages and fall back to a single shard', async () => {
