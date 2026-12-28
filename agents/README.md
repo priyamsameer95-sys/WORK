@@ -6,6 +6,8 @@ Search public APIs and datasets and read a source’s access notes, citation and
 
 Use `GET /api/v1/search?q=groundwater&type=api&limit=5`. The query is required. Type defaults to `all` and accepts `api` or `dataset`. Limit defaults to 10 and ranges from 1 to 25. Cite the canonical `url` in each result. Missing metadata stays absent. A provider snapshot is separate from an update date.
 
+For a single year or the words latest, recent or current, matching may use publisher-reviewed observation coverage. A year match is reported as `coverage_match` when known. The optional `observation_freshness` describes whether the last known observation is within 365 days; this is a ranking rule, not a guarantee that a source updates at any particular frequency. Unknown coverage remains available. Currently one source has reviewed coverage. Multiple years and ambiguous expressions use the normal search.
+
 Search responses use no-store. Each warm instance accepts up to 60 compact searches per IP per minute. Honor `Retry-After` on 429. Search crawler names are exempt under the public crawler policy. User-agent names are self-reported.
 
 ## Streamable HTTP

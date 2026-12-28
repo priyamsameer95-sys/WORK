@@ -68,6 +68,20 @@ class TimeIntentTests(unittest.TestCase):
         self.assertNotEqual(page["items"][0]["id"],"old-data")
         self.assertEqual(page["items"][-1]["id"],"old-data")
 
+    def test_future_end_is_not_marked_fresh(self):
+        future = {**EVIDENCE["dataset:new-data"],
+                  "coverage_end":(date.today()+timedelta(days=10)).isoformat()}
+        with patch("catalog_search.reviewed_coverage", return_value={"dataset:new-data":future}), patch(
+                "catalog_search.lookup_coverage",
+                side_effect=lambda kind, identity: future if identity == "new-data" else {}):
+            page = self.run_search("q=latest+rain&country=india")
+        result = next(item for item in page["items"] if item["id"] == "new-data")
+        self.assertEqual(result["observation_freshness"], "unknown")
+
+    def test_original_time_word_titles_remain_searchable(self):
+        page = self.run_search("q=latest+rain&country=india")
+        self.assertIn("unknown-data", [item["id"] for item in page["items"]])
+
     def test_unrelated_years_or_no_reviewed_match_unchanged(self):
         page = self.run_search("q=rain+2014+2020")
         self.assertEqual(page["total"], 0)
@@ -103,6 +117,7 @@ class TimeIntentTests(unittest.TestCase):
                           resolve_ordinal=cat.record_at,resolve_identity_ordinal=cat.ordinal)
         result = next(item for item in page["items"] if item["id"]=="cb45e90bf67afd186d289f8c")
         self.assertIs(result["coverage_match"], False)
+        self.assertEqual(result["coverage_source_url"],"https://zenodo.org/records/15100345")
 
 
 if __name__ == "__main__":

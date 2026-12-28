@@ -2,6 +2,7 @@
 from datetime import date
 from functools import lru_cache
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -22,6 +23,8 @@ def _read(path, mtime, size):
                 continue
             start, end, source = value.get("coverage_start"), value.get("coverage_end"), value.get("coverage_source_url")
             try:
+                if not isinstance(start, str) or not isinstance(end, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", end):
+                    continue
                 first, last = date.fromisoformat(start), date.fromisoformat(end)
                 url = urlsplit(source)
                 if first > last or url.scheme != "https" or not url.hostname or url.username or url.password:
