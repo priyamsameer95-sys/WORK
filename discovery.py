@@ -3,8 +3,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import comparison_pages as compare
 from ci_analytics import instrument
+from catalog_records import related_for
 import reach_locales
 import reach_notes
+from sitemap_dates import sitemap_bytes
 import base64
 import gzip
 import re
@@ -19,6 +21,17 @@ from discovery_pages import (DIRECTORY, MANIFEST, SITE, SOURCES, as_json, clip, 
 ROOT = Path(__file__).resolve().parent
 QUESTIONS = "/directory/guides"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+
+
+def robots_txt():
+    allowed = ("PerplexityBot", "Perplexity-User", "OAI-SearchBot", "ChatGPT-User",
+               "Claude-SearchBot", "Claude-User", "Googlebot", "Google-Extended")
+    blocked = ("GPTBot", "ClaudeBot", "Applebot-Extended", "Meta-ExternalAgent",
+               "CCBot", "Bytespider")
+    rules = [f"User-agent: {agent}\nAllow: /" for agent in (*allowed, "*")]
+    rules.extend(f"User-agent: {agent}\nDisallow: /" for agent in blocked)
+    rules.append(f"Sitemap: {SITE}/sitemap.xml\n")
+    return "\n\n".join(rules).encode()
 
 
 def maps(groups):
@@ -39,15 +52,12 @@ def maps(groups):
                 parts.append(f"<url><loc>{esc(SITE+path)}</loc></url>")
             text = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="'+NS+'">\n'
             payload=(text+"\n".join(parts)+"\n</urlset>\n").encode()
-            if index:
-                # Preserve the gzip OS byte in the live 11622d0 files. Python
-                # versions disagree on whether to write Unix (3) or unknown (255).
-                compressed = gzip.compress(payload, compresslevel=5, mtime=0)
-                payload = compressed[:9] + b"\x03" + compressed[10:]
-            yield name,payload
+            yield name,sitemap_bytes(name,payload)
     root = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="'+NS+'">\n'
     root += "".join("<sitemap><loc>"+esc(loc)+"</loc></sitemap>\n" for loc in children)
-    yield "sitemap.xml",(root+"</sitemapindex>\n").encode()
+    if len(children) > 50000:
+        raise ValueError("Sitemap index exceeds the child limit")
+    yield "sitemap.xml",sitemap_bytes("sitemap.xml",(root+"</sitemapindex>\n").encode())
 
 
 def group_records(rows,field):
@@ -276,24 +286,7 @@ def generate(catalog,license_text,serve):
     yield "attribution.txt",license_text
     yield "directory.css",ROOT/"directory.css"
     yield "mark.svg",ROOT/"source/journey/mark.svg"
-    yield "robots.txt",(
-        "User-agent: *\nAllow: /\n\n"
-        "User-agent: Google-Extended\nAllow: /\n\n"
-        "User-agent: OAI-SearchBot\nAllow: /\n\n"
-        "User-agent: ChatGPT-User\nAllow: /\n\n"
-        "User-agent: ClaudeBot\n"
-        "Disallow: /record/\nDisallow: /browse\n"
-        "Disallow: /api/v2/records/\nDisallow: /api/v2/search\n"
-        "Disallow: /catalog/data/\nDisallow: /catalog/services/\n"
-        "Disallow: /catalog/lookup/\nDisallow: /catalog/search/\n\n"
-        "User-agent: GPTBot\n"
-        "Disallow: /record/\nDisallow: /browse\n"
-        "Disallow: /api/v2/records/\nDisallow: /api/v2/search\n"
-        "Disallow: /catalog/data/\nDisallow: /catalog/services/\n"
-        "Disallow: /catalog/lookup/\nDisallow: /catalog/search/\n\n"
-        "User-agent: PerplexityBot\nAllow: /\n\n"
-        "Sitemap: "+SITE+"/sitemap.xml\n"
-    ).encode()
+    yield "robots.txt",robots_txt()
     legacy=json.loads((ROOT/"discovery_guides.json").read_bytes())
     pilots=compare.pilot_guides()
     selected={opt["id"]:None for q in pilots for opt in q["options"]}
@@ -301,7 +294,9 @@ def generate(catalog,license_text,serve):
         yield name,ROOT/name
     expected=json.loads((ROOT/"report.json").read_bytes())
     records,manifest,paths=yield from feeds(catalog,expected,selected_apis=selected)
-    guide_ids={r["path"]:r["id"] for r in records if r.get("reviewed")}
+    reviewed={r["path"]:r for r in records if r.get("reviewed")}
+    guide_ids={path:r["id"] for path,r in reviewed.items()}
+    topics=group_records(records,"topic")
     questions=compare.resolve_guides(pilots+legacy,items,selected,guide_ids)
     yield "catalog/citations.json",as_json(compare.citation_feed(questions,items))
     answers = reach_notes.task_listing(selected)
@@ -313,8 +308,11 @@ def generate(catalog,license_text,serve):
     for key, item in items.items():
         if not all(ch.isalnum() or ch in "_:-" for ch in key):
             raise ValueError("Unsafe guide ID")
-        record_id = guide_ids[item["canonicalUrl"]]
-        page = guide(serve.pilot_html(item).decode(), item, record_id=record_id)
+        record = reviewed[item["canonicalUrl"]]
+        record_id = record["id"]
+        related, topic_url = related_for(record, topics)
+        page = guide(serve.pilot_html(item).decode(), item, record_id=record_id,
+                     record=record, related=related, topic_url=topic_url)
         yield "guide/"+key+".html",instrument(page, item["kind"], record_id, item["title"]).encode()
         yield "metadata/"+key+".json",as_json(item)
     yield "metadata/index.json",as_json(catalog)
@@ -324,7 +322,6 @@ def generate(catalog,license_text,serve):
         "Read real examples, compare access conditions and find the original source for each reviewed API or dataset.",
         collection=True,alternate="/api/v1/items",entity=listing([(x["title"],x["canonicalUrl"]) for x in items.values()]))
     yield "guide/index.html",doc.encode()
-    topics=group_records(records,"topic")
     regions={k:v for k,v in group_records(records,"country").items() if len(v)>=4 and k!="global"}
     title_kinds=defaultdict(set)
     for r in records:
@@ -334,15 +331,12 @@ def generate(catalog,license_text,serve):
     for r in records:
         if r.get("reviewed"):
             continue
-        key=slug(r["topic"])
-        related=[p for p in topics.get(key,()) if p["path"]!=r["path"]]
-        related.sort(key=lambda p:(p["country"]!=r["country"],not p.get("reviewed"),p["kind"]!=r["kind"]))
-        topic_url=DIRECTORY+"/topics/"+key if key in topics else None
+        related, topic_url = related_for(r, topics)
         meta_description=None
         if descriptions[clip(r["description"],185)]>1:
             kind="API" if r["kind"]=="api" else "Dataset"
             meta_description=f'{r["title"]} — {kind}. {r["description"]}'
-        page = record_page(r,related[:3],topic_url,
+        page = record_page(r,related,topic_url,
             ambiguous_titles=ambiguous_titles,meta_description=meta_description)
         yield page_file(r["path"]),instrument(page, r["kind"], r["id"], r["title"])
     new_guides = {QUESTIONS+"/"+q["slug"] for q in pilots}

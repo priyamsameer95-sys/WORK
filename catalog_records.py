@@ -4,9 +4,10 @@ import hashlib
 import json
 import re
 from functools import lru_cache
+from pathlib import Path
 from urllib.parse import urlsplit
 
-from discovery_pages import DIRECTORY, directory_page, link, record_page, slug
+from discovery_pages import DIRECTORY, SITE, directory_page, link, record_page, slug
 
 PART_SIZES = {"api": 100, "dataset": 2500}
 PAGE_SIZES = {"api": 100, "dataset": 500}
@@ -120,8 +121,8 @@ class Catalog:
         return self.rows(kind, part+1)[offset:offset+size], first, pages, count
 
 
-# The function bundle has no access to dist. Only link to topic pages verified
-# against the published directory in test_ai_record_context.
+# Fallback for single-record rendering outside a built release. The packaged
+# index uses actual directory topics and paths from the same release.
 DATASET_TOPIC_HUBS = frozenset("""
 agriculture ai-language air-quality animals arts-culture books-words business climate
 commerce communication crypto-blockchain data-catalogs developer-tools disasters-alerts
@@ -132,17 +133,69 @@ sports-fitness statistics transport travel water weather
 """.split())
 
 
+def build_related(dist, private):
+    """Ship the featured directory once, without the large public bulk feeds."""
+    records = json.loads((dist / "catalog/pages.json").read_bytes())["records"]
+    topics: dict[str, list[dict]] = {}
+    for row in records:
+        topic = slug(row["topic"])
+        path = urlsplit(row["canonicalUrl"]).path
+        if (row["canonicalUrl"] != SITE + path
+                or not path.startswith(("/items/", DIRECTORY + "/" + row["kind"] + "s/"))
+                or not (dist / "discovery/topics" / (topic + ".html")).is_file()):
+            raise ValueError("Unpublished catalog alternative or topic: " + path)
+        item = {key: row[key] for key in ("kind", "id", "topic", "title", "provider")}
+        topics.setdefault(topic, []).append(dict(item, path=path, reviewed=path.startswith("/items/")))
+    private.mkdir(parents=True, exist_ok=True)
+    (private / "related.json").write_text(
+        json.dumps(topics, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+@lru_cache(maxsize=1)
+def _related_topics():
+    path = Path(__file__).resolve().parent / "catalog_runtime" / "related.json"
+    try:
+        return json.loads(path.read_bytes())
+    except FileNotFoundError:
+        # Tests and standalone renderers can run before the first site build.
+        if (path.parent / "catalog.pack").exists():
+            raise
+        return dict.fromkeys(DATASET_TOPIC_HUBS, ())
+
+
+def related_for(row, topics):
+    """Rank only same-topic catalog entries. Never link to the current source itself."""
+    topic = slug(row["topic"]) if row.get("topic") else None
+    if not topic or topic not in topics:
+        return [], None
+    words = set(re.findall(r"\w{4,}", row["title"].casefold()))
+
+    def rank(item):
+        shared = words.intersection(re.findall(r"\w{4,}", item["title"].casefold()))
+        return (item["kind"] != row["kind"], -len(shared),
+                item.get("country") != row.get("country"), not item.get("reviewed"),
+                item["title"].casefold(), item["id"])
+
+    alternatives = []
+    seen = {row["title"].casefold()}
+    for item in sorted(topics[topic], key=rank):
+        title = item["title"].casefold()
+        if item["path"] == row["path"] or title in seen:
+            continue
+        seen.add(title)
+        alternatives.append(item)
+        if len(alternatives) == 3:
+            break
+    return alternatives, DIRECTORY + "/topics/" + topic
+
+
 def public_html(record):
     path = urlsplit(record["canonicalUrl"]).path
     if not path.startswith("/record/"):
         return None, path
     row = dict(record, path=path, metadataPath=urlsplit(record["metadataUrl"]).path)
-    topic_url = None
-    if row["kind"] == "dataset" and row.get("topic"):
-        topic = slug(row["topic"])
-        if topic in DATASET_TOPIC_HUBS:
-            topic_url = DIRECTORY + "/topics/" + topic
-    return record_page(row, (), topic_url), None
+    related, topic_url = related_for(row, _related_topics())
+    return record_page(row, related, topic_url), None
 
 
 def browse_page(catalog, kind=None, page=1):

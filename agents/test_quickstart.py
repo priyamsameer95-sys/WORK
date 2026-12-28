@@ -1,5 +1,6 @@
 """Offline tests. Run python3 -B -m unittest discover -s agents."""
 import contextlib
+from email.message import Message
 import io
 import json
 from pathlib import Path
@@ -65,7 +66,7 @@ class TestQuickstart(unittest.TestCase):
 
     def test_http_error_does_not_expose_query(self):
         with patch.object(client, "build_opener") as opener:
-            opener.return_value.open.side_effect = HTTPError("https://example.org/?q=private",409,"",{},None)
+            opener.return_value.open.side_effect = HTTPError("https://example.org/?q=private",409,"",Message(),None)
             with self.assertRaisesRegex(client.CatalogueError, "409") as err:
                 client.search("private")
             self.assertNotIn("private", str(err.exception))
@@ -74,7 +75,15 @@ class TestQuickstart(unittest.TestCase):
         spec = json.loads(Path(__file__).with_name("openapi.json").read_text(encoding="utf-8"))
         self.assertEqual(spec["openapi"], "3.1.0")
         self.assertEqual(spec["servers"], [{"url":"https://commonindices.com"}])
-        self.assertEqual(set(spec["paths"]), {"/api/v2/search","/api/v2/records/{kind}/{id}"})
+        self.assertEqual(set(spec["paths"]), {"/api/v1/search","/api/v2/search","/api/v2/records/{kind}/{id}"})
+        compact = spec["paths"]["/api/v1/search"]["get"]
+        self.assertEqual(compact["operationId"], "searchCommonIndicesCompact")
+        fields = {field["name"]: field for field in compact["parameters"]}
+        self.assertEqual(set(fields), {"q", "type", "limit"})
+        self.assertTrue(fields["q"]["required"])
+        self.assertEqual(set(fields["type"]["schema"]["enum"]), {"all", "api", "dataset"})
+        self.assertEqual(fields["limit"]["schema"], {"type":"integer", "minimum":1, "maximum":25, "default":10})
+        self.assertIn("429", compact["responses"])
         for op in spec["paths"].values():
             self.assertEqual(list(op), ["get"])
         self.assertIn("guidance",spec["paths"]["/api/v2/records/{kind}/{id}"]["get"]["parameters"][-1]["schema"]["enum"])

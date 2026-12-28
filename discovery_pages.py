@@ -2,6 +2,7 @@
 import citations
 import reach_notes
 import catalog_guidance
+from catalog_facts import dataset_summary, details_entity, facts
 import hashlib
 import html
 import json
@@ -191,38 +192,67 @@ def home(doc):
     return doc
 
 
-def details_entity(r):
-    dataset = r["kind"] == "dataset"
-    row = {"@type":"Dataset" if dataset else "WebAPI","name":r["title"],
-           "identifier":r.get("identifier") or r["id"],"description":r["description"]}
-    if dataset:
-        row["includedInDataCatalog"]={"@type":"DataCatalog","name":BRAND,"url":SITE+DIRECTORY}
-        if r.get("source"):
-            row["isBasedOn"]=r["source"]
-        if r.get("license","").startswith(("https://","http://")):
-            row["license"]=r["license"]
-        if r.get("topic"):
-            row["keywords"]=[r["topic"]]
-    elif r.get("source"):
-        row["documentation"]=r["source"]
-    if r.get("provider"):
-        # A provider can be an individual, a project, or an organization.
-        if dataset:
-            row["creditText"]=r["provider"]
-        else:
-            row["provider"]={"name":r["provider"]}
-    return row
+def fact_block(record, related, topic_url):
+    values = facts(record)
+    rows = []
+
+    def add(label, markup):
+        if markup:
+            rows.append(f'<dt>{label}</dt><dd dir="auto">{markup}</dd>')
+
+    source = values.get("source_url")
+    provider = values.get("provider")
+    if source:
+        add("Source", link(source, provider or urlsplit(source).hostname))
+    elif provider:
+        add("Published by", prose(provider))
+    topic = values.get("topic")
+    if topic:
+        add("Topic", link(topic_url, topic) if topic_url else prose(topic))
+    for label, key in (("Status", "status"), ("Last updated", "updated_at"),
+                       ("Source record date", "record_date"), ("Catalog snapshot", "snapshot"),
+                       ("Example verified", "verified")):
+        if key in values:
+            add(label, esc(values[key]))
+        elif key == "updated_at":
+            add(label, "Not reported")
+    add("Access", prose(values.get("auth", "Check with the provider")))
+    add("Pricing", prose(values.get("pricing", "Check with the provider")))
+    add("Format", prose(values.get("format", "Check with the provider")))
+    if "protocol" in values:
+        add("Protocol", prose(values["protocol"]))
+    license_name = values.get("license", "Not reported")
+    license_link = catalog_guidance.clean_source(license_name)
+    add("Reported license", link(license_link, license_name) if license_link else prose(license_name))
+    alternatives = []
+    for other in related[:2]:
+        kind = "API" if other["kind"] == "api" else "Dataset"
+        label = clip(other["title"], 70) + " · " + kind
+        if other.get("provider"):
+            label += " " + clip(other["provider"], 45)
+        alternatives.append(link(other["path"], label))
+    add("Related sources", "<br>".join(alternatives))
+    return '<dl class="catalog-facts">' + "".join(rows) + "</dl>"
 
 
-def guide(doc, item, *, record_id=None):
+_GUIDE_FACT_STYLE = """<style>
+.catalog-facts{display:grid;grid-template-columns:minmax(8rem,28%) minmax(0,1fr);font-size:.9375rem}
+.catalog-facts dt,.catalog-facts dd{margin:0;padding:.3rem 0;border-top:1px solid var(--ci-hair)}
+.catalog-facts dt{color:var(--ci-mute)}
+@media(max-width:540px){.catalog-facts{display:block}.catalog-facts dd{border:0;padding-top:0}}
+</style>"""
+
+
+def guide(doc, item, *, record_id=None, record=None, related=(), topic_url=None):
     desc = " ".join((item["outcome"].rstrip(".")+".",item["audience"],item["caveat"]))
-    row = dict(item,description=desc,id=item["stableId"])
+    row = {**(record or {}), **item, "description": desc, "id": item["stableId"]}
     entity = details_entity(row)
     if item["stableId"]=="community-1963":
         entity["provider"]={"@type":"Person","name":item["provider"]}
     body = enhance(doc,item["canonicalUrl"],item["title"],desc,entity=entity,
                    alternate=item["metadataUrl"],parent=("Reviewed guides","/items"))
-    body = body.replace("</head>",citations.ASSETS+citations.meta(item["title"],SITE+item["canonicalUrl"])+"</head>",1)
+    body = body.replace('<div class="tools">', fact_block(row, related, topic_url)+'<div class="tools">', 1)
+    body = body.replace("</head>",_GUIDE_FACT_STYLE+citations.ASSETS+citations.meta(item["title"],SITE+item["canonicalUrl"])+"</head>",1)
     body = body.replace("</h1>", "</h1>" + citations.record_controls(dict(row,id=record_id or row["id"]),guide=True), 1)
     return body.replace("</footer>",'<a href="/directory">Directory</a><a href="/directory/guides">Compare sources</a></footer>')
 
@@ -282,7 +312,7 @@ def record_links(records, context=None, ambiguous_titles=frozenset()):
         title, provider = r["title"], r.get("provider")
         key = title.casefold()
         kind_shown = False
-        note = clip(provider or r["description"],85)
+        note = clip(provider or r.get("description", ""),85)
         if titles[key]>1:
             if provider and provider.casefold() not in key:
                 title+=" · "+provider
@@ -444,39 +474,6 @@ def specifications(r):
     return result
 
 
-def dataset_summary(r):
-    """Summarize supplied metadata without inferring coverage, rights or availability."""
-    title = f'“{r["title"]}”'
-    provider = r["provider"]
-    catalog = r.get("catalog")
-    if r.get("catalog_key") == "archive":
-        intro = f'The Google Dataset Search archive credits {provider} for {title}.'
-    elif catalog and catalog != provider and not catalog.startswith("data.europa.eu · "):
-        intro = f'{catalog} lists {title} from {provider}.'
-    else:
-        intro = f'{title} is a dataset from {provider}.'
-
-    # Prefer details that help readers decide whether to follow the source.
-    facts = [intro]
-    if r.get("format") not in (None, "", "Check access", "Other or unconfirmed"):
-        formats = re.sub(r",(?=\S)", ", ", r["format"])
-        facts.append(f"Reported formats include {formats}.")
-    if r.get("task"):
-        tasks = re.sub(r",(?=\S)", ", ", r["task"].replace("-", " ").replace("_", " "))
-        facts.append(f'The source tags this dataset for {tasks}.')
-    elif r.get("access") == "API key for records":
-        facts.append("You need an API key to retrieve records.")
-    elif r.get("catalog_key") == "archive" and r.get("identifier"):
-        facts.append(f'Find the source using DOI {r["identifier"]}.')
-    elif r.get("catalog_key") == "wb" and r.get("identifier"):
-        # The source identifier can include the database number before the code.
-        code = r["identifier"].rsplit(" / ", 1)[-1]
-        facts.append(f'Use indicator code {code} to look up the series.')
-    elif r.get("topic") and len(facts) == 1:
-        facts.append(f'Common Indices groups it under {r["topic"]}.')
-    return " ".join(facts)
-
-
 def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_description=None):
     dataset = r["kind"]=="dataset"
     task = reach_notes.NOTES.get(r["id"]) if not dataset else None
@@ -498,29 +495,26 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
     label="Edit preview inputs →" if r.get("previewControls") else "Open interactive details →"
     actions = [link(destination,label,"primary")]
     refs=specifications(r)
-    if r.get("source"):
+    if catalog_guidance.clean_source(r.get("source")):
         actions.append(link(r["source"],refs.pop(r["source"],"View original source")))
     actions.append(link(r["metadataPath"],"JSON metadata"))
     intro = reach_notes.answer_block(task) if task else catalog_guidance.block(guidance)
-    content=intro+citations.record_controls(r, compare=not task)+'<div class="actions">'+"".join(actions)+'</div>'
-    fields = [("Published by","provider"),("Catalog","catalog"),("Topic","topic"),
-              ("Catalog region" if dataset else "Coverage","country"),("Access","access"),
-              ("Format","format"),("Method","method"),("Source identifier","identifier"),
-              ("Reported license","license"),("Source record date","date"),("Update frequency","frequency"),
-              ("Catalog snapshot","snapshot"),("Subject terms","tags"),
+    content=fact_block(r, related, topic_url)+intro+citations.record_controls(r, compare=not task)+'<div class="actions">'+"".join(actions)+'</div>'
+    fields = [("Catalog","catalog"),("Catalog region" if dataset else "Coverage","country"),
+              ("Method","method"),("Source identifier","identifier"),
+              ("Update frequency","frequency"),("Subject terms","tags"),
               ("Language","language"),("Dataset size","size"),("Dataset task","task")]
-    content+='<dl>'
+    extra = ""
     for label,key in fields:
         value=r.get(key)
-        if key in ("access","format") and value in (None,"","Check access","Other or unconfirmed"):
-            value="Check with the provider"
         if not value:
             continue
         if key=="frequency":
             value={"수시":"As needed","연간":"Annually"}.get(value,value)
         lang, body = ("", esc(value)) if key=="identifier" else label_text(value)
-        content+=f'<dt>{label}</dt><dd dir="auto"{lang}>{body}</dd>'
-    content+='</dl>'
+        extra+=f'<dt>{label}</dt><dd dir="auto"{lang}>{body}</dd>'
+    if extra:
+        content+='<dl>'+extra+'</dl>'
     if dataset and r.get("notes") and r["notes"] != r["description"]:
         content+=section("Source notes",'<p>'+prose(r["notes"])+'</p>')
     if r.get("catalog_key")=="hub":

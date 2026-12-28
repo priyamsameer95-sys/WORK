@@ -86,7 +86,7 @@ def feeds(catalog, expected, *, selected_apis=None):
     old_apis, old_datasets = set(prior["api"]), set(prior["dataset"])
     selected=featured_datasets()
     search=SearchIndexBuilder()
-    paths={"apis":[],"datasets":[]}
+    paths: dict[str, list[str]] = {"apis":[],"datasets":[]}
     records=[]
     lookup={}
     api_rows=[describe(r,"api",reviewed,r["id"] in old_apis or indexable(r)) for r in iter_apis()]
@@ -118,7 +118,7 @@ def feeds(catalog, expected, *, selected_apis=None):
     lookup["api"]=sorted(api_locator.buckets)
     yield from api_locator.assets()
 
-    dataset_parts=[]
+    dataset_parts: list[dict] = []
     dataset_locator=LocatorBuilder("dataset")
     iterator=iter_datasets()
     part=0
@@ -172,6 +172,7 @@ def feeds(catalog, expected, *, selected_apis=None):
         "notice":NOTICE,"attribution":SITE+SOURCES,"adaptedFrom":CREDITS,
         "directory":SITE+"/catalog/pages.json","reviewed":SITE+"/api/v1/items",
         "browse":SITE+"/browse","search":SITE+"/api/v2/search",
+        "compactSearch":SITE+"/api/v1/search","mcp":SITE+"/api/mcp",
         "sitemap":SITE+"/sitemap.xml","lookup":lookup,
         "recordPath":SITE+"/api/v2/records/{kind}/{id}",
         "guidance":SITE+"/catalog/guidance.json",
@@ -303,6 +304,9 @@ def openapi(records):
     ]
     record["responses"]["404"]={"description":"Unknown or inactive catalog ID"}
     record["responses"]["503"]={"description":"Catalog data temporarily unavailable"}
+    # Share one compact search contract with the agent import document.
+    agent_spec = json.loads((ROOT / "agents" / "openapi.json").read_bytes())
+    paths["/api/v1/search"] = agent_spec["paths"]["/api/v1/search"]
     add("/api/v2/search","searchCatalog","Search the complete catalog with facet filters and cursor pagination")
     query=paths["/api/v2/search"]["get"]
     query["parameters"]=[

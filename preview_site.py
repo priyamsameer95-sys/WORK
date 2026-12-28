@@ -5,13 +5,21 @@ import re
 from io import BytesIO
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from time import perf_counter
+
+from bot_telemetry import bot_name, record_visit
 from urllib.parse import unquote, urlsplit
 
 from catalog_http import dispatch, local_catalog
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-rules = json.loads((ROOT / "vercel.json").read_text())["rewrites"]
+config = json.loads((ROOT / "vercel.json").read_text())
+rules = config["rewrites"]
+# Mirror the deployed pre-origin rule for local verification.
+blocked = re.compile(config["routes"][0]["has"][0]["value"])
+listing_headers = next(rule["headers"] for rule in config["headers"]
+                       if rule["source"].startswith("/(browse|"))
 catalog = local_catalog(DIST)
 
 
@@ -24,7 +32,47 @@ def route(path):
     return path
 
 
+class PreviewServer(ThreadingHTTPServer):
+    contribution = None
+
+
 class LocalSite(SimpleHTTPRequestHandler):
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        if any(blocked.fullmatch(ua) for ua in self.headers.get_all("User-Agent", [])):
+            self.send_error(403, "Forbidden")
+            return False
+        self.bot = bot_name(self.headers.get("User-Agent"))
+        self.started = perf_counter()
+        self.request_path = urlsplit(self.path).path
+        return True
+
+    def send_response(self, code, message=None):
+        super().send_response(code, message)
+        if getattr(self, "bot", None):
+            record_visit(self.bot, self.request_path, code, self.started, source="local")
+
+    def send_mcp(self):
+        if urlsplit(self.path).path.rstrip("/") != "/api/mcp":
+            return False
+        from agent_gateway import serve_mcp
+        env = {"REQUEST_METHOD": self.command, "CONTENT_LENGTH": self.headers.get("Content-Length", ""),
+               "CONTENT_TYPE": self.headers.get("Content-Type", ""), "wsgi.input": self.rfile}
+        for key in ("Origin", "MCP-Protocol-Version", "MCP-Method", "MCP-Name", "Accept"):
+            if key in self.headers:
+                env["HTTP_" + key.replace("-", "_").upper()] = self.headers[key]
+
+        def respond(status, headers):
+            self.send_response(int(status[:3]))
+            for name, value in headers:
+                self.send_header(name, value)
+            self.end_headers()
+
+        for chunk in serve_mcp(catalog, env, respond):
+            self.wfile.write(chunk)
+        return True
+
     def send_contribution(self):
         url = urlsplit(self.path)
         app = getattr(self.server, "contribution", None)
@@ -55,12 +103,15 @@ class LocalSite(SimpleHTTPRequestHandler):
         return True
 
     def do_POST(self):
-        if not self.send_contribution():
+        if not self.send_mcp() and not self.send_contribution():
             self.send_error(405)
 
     def send_catalog(self):
         url = urlsplit(self.path)
-        result = dispatch(catalog,url.path,url.query,self.command)
+        if self.send_mcp():
+            return True
+        result = dispatch(catalog, url.path, url.query, self.command,
+                          client=None if self.bot else self.client_address[0])
         if result is None:
             return False
         status,headers,body = result
@@ -93,7 +144,10 @@ class LocalSite(SimpleHTTPRequestHandler):
         return super().send_head()
 
     def end_headers(self):
-        if self.path.startswith(("/catalog/","/metadata/","/api/v1/")):
+        if self.path.startswith(("/discovery/", "/guide/", "/catalog-entry/")):
+            for header in listing_headers:
+                self.send_header(header["key"], header["value"])
+        if self.path.startswith(("/catalog/","/metadata/")):
             self.send_header("Access-Control-Allow-Origin","*")
             self.send_header("X-Robots-Tag","noindex")
         super().end_headers()
@@ -111,7 +165,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not (DIST / "index.html").is_file():
         parser.error("Build dist with python3 -B publish.py first.")
-    with ThreadingHTTPServer(("127.0.0.1", args.port), LocalSite) as server:
+    with PreviewServer(("127.0.0.1", args.port), LocalSite) as server:
         if args.contributions_db:
             from os import environ
             from contributions.identity import Clerk, development_secret

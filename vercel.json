@@ -3,9 +3,9 @@
   "outputDirectory": "dist",
   "functions": {
     "api/catalog.py": {
-      "excludeFiles": "{dist/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/*.sqlite*,catalog_runtime/scale-run.json,contributions/**}",
+      "excludeFiles": "{dist/**,.vercel/cache/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/*.sqlite*,catalog_runtime/scale-run.json,contributions/**}",
       "maxDuration": 30,
-      "includeFiles": "catalog_runtime/catalog.pack"
+      "includeFiles": "catalog_runtime/{catalog.pack,related.json,reviewed.json}"
     },
     "api/auth.mjs": {
       "maxDuration": 20,
@@ -25,6 +25,10 @@
     {
       "source": "/api/mcp",
       "destination": "/api/catalog?_route=mcp"
+    },
+    {
+      "source": "/api/v1/search",
+      "destination": "/api/catalog?_route=compact"
     },
     {
       "source": "/record/:kind/:id",
@@ -148,7 +152,11 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=120, stale-while-revalidate=60"
+          "value": "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "public, s-maxage=86400, stale-while-revalidate=604800"
         }
       ]
     },
@@ -243,6 +251,21 @@
           "value": "attachment; filename=\"quickstart.py\""
         }
       ]
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(^|.*[^A-Za-z0-9_-])([Gg][Pp][Tt][Bb][Oo][Tt]|[Cc][Ll][Aa][Uu][Dd][Ee][Bb][Oo][Tt]|[Aa][Pp][Pp][Ll][Ee][Bb][Oo][Tt]-[Ee][Xx][Tt][Ee][Nn][Dd][Ee][Dd]|[Mm][Ee][Tt][Aa]-[Ee][Xx][Tt][Ee][Rr][Nn][Aa][Ll][Aa][Gg][Ee][Nn][Tt]|[Cc][Cc][Bb][Oo][Tt]|[Bb][Yy][Tt][Ee][Ss][Pp][Ii][Dd][Ee][Rr])([^A-Za-z0-9_-].*|$)"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
     }
   ]
 }

@@ -13,7 +13,7 @@ from discovery_pages import as_json
 PAGE = re.compile(r"/record/(api|dataset)/([^/]+)")
 METADATA = re.compile(r"/api/v2/records/(api|dataset)/([^/]+)")
 BROWSE = re.compile(r"/browse/(api|dataset)/([1-9][0-9]{0,7})")
-STALE_CACHE = "public, max-age=300, s-maxage=86400, stale-while-revalidate=3600"
+STALE_CACHE = "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800"
 
 
 class LazyCatalog:
@@ -74,6 +74,8 @@ def original_route(path, query):
             path = f"/record/{kind}/{identity}"
         elif action == "metadata":
             path = f"/api/v2/records/{kind}/{identity}"
+        elif action == "compact":
+            path = "/api/v1/search"
         elif action == "search":
             path = "/api/v2/search"
         elif action == "browse":
@@ -94,6 +96,8 @@ def send_json(status, payload, cache="no-store"):
 def send_html(status, body, cache="no-store"):
     headers = {"Content-Type":"text/html; charset=utf-8", "Cache-Control":cache,
                "X-Content-Type-Options":"nosniff"}
+    if status == 200 and cache == STALE_CACHE:
+        headers["CDN-Cache-Control"] = "public, s-maxage=86400, stale-while-revalidate=604800"
     if status >= 400:
         headers["X-Robots-Tag"] = "noindex"
     return status, headers, body
@@ -109,9 +113,9 @@ def error(status, message, machine):
                               f'<p>{message}</p><a href="/browse">Browse the catalog</a></html>').encode())
 
 
-def dispatch(catalog, path, query="", method="GET"):
+def dispatch(catalog, path, query="", method="GET", *, client=None):
     """Return an HTTP response or None when the static server owns the path."""
-    if not (path.rstrip("/") in ("/api/catalog","/browse")
+    if not (path.rstrip("/") in ("/api/catalog","/browse","/api/v1/search")
             or path.startswith(("/record/","/browse/","/api/v2/"))):
         return None
     machine = path.startswith("/api/")
@@ -127,6 +131,20 @@ def dispatch(catalog, path, query="", method="GET"):
         return status, {**headers,"Allow":"GET, HEAD"}, body
 
     try:
+        if path == "/api/v1/search":
+            from catalog_limits import search_limit
+            from catalog_public import search_http
+            from catalog_search import SearchError
+            if client is not None and (retry := search_limit.retry_after(client)):
+                status, headers, body = send_json(429, {"error": "Search rate limit reached."})
+                return status, {**headers, "Retry-After": str(retry)}, body
+            try:
+                data = search_http(catalog, query)
+            except SearchError as exc:
+                return send_json(exc.status, {"error": str(exc)})
+            cache = "public, s-maxage=300, stale-while-revalidate=3600"
+            status, headers, body = send_json(200, data, cache)
+            return status, {**headers, "CDN-Cache-Control": cache}, body
         if path == "/api/v2/search":
             from catalog_search import SearchError, search
             try:

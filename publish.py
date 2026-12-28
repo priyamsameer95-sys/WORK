@@ -4,6 +4,7 @@ import json
 import base64
 import gzip
 import shutil
+import os
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -193,8 +194,8 @@ def compile_site():
 
 def write_site():
     # Build both outputs before swapping either one into place.
-    with TemporaryDirectory(prefix=".ci-build-", dir=ROOT) as work:
-        work = Path(work)
+    with TemporaryDirectory(prefix=".ci-build-", dir=ROOT) as temp_dir:
+        work = Path(temp_dir)
         fresh, fresh_runtime = work / "dist", work / "catalog_runtime"
         old, old_runtime = work / "previous-dist", work / "previous-runtime"
         for name, source in compile_site():
@@ -213,13 +214,32 @@ def write_site():
             publish_ranked(fresh)
         build_pack(fresh, fresh_runtime / "catalog.pack")
         if (fresh/"catalog/index.json").is_file():
+            from catalog_records import build_related
+            from catalog_facts import build_reviewed
+            build_related(fresh, fresh_runtime)
+            build_reviewed(fresh_runtime)
             from release_assets import restore_assets, verify_discovery_files
+            from sitemap_dates import apply_lastmod
+            from scale_pipeline import STATE, build
+            from sitemap_dates import LEDGER
+            history = ROOT / ".vercel/cache/catalog-history"
+            production = os.getenv("VERCEL_ENV") == "production"
+            previous = RUNTIME
+            if production and not (RUNTIME / STATE).exists() and all(
+                    (history / name).is_file() for name in (STATE, LEDGER)):
+                previous = history
+            build(fresh, fresh_runtime, OUT, previous)
+            apply_lastmod(fresh, fresh_runtime, previous)
             verify_discovery_files(fresh)
-            from scale_pipeline import build
-            build(fresh, fresh_runtime, OUT, RUNTIME)
             restore_assets(fresh)
             from verify_agents import verify
             verify(fresh_runtime / "catalog.pack")
+            # Vercel persists the build cache only on successful deployments.
+            # Never mix preview revisions into the production history.
+            if production:
+                history.mkdir(parents=True, exist_ok=True)
+                for name in (STATE, LEDGER):
+                    shutil.copy2(fresh_runtime / name, history / name)
         had_dist, had_runtime = OUT.exists(), RUNTIME.exists()
         new_dist = new_runtime = False
         try:

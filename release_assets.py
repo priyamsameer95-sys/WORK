@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 import sys
 
+from sitemap_dates import LEDGER, normalized_maps
+
 PREVIOUS = "v2-18d546cff24814c56ad715ed"
 CURRENT = "v2-d213b9a719f462d3dd489759"
 OLD_TREE = "d4171bb8c31f3dab6fa66a2b511e416cb14427f86e80043c93221f8824a5d125"
@@ -38,13 +40,24 @@ _FACETS = {"terms/02a.json.gz": "f:access:key", "terms/119.json.gz": "f:access:a
 DISCOVERY_TREE = "438457647589a0202b26187c6b22b28ed1d2f4aca822d65dffbbd94ebb05fcda"
 
 
+# Only the reviewed crawler rules and exact ledger dates may differ.
+OLD_ROBOTS = "03469e0eea2d84dfe7de8ee0c078e9c3192f4e6fc589d3e3ac2418c845aa3af0"
+ROBOTS = "4279c9bb6c474509c2a8cd3c5b7b28c9efee7207e2bbef8991f7dd9bb7dcfc6c"
+
+
 def verify_discovery_files(dist):
-    paths = list(dist.glob("sitemap*")) + [dist/"robots.txt", dist/"googleb8eb0fb552c3fe7f.html"]
     digest = sha256()
-    for path in sorted(paths):
+    for path in (dist/"googleb8eb0fb552c3fe7f.html", dist/"robots.txt"):
         if not path.is_file() or path.is_symlink():
             raise ValueError("Missing or invalid site control: " + path.name)
-        digest.update(path.name.encode() + b"\0" + sha256(path.read_bytes()).digest())
+        fingerprint = sha256(path.read_bytes()).digest()
+        if path.name == "robots.txt":
+            if fingerprint.hex() != ROBOTS:
+                raise ValueError("Unexpected robots.txt rules")
+            fingerprint = bytes.fromhex(OLD_ROBOTS)
+        digest.update(path.name.encode() + b"\0" + fingerprint)
+    for name, raw in normalized_maps(dist, dist.parent / "catalog_runtime" / LEDGER):
+        digest.update(name.encode() + b"\0" + sha256(raw).digest())
     if digest.hexdigest() != DISCOVERY_TREE:
         raise ValueError("Sitemaps, robots or Google verification differ from the 11622d0 baseline")
 

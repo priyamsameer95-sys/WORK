@@ -8,6 +8,7 @@ import re
 from tempfile import TemporaryDirectory
 import unittest
 
+from ci_analytics import instrument
 from catalog_http import dispatch
 from catalog_records import Catalog, part_asset
 from discovery_pages import home
@@ -129,6 +130,8 @@ class DeliveryTests(unittest.TestCase):
             rule = next(r for r in CONFIG['rewrites'] if re.fullmatch(re.sub(r':\w+', '[^/]+', r['source']), path))
             status, _, body = dispatch(Catalog(files.__getitem__),path)
             self.assertEqual(status,200)
-            self.assertEqual(static[rule['destination'][1:]],body)
+            # publish.write_site instruments all static HTML after with_browse_entries.
+            self.assertEqual(instrument(static[rule['destination'][1:]]), body)
+            self.assertEqual(body.count(b'src="/ci-analytics.js"'), 1)
         self.assertTrue(any(r['source']=='/browse/:kind/:page' and r['destination'].startswith('/api/catalog?')
                             for r in CONFIG['rewrites']))

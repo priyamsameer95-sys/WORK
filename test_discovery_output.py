@@ -7,11 +7,12 @@ from collections import deque
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any, ClassVar
 from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
-from catalog_http import dispatch, local_catalog
+from catalog_http import LazyCatalog, dispatch, local_catalog
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -19,6 +20,27 @@ SITE = "https://commonindices.com"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 RULES = json.loads((ROOT / "vercel.json").read_bytes())["rewrites"]
 PUBLIC_CONTRIBUTION_ROUTES = {"/contribute", "/contribute/notice", "/contribute/terms"}
+
+
+SEARCH = ("PerplexityBot", "Perplexity-User", "OAI-SearchBot", "ChatGPT-User",
+          "Claude-SearchBot", "Claude-User", "Googlebot", "Google-Extended")
+TRAINING = ("GPTBot", "ClaudeBot", "Applebot-Extended", "Meta-ExternalAgent", "CCBot", "Bytespider")
+
+
+class CrawlerRules(unittest.TestCase):
+    def test_explicit_groups_and_default(self):
+        from discovery import robots_txt
+        robots = robots_txt().decode()
+        *groups, sitemap = robots.strip().split("\n\n")
+        self.assertEqual(sitemap, "Sitemap: " + SITE + "/sitemap.xml")
+        expected = [f"User-agent: {agent}\nAllow: /" for agent in SEARCH + ("*",)]
+        expected += [f"User-agent: {agent}\nDisallow: /" for agent in TRAINING]
+        self.assertCountEqual(groups, expected)
+        rules = RobotFileParser()
+        rules.parse(robots.splitlines())
+        for agent in SEARCH + TRAINING + ("OtherCrawler",):
+            for path in ("/", "/record/api/api-0108", "/api/v1/search?q=weather", "/sitemap.xml"):
+                self.assertEqual(rules.can_fetch(agent + "/1.0", SITE + path), agent not in TRAINING)
 
 
 @lru_cache(maxsize=None)
@@ -88,6 +110,10 @@ class Document(HTMLParser):
 
 @unittest.skipUnless(DIST.is_dir(), "Build dist with python3 -B publish.py first")
 class PublishedDiscovery(unittest.TestCase):
+    urls: ClassVar[dict[str, Document]]
+    unlisted: ClassVar[set[str]]
+    catalog: ClassVar[LazyCatalog]
+
     @classmethod
     def setUpClass(cls):
         resolve.cache_clear()
@@ -99,6 +125,8 @@ class PublishedDiscovery(unittest.TestCase):
             raise ValueError("Missing sitemap index")
         for item in root:
             loc = item.findtext(NS + "loc")
+            if not loc:
+                raise ValueError("Missing sitemap location in index")
             path = cls.public_path(loc)
             # The complete dynamic catalog is checked against every bulk row in
             # test_catalog_feeds. This suite checks the curated HTML and links.
@@ -109,6 +137,8 @@ class PublishedDiscovery(unittest.TestCase):
                 raise ValueError("Invalid sitemap: " + loc)
             for entry in urls:
                 url = entry.findtext(NS + "loc")
+                if not url:
+                    raise ValueError("Missing URL in sitemap: " + loc)
                 target = cls.public_path(url)
                 if target.startswith("/record/"):
                     continue
@@ -168,7 +198,7 @@ class PublishedDiscovery(unittest.TestCase):
                 for fields in (page.titles, page.descriptions):
                     self.assertEqual(len(fields), 1)
                     self.assertTrue(fields[0].strip())
-                pages = []
+                pages: list[dict[str, Any]] = []
                 for schema in page.schemas:
                     data = json.loads(schema)
                     self.assertEqual(data["@context"], "https://schema.org")
@@ -211,16 +241,20 @@ class PublishedDiscovery(unittest.TestCase):
             with self.subTest(page=page, target=target):
                 source = resolve(page).read_text(encoding="utf-8")
                 match = re.search(r'<a href="'+re.escape(target)+r'"[^>]*>(.*?)</a>', source, re.S)
-                self.assertIsNotNone(match)
+                if match is None:
+                    self.fail(f"Missing link to {target} on {page}")
                 text = html.unescape(re.sub(r"<[^>]+>", "", match[1]))
                 self.assertIn(" · "+label, text)
                 self.assertIn(label+" MoSPI", text)
 
     def test_internal_links_and_reachability(self):
-        edges = {}
+        edges: dict[str, set[str]] = {}
         identifiers = {r["canonicalUrl"]:r["kind"]+":"+r["id"]
                        for r in json.loads(resolve("/catalog/pages.json").read_bytes())["records"]}
-        for url, page in self.urls.items():
+        agents = Document(resolve("/agents").read_text(encoding="utf-8"))
+        self.assertEqual(agents.canonicals, [SITE + "/agents"])
+        pages = {**self.urls, SITE + "/agents": agents}
+        for url, page in pages.items():
             edges[url] = set()
             for href in page.anchors | page.assets:
                 dest = urlsplit(urljoin(url, href))
@@ -231,7 +265,7 @@ class PublishedDiscovery(unittest.TestCase):
                     self.assertTrue(any(re.fullmatch(rule["source"].replace(":path(", "("), dest.path)
                                         for rule in RULES if rule["destination"].startswith("/api/contribute?")))
                     continue
-                if dest.path.startswith(("/browse/","/api/v2/","/record/")):
+                if dest.path == "/api/v1/search" or dest.path.startswith(("/browse/","/api/v2/","/record/")):
                     self.assertEqual(dispatch(self.catalog,dest.path,dest.query)[0],200,dest.path)
                     continue
                 if dest.path=="/browse":
@@ -243,12 +277,12 @@ class PublishedDiscovery(unittest.TestCase):
                     self.fail(f"Broken link from {url}: {err}")
                 if href in page.anchors and target.suffix == ".html":
                     target_url = SITE + (dest.path or "/")
-                    self.assertTrue(target_url in self.urls, f"Unlisted page from {url}: {target_url}")
+                    self.assertTrue(target_url in pages, f"Unlisted page from {url}: {target_url}")
                     if dest.path == "/directory/guides" and dest.fragment.startswith("build="):
-                        self.assertIn("cmp-builder", self.urls[target_url].ids)
+                        self.assertIn("cmp-builder", pages[target_url].ids)
                         self.assertEqual(unquote(dest.fragment), "build=" + identifiers[url], href)
                     elif dest.fragment and dest.path != "/":
-                        self.assertIn(unquote(dest.fragment), self.urls[target_url].ids, (url, href))
+                        self.assertIn(unquote(dest.fragment), pages[target_url].ids, (url, href))
                     edges[url].add(target_url)
         start = SITE + "/"
         self.assertIn(SITE + "/directory/sources", edges[start])
@@ -258,13 +292,13 @@ class PublishedDiscovery(unittest.TestCase):
             new = edges[queue.popleft()] - reached
             reached.update(new)
             queue.extend(new)
-        missing = sorted(set(self.urls) - reached)
+        missing = sorted(set(pages) - reached)
         self.assertFalse(missing, f"{len(missing)} orphan pages: {missing[:8]}")
 
     def test_record_and_guide_links(self):
         catalog = json.loads(resolve("/catalog/pages.json").read_bytes())
         self.assertEqual(catalog["count"], len(catalog["records"]))
-        seen = set()
+        seen: set[str] = set()
         for row in catalog["records"]:
             url, metadata = row["canonicalUrl"], row["metadataUrl"]
             with self.subTest(url=url):
@@ -321,7 +355,10 @@ class PublishedDiscovery(unittest.TestCase):
                 metadata = next(iter(page.alternates))
                 record = json.loads(resolve(self.public_path(metadata)).read_bytes())
                 if re.search(r"[가-힣]",record["title"]):
-                    element, heading = re.search(r'(<h1 [^>]*>)(.*?)</h1>',source).groups()
+                    heading_match = re.search(r'(<h1 [^>]*>)(.*?)</h1>', source)
+                    if heading_match is None:
+                        self.fail(f"Missing title heading on {path}")
+                    element, heading = heading_match.groups()
                     self.assertEqual(html.unescape(re.sub(r"<[^>]+>","",heading)),record["title"])
                     if re.search(r"[A-Za-z]",record["title"]):
                         self.assertNotIn('lang="ko"',element)
@@ -344,54 +381,24 @@ class PublishedDiscovery(unittest.TestCase):
         token = "googleb8eb0fb552c3fe7f.html"
         self.assertEqual(resolve("/" + token).read_bytes(), ("google-site-verification: " + token).encode())
         robots = resolve("/robots.txt").read_text(encoding="utf-8")
-        self.assertIn("Sitemap: " + SITE + "/sitemap.xml", robots.splitlines())
+        from discovery import robots_txt
+        self.assertEqual(robots, robots_txt().decode())
         rules = RobotFileParser()
         rules.parse(robots.splitlines())
-        restricted = ("/record/api/api-0108", "/record/dataset/91fe6d440e7188c8ae194941",
-                      "/browse", "/browse/dataset/2", "/api/v2/records/dataset/123",
-                      "/api/v2/search?q=weather", "/catalog/data/0001.jsonl.gz",
-                      "/catalog/services/0001.json", "/catalog/lookup/dataset/57c.txt.gz",
-                      "/catalog/search/index.json")
-        protected = ("/", "/robots.txt", "/sitemap.xml", "/sitemap-datasets-102.xml.gz",
-                     "/googleb8eb0fb552c3fe7f.html", "/items/community-0", "/directory",
-                     "/directory/apis/community-1868", "/catalog/index.json", "/catalog/pages.json",
-                     "/records/asset.txt", "/llms.txt", "/openapi.json")
-        protected += tuple("/" + path.name for path in sorted(DIST.glob("sitemap-*.xml*")))
-        training = ("ClaudeBot", "GPTBot", "ClaudeBot/1.0", "GPTBot/1.4")
-        allowed = ("Google-Extended", "Googlebot", "Googlebot-Image", "Google-InspectionTool",
-                   "GoogleOther", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot",
-                   "Claude-User", "Claude-Agent", "Perplexity-User", "PerplexityBot", "OtherCrawler", "Common Indices catalog renderer")
-        for agent in training + allowed:
-            for path in restricted + protected:
+        urls = ["/", "/robots.txt", "/sitemap.xml", "/record/api/api-0108",
+                "/record/dataset/91fe6d440e7188c8ae194941", "/browse", "/browse/dataset/2",
+                "/api/v2/records/dataset/123", "/api/v2/search?q=weather", "/api/v1/search?q=weather",
+                "/api/mcp", "/catalog/data/0001.jsonl.gz", "/catalog/services/0001.json",
+                "/catalog/lookup/dataset/57c.txt.gz", "/catalog/search/index.json",
+                "/googleb8eb0fb552c3fe7f.html", "/items/community-0", "/directory",
+                "/directory/apis/community-1868", "/catalog/index.json", "/catalog/pages.json",
+                "/records/asset.txt", "/llms.txt", "/openapi.json"]
+        urls.extend("/" + path.name for path in sorted(DIST.glob("sitemap-*.xml*")))
+        for agent in TRAINING + SEARCH + ("Bingbot", "OtherCrawler", "Googlebot-Image",
+                                         "GoogleOther", "Google-InspectionTool", "Claude-Agent"):
+            for path in urls:
                 with self.subTest(agent=agent, path=path):
-                    self.assertEqual(rules.can_fetch(agent, SITE + path),
-                                     not (agent in training and path in restricted))
-
-        # Check groups independently of RobotFileParser so duplicate or malformed
-        # directives cannot silently broaden or override the intended policy.
-        groups = {}
-        for section in robots.split("\n\n"):
-            agent = None
-            for line in section.splitlines():
-                key, separator, value = line.partition(":")
-                if not separator:
-                    continue
-                key, value = key.strip().lower(), value.strip()
-                if key == "user-agent":
-                    self.assertNotIn(value.lower(), groups)
-                    agent = value.lower()
-                    groups[agent] = []
-                elif key in ("allow", "disallow"):
-                    self.assertIsNotNone(agent)
-                    groups[agent].append((key, value))
-        expected_denies = [("disallow", path) for path in (
-            "/record/", "/browse", "/api/v2/records/", "/api/v2/search", "/catalog/data/",
-            "/catalog/services/", "/catalog/lookup/", "/catalog/search/")]
-        self.assertEqual(groups["claudebot"], expected_denies)
-        self.assertEqual(groups["gptbot"], expected_denies)
-        for agent, entries in groups.items():
-            if agent not in ("claudebot", "gptbot"):
-                self.assertEqual(entries, [("allow", "/")], agent)
+                    self.assertEqual(rules.can_fetch(agent, SITE + path), agent not in TRAINING)
 
     def test_comparisons_from_relevant_topics_and_machine_guides(self):
         from discovery_pages import slug

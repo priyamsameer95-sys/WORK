@@ -8,6 +8,55 @@
   "servers": [{"url": "https://commonindices.com"}],
   "security": [],
   "paths": {
+    "/api/v1/search": {
+      "get": {
+        "operationId": "searchCommonIndicesCompact",
+        "summary": "Find up to 25 public datasets and APIs with citation links",
+        "description": "Use short, public keywords. Cite url for the catalog entry and source_url for the original source when supplied. Access, pricing and license are independent. Missing fields are unknown. For filters or pagination use /api/v2/search.",
+        "parameters": [
+          {"name":"q","in":"query","required":true,"description":"Up to twelve search terms.","schema":{"type":"string","minLength":1,"maxLength":200},"example":"groundwater"},
+          {"name":"type","in":"query","schema":{"type":"string","enum":["all","dataset","api"],"default":"all"},"example":"api"},
+          {"name":"limit","in":"query","schema":{"type":"integer","minimum":1,"maximum":25,"default":10},"example":5}
+        ],
+        "responses": {
+          "200": {
+            "description":"Ranked catalog results. Count is the number returned and total is the number of matches.",
+            "content":{"application/json":{"schema":{
+              "type":"object",
+              "required":["query","type","limit","count","total","url","results"],
+              "properties":{
+                "query":{"type":"string"},
+                "type":{"type":"string","enum":["all","dataset","api"]},
+                "limit":{"type":"integer","minimum":1,"maximum":25},
+                "count":{"type":"integer","minimum":0,"maximum":25},
+                "total":{"type":"integer","minimum":0},
+                "url":{"type":"string","format":"uri","description":"Common Indices search page."},
+                "results":{"type":"array","maxItems":25,"items":{
+                  "type":"object","required":["id","type","title","summary","url"],
+                  "properties":{
+                    "id":{"type":"string"},
+                    "type":{"type":"string","enum":["api","dataset"]},
+                    "title":{"type":"string"},
+                    "summary":{"type":"string"},
+                    "url":{"type":"string","format":"uri","description":"Canonical Common Indices page."},
+                    "source_url":{"type":"string","format":"uri","description":"Provider reference or documentation."},
+                    "format":{"type":"string"},
+                    "protocol":{"type":"string"},
+                    "auth":{"type":"string"},
+                    "pricing":{"type":"string"},
+                    "license":{"type":"string"},
+                    "updated_at":{"type":"string","format":"date","description":"Source modification date when explicitly reported."}
+                  }
+                }}
+              }
+            }}}
+          },
+          "400":{"description":"Correct the query, type or limit."},
+          "429":{"description":"Rate limit reached. Wait before retrying."},
+          "503":{"description":"Catalog temporarily unavailable."}
+        }
+      }
+    },
     "/api/v2/search": {
       "get": {
         "operationId": "searchCommonIndices",

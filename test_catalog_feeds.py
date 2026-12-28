@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import unittest
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
 from catalog_http import dispatch, local_catalog
@@ -28,8 +28,10 @@ class DiscoveryHead(unittest.TestCase):
 class FeedTests(unittest.TestCase):
     def listing_urls(self):
         root=ET.parse(OUT/"sitemap.xml")
-        urls={"api":set(),"dataset":set()}
+        urls: dict[str, set[str]] = {"api":set(),"dataset":set()}
         for child in root.findall(".//{*}loc"):
+            if not child.text:
+                self.fail("Missing sitemap location")
             path=OUT/urlsplit(child.text).path[1:]
             kind=path.name.split("-")[1]
             if kind not in ("apis","datasets"):
@@ -43,6 +45,8 @@ class FeedTests(unittest.TestCase):
             self.assertLessEqual(len(entries),50000)
             group=urls[kind[:-1]]
             for entry in entries:
+                if not entry.text:
+                    self.fail("Missing record location")
                 self.assertNotIn(entry.text,group)
                 group.add(entry.text)
         return urls
@@ -60,13 +64,13 @@ class FeedTests(unittest.TestCase):
             group=kind+"s"
             total=0
             ids=set()
-            addresses={}
+            addresses: dict[str, tuple[int, int]] = {}
             for bucket in data["lookup"][kind]:
                 for line in gzip.decompress((OUT/locator_asset(kind,bucket)).read_bytes()).decode().splitlines():
-                    identity,part,offset=line.split("\t")
+                    identity,raw_part,raw_offset=line.split("\t")
                     self.assertNotIn(identity,addresses)
                     self.assertEqual(locator_bucket(kind,identity),bucket)
-                    addresses[identity]=(int(part),int(offset))
+                    addresses[identity]=(int(raw_part),int(raw_offset))
             for part,info in enumerate(data[group]["parts"],1):
                 self.assertTrue(info["url"].startswith(SITE+"/catalog/"))
                 file=OUT/urlsplit(info["url"]).path[1:]
@@ -113,11 +117,32 @@ class FeedTests(unittest.TestCase):
     def test_openapi_examples(self):
         spec=json.loads((OUT/"openapi.json").read_bytes())
         catalog=local_catalog(OUT)
+        agent_spec = json.loads((OUT/"agents/openapi.json").read_bytes())
+        self.assertEqual(spec["paths"]["/api/v1/search"], agent_spec["paths"]["/api/v1/search"])
         for path,operations in spec["paths"].items():
             self.assertEqual(list(operations),["get"])
             for field in operations["get"].get("parameters",[]):
                 if field["in"]=="path":
                     path=path.replace("{"+field["name"]+"}",str(field["example"]))
+            if path == "/api/v1/search":
+                operation = operations["get"]
+                args = {field["name"]: field["example"] for field in operation["parameters"]}
+                status, _, body = dispatch(catalog, path, urlencode(args))
+                self.assertEqual(status, 200)
+                page = json.loads(body)
+                schema = operation["responses"]["200"]["content"]["application/json"]["schema"]
+                self.assertEqual(set(page), set(schema["required"]))
+                self.assertEqual(page["query"], args["q"])
+                self.assertEqual(page["count"], len(page["results"]))
+                self.assertLessEqual(page["count"], args["limit"])
+                self.assertIn("water-001", {r["id"] for r in page["results"]})
+                item_schema = schema["properties"]["results"]["items"]
+                for result in page["results"]:
+                    self.assertTrue(set(item_schema["required"]) <= result.keys() <= item_schema["properties"].keys())
+                    self.assertEqual(result["type"], args["type"])
+                    record = catalog.record(result["type"], result["id"])
+                    self.assertEqual(result["url"], record["canonicalUrl"])
+                continue
             if path.startswith("/api/v2/"):
                 self.assertEqual(dispatch(catalog,path)[0],200,path)
                 continue
