@@ -22,14 +22,20 @@ function simulate(path = '/', data = {}, origin = 'https://commonindices.com', h
     visibilityState: 'visible', hidden: false, hasFocus: () => true,
     head: { append, appendChild: append }, body: { append, appendChild: append },
     getElementsByTagName: name => name === 'script' ? [script] : [],
-    querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
+    querySelector: () => null, querySelectorAll: () => [], getElementById: id => id === 'detail' ? options.detail : null,
     createElement: () => ({setAttribute(key, value) { this[key] = value; }})
   });
   const win = Object.assign(new EventTarget(), {
     document: doc, location, URL, URLSearchParams, Event, CustomEvent, navigator: options.navigator || {},
     performance: { now: () => now }, Date: class extends Date {static now() { return now; }},
     setTimeout, clearTimeout, console,
-    MutationObserver: class {observe() {} disconnect() {}}
+    MutationObserver: class {
+      constructor(callback) { this.callback = callback; }
+      observe(element, config) {
+        if (config.attributeFilter?.includes('hidden')) element.changed = this.callback;
+      }
+      disconnect() {}
+    }
   });
   win.window = win.self = win;
   win.addEventListener = win.addEventListener.bind(win);
@@ -208,4 +214,36 @@ test('a blocked Vercel script never interrupts GA or accumulates a queue', () =>
   assert.equal(page.win.vaq.length, 0);
   assert.equal(page.events('catalog_search').length, 1);
   assert.equal(page.events('page_view').length, 1);
+});
+
+
+test('tabbed detail counts only a rendered public record and restores search once', () => {
+  let href = '/intake/weather-api.json';
+  const detail = {
+    hidden:true, classList:{contains: name => name === 'ciIntake'},
+    querySelector: () => ({getAttribute: () => href})
+  };
+  const page = publicPage('/', {}, '#q=PRIVATE_QUERY', {detail});
+  page.win.location.hash = '#q=PRIVATE_QUERY&view=s&id=4';
+  detail.hidden = false;
+  detail.changed();
+  detail.changed();
+  detail.hidden = true;
+  detail.changed();
+  page.win.location.hash = '#q=PRIVATE_QUERY';
+  page.navigate({type:'search'});
+  page.navigate({type:'search'});
+  assert.deepEqual(page.vercel('pageview').map(e => e.path),
+    ['/search/all','/record/api/weather-api','/search/all']);
+  assert.equal(page.events('view_resource').length, 0);
+  assert.doesNotMatch(JSON.stringify(page.win.vaq), /PRIVATE_|id=4/);
+  detail.hidden = false;
+  href = '/intake/PRIVATE_INPUT.json?token=PRIVATE_KEY';
+  const direct = publicPage('/', {}, '#view=d&id=7', {detail});
+  assert.equal(direct.vercel('pageview').length, 0);
+  href = '/intake/abc123.json';
+  detail.changed();
+  assert.deepEqual(direct.vercel('pageview').map(e => e.path), ['/record/dataset/abc123']);
+  assert.equal(direct.attached.length, 1);
+  assert.doesNotMatch(JSON.stringify(direct.win.vaq), /PRIVATE_|id=7/);
 });
