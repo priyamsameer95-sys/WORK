@@ -234,6 +234,8 @@ def write_site():
             apply_lastmod(fresh, fresh_runtime, previous)
             verify_discovery_files(fresh)
             restore_assets(fresh)
+            from publish_listings import publish_listings
+            publish_listings(fresh)
             from verify_agents import verify
             verify(fresh_runtime / "catalog.pack")
             # Vercel persists the build cache only on successful deployments.

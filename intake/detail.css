@@ -1,0 +1,95 @@
+#detail.ciIntake .flMain{overflow-wrap:anywhere}
+#detail.ciIntake header.specTitle p{margin:12px 0 0;color:var(--ci-ink-2)}
+#detail.ciIntake .flPrimary svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+#detail.ciIntake .flNav .back{padding:0;background:none;border:0}
+#detail.ciIntake .flPanel{font:400 15px/1.6 var(--ci-body);scroll-margin-top:80px}
+.ciIntake .ciInfo{display:grid;grid-template-columns:1.6fr 1fr 1fr .9fr;border-bottom:1px solid var(--ci-hair);padding:17px 0;gap:12px}
+.ciIntake .ciInfo div{display:grid;align-content:start;gap:5px;border-left:1px solid var(--ci-hair);padding-inline-start:18px}
+.ciIntake .ciInfo div:first-child{border:0;padding:0}
+.ciIntake .ciInfo span,.ciIntake .ciUnit,.ciIntake .ciNote,.ciIntake small{font:400 13px/1.5 var(--ci-body);color:var(--ci-mute)}
+.ciIntake .ciInfo strong{font:550 15px/1.45 var(--ci-body)}
+.ciIntake .ciColumns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,58px)}
+#detail.ciIntake .flPanel h2{font:600 22px/1.25 var(--ci-display);letter-spacing:-.025em;margin:0 0 16px}
+.ciIntake .ciRow,.ciIntake .ciRefs>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#detail.ciIntake .ciRow h2{margin:0}
+.ciIntake .ciRow{margin-bottom:14px}
+.ciIntake .ciToggle{display:flex}
+#detail.ciIntake .ciToggle button{border:1px solid var(--ci-hair);background:white;padding:7px 12px;font:500 13px/1.4 var(--ci-body)}
+#detail.ciIntake .ciToggle button[aria-pressed=true]{background:var(--ci-ink);border-color:var(--ci-ink);color:white}
+#detail.ciIntake .ciNote{margin:12px 0}
+.ciIntake .ciBar{display:grid;grid-template-columns:32% 1fr auto;align-items:center;gap:12px;padding:7px 0;font-size:13px;line-height:1.35}
+.ciIntake .ciBar div{height:12px;background:#f2f5fa;position:relative}
+.ciIntake .ciBar i{height:100%;background:#1035a6;position:absolute}
+.ciIntake .ciBar b{font:500 13px/1.4 var(--ci-code);text-align:right;min-width:5ch}
+.ciIntake .ciRead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--ci-mute)}
+.ciIntake .ciRead strong{font:600 30px/1.2 var(--ci-display);letter-spacing:-.04em;color:var(--ci-ink)}
+.ciIntake .ciLine{height:164px;margin:22px 8px 44px 0;display:flex;gap:15px}
+.ciIntake .ciScale{display:flex;flex-direction:column;align-items:end;justify-content:space-between;margin-block:-9px}
+.ciIntake .ciGraph{flex:1;position:relative;background:linear-gradient(transparent 49.5%,#d8dde3 50%,transparent 50.5%);border-block:1px solid var(--ci-hair)}
+#detail .ciGraph svg{position:absolute;inset:0;width:100%;height:100%}
+.ciIntake .ciScaleX{position:absolute;display:flex;justify-content:space-between;font-size:12px;color:var(--ci-mute);inset:auto 0 -29px}
+#detail.ciIntake .ciPoint{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;min-height:0;display:grid;place-content:center;border:0;background:transparent;padding:0}
+.ciIntake .ciPoint:after{content:"";box-sizing:border-box;width:9px;height:9px;background:white;border:2px solid #1035a6;border-radius:50%}
+.ciIntake .ciPoint[aria-pressed=true]:after{background:#1035a6;box-shadow:0 0 0 4px #1035a624}
+.ciIntake .ciTable{width:100%;border-collapse:collapse;margin:12px 0}
+.ciIntake .ciTable :is(th,td){padding:8px;text-align:left;border-bottom:1px solid var(--ci-hair);font-size:14px;font-weight:400}
+.ciIntake .ciTable :is(td,th:last-child){text-align:right;font-variant-numeric:tabular-nums}
+.ciIntake .ciTable thead th{font-weight:600;background:var(--ci-mist)}
+#detail.ciIntake .flPanel :is(ul,ol){padding:0 0 0 21px;margin:12px 0 26px}
+#detail.ciIntake .flPanel li{padding-left:5px;margin-bottom:12px;line-height:1.55}
+#detail.ciIntake .ciUses h2{padding-top:4px}
+#detail.ciIntake .ciUses ol{padding:0;list-style:none;counter-reset:use}
+#detail.ciIntake .ciUses li{display:flex;gap:14px;padding:12px 0 0;border-top:1px solid var(--ci-hair);counter-increment:use}
+.ciIntake .ciUses li:before{content:counter(use,decimal-leading-zero);font:400 12px/1.9 var(--ci-code);color:var(--ci-mute)}
+#detail.ciIntake .ciCaution{padding:14px 16px;background:var(--ci-mist);font-size:14px;line-height:1.5;margin:16px 0 4px}
+.ciIntake .ciFields{margin:8px 0 25px}
+.ciIntake .ciFields div{border-bottom:1px solid var(--ci-hair);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:12px 0;font-size:14px}
+.ciIntake .ciFields dt{color:var(--ci-mute)}
+.ciIntake .ciFields dd{margin:0}
+.ciIntake .ciRequest{background:var(--ci-mist);padding:16px;display:flex;gap:12px;align-items:baseline;font:400 14px/1.6 var(--ci-code)}
+.ciIntake .ciRequest b{color:#03543f}
+.ciIntake .ciRequest code{min-width:0}
+.ciIntake .ciRefs{margin-bottom:26px}
+.ciIntake .ciRefs>div{border-bottom:1px solid var(--ci-hair);padding:9px 0}
+#detail.ciIntake .flPanel :is([data-next],[data-copy],a,summary){border:0;background:none;font:500 14px/1.5 var(--ci-body);color:var(--ci-ink);padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#detail.ciIntake .flPanel :is([data-next],[data-copy],summary){min-height:44px}
+#detail.ciIntake .ciExamples summary{padding:12px 0}
+.ciIntake .ciNext{margin-top:12px}
+.ciIntake .ciShare{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px}
+#detail.ciIntake .ciShare a{display:inline-flex;align-items:center;gap:4px;min-height:44px}
+#detail.ciIntake .ciShare :focus-visible,.ciIntake .ciShareURL:focus-visible{outline:2px solid #1035a6;outline-offset:3px}
+.ciIntake .ciShareStatus{font-size:14px;color:var(--ci-ink);text-align:end}
+.ciIntake .ciShareURL{box-sizing:border-box;width:100%;min-width:0;margin-top:8px;padding:10px;font-size:16px;border:1px solid var(--ci-hair)}
+@media(max-width:820px){
+ .ciIntake .ciColumns{grid-template-columns:minmax(0,1fr);gap:16px}
+ .ciIntake .ciInfo{grid-template-columns:1fr 1fr}
+ .ciIntake .ciInfo div:nth-child(odd){padding:0;border:0}
+ .ciIntake .ciLine{height:135px}
+}
+@media(max-width:560px){
+ .ciIntake .ciShare{flex-basis:100%;justify-content:space-between}
+ .ciIntake .ciShareStatus{text-align:start}
+ #detail.ciIntake header.specTitle{display:block}
+ #detail.ciIntake .guideAction.flPrimary{margin-top:12px;max-width:none}
+ #detail.ciIntake .flMain header.specTitle h1{font-size:30px}
+ #detail.ciIntake .ciInfo strong{font-size:13px}
+ .ciIntake .ciBar{gap:7px;grid-template-columns:35% 1fr auto}
+ .ciIntake .ciRequest{display:block}
+ .ciIntake .ciRequest b{display:block}
+}
+#detail.ciIntake .ciGraph polygon{stroke:none}
+#detail.ciIntake .ciGraph polyline{stroke:#1035a6;fill:none}
+#detail.ciIntake .ciUses li:before{flex:none;white-space:nowrap}
+#detail.ciIntake .ciCaution{max-width:none}
+#detail.ciIntake .ciBar{grid-template-columns:minmax(0,34%) 1fr var(--valueSize,6ch)}
+#detail.ciIntake .ciBar b{min-width:0}
+#detail.ciIntake .flPanel .ciNote{max-width:none}
+.result-tools a[href="/review"]{white-space:nowrap}
+.ciIntake .ciDocs{padding:10px 0;justify-content:start;gap:12px 24px}
+.ciIntake .ciRoot{display:flex;gap:8px;align-items:center;color:#1035a6;font:500 14px/1.4 var(--ci-body)}
+.ciIntake .ciRoot svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ciIntake .ciMap dl{border-left:1px solid #afc4f4;margin:10px 0 0 8px;padding-left:18px}
+.ciIntake .ciMap .ciFields div{position:relative;gap:14px;align-items:baseline;padding:10px 0;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+.ciIntake .ciMap .ciFields div:before{position:absolute;content:'';top:20px;left:-19px;width:13px;height:1px;background:#afc4f4}
+.ciIntake .ciMap dt{color:#1035a6;font:450 13px/1.5 var(--ci-code)}
+@media(max-width:500px){.ciIntake .ciMap .ciFields div{display:block}.ciIntake .ciMap dd{margin-top:4px}}

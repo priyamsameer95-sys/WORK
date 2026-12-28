@@ -1,7 +1,8 @@
 {
   "schema": 1,
-  "apis": 11865,
-  "datasets": 1012229,
+  "apis": 13099,
+  "datasets": 1012613,
+  "priorCatalog": {"apis":11865,"datasets":1012229},
   "live": 2795,
   "presets": 2879,
   "label_sources": {

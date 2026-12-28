@@ -7,7 +7,8 @@ from collections import Counter
 from pathlib import Path
 
 from catalog_records import LocatorBuilder, PART_SIZES, metadata_path, part_asset
-from catalog_search import SearchIndexBuilder
+from catalog_search import SearchIndexBuilder, MANIFEST as SEARCH_MANIFEST, CORRECTED_RELEASE
+from serve_extra import publication_rows, EXTRA_PROPERTIES
 from discovery_apis import indexable, iter_apis
 from discovery_datasets import choose_featured, iter_datasets
 from discovery_pages import DIRECTORY, SITE, SOURCES, as_json, stable_key
@@ -85,6 +86,9 @@ def feeds(catalog, expected, *, selected_apis=None):
     prior=json.loads((ROOT/"catalog-canonicals.json").read_bytes())
     old_apis, old_datasets = set(prior["api"]), set(prior["dataset"])
     selected=featured_datasets()
+    extra, expected = publication_rows(expected)
+    # Recreate the previous immutable URLs for clients loading an older manifest.
+    legacy=SearchIndexBuilder()
     search=SearchIndexBuilder()
     paths: dict[str, list[str]] = {"apis":[],"datasets":[]}
     records=[]
@@ -97,6 +101,9 @@ def feeds(catalog, expected, *, selected_apis=None):
         if missing:
             raise ValueError("Missing comparison APIs: " + ", ".join(missing))
     api_rows.sort(key=lambda r: (r["topic"].casefold(),r["id"]))
+    for row in api_rows:
+        legacy.add(public(row))
+    api_rows.extend(describe(r, "api", reviewed, False) for r in extra["api"])
     api_parts=[]
     api_locator=LocatorBuilder("api")
     api_size=PART_SIZES["api"]
@@ -120,7 +127,7 @@ def feeds(catalog, expected, *, selected_apis=None):
 
     dataset_parts: list[dict] = []
     dataset_locator=LocatorBuilder("dataset")
-    iterator=iter_datasets()
+    iterator=itertools.chain(iter_datasets(), extra["dataset"])
     part=0
     while rows := list(itertools.islice(iterator,PART_SIZES["dataset"])):
         part+=1
@@ -134,6 +141,8 @@ def feeds(catalog, expected, *, selected_apis=None):
             if not row["path"].startswith("/record/"):
                 records.append(row)
             clean=public(row)
+            if clean["catalog_key"] != "intake":
+                legacy.add(clean)
             search.add(clean)
             group.append(clean)
         dataset_locator.add(group,part)
@@ -144,6 +153,12 @@ def feeds(catalog, expected, *, selected_apis=None):
         yield name,payload
     lookup["dataset"]=sorted(dataset_locator.buckets)
     yield from dataset_locator.assets()
+    for name, data in legacy.assets():
+        if name == SEARCH_MANIFEST:
+            if json.loads(data)["release"] != CORRECTED_RELEASE:
+                raise ValueError("Legacy search release has changed")
+        else:
+            yield name, data
     yield from search.assets()
 
     if { (r["kind"],r["id"]) for r in records if r.get("reviewed") } != set(reviewed):
@@ -196,6 +211,7 @@ def feeds(catalog, expected, *, selected_apis=None):
         "$id":SITE+"/catalog/schema.json","title":"Common Indices bulk catalog record",
         "type":"object","required":["id","kind","title","position","interactiveUrl"],
         "properties":{
+            **EXTRA_PROPERTIES,
             **{k:{"type":"string","minLength":1} for k in
                ("id","title","topic","catalog","identifier","catalog_key","access","provider",
                 "description","country","format","endpoint","method","license","snapshot","date",

@@ -227,7 +227,7 @@ def iter_apis():
     with gzip.open(ROOT / "Searchable-APIs.csv.gz", "rt", encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     summaries = Counter(r["summary"].casefold() for r in rows)
-    if len(rows) != report["apis"] or len({r["id"] for r in rows}) != len(rows):
+    if len(rows) != report["priorCatalog"]["apis"] or len({r["id"] for r in rows}) != len(rows):
         raise ValueError("API export is stale or has duplicate IDs")
     for row in rows:
         key = row["id"]

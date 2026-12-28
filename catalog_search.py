@@ -562,6 +562,9 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
     elif kind != "dataset" and "-" in q and API_ID.fullmatch(q):
         direct_kind = "api"
     direct = resolve(direct_kind, q if direct_kind == "api" else q.lower()) if resolve and direct_kind else None
+    if not direct and resolve and kind != "api" and q.startswith("ci-") and API_ID.fullmatch(q):
+        direct_kind = "dataset"
+        direct = resolve(direct_kind, q)
     if direct:
         if after:
             raise SearchError(400, "Exact record lookups have only one page.")

@@ -1,17 +1,25 @@
 # Common Indices · v2 Alpha catalog coverage
 
-The release catalog contains **11,865 API listings and 1,012,229 dataset records**. Opening external references and sending requests can contact providers.
+The release catalog contains **13,099 API listings and 1,012,613 dataset records**. Opening external references and sending requests can contact providers.
 
-[API export](Searchable-APIs.csv.gz) · [Build report](report.json) · [Source audit](source/journey/expansion/review.md) · [Earlier intake log](source/journey/expansion/intake.json)
+[Original API export](Searchable-APIs.csv.gz) · [Build report](report.json) · [Source audit](source/journey/expansion/review.md) · [Earlier intake log](source/journey/expansion/intake.json)
 
 ## What the numbers mean
 
 | Record type | Original snapshot | Hidden from search | Additions | Searchable |
 | --- | ---: | ---: | ---: | ---: |
-| APIs, feeds and protocol references | 4,656 | 938 | 8,147 | 11,865 |
-| Dataset records | 210,042 | 103 | 802,290 | 1,012,229 |
+| APIs, feeds and protocol references | 4,656 | 938 | 9,381 | 13,099 |
+| Dataset records | 210,042 | 103 | 802,674 | 1,012,613 |
 
 The counts refer to metadata records. Common Indices hosts guides and references. Providers host the underlying services and data. A listing alone establishes neither free access nor permission to reuse content. The catalog includes dated contracts, partner-only services and references with unknown current availability.
+
+## Global and community sources · December 2026
+
+[Browse the 1,618 additions](https://commonindices.com/#q=new+sources) · [Listing index](intake/listings.csv)
+
+The two CSVs contained 4,568 rows. After removing 2,000 cross-file copies, 40 existing listings and 49 internal repeats, 1,234 API references and 384 datasets qualified for publication. Another 861 entries remain outside the release. The interactive listings contain 1,347 charts with source data and 271 field or product guides. A catalog count measures the contents of a directory. The record's stated check scope determines which resources were verified.
+
+Dateno [Data Portals Registry](https://github.com/datenoio/dataportals-registry) discovery metadata has been adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Individual services have separate terms. Where only an HTTP directory was available, the feed cites the registry and keeps the original URL as a reference with a warning.
 
 ## India and Nordic workbooks · 23 December 2026
 
@@ -67,7 +75,7 @@ The [full register](Tester-coverage.csv) preserves the ingestion label, evidence
 
 ## API documentation
 
-The [API export](Searchable-APIs.csv.gz) covers active listings with detail links and available documentation, access, endpoint, method and evidence fields. Blank cells indicate absent source information. The [original catalog](Catalog.csv) preserves historical positions and label evidence.
+The [Original API export](Searchable-APIs.csv.gz) covers active listings with detail links and available documentation, access, endpoint, method and evidence fields. Blank cells indicate absent source information. The [original catalog](Catalog.csv) preserves historical positions and label evidence.
 
 | Evidence for the 8,147 additions | Count |
 | --- | ---: |

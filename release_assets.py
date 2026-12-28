@@ -18,6 +18,7 @@ from sitemap_dates import LEDGER, normalized_maps
 
 PREVIOUS = "v2-18d546cff24814c56ad715ed"
 CURRENT = "v2-d213b9a719f462d3dd489759"
+EXPANDED = "v2-56bbf530a484a9c673e29cb3"
 OLD_TREE = "d4171bb8c31f3dab6fa66a2b511e416cb14427f86e80043c93221f8824a5d125"
 OLD_JS = "5fefdba67e857e61f697e71002d07327158cf1fad49c2512763d0902dc82e6aa"
 CATALOG_JS = "574545bde536e98028dbaa7182c5d68949156a53b7c163ae81d8c993f637544f"
@@ -36,8 +37,8 @@ _FACETS = {"terms/02a.json.gz": "f:access:key", "terms/119.json.gz": "f:access:a
 
 
 # Fingerprint of the sitemap index, 105 children, robots and Google verification
-# served by commonindices.com at 11622d0. Hash filenames and raw bytes, including gzip headers.
-DISCOVERY_TREE = "438457647589a0202b26187c6b22b28ed1d2f4aca822d65dffbbd94ebb05fcda"
+# for the original records and the 1,618 approved additions. Hash filenames and raw bytes, including gzip headers.
+DISCOVERY_TREE = "0568daf4e8a45b9dd86ada295309fab7a7ca53fea2b4f5db31da5f84f4c9d80a"
 
 
 # Only the reviewed crawler rules and exact ledger dates may differ.
@@ -59,7 +60,7 @@ def verify_discovery_files(dist):
     for name, raw in normalized_maps(dist, dist.parent / "catalog_runtime" / LEDGER):
         digest.update(name.encode() + b"\0" + sha256(raw).digest())
     if digest.hexdigest() != DISCOVERY_TREE:
-        raise ValueError("Sitemaps, robots or Google verification differ from the 11622d0 baseline")
+        raise ValueError("Sitemaps, robots or Google verification differ from the approved catalog")
 
 
 def _catalog_client(current):
@@ -128,8 +129,12 @@ def restore_assets(dist: Path):
     """Write the retired URLs in a fresh staging directory. Fail before the swap."""
     search = dist / "catalog/search"
     manifest = json.loads((search / "index.json").read_bytes())
-    if f'v{manifest["version"]}-{manifest["release"]}' != CURRENT:
-        raise ValueError("Unexpected search version for legacy asset restoration")
+    version = f'v{manifest["version"]}-{manifest["release"]}'
+    if version != CURRENT:
+        # The augmented release emits and validates CURRENT separately.
+        if (version != EXPANDED or not (search / CURRENT).is_dir()
+                or (manifest.get("api"), manifest.get("dataset")) != (13099, 1012613)):
+            raise ValueError("Unexpected search version for legacy asset restoration")
     ui = dist / "records/ui"
     current = (ui / f"search-{NEW_JS[:20]}.js").read_bytes()
     prior = _client(current)

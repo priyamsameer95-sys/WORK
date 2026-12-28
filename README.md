@@ -1,6 +1,6 @@
 # Common Indices · v2 Alpha
 
-Find public APIs and datasets by topic, place or provider. The v2 catalog contains 11,865 API listings and 1,012,229 dataset records. A listing can be a restricted reference. Only supported examples can run in the browser.
+Find public APIs and datasets by topic, place or provider. The v2 catalog contains 13,099 API listings and 1,012,613 dataset records. A listing can be a restricted reference. Only supported examples can run in the browser.
 
 [Connect an agent](https://commonindices.com/agents) via read-only MCP, Python or OpenAPI. See the [agent examples](agents/README.md).
 
