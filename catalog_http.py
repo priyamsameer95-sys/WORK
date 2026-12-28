@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, unquote, unquote_plus
 
 from catalog_records import browse_page, public_html
 from catalog_pack import open_catalog
+from ci_analytics import instrument
 from discovery_pages import as_json
 
 PAGE = re.compile(r"/record/(api|dataset)/([^/]+)")
@@ -148,15 +149,16 @@ def dispatch(catalog, path, query="", method="GET"):
             body, canonical = public_html(record)
             if canonical:
                 return 308, {"Location":canonical,"Cache-Control":STALE_CACHE}, b""
+            body = instrument(body, record["kind"], record["id"], record["title"])
             return send_html(200,body,STALE_CACHE)
         if path == "/browse":
-            return send_html(200,browse_page(catalog),STALE_CACHE)
+            return send_html(200,instrument(browse_page(catalog)),STALE_CACHE)
         match = BROWSE.fullmatch(path)
         if match:
             kind,page = match.groups()
             body = browse_page(catalog,kind,int(page))
             if body is not None:
-                return send_html(200,body,STALE_CACHE)
+                return send_html(200,instrument(body),STALE_CACHE)
     except (OSError, ValueError, LookupError) as exc:
         print(f"Catalog asset error at {path[:200]}: {exc}")
         return error(503,"The catalog is temporarily unavailable. Try again shortly.",machine)

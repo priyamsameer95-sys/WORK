@@ -1,0 +1,137 @@
+/* Run with node --test test_ci_analytics.cjs. No network or real visitors. */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const vm = require('node:vm');
+const source = readFileSync(join(__dirname, 'ci-analytics.js'), 'utf8');
+
+const api = { kind: 'api', id: 'weather-api', name: 'Weather API' };
+const dataset = { kind: 'dataset', id: 'abc123456789012345678901', name: 'District rainfall' };
+
+function simulate(path = '/', data = {}, origin = 'https://commonindices.com', hash = '') {
+  let now = 1000;
+  const location = new URL(path + '?token=PRIVATE_KEY' + hash, origin);
+  const attached = [];
+  const append = element => attached.push(element);
+  const script = { dataset: data, parentNode: { insertBefore: append } };
+  const doc = Object.assign(new EventTarget(), {
+    location, currentScript: script, readyState: 'interactive',
+    title: data.name || 'Common Indices', referrer: 'https://example.org/?q=PRIVATE_REFERRER',
+    visibilityState: 'visible', hidden: false, hasFocus: () => true,
+    head: { append, appendChild: append }, body: { append, appendChild: append },
+    getElementsByTagName: name => name === 'script' ? [script] : [],
+    querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
+    createElement: () => ({setAttribute(key, value) { this[key] = value; }})
+  });
+  const win = Object.assign(new EventTarget(), {
+    document: doc, location, URL, URLSearchParams, Event, CustomEvent, navigator: {},
+    performance: { now: () => now }, Date: class extends Date {static now() { return now; }},
+    setTimeout, clearTimeout, console,
+    MutationObserver: class {observe() {} disconnect() {}}
+  });
+  win.window = win.self = win;
+  win.addEventListener = win.addEventListener.bind(win);
+  win.gtag = function () { (win.dataLayer ||= []).push(arguments); };
+  vm.runInNewContext(source, win, {filename: 'ci-analytics.js'});
+  doc.currentScript = null;
+  doc.dispatchEvent(new Event('DOMContentLoaded'));
+  const commands = () => Array.from(win.dataLayer || [], row => Array.from(row));
+  return {
+    attached, commands,
+    events: name => commands().filter(([cmd, event]) => cmd === 'event' && event === name).map(row => row[2]),
+    navigate(detail) {
+      doc.title = detail.name || 'PRIVATE_QUERY · Common Indices';
+      doc.dispatchEvent(new CustomEvent('ci:page', {detail}));
+    },
+    tick(ms) { now += ms; },
+    hide(hidden) {
+      doc.hidden = hidden;
+      doc.visibilityState = hidden ? 'hidden' : 'visible';
+      doc.dispatchEvent(new Event('visibilitychange'));
+    },
+    leave() { win.dispatchEvent(new Event('pagehide')); }
+  };
+}
+
+test('production boots once with a named resource and clean URL', () => {
+  const page = simulate('/record/api/' + api.id, api, undefined, '#q=PRIVATE_QUERY');
+  const commands = page.commands();
+  const boot = commands.findIndex(([cmd]) => cmd === 'js');
+  assert.equal(commands.filter(([cmd]) => cmd === 'js').length, 1);
+  const initial = commands.slice(0, boot).find(([cmd, params]) => cmd === 'set' && params.page_location);
+  assert.ok(initial, 'set sanitized page context before automatic first page view');
+  assert.equal(new URL(initial[1].page_location).pathname, '/record/api/' + api.id);
+  assert.equal(page.events('page_view').length, 0, 'avoid duplicating the automatic first view');
+  assert.equal(page.events('view_resource').length, 1);
+  const view = page.events('view_resource')[0];
+  assert.equal(view.resource_type, api.kind);
+  assert.equal(view.resource_id, api.id);
+  assert.equal(view.resource_name, api.name);
+  assert.doesNotMatch(JSON.stringify(commands), /PRIVATE_/);
+});
+
+test('search and detail navigation deduplicate renders and reset resource fields', () => {
+  const page = simulate();
+  page.navigate({type: 'search'});
+  page.navigate({type: 'detail', ...api});
+  page.navigate({type: 'detail', ...api});
+  page.navigate({type: 'detail', ...dataset});
+  page.navigate({type: 'home'});
+  assert.deepEqual(page.events('view_resource').map(e => e.resource_name), [api.name, dataset.name]);
+  const views = page.events('page_view');
+  assert.equal(views.length, 4);
+  assert.equal(views[1].resource_id, api.id);
+  assert.equal(views[2].resource_id, dataset.id);
+  assert.equal(views[2].resource_type, 'dataset');
+  assert.ok(!views[3].resource_name && !views[3].resource_id && !views[3].resource_type);
+  assert.doesNotMatch(JSON.stringify(page.commands()), /PRIVATE_/);
+});
+
+test('engagement follows the departing page, excludes hidden time and avoids double flush', () => {
+  const page = simulate('/record/api/' + api.id, api, undefined, '#q=PRIVATE_QUERY');
+  page.tick(2200);
+  page.navigate({type: 'detail', ...dataset});
+  page.tick(3400);
+  page.hide(true);
+  page.tick(30000);
+  page.hide(false);
+  page.tick(1600);
+  page.hide(true);
+  page.leave();
+  assert.deepEqual(page.events('page_engagement').map(e => [e.resource_id, e.active_ms]),
+    [[api.id, 2200], [dataset.id, 3400], [dataset.id, 1600]]);
+});
+
+test('preview host does not load a production tag or send traffic', () => {
+  const page = simulate('/', {}, 'https://work-preview.vercel.app');
+  page.navigate({type: 'detail', ...api});
+  page.tick(2000);
+  page.hide(true);
+  assert.equal(page.attached.length, 0);
+  assert.equal(page.commands().length, 0);
+});
+
+test('direct search arrivals never send a query or a second initial view', () => {
+  const page = simulate('/', {}, undefined, '#q=PRIVATE_QUERY&tab=apis');
+  page.navigate({type:'search', tab:'apis'});
+  assert.equal(page.events('catalog_search').length, 1);
+  assert.equal(page.events('page_view').length, 0);
+  assert.doesNotMatch(JSON.stringify(page.commands()), /PRIVATE_/);
+});
+
+test('a deep link boots only after the canonical record resolves', () => {
+  const page = simulate('/', {}, undefined, '#q=PRIVATE_QUERY&view=d&id=0');
+  assert.equal(page.attached.length, 0);
+  page.navigate({type:'detail', ...dataset});
+  assert.equal(page.attached.length, 1);
+  assert.equal(page.events('view_resource')[0].resource_name, dataset.name);
+  assert.equal(page.events('page_view').length, 0);
+});
+
+test('private forms and administrative routes are excluded', () => {
+  for (const path of ['/admin', '/requests', '/contribute/mine', '/contribute/notice','/api/auth']) {
+    assert.equal(simulate(path).commands().length, 0);
+  }
+});

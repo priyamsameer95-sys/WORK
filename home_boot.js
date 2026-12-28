@@ -218,3 +218,37 @@ const hostedDatasets = (() => {
   new MutationObserver(cards).observe(results, {childList:true, subtree:true});
   new MutationObserver(opened).observe(detail, {childList:true, subtree:true});
 })();
+
+// Only rendered screens count. The catalog's Cite link already carries the
+// canonical ID, including for dataset records and back/forward restoration.
+(() => {
+  const results = document.getElementById('results');
+  const detail = document.getElementById('detail');
+  if (!results || !detail) return;
+  function report() {
+    const state = new URLSearchParams(location.hash.slice(1));
+    let page;
+    if (!detail.hidden) {
+      const title = detail.querySelector('h1');
+      const cite = detail.querySelector('.above .source-actions a[href^="/record/"]');
+      if (title && cite) {
+        const [, , kind, id] = cite.pathname.split('/');
+        page = {type:'detail', kind, id, name:title.textContent};
+      } else if (title && detail.querySelector('.archiveNote, [role="alert"]')) {
+        page = {type:'unavailable'};
+      } else return; // Still resolving the record.
+    } else if (!results.hidden) {
+      page = {type:'search', tab:state.get('tab')};
+    } else if (new URLSearchParams(location.search).has('library')) {
+      page = {type:'library'};
+    } else if (!state.has('view') && !state.has('q') && !state.has('tab')) {
+      page = {type:'home'};
+    } else return;
+    document.dispatchEvent(new CustomEvent('ci:page', {detail:page}));
+  }
+  // The listener may load after the first render on a cached deep link.
+  document.addEventListener('ci:ready', report);
+  const changes = new MutationObserver(report);
+  changes.observe(detail, {attributes:true, attributeFilter:['hidden'], childList:true, subtree:true});
+  changes.observe(results, {attributes:true, attributeFilter:['hidden'], childList:true});
+})();

@@ -54,6 +54,12 @@ def ranked_client(previous):
           """  const row = firstSearch.ranked.record(i) || (await unpack('d' + Math.floor(i / 384)))[i % 384];""")
     patch("  const row=await smallDatasetRow(id).catch(()=>null);",
           "  const row=firstSearch.ranked.record(id)||await smallDatasetRow(id).catch(()=>null);")
+    # Keep prior search clients byte-for-byte intact. Only update the current privacy dialog.
+    patch("Recent suggestions use a short list of recognized topics stored on this device.",
+          "We use Google Analytics for public page views, actions and time in focus. "
+          "Search text and request inputs are excluded. "
+          '<a href="/contribute/notice#storage">Privacy and cookies</a></p><p>'
+          "Recent suggestions use a short list of recognized topics stored on this device.")
     return source
 
 

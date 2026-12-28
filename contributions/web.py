@@ -10,6 +10,8 @@ import re
 from string import Template
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
+from ci_analytics import instrument
+
 from .identity import Clerk
 from .publication import TERMS_VERSION, sensitive, valid_email, valid_link, validate, validate_source
 from .store import Conflict, Limited, Store
@@ -207,12 +209,28 @@ def release_origin(environ, settings):
     return None
 
 
+def anonymous_public_page(environ, path):
+    # The privacy notice contains a private reporting form. The editor, inbox
+    # and sign-in flow must also remain entirely outside the analytics boundary.
+    if path not in ("/contribute/listings", "/contribute/terms") and not re.fullmatch(
+            r"/contribute/listing/[1-9][0-9]{0,15}", path):
+        return False
+    if environ.get("HTTP_AUTHORIZATION"):
+        return False
+    for entry in environ.get("HTTP_COOKIE", "").split(";"):
+        key, _, value = entry.strip().partition("=")
+        if key.startswith(("__session", "__Host-ci-")) or (
+                key.startswith("__client_uat") and value not in ("", "0")):
+            return False
+    return True
+
+
 class ContributionApp:
     def __init__(self, store, auth, origin, *, preview=False):
         self.store, self.auth, self.origin = store, auth, origin
         self.preview = preview
 
-    def _serve(self, environ, method, path, params, origin):
+    def _serve(self, environ, method, path, params, origin, *, analytics=False):
         if not origin:
             return error("Open Common Indices to continue.", 403)
         if method not in ("GET", "HEAD", "POST"):
@@ -223,7 +241,8 @@ class ContributionApp:
         if filename in FILE_TYPES and path.startswith("/contribute/"):
             return 200, FILE_TYPES[filename] + "; charset=utf-8", template(filename).encode()
         if path in ("/contribute/terms", "/contribute/notice"):
-            return response(policy_page(path, self.preview))
+            html = policy_page(path, self.preview)
+            return response(instrument(html) if analytics else html)
         if path == "/contribute/status":
             if self.auth and self.auth.configured_for_publication and self.store and self.auth.has_signing_key():
                 with self.store.transaction() as db:
@@ -253,13 +272,19 @@ class ContributionApp:
             item = self.store.one(int(match[2]))
             if match[1] == "public":
                 return response({"item": item}) if item else error("This listing is unavailable.", 404)
-            return response(listing_page(item, path, self.auth)) if item else response(
-                page("Listing unavailable", '<h1>Listing unavailable</h1><a href="/contribute/listings">Browse community listings</a>'), 404)
+            if not item:
+                return response(page("Listing unavailable", '<h1>Listing unavailable</h1><a href="/contribute/listings">Browse community listings</a>'), 404)
+            html = listing_page(item, path, self.auth)
+            # Never pass the contributor, contact, request example or form fields.
+            if analytics and not sensitive(item["name"]):
+                html = instrument(html, item["kind"].lower(), f'ci-listing-{item["id"]}', item["name"])
+            return response(html)
         before = number(params.get("before")) if "before" in params else FIRST
         if before is None:
             return error("Invalid page cursor.", 400)
         if path == "/contribute/listings":
-            return response(listing_index(*self.store.page(before), auth=self.auth))
+            html = listing_index(*self.store.page(before), auth=self.auth)
+            return response(instrument(html) if analytics else html)
         owner = self._identify(environ, origin)
         if not owner:
             return error("Please sign in again.", 401)
@@ -351,6 +376,7 @@ class ContributionApp:
     def __call__(self, environ, start_response):
         method = environ.get("REQUEST_METHOD", "GET").upper()
         path = ""
+        analytics = False
         try:
             params = read_form(environ.get("QUERY_STRING", ""), max_fields=32)
             path = rewrite_path(environ.get("PATH_INFO", ""), params)
@@ -361,7 +387,8 @@ class ContributionApp:
                 target = "https://commonindices.com" + path + ("?" + query if query else "")
                 start_response("307 Temporary Redirect", [("Location", target), ("Cache-Control", "private, no-store")])
                 return [b""]
-            status, mime, body = self._serve(environ, method, path, params, origin)
+            analytics = method in ("GET", "HEAD") and anonymous_public_page(environ, path)
+            status, mime, body = self._serve(environ, method, path, params, origin, analytics=analytics)
         except (ValueError, UnicodeError):
             status, mime, body = error("Invalid request.", 400)
         except Conflict:
@@ -385,9 +412,14 @@ class ContributionApp:
         # Clerk Protect verifies browser registrations with a worker, a frame
         # and connections to its protection hosts on multiple TLS ports.
         protection = " https://*.protect.clerk.com"
-        csp = (f"default-src 'self'; script-src 'self'{external}{protection} https://challenges.cloudflare.com; "
+        scripts = connections = ""
+        if analytics and status == 200 and mime.startswith("text/html") and b"/ci-analytics.js" in body:
+            # img-src already permits HTTPS. Keep the original CSP on all other responses.
+            scripts = " https://www.googletagmanager.com"
+            connections = scripts + " https://*.google-analytics.com https://*.analytics.google.com"
+        csp = (f"default-src 'self'; script-src 'self'{external}{protection} https://challenges.cloudflare.com{scripts}; "
                f"style-src 'self' 'unsafe-inline'{external}; img-src 'self' data: https:; "
-               f"connect-src 'self'{external}{protection}:* https://clerk-telemetry.com https://challenges.cloudflare.com; "
+               f"connect-src 'self'{external}{protection}:* https://clerk-telemetry.com https://challenges.cloudflare.com{connections}; "
                f"frame-src 'self'{external}{protection} https://challenges.cloudflare.com; worker-src 'self' blob:; "
                "frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'")
         headers = [("Content-Type", mime), ("Content-Length", str(len(body))),

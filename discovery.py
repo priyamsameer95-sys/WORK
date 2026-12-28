@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 import comparison_pages as compare
+from ci_analytics import instrument
 import reach_locales
 import reach_notes
 import base64
@@ -312,7 +313,9 @@ def generate(catalog,license_text,serve):
     for key, item in items.items():
         if not all(ch.isalnum() or ch in "_:-" for ch in key):
             raise ValueError("Unsafe guide ID")
-        yield "guide/"+key+".html",guide(serve.pilot_html(item).decode(),item,record_id=guide_ids[item["canonicalUrl"]]).encode()
+        record_id = guide_ids[item["canonicalUrl"]]
+        page = guide(serve.pilot_html(item).decode(), item, record_id=record_id)
+        yield "guide/"+key+".html",instrument(page, item["kind"], record_id, item["title"]).encode()
         yield "metadata/"+key+".json",as_json(item)
     yield "metadata/index.json",as_json(catalog)
     doc=serve.guide_directory(catalog,"").decode()
@@ -339,8 +342,9 @@ def generate(catalog,license_text,serve):
         if descriptions[clip(r["description"],185)]>1:
             kind="API" if r["kind"]=="api" else "Dataset"
             meta_description=f'{r["title"]} — {kind}. {r["description"]}'
-        yield page_file(r["path"]),record_page(r,related[:3],topic_url,
+        page = record_page(r,related[:3],topic_url,
             ambiguous_titles=ambiguous_titles,meta_description=meta_description)
+        yield page_file(r["path"]),instrument(page, r["kind"], r["id"], r["title"])
     new_guides = {QUESTIONS+"/"+q["slug"] for q in pilots}
     for pages in (hubs(records,topics,regions,ambiguous_titles,questions),comparisons(questions,items,resolved=True)):
         for path,body in pages:

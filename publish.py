@@ -9,6 +9,7 @@ from pathlib import Path
 
 import serve
 import discovery
+from ci_analytics import instrument
 from catalog_pack_build import build_pack
 from catalog_records import Catalog, browse_page, part_asset
 from discovery_pages import home
@@ -171,6 +172,7 @@ def compile_site():
     # Search Console checks this exact root URL on subsequent deployments.
     verification = ROOT / "googleb8eb0fb552c3fe7f.html"
     yield verification.name, verification
+    yield "ci-analytics.js", ROOT / "ci-analytics.js"
     for name in ("index.html", "openapi.json", "quickstart.py"):
         yield "agents/" + name, ROOT / "agents" / name
     for name in ("preview.css", "artwork.css", "datasets.js"):
@@ -200,6 +202,8 @@ def write_site():
             target.parent.mkdir(exist_ok=True, parents=True)
             if name in {"directory.css", "contribute/style.css"}:
                 source = shared_fonts(source.read_text())
+            if name.endswith(".html") and name != "googleb8eb0fb552c3fe7f.html":
+                source = instrument(source.read_bytes() if isinstance(source, Path) else source)
             if isinstance(source, Path):
                 shutil.copyfile(source, target)
             else:
