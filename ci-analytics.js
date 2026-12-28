@@ -69,10 +69,13 @@
     tag.onerror = () => { enabled = false; queue.length = 0; };
     document.head.append(tag);
   }
-  function measurePage(route, first) {
-    if (first) {
+  let measuredKey;
+  function measurePage(route, key = route) {
+    if (key === measuredKey) return;
+    if (measuredKey === undefined) {
       try { loadVercel(); } catch { enabled = false; }
     }
+    measuredKey = key;
     const pattern = route.replace(/^\/record\/(api|dataset)\/[^/]+\/?$/, '/record/$1/[id]')
                          .replace(/^\/contribute\/listing\/\d+\/?$/, '/contribute/listing/[id]');
     vercel('pageview', {path:route, route:pattern});
@@ -116,6 +119,7 @@
       case 'library': route = '/library'; title = 'Library'; break;
       case 'unavailable': route = '/unavailable'; title = 'Unavailable listing'; break;
     }
+    measurePage(route, key);
     if (key === lastKey) return;
     lastKey = key;
     flush();
@@ -123,7 +127,6 @@
     current = {page_type:page.type,page_title:title,page_location:root+route,
       page_referrer:first ? referrer() : current.page_location,
       resource_type:'',resource_id:'',resource_name:'',...res};
-    measurePage(route, first);
     gtag('set',{...current});
     if (first) {
       gtag('js', new Date());
@@ -182,6 +185,23 @@
   // Only read status flags, never the request, response, clipboard or URL.
   const detail = document.getElementById('detail');
   const results = document.getElementById('results');
+  // The tabbed detail layout exposes a public ID through its metadata link
+  // instead of a Cite link. Keep this fallback independent of Google events.
+  if (detail && (path === '/' || path === '/index.html')) {
+    function measureTabbedDetail() {
+      if (detail.hidden || !detail.classList.contains('ciIntake')) return;
+      const link = detail.querySelector('a[data-ci-action="download_metadata"]');
+      const match = /^\/intake\/([A-Za-z0-9][\w.:-]{0,199})\.json$/.exec(link?.getAttribute('href'));
+      const view = new URLSearchParams(location.hash.slice(1)).get('view');
+      if (match && (view === 's' || view === 'd')) {
+        measurePage('/record/' + (view === 's' ? 'api' : 'dataset') + '/' + match[1]);
+      }
+    }
+    new MutationObserver(measureTabbedDetail).observe(detail, {
+      childList:true, attributes:true, attributeFilter:['hidden']
+    });
+    measureTabbedDetail();
+  }
   const waiting = new WeakSet();
   if (detail) new MutationObserver(mutations=>{
     for (const {target} of mutations) {

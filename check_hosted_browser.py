@@ -185,7 +185,10 @@ class HostedBrowser(unittest.TestCase):
         before = self.results()
         self.page.locator("#apiResults .rc-next").first.click()
         self.page.wait_for_selector('#detail:not([hidden]) h1')
-        self.page.wait_for_selector('#detail .source-actions a[href^="/record/api/"]', state="attached")
+        self.page.wait_for_selector(
+            '#detail .source-actions a[href^="/record/api/"], '
+            '#detail.ciIntake a[data-ci-action="download_metadata"][href^="/intake/"][href$=".json"]',
+            state="attached")
         self.page.go_back()
         self.assertEqual(self.results(), before)
         self.assertEqual(self.files["/ci-analytics.js"], 1)
