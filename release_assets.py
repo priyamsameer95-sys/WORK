@@ -2,8 +2,8 @@
 
 Run in publish.py's staging directory after packing the current search snapshot.
 This compatibility copy never touches the current manifest or the runtime pack.
-Both outputs are pinned to the original bytes. A future incompatible release
-must explicitly extend this recipe or supply an approved historical archive.
+The archived search client and both reconstructed outputs are pinned to their
+original bytes.
 """
 from array import array
 from base64 import b64decode, b64encode
@@ -23,6 +23,7 @@ OLD_TREE = "d4171bb8c31f3dab6fa66a2b511e416cb14427f86e80043c93221f8824a5d125"
 OLD_JS = "5fefdba67e857e61f697e71002d07327158cf1fad49c2512763d0902dc82e6aa"
 CATALOG_JS = "574545bde536e98028dbaa7182c5d68949156a53b7c163ae81d8c993f637544f"
 NEW_JS = "f791917c595bc1b0b4a34c9d0f47834db7bfa15aeaee34b40dadd487cd9ba158"
+CLIENT_ARCHIVE = Path(__file__).resolve().parent / "compat" / f"search-{NEW_JS[:20]}.js.gz"
 # Zero-based half-open ranges in the pinned client. Apply from the end.
 _EDITS = (
     (667, 669, b"    const term = q.value.trim();\n    search(term, false);\n    openPage(s.d.kind || 's', s.d.i);\n"),
@@ -136,8 +137,13 @@ def restore_assets(dist: Path):
                 or (manifest.get("api"), manifest.get("dataset")) != (13099, 1012613)):
             raise ValueError("Unexpected search version for legacy asset restoration")
     ui = dist / "records/ui"
-    current = (ui / f"search-{NEW_JS[:20]}.js").read_bytes()
+    current_path = ui / f"search-{NEW_JS[:20]}.js"
+    current = (current_path.read_bytes() if current_path.is_file()
+               else gzip.decompress(CLIENT_ARCHIVE.read_bytes()))
     prior = _client(current)
+    if not current_path.exists():
+        with current_path.open("xb") as target:
+            target.write(current)
     if CATALOG_JS != NEW_JS:
         with (ui / f"search-{CATALOG_JS[:20]}.js").open("xb") as target:
             target.write(_catalog_client(current))
