@@ -44,7 +44,6 @@ def search_catalog(store, query, type="all", limit=DEFAULT_LIMIT):
     return deepcopy(_search(store, " ".join(query.split()), type, limit))
 
 
-@lru_cache(maxsize=128)
 def _search(store, query, kind, limit):
     # v2 projects each selected record into a shorter summary. Capture the full
     # rows as the index resolves them, avoiding another lookup for every result.
@@ -60,8 +59,11 @@ def _search(store, query, kind, limit):
         params["kind"] = kind
     page = search(urlencode(params), store.read_asset,
                   resolve=lambda k, key: remember(store.record(k, key)),
-                  resolve_ordinal=lambda n: remember(store.record_at(n)))
-    results = [compact(rows[item["kind"], item["id"]]) for item in page["items"]]
+                  resolve_ordinal=lambda n: remember(store.record_at(n)),
+                  resolve_identity_ordinal=getattr(store, "ordinal", None))
+    results = [{**compact(rows[item["kind"], item["id"]]),
+                **{field: item[field] for field in ("coverage_match", "observation_freshness") if field in item}}
+               for item in page["items"]]
     return {"query": query, "type": kind, "limit": limit, "count": len(results),
             "total": page["total"], "url": SITE + "/#q=" + quote(query, safe=""),
             "results": results}
@@ -82,7 +84,6 @@ def get_details(store, kind, slug_or_id):
     return deepcopy(_details(store, kind, identity))
 
 
-@lru_cache(maxsize=256)
 def _details(store, kind, identity):
     row = store.record(kind, identity)
     if row is None:

@@ -62,7 +62,7 @@ def explain(row):
     return note
 
 
-def entry(row):
+def entry(row, *, include_evidence=True):
     primary = row["canonicalUrl"]
     if not primary.startswith(SITE+"/") or "#" in primary or "?" in primary:
         raise ValueError("Unstable catalog link")
@@ -71,6 +71,15 @@ def entry(row):
     result = {"kind":row["kind"],"id":row["id"],"title":row["title"],
               "canonicalUrl":primary,"provider":row.get("provider",""),
               "source":clean_source(row.get("source")) or None, **note}
+    if include_evidence:
+        # Import lazily because catalog_facts shares the URL sanitizers above.
+        from catalog_facts import facts
+        values = facts(row)
+        for key in ("source_url", "auth", "format", "protocol", "license", "license_url", "reuse_status", "pricing", "updated_at",
+                    "coverage_start", "coverage_end", "coverage_source_url", "published_at", "last_checked_at",
+                    "last_verified_at", "source_status", "check_scope"):
+            if key in values:
+                result[key] = values[key]
     if task:
         result["reference"]=task[8]
     for key in ("license","identifier"):

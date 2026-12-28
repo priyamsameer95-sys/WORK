@@ -39,6 +39,9 @@ class LazyCatalog:
     def record_at(self, ordinal):
         return self._catalog().record_at(ordinal)
 
+    def ordinal(self, kind, identity):
+        return self._catalog().ordinal(kind, identity)
+
     def browse(self, kind, page):
         return self._catalog().browse(kind, page)
 
@@ -78,6 +81,8 @@ def original_route(path, query):
             path = "/api/v1/search"
         elif action == "search":
             path = "/api/v2/search"
+        elif action == "privacy":
+            path = "/api/v2/privacy"
         elif action == "browse":
             path = f"/browse/{kind}/{identity}" if kind else "/browse"
     return path.rstrip("/") or "/", "&".join(user)
@@ -131,6 +136,8 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
         return status, {**headers,"Allow":"GET, HEAD"}, body
 
     try:
+        if path == "/api/v2/privacy":
+            return send_json(200, {"mcp": "The server receives tool arguments, including search terms. Avoid sending secrets or confidential information.", "application": "The application does not intentionally log request bodies or retain search query-result caches. Search responses are no-store.", "platform": "Hosting, clients, browsers and network services may retain request metadata. URL-based REST searches include query terms in the URL. Platform log retention and request body handling have not been independently verified.", "scope": "This describes the catalogue service, not a host assistant or upstream data provider."})
         if path == "/api/v1/search":
             from catalog_limits import search_limit
             from catalog_public import search_http
@@ -142,18 +149,17 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
                 data = search_http(catalog, query)
             except SearchError as exc:
                 return send_json(exc.status, {"error": str(exc)})
-            cache = "public, s-maxage=300, stale-while-revalidate=3600"
-            status, headers, body = send_json(200, data, cache)
-            return status, {**headers, "CDN-Cache-Control": cache}, body
+            return send_json(200, data, "no-store")
         if path == "/api/v2/search":
             from catalog_search import SearchError, search
             try:
                 result = search(query,catalog.read_asset,resolve=catalog.record,
-                                resolve_ordinal=getattr(catalog, 'record_at', None))
+                                resolve_ordinal=getattr(catalog, 'record_at', None),
+                                resolve_identity_ordinal=getattr(catalog, 'ordinal', None))
             except SearchError as exc:
                 return send_json(exc.status,{"error":str(exc)})
             # Search uses only the immutable snapshot bundled in this deployment.
-            return send_json(200,result,"public, max-age=60, s-maxage=3600")
+            return send_json(200,result,"no-store")
         match = (METADATA if machine else PAGE).fullmatch(path)
         if match:
             record = catalog.record(*match.groups())
@@ -162,7 +168,7 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
             if machine:
                 if query and parse_qs(query,keep_blank_values=True).get("include") == ["guidance"]:
                     from catalog_guidance import entry
-                    return send_json(200,entry(record),STALE_CACHE)
+                    return send_json(200,entry(record),"no-store")
                 return send_json(200,record,STALE_CACHE)
             body, canonical = public_html(record)
             if canonical:
@@ -177,7 +183,7 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
             body = browse_page(catalog,kind,int(page))
             if body is not None:
                 return send_html(200,instrument(body),STALE_CACHE)
-    except (OSError, ValueError, LookupError) as exc:
-        print(f"Catalog asset error at {path[:200]}: {exc}")
+    except (OSError, ValueError, LookupError):
+        print("Catalog asset error")
         return error(503,"The catalog is temporarily unavailable. Try again shortly.",machine)
     return error(404,"This catalog page could not be found.",machine)

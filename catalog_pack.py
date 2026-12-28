@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+import lzma
 from bisect import bisect_right
 from functools import lru_cache
 from io import BytesIO
@@ -34,8 +35,11 @@ class PackedCatalog:
             info = json.loads(self._read('pack.json'))
             self.info = info
             self.block_rows = info['blockRows']
+            self.block_codec = info.get('blockCodec', 'gzip')
             if info['version'] != 1 or type(self.block_rows) is not int or not 1 <= self.block_rows <= 2500:
                 raise ValueError('invalid archive version')
+            if self.block_codec not in ('gzip', 'xz'):
+                raise ValueError('invalid block codec')
             catalog_bytes = self._read('catalog/index.json')
             search_bytes = self._read('catalog/search/index.json')
             if hashlib.sha256(catalog_bytes).hexdigest() != info['catalogSha256'] or hashlib.sha256(search_bytes).hexdigest() != info['searchSha256']:
@@ -125,12 +129,21 @@ class PackedCatalog:
             blocks = self.info['blocks'][kind]
             if part < 1 or part > len(blocks) or block < 0 or block >= blocks[part - 1]:
                 raise ValueError('invalid block')
-            lines = self._gunzip(self._read(f'blocks/{kind}/{part:04d}/{block:04d}.jsonl.gz')).splitlines()
+            suffix = 'xz' if self.block_codec == 'xz' else 'gz'
+            encoded = self._read(f'blocks/{kind}/{part:04d}/{block:04d}.jsonl.{suffix}')
+            if self.block_codec == 'xz':
+                stream = lzma.LZMADecompressor(memlimit=64 * 1024 * 1024)
+                data = stream.decompress(encoded, max_length=MAX_MEMBER + 1)
+                if len(data) > MAX_MEMBER or not stream.eof or stream.unused_data:
+                    raise ValueError('invalid compressed block')
+            else:
+                data = self._gunzip(encoded)
+            lines = data.splitlines()
             expected = min(self.block_rows, info['count'] - block * self.block_rows)
             if len(lines) != expected:
                 raise ValueError('invalid block size')
             return lines
-        except (ValueError, IndexError, KeyError, TypeError) as exc:
+        except (ValueError, IndexError, KeyError, TypeError, EOFError, lzma.LZMAError) as exc:
             raise CatalogStorageError('Catalog snapshot unavailable') from exc
 
     def _row(self, kind, part, offset):
@@ -155,6 +168,21 @@ class PackedCatalog:
         if row['id'] != identity:
             raise CatalogStorageError('Catalog snapshot unavailable')
         return row
+
+    def ordinal(self, kind, identity):
+        """Resolve a stable record ID to its immutable search ordinal."""
+        if kind not in PART_SIZES or not isinstance(identity, str) or not VALID_ID.fullmatch(identity):
+            return None
+        address = self._addresses(kind, locator_bucket(kind, identity)).get(identity)
+        if address is None:
+            return None
+        part, offset = address
+        if self._row(kind, part, offset)["id"] != identity:
+            raise CatalogStorageError("Catalog snapshot unavailable")
+        base = self._catalog["counts"]["apis"] if kind == "dataset" else 0
+        if part > 1:
+            base += self._part_ends[kind][part - 2]
+        return base + offset
 
     def record_at(self, ordinal):
         """Read by search ordinal, which is API rows followed by dataset rows."""

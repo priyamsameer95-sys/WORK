@@ -36,6 +36,7 @@
                   "properties":{
                     "id":{"type":"string"},
                     "type":{"type":"string","enum":["api","dataset"]},
+                    "kind":{"type":"string","enum":["api","dataset"],"description":"Record kind, identical to type."},
                     "title":{"type":"string"},
                     "summary":{"type":"string"},
                     "url":{"type":"string","format":"uri","description":"Canonical Common Indices page."},
@@ -45,6 +46,18 @@
                     "auth":{"type":"string"},
                     "pricing":{"type":"string"},
                     "license":{"type":"string"},
+                    "license_url":{"type":"string","format":"uri"},
+                    "reuse_status":{"type":"string","description":"Known reuse conditions or unknown."},
+                    "coverage_start":{"type":"string","description":"First known observation period, with source precision."},
+                    "coverage_end":{"type":"string","description":"Last known observation period, with source precision."},
+                    "coverage_source_url":{"type":"string","format":"uri"},
+                    "coverage_match":{"type":"boolean","description":"Whether a requested year falls within the known period."},
+                    "observation_freshness":{"type":"string","enum":["within_365_days","older_than_365_days","unknown"]},
+                    "published_at":{"type":"string","description":"Publisher release date when known."},
+                    "last_checked_at":{"type":"string","format":"date-time"},
+                    "last_verified_at":{"type":"string","format":"date-time"},
+                    "source_status":{"type":"string"},
+                    "check_scope":{"type":"string"},
                     "updated_at":{"type":"string","format":"date","description":"Source modification date when explicitly reported."}
                   }
                 }}
@@ -83,7 +96,15 @@
                     "kind":{"type":"string","enum":["api","dataset"]},
                     "id":{"type":"string"},"title":{"type":"string"},
                     "provider":{"type":"string"},"access":{"type":"string"},
-                    "canonicalUrl":{"type":"string","format":"uri"}
+                    "canonicalUrl":{"type":"string","format":"uri"},
+                    "license":{"type":"string"},"license_url":{"type":"string","format":"uri"},
+                    "reuse_status":{"type":"string"},"coverage_start":{"type":"string"},
+                    "coverage_end":{"type":"string"},"coverage_source_url":{"type":"string","format":"uri"},
+                    "coverage_match":{"type":"boolean"},"observation_freshness":{"type":"string","enum":["within_365_days","older_than_365_days","unknown"]},
+                    "published_at":{"type":"string"},
+                    "updated_at":{"type":"string"},"last_checked_at":{"type":"string","format":"date-time"},
+                    "last_verified_at":{"type":"string","format":"date-time"},
+                    "source_status":{"type":"string"},"check_scope":{"type":"string"}
                   }
                 }},
                 "nextCursor":{"type":["string","null"]}
@@ -117,7 +138,14 @@
                 "title":{"type":"string"},"provider":{"type":"string"},
                 "canonicalUrl":{"type":"string","format":"uri"},"source":{"type":["string","null"]},
                 "level":{"type":"string"},"answer":{"type":"string"},"action":{"type":"string"},
-                "caution":{"type":"string"},"license":{"type":"string"}
+                "caution":{"type":"string"},"license":{"type":"string"},
+                "license_url":{"type":"string","format":"uri"},"reuse_status":{"type":"string"},
+                "coverage_start":{"type":"string"},"coverage_end":{"type":"string"},
+                "coverage_source_url":{"type":"string","format":"uri"},
+                "published_at":{"type":"string"},"updated_at":{"type":"string"},
+                "last_checked_at":{"type":"string","format":"date-time"},
+                "last_verified_at":{"type":"string","format":"date-time"},
+                "source_status":{"type":"string"},"check_scope":{"type":"string"}
               }
             }}}
           },

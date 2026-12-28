@@ -22,7 +22,7 @@ def _json(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 
-def build_pack(dist, output, *, block_rows=32):
+def build_pack(dist, output, *, block_rows=512, block_codec="xz"):
     """Validate public feeds and atomically build a deterministic private ZIP."""
     dist = Path(dist).resolve(strict=True)
     output = Path(output).resolve()
@@ -30,6 +30,8 @@ def build_pack(dist, output, *, block_rows=32):
         raise ValueError("Private pack must be outside the published directory")
     if type(block_rows) is not int or not 1 <= block_rows <= 2500:
         raise ValueError("Invalid record block size")
+    if block_codec not in ("gzip", "xz"):
+        raise ValueError("Invalid record block compression")
     output.parent.mkdir(parents=True, exist_ok=True)
 
     def read(name):
@@ -57,7 +59,7 @@ def build_pack(dist, output, *, block_rows=32):
     if len(set(search["termBuckets"])) != len(search["termBuckets"]):
         raise ValueError("Duplicate search bucket")
 
-    pack_manifest = {"version": 1, "blockRows": block_rows, "counts": counts,
+    pack_manifest = {"version": 1, "blockRows": block_rows, "blockCodec": block_codec, "counts": counts,
                      "catalogSha256": _sha(catalog_bytes), "searchSha256": _sha(search_bytes),
                      "searchRelease": release, "blocks": {"api": [], "dataset": []}}
     tmpname = None
@@ -136,7 +138,9 @@ def build_pack(dist, output, *, block_rows=32):
                         block_count = 0
                         for start in range(0, len(rows), block_rows):
                             raw = b"".join(_json(row) + b"\n" for row in rows[start:start + block_rows])
-                            write("blocks/%s/%04d/%04d.jsonl.gz" % (kind, part, block_count), gzip.compress(raw, compresslevel=4, mtime=0))
+                            encoded = lzma.compress(raw, preset=6) if block_codec == "xz" else gzip.compress(raw, compresslevel=4, mtime=0)
+                            ext = "xz" if block_codec == "xz" else "gz"
+                            write("blocks/%s/%04d/%04d.jsonl.%s" % (kind, part, block_count, ext), encoded)
                             block_count += 1
                         pack_manifest["blocks"][kind].append(block_count)
                     if seen_count != counts[kind + "s"] or db.execute("SELECT 1 FROM addresses WHERE kind=? LIMIT 1", (kind,)).fetchone():

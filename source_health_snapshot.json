@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-28T17:35:08Z",
+  "records": {
+    "api:api-0136": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:35:08Z",
+      "last_verified_at": "2026-12-28T17:35:08Z",
+      "source_status": "verified"
+    },
+    "api:api-0348": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:35:08Z",
+      "last_verified_at": "2026-12-28T17:28:35Z",
+      "source_status": "temporary_error"
+    },
+    "api:community-0": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:35:08Z",
+      "last_verified_at": "2026-12-28T17:35:08Z",
+      "source_status": "verified"
+    },
+    "api:sat-dea-water": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:35:08Z",
+      "last_verified_at": "2026-12-28T17:35:08Z",
+      "source_status": "verified"
+    },
+    "api:sat-earth-search": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:35:08Z",
+      "last_verified_at": "2026-12-28T17:35:08Z",
+      "source_status": "verified"
+    },
+    "api:sat-ornl": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:35:08Z",
+      "source_status": "temporary_error"
+    },
+    "api:water-001": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:35:08Z",
+      "last_verified_at": "2026-12-28T17:35:08Z",
+      "source_status": "verified"
+    },
+    "api:water-004": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:35:08Z",
+      "last_verified_at": "2026-12-28T17:35:08Z",
+      "source_status": "verified"
+    }
+  },
+  "version": 1
+}

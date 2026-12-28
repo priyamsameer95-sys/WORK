@@ -72,6 +72,15 @@ class ReaderTests(unittest.TestCase):
         self.assertIsNone(self.cat.record('bad','data-1'))
         self.assertIsNone(self.cat.record('dataset','../x'))
 
+    def test_reverse_search_ordinals(self):
+        for kind, identity, expected in [
+            ("api", "api-0", 0), ("api", "api-100", 100),
+            ("dataset", "data-0", 101), ("dataset", "data-2500", 2601)]:
+            self.assertEqual(self.cat.ordinal(kind, identity), expected)
+            self.assertEqual(self.cat.record_at(expected)["id"], identity)
+        self.assertIsNone(self.cat.ordinal("dataset", "data-missing"))
+        self.assertIsNone(self.cat.ordinal("dataset", "../unsafe"))
+
     def test_browse_boundaries(self):
         rows, start, pages, count=self.cat.browse('dataset',5)
         self.assertEqual((len(rows),start,pages,count),(500,2000,6,2501))

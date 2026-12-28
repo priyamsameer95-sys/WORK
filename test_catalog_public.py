@@ -50,7 +50,7 @@ class CountedCatalog(LazyCatalog):
 
 @unittest.skipUnless(PACK.is_file(), "Run publish.py to build the catalog snapshot")
 class PublishedSearch(unittest.TestCase):
-    def test_search_reuses_records_and_normalized_caches(self):
+    def test_repeated_search_does_not_retain_query_result_cache(self):
         for kind in ("api", "dataset", "all"):
             store = CountedCatalog()
             result = search_http(store, f"limit=25&q=+weather+&type={kind}")
@@ -61,8 +61,8 @@ class PublishedSearch(unittest.TestCase):
             reads = store.index_reads
             self.assertGreater(reads, 0)
             repeated = search_catalog(store, "weather", kind, 25)
-            self.assertEqual(store.index_reads, reads)
-            self.assertEqual(store.by_ordinal, 25)
+            self.assertGreater(store.index_reads, reads)
+            self.assertEqual(store.by_ordinal, 50)
             self.assertEqual(result, repeated)
             result["results"].clear()
             self.assertEqual(len(repeated["results"]), 25)
@@ -83,7 +83,7 @@ class PublishedSearch(unittest.TestCase):
             self.assertNotEqual(slug, detail["id"])
             count = store.by_id
             self.assertEqual(detail, get_details(store, "dataset", detail["id"]))
-            self.assertEqual(store.by_id, count)
+            self.assertEqual(store.by_id, count + 1)
         for kind in ("api", "dataset"):
             hit = search_catalog(store, "weather", kind, 1)["results"][0]
             detail = get_details(store, kind, hit["id"])

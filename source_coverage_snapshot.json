@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "records": {
+    "dataset:cb45e90bf67afd186d289f8c": {
+      "coverage_start": "2019-01-01",
+      "coverage_end": "2021-10-27",
+      "coverage_source_url": "https://zenodo.org/records/15100345"
+    },
+    "dataset:98e53ce9bfc5d14658dc7d31": {
+      "coverage_start": "2015-06",
+      "coverage_end": "2015-07",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/35w3-qqe6.json",
+      "coverage_evidence_sha256": "e07b2a27d9d46d5bcac60325d1b18a1c74a9bc19294d3d872ad30d1a53aac21c"
+    },
+    "dataset:aa8622374ec2b365541446cb": {
+      "coverage_start": "2008-10",
+      "coverage_end": "2009-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/3cht-i4ej.json",
+      "coverage_evidence_sha256": "1a611f2ec0fad78aea550f4b16d74580fff06847c3228dc45d7d96d0afea4aaf"
+    },
+    "dataset:f33ae97fe367b61fd9586bb8": {
+      "coverage_start": "2011-04",
+      "coverage_end": "2011-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/3jxz-5m9s.json",
+      "coverage_evidence_sha256": "42d3a00c30ad727cc1a5a1c3b71dcda1c4b0521aa6f566ebc9bba2e7fb39188f"
+    },
+    "dataset:70bf366ce2039804649d2a56": {
+      "coverage_start": "2006-04",
+      "coverage_end": "2006-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/3pvt-ejsg.json",
+      "coverage_evidence_sha256": "1f70b4734a61505c0a8a3884f9357226fb46f27dda715b4e081023d943427b10"
+    },
+    "dataset:de93396be78f8e82d06e6874": {
+      "coverage_start": "2013-12",
+      "coverage_end": "2014-01",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/3ucu-258w.json",
+      "coverage_evidence_sha256": "b582b2aa95cdfccd5989a60819ed2280f0abc48bbd6cc31719480952fd6f9b84"
+    },
+    "dataset:75768b34735a15f54f935fd3": {
+      "coverage_start": "2013-04",
+      "coverage_end": "2013-05",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/58fc-rkud.json",
+      "coverage_evidence_sha256": "0b8d95653f9f63e247f84f76c9714e05ee3f5a5ff5221541f578d13c936ddb0c"
+    },
+    "dataset:c34de77e5ca1445fd46f078c": {
+      "coverage_start": "2011-10",
+      "coverage_end": "2012-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/5dgt-cp2z.json",
+      "coverage_evidence_sha256": "766bf58875b33846b22e212fa41b1b0ae76ae09ae2c175f301836ba5e26d9c30"
+    },
+    "dataset:5b82c75506ab47d6c513b646": {
+      "coverage_start": "2006-10",
+      "coverage_end": "2006-11",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/6h4n-v6t9.json",
+      "coverage_evidence_sha256": "955e3d95ed5a7646b5ad9947ce5745e6272e515dc17abf55973534e3eb71c92b"
+    },
+    "dataset:4d79175da855574fd0a58265": {
+      "coverage_start": "2015-08",
+      "coverage_end": "2015-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/6xtp-7e7m.json",
+      "coverage_evidence_sha256": "2e08db46cbc1568bef416a1e8f3eeb689dfe788a4a2b70dc1f24cd3fd6f091fc"
+    },
+    "dataset:0d09ed1d32a64d222ecb7f39": {
+      "coverage_start": "2014",
+      "coverage_end": "2016",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/75v3-5th5.json",
+      "coverage_evidence_sha256": "7a12008acd363308500862b881bada501990b3b21ff9ce25124faf99a9309af1"
+    },
+    "dataset:65c736b10b214670103c5b27": {
+      "coverage_start": "2007-04",
+      "coverage_end": "2007-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/76sm-tsf2.json",
+      "coverage_evidence_sha256": "bc716dd4f36f916b413c5d02b3d4d4bb2a5f591db0382919d6356fcf07ec1a19"
+    },
+    "dataset:5d97004ee41c0f1144de2804": {
+      "coverage_start": "2005-04",
+      "coverage_end": "2005-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/8bgc-9btf.json",
+      "coverage_evidence_sha256": "5263cdac8e402f18f6ea2e15a33b3fd2933788b8b80eb298eca34ec953b79a8a"
+    },
+    "dataset:b725af0a61872e6717a87c2a": {
+      "coverage_start": "2012-10",
+      "coverage_end": "2012-11",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/94hv-5d2b.json",
+      "coverage_evidence_sha256": "d8a903c00e003e11845b400d577bacaed0d4f2e231c1211ab22350352b76d9fe"
+    },
+    "dataset:75f8c89545a768cbbec095ea": {
+      "coverage_start": "2016-02",
+      "coverage_end": "2016-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/9eeh-624k.json",
+      "coverage_evidence_sha256": "41ab70a5d95b210b32bc89a9beb4eba90849413fd81a15d62c08cee338b3ea8e"
+    },
+    "dataset:9462afac66c85f9b07cdd9b1": {
+      "coverage_start": "2013-10",
+      "coverage_end": "2013-11",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/bdze-56cj.json",
+      "coverage_evidence_sha256": "2ffaa56d2343ad6ec82ad6e3e97e1a33e93416cedac954976853e2758f2870b8"
+    },
+    "dataset:d820f46ffb7424f452384489": {
+      "coverage_start": "2014-02",
+      "coverage_end": "2014-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/bgf3-w8yv.json",
+      "coverage_evidence_sha256": "685bd98008840ee22946b64aa9a8b949c3f4831de57e96680c7278886e2ec264"
+    },
+    "dataset:223d74cc787f782ce6bb0189": {
+      "coverage_start": "2004",
+      "coverage_end": "2007",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/brcf-dtw2.json",
+      "coverage_evidence_sha256": "3026ca06b54f8cc72848185580355541fd51ce6566780935d76ac14a954a27ec"
+    },
+    "dataset:343ba5b47ab492821815ef79": {
+      "coverage_start": "2015-02",
+      "coverage_end": "2015-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/bwst-ns9r.json",
+      "coverage_evidence_sha256": "6abddf93bb9da11672e69446d13b572a2d71272f094ef40aafd83ccecdd260c0"
+    },
+    "dataset:1435c90c24a5cd9e8e1b02f8": {
+      "coverage_start": "2008-04",
+      "coverage_end": "2008-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/ciwp-zejr.json",
+      "coverage_evidence_sha256": "7408df0814d49d66812a6d4d870018b431e6d8ab30929d45b003efa19f7a9b1c"
+    },
+    "dataset:bc7dba3d9bbe07411b9eccd5": {
+      "coverage_start": "2016-04",
+      "coverage_end": "2016-05",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/diig-khjk.json",
+      "coverage_evidence_sha256": "d2562a824e58c4dda2f9d3e95ff5c5cb91794e3d03418dacea1cfa5d9d08dedc"
+    },
+    "dataset:46d6438d07a56b048590b3d9": {
+      "coverage_start": "2014-06",
+      "coverage_end": "2014-07",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/ebt7-ni4p.json",
+      "coverage_evidence_sha256": "b8a9ff0074942f2424cdda5f551d890d28a6ae611f9a44b960cf0a50ab7594b7"
+    },
+    "dataset:b646968a2afd7f5b8a631566": {
+      "coverage_start": "2012-12",
+      "coverage_end": "2013-01",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/exj8-j5yk.json",
+      "coverage_evidence_sha256": "f3125fc1e89fa93710162b57c31a420a2156f53c795ff749337eb6a36fe0a6cf"
+    },
+    "dataset:6d658070500aaa27ece98cb6": {
+      "coverage_start": "2009-04",
+      "coverage_end": "2009-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/eyry-jz4a.json",
+      "coverage_evidence_sha256": "bbae13547806d7437610b529f08beeef7a45a05cad1f500d1f2383b51e27f262"
+    },
+    "dataset:f3d88403cdbefe8deba4e470": {
+      "coverage_start": "2014-10",
+      "coverage_end": "2014-11",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/fgm8-j83w.json",
+      "coverage_evidence_sha256": "ae1a5029b0bf2980cf2bfa358789beaa7ebdd119bcad791094564bce8431ec70"
+    },
+    "dataset:d02c841286c5f085fbe529b3": {
+      "coverage_start": "2011",
+      "coverage_end": "2013",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/fn93-3k4g.json",
+      "coverage_evidence_sha256": "b81616083e9187e0fe3263969819e10434d72b51e94fd5f890cb4e4b64687a0a"
+    },
+    "dataset:444bdd75203596618afc9440": {
+      "coverage_start": "2012-04",
+      "coverage_end": "2012-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/gb24-qesm.json",
+      "coverage_evidence_sha256": "42024c944358ff725bf7e918b52d894f4a10a2e3f17cd9f22f1f50c098b2196c"
+    },
+    "dataset:96227a2fa4d3f409cba6aa4a": {
+      "coverage_start": "2013-02",
+      "coverage_end": "2013-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/gkdr-8h8n.json",
+      "coverage_evidence_sha256": "e6a114395c1d35a067d637bf9ff312be8eac54d7a2c34aa5836a8d78dfacbfa8"
+    },
+    "dataset:7cefcd5b216a9fb609ab70b8": {
+      "coverage_start": "2008",
+      "coverage_end": "2010",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/gr55-39d9.json",
+      "coverage_evidence_sha256": "f5290eb758b9182e53e7a7f98cd98536e63a19a31ffe26b2fdedb003d78f39c6"
+    },
+    "dataset:6dcdc81007d5344ce75084d9": {
+      "coverage_start": "2016-06",
+      "coverage_end": "2016-07",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/gsqa-75je.json",
+      "coverage_evidence_sha256": "1ad8e0ad450e2c604e6ccc866f1149d8ec0edecec4368feb212907a2411b804c"
+    },
+    "dataset:c62b96addfa00f777884b262": {
+      "coverage_start": "2009-10",
+      "coverage_end": "2010-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/hqxz-8i4i.json",
+      "coverage_evidence_sha256": "88b6fda5c6ada2647a02d40340cc8a359d209bce05f2a6bb21a4b5d2e81ea5f1"
+    },
+    "dataset:a62479f8f5d8d6a1e5ced213": {
+      "coverage_start": "2010-10",
+      "coverage_end": "2011-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/i97d-wmrp.json",
+      "coverage_evidence_sha256": "4dc440e34e80678f0c067587f93754705c8240e3942e39c73fb7b55500f91b9d"
+    },
+    "dataset:76920157d8daa73fe4c10817": {
+      "coverage_start": "2005-10",
+      "coverage_end": "2006-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/iwxm-uzhi.json",
+      "coverage_evidence_sha256": "cbbbaade85c93dec7e471dea67f693079a27780999a2c0e092a0e8bd8f9f2325"
+    },
+    "dataset:179509f5e114807233988fac": {
+      "coverage_start": "2004-10",
+      "coverage_end": "2005-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/jf9k-mj4v.json",
+      "coverage_evidence_sha256": "871307b7b9a95d3bc803d8e0d5ef6213546b68c70da8e2af867035fff71846c9"
+    },
+    "dataset:fbe074a3a29dd37a447db56e": {
+      "coverage_start": "2014-12",
+      "coverage_end": "2015-01",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/jjew-sch9.json",
+      "coverage_evidence_sha256": "00325feeda43200f89f45069e9ce65232f66118f4f861b1c08769b1c82986b7b"
+    },
+    "dataset:f0692cb8db1148ca02fed777": {
+      "coverage_start": "2013-06",
+      "coverage_end": "2013-07",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/jm6e-n9rn.json",
+      "coverage_evidence_sha256": "e39f9c6bf25b3d561cfbae9253ca67f6b8aef2e1962dc52ea5d0637c71a074c8"
+    },
+    "dataset:420e5311be13f267563c70cf": {
+      "coverage_start": "2006-12",
+      "coverage_end": "2007-01",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/jva2-gpvi.json",
+      "coverage_evidence_sha256": "a08bcdf5f684f0bb43a6904f3e25ad2d7c27604da7c21944075fc5328f9c24ca"
+    },
+    "dataset:7c53ae12b942b4e413312f74": {
+      "coverage_start": "2013-08",
+      "coverage_end": "2013-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/kpkz-cg75.json",
+      "coverage_evidence_sha256": "74ea44bba259b48c1f2bf433f5e9ca6074fc92d6927dc913ae15905c64cb702e"
+    },
+    "dataset:b85d259ba8ab04d7b6f79f8d": {
+      "coverage_start": "2015-04",
+      "coverage_end": "2015-05",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/ndz8-dfbv.json",
+      "coverage_evidence_sha256": "7ce09a1a6614451e20587de512b31f3a7dd485b40b1cab0455ad741d6e0dac36"
+    },
+    "dataset:b1df236861e8352ca3c5fcfc": {
+      "coverage_start": "2014-04",
+      "coverage_end": "2014-05",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/rdqa-n867.json",
+      "coverage_evidence_sha256": "d8daebfd7dcc08bc68f221fc821c78ff3b417c9913d979884127e1b8715d46ba"
+    },
+    "dataset:41af0ea9d307c90737cc98d2": {
+      "coverage_start": "2015-12",
+      "coverage_end": "2016-01",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/simg-353i.json",
+      "coverage_evidence_sha256": "2b6d6956d0848c157b8c122c2f4819b1c0c386df35b2897e31be0f21483bbc67"
+    },
+    "dataset:c66e3fa48e00d2d8b9d7aec1": {
+      "coverage_start": "2010-04",
+      "coverage_end": "2010-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/uzei-dhv7.json",
+      "coverage_evidence_sha256": "3a60739c1b9ad38ca1c5323ddddfdb2a865d65099d04420307a2e2ea1a43fefa"
+    },
+    "dataset:e0a1375cd4d821e7c6509c63": {
+      "coverage_start": "2007-10",
+      "coverage_end": "2008-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/x3uk-2eb4.json",
+      "coverage_evidence_sha256": "b9b42dbaef6e9d87043cbdba1514628ba332d694f5d18f2544f229de1da3fda0"
+    },
+    "dataset:021239e91f23671589428069": {
+      "coverage_start": "2016-08",
+      "coverage_end": "2016-09",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/xbyf-jcqz.json",
+      "coverage_evidence_sha256": "b10d19b0a71811c7fb07146caab4f8c2802a40638d40eb9939bbd6563cb0065a"
+    },
+    "dataset:2e3e9fa6cbc6037ec4d91ef7": {
+      "coverage_start": "2007-02",
+      "coverage_end": "2007-03",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/ygqg-8p9w.json",
+      "coverage_evidence_sha256": "34b95fc895ec6b09c812a997f1d5bc793877aa1ad9fd910dd3e82025cb2595ce"
+    },
+    "dataset:d5560d691f88499522662adb": {
+      "coverage_start": "2015-10",
+      "coverage_end": "2015-11",
+      "coverage_source_url": "https://www.data.act.gov.au/api/views/ym5g-sisa.json",
+      "coverage_evidence_sha256": "deaffff3270c7d87c6f9465e19a0e2184651a095cffa9acfd0f6a8e967ef76a9"
+    }
+  }
+}
