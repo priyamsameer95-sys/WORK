@@ -69,7 +69,8 @@ class Delivery(unittest.TestCase):
         with patch("catalog_limits.search_limit", Window(limit=1)):
             first = request(app, target)
             self.assertEqual(first[0], 200)
-            self.assertIn("s-maxage=300", first[1]["cdn-cache-control"])
+            self.assertEqual(first[1]["cache-control"], "no-store")
+            self.assertNotIn("cdn-cache-control", first[1])
             status, headers, _ = request(app, target, cookie="__session=other")
             self.assertEqual(status, 429)
             self.assertIn("retry-after", headers)

@@ -24,6 +24,7 @@ LISTINGS = "/(browse|browse/api/1|browse/dataset/1|directory|directory/.*|items|
 REWRITES = (
     ("/agents", "/agents/index.html"),
     ("/api/mcp", "/api/catalog?_route=mcp"),
+    ("/api/v2/privacy", "/api/catalog?_route=privacy"),
     ("/api/v1/search", "/api/catalog?_route=compact"),
     ("/record/:kind/:id", "/api/catalog?_route=page&_kind=:kind&_record=:id"),
     ("/browse", "/catalog-entry/index.html"),
@@ -58,11 +59,14 @@ def check_cache(headers, url):
     require(not vary.intersection({"*", "cookie", "authorization", "user-agent"})
             and "set-cookie" not in headers and "www-authenticate" not in headers,
             "Personalized or uncacheable response: " + url)
-    search = url.startswith("/api/v2/search")
-    expected = {"public", "s-maxage=3600"} if search else {
-        "public", "s-maxage=86400", "stale-while-revalidate=604800"}
-    if url.startswith("/api/v1/search"):
-        expected = {"public", "s-maxage=300", "stale-while-revalidate=3600"}
+    if (url.startswith(("/api/v1/search", "/api/v2/search", "/api/v2/privacy"))
+            or (url.startswith("/api/v2/records/") and "include=guidance" in url)):
+        require(headers.get("cache-control") == "no-store"
+                and "cdn-cache-control" not in headers
+                and "vercel-cdn-cache-control" not in headers,
+                "Search or privacy endpoint must not be cached: " + url)
+        return
+    expected = {"public", "s-maxage=86400", "stale-while-revalidate=604800"}
     require("cache-control" in headers and (url.startswith("/api/") or "cdn-cache-control" in headers),
             "Missing public cache policy: " + url)
     # A CDN-specific override takes priority over Cache-Control.
@@ -79,7 +83,7 @@ def check_cache(headers, url):
 def check_deployment():
     config = json.loads((ROOT / "vercel.json").read_bytes())
     require(config["outputDirectory"] == "dist" and
-            config["functions"]["api/catalog.py"]["includeFiles"] == "catalog_runtime/{catalog.pack,related.json,reviewed.json}",
+            config["functions"]["api/catalog.py"]["includeFiles"] == "{catalog_runtime/{catalog.pack,related.json,reviewed.json},source_health_snapshot.json,source_coverage_snapshot.json}",
             "Review the deployment output and catalog bundle")
     expected = [dict(source=src, destination=dst) for src, dst in REWRITES]
     check_edge(config["routes"])
