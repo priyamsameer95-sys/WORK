@@ -96,8 +96,8 @@ def verify_requests():
         body = b"".join(gateway.app(env, lambda code, headers: replies.append((int(code[:3]), dict(headers)))))
         (status, headers), = replies
         assert status == 200 and json.loads(body) == response
-        for key in ("Cache-Control", "CDN-Cache-Control"):
-            assert {"public", "s-maxage=300", "stale-while-revalidate=3600"} <= set(headers[key].split(", "))
+        assert headers["Cache-Control"] == "no-store"
+        assert "CDN-Cache-Control" not in headers
         for match in response["results"]:
             assert match["url"].startswith("https://commonindices.com/") and match["title"]
             assert kind == "all" or match["type"] == kind

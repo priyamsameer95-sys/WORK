@@ -63,17 +63,52 @@ def modified(record: dict) -> str | None:
     return when.isoformat() if when <= snapshot <= datetime.now(timezone.utc).date() else None
 
 
-def facts(record: dict) -> dict[str, str]:
+def evidence_date(value: object, *, timestamp: bool = False) -> str | None:
+    """Keep only explicit valid source dates, retaining the supplied precision."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    try:
+        if re.fullmatch(r"\d{4}", value):
+            date(int(value), 1, 1)
+        elif re.fullmatch(r"\d{4}-\d{2}", value):
+            date.fromisoformat(value + "-01")
+        elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            date.fromisoformat(value)
+        elif timestamp:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                return None
+        else:
+            return None
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return value
+
+
+def facts(record: dict, *, health: dict | None = None) -> dict[str, str]:
+    from source_health import lookup
     access = record.get("access")
     reviewed = access if isinstance(access, dict) else {}
     path = record.get("canonicalUrl", "").removeprefix(SITE)
     terms = _reviewed_terms().get(path, {}) if not reviewed and path.startswith("/items/") else {}
+    if health is None:
+        health = lookup(record["kind"], record["id"])
     # A free key or keyless catalog index says nothing about usage fees.
     fields = {
         "source_url": clean_source(record.get("source")),
         "auth": reviewed.get("label", access),
         "pricing": reviewed.get("cost") or terms.get("pricing"),
         "license": record.get("license") or reviewed.get("licence") or terms.get("license"),
+        "license_url": clean_source(record.get("license_url")),
+        "reuse_status": record.get("reuse_status"),
+        "coverage_start": evidence_date(record.get("coverage_start")),
+        "coverage_end": evidence_date(record.get("coverage_end")),
+        "published_at": evidence_date(record.get("published_at")),
+        "last_checked_at": evidence_date(health.get("last_checked_at"), timestamp=True),
+        "last_verified_at": evidence_date(health.get("last_verified_at"), timestamp=True),
+        "source_status": health.get("source_status"),
+        "check_scope": health.get("check_scope"),
         "format": record.get("format"),
         "protocol": record.get("protocol"),
         "updated_at": modified(record),
@@ -86,7 +121,11 @@ def facts(record: dict) -> dict[str, str]:
     }
     if fields["updated_at"]:
         fields.pop("record_date")
-    return {key: value.strip() for key, value in fields.items() if acceptable(value)}
+    result = {key: value.strip() for key, value in fields.items() if acceptable(value)}
+    # Do not infer reuse rights from free access or an absent license.
+    if "reuse_status" not in result:
+        result["reuse_status"] = "unknown"
+    return result
 
 
 def details_entity(record: dict) -> dict[str, Any]:
@@ -149,10 +188,13 @@ def compact(record: dict) -> dict[str, str]:
     text = " ".join(summary(record).split())
     if len(text) > 320:
         text = (text[:319].rsplit(" ", 1)[0] or text[:319]).rstrip(" ,.;") + "…"
-    return {"id": record["id"], "type": record["kind"], "title": record["title"],
+    return {"id": record["id"], "type": record["kind"], "kind": record["kind"], "title": record["title"],
             "summary": text, "url": url,
             **{key: values[key] for key in ("source_url", "format", "protocol", "auth", "license",
-                                            "pricing", "updated_at") if key in values}}
+                                            "pricing", "updated_at", "license_url", "reuse_status",
+                                            "coverage_start", "coverage_end", "published_at",
+                                            "last_checked_at", "last_verified_at", "source_status",
+                                            "check_scope") if key in values}}
 
 
 def summary(record: dict) -> str:

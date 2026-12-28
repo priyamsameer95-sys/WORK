@@ -1,0 +1,30 @@
+name: Reviewed source health checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/common-indices-feedback-fixes]
+  schedule:
+    - cron: '30 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  checked-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source checker
+        run: python3 -m unittest test_source_health
+      - name: Check approved examples
+        run: |
+          cp source_health_snapshot.json /tmp/source-health-review.json
+          python3 source_health.py source_health_manifest.json /tmp/source-health-review.json
+      - name: Save results for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-health-review
+          path: /tmp/source-health-review.json
+          retention-days: 7

@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "kind": "api",
+      "id": "water-001",
+      "host": "nwdp.nwic.gov.in",
+      "url": "https://nwdp.nwic.gov.in/api/3/action/datastore_search?resource_id=8111c3ef-5dc3-4aa9-9f37-f4f13d6099d5&limit=1",
+      "required_fields": ["success", "result.records"],
+      "expected_values": {"success": true},
+      "expected_types": {"success": "boolean", "result.records": "array"}
+    },
+    {
+      "kind": "api",
+      "id": "community-0",
+      "host": "api.open-meteo.com",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_hours=6",
+      "required_fields": ["hourly.time", "hourly.temperature_2m"],
+      "expected_types": {"hourly.time": "array", "hourly.temperature_2m": "array"}
+    }
+  ]
+}

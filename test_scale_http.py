@@ -40,7 +40,10 @@ class GuidanceDelivery(unittest.TestCase):
         self.assertTrue(headers["Content-Type"].startswith("application/json"))
         self.assertEqual(headers["X-Robots-Tag"], "noindex")
         self.assertEqual(headers["Access-Control-Allow-Origin"], "*")
-        self.assertIn("public", headers["Cache-Control"])
+        if "include=guidance" in query:
+            self.assertEqual(headers["Cache-Control"], "no-store")
+        else:
+            self.assertIn("public", headers["Cache-Control"])
         return json.loads(body)
 
     def test_public_metadata_only_changes_on_opt_in(self):

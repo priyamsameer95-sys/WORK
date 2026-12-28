@@ -6,13 +6,13 @@ Search public APIs and datasets and read a source’s access notes, citation and
 
 Use `GET /api/v1/search?q=groundwater&type=api&limit=5`. The query is required. Type defaults to `all` and accepts `api` or `dataset`. Limit defaults to 10 and ranges from 1 to 25. Cite the canonical `url` in each result. Missing metadata stays absent. A provider snapshot is separate from an update date.
 
-The CDN caches successful searches for five minutes with a one-hour stale window. Each warm instance accepts up to 60 uncached searches per IP per minute. Honor `Retry-After` on 429. Search crawler names are exempt under the public crawler policy. User-agent names are self-reported.
+Search responses use no-store. Each warm instance accepts up to 60 compact searches per IP per minute. Honor `Retry-After` on 429. Search crawler names are exempt under the public crawler policy. User-agent names are self-reported.
 
 ## Streamable HTTP
 
 Add a remote HTTP MCP server at `https://commonindices.com/api/mcp`. Use a server-side client. The endpoint accepts JSON POST requests with a content length, no authentication and protocol versions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26. It has no session state or outbound provider calls. Cross-origin browser requests are restricted. For a web app use the public REST API or connect through your backend.
 
-Call `search_catalog` with `{"query":"weather","type":"all","limit":5}`. For a returned id, call `get_dataset_details` or `get_api_details` with `slug_or_id`. The REST API and these tools share a bounded query cache for the same deployment.
+Call `search_catalog` with `{"query":"weather","type":"all","limit":5}`. For a returned id, call `get_dataset_details` or `get_api_details` with `slug_or_id`. Search queries are not retained in the application query-result cache.
 
 Older clients can call `search_catalog` with `{"q":"groundwater","country":"India","kind":"api","limit":5}`, then `get_guidance` with `{"kind":"api","id":"water-001"}` if that ID is present. Use the same filters when passing the next cursor. For a transport and data smoke test on a built checkout, run `python3 -B -c 'from verify_agents import verify; verify("catalog_runtime/catalog.pack")'`.
 
@@ -67,3 +67,9 @@ vercel logs requests --environment production --since 1h --limit 10000 --json | 
 For large windows, use smaller time slices or follow the CLI pagination cursor. The origin emits a separate asynchronous sample with response preparation time. Do not add those events to CDN counts. Unavailable duration or cache fields are null. No queries, IPs or cookies are copied into the normalized events. This deliberately avoids forwarding a second request to measure a cache hit.
 
 The private catalog change history lives outside the public build. Keep the production build cache enabled to preserve the SQLite snapshot and date ledger. A fresh history establishes a baseline. Future additions and changes receive a date when the build first observes the revision. A cold build without previous state omits unverified dates.
+
+## Search privacy
+
+The machine-readable disclosure is available at https://commonindices.com/api/v2/privacy.
+
+MCP sends the tool arguments needed for the request, which can include search terms. Do not send passwords, API keys, personal data or confidential queries. The application does not deliberately log MCP request bodies or retain a query-result cache. Search responses use no-store. The hosting provider, client, network services and browser may collect request metadata or retain data according to their own configurations. Their logging and retention settings have not been verified. URL-based REST searches expose the search term in the URL.

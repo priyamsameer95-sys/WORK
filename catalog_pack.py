@@ -156,6 +156,21 @@ class PackedCatalog:
             raise CatalogStorageError('Catalog snapshot unavailable')
         return row
 
+    def ordinal(self, kind, identity):
+        """Resolve a stable record ID to its immutable search ordinal."""
+        if kind not in PART_SIZES or not isinstance(identity, str) or not VALID_ID.fullmatch(identity):
+            return None
+        address = self._addresses(kind, locator_bucket(kind, identity)).get(identity)
+        if address is None:
+            return None
+        part, offset = address
+        if self._row(kind, part, offset)["id"] != identity:
+            raise CatalogStorageError("Catalog snapshot unavailable")
+        base = self._catalog["counts"]["apis"] if kind == "dataset" else 0
+        if part > 1:
+            base += self._part_ends[kind][part - 2]
+        return base + offset
+
     def record_at(self, ordinal):
         """Read by search ordinal, which is API rows followed by dataset rows."""
         api_count = self._catalog['counts']['apis']
