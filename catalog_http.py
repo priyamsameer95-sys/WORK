@@ -98,9 +98,19 @@ def send_json(status, payload, cache="no-store"):
     }, as_json(payload)
 
 
+# Observe violations in the browser only. No reporting endpoint is configured
+# to collect document URLs or send provider details off the page.
+PUBLIC_SCRIPT_POLICY = (
+    "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; "
+    "script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; "
+    "base-uri 'self'; report-to ci-browser"
+)
+
+
 def send_html(status, body, cache="no-store"):
     headers = {"Content-Type":"text/html; charset=utf-8", "Cache-Control":cache,
-               "X-Content-Type-Options":"nosniff"}
+               "X-Content-Type-Options":"nosniff",
+               "Content-Security-Policy-Report-Only":PUBLIC_SCRIPT_POLICY}
     if status == 200 and cache == STALE_CACHE:
         headers["CDN-Cache-Control"] = "public, s-maxage=86400, stale-while-revalidate=604800"
     if status >= 400:

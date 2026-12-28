@@ -33,6 +33,14 @@ Vercel runs `python3 -B publish.py` to generate `dist/`. The browser loads catal
 
 The root sitemap index is advertised in `robots.txt`. It includes every active public record once. Search Console tracks what Google discovers and indexes.
 
+### Hosted search and browser checks
+
+[Offline catalog regression checks](.github/workflows/catalog-reliability.yml) builds the site in GitHub Actions and tests the staged files. Chrome intercepts every page request. The tests exercise search recovery, previews, clipboard source text and navigation without calling the website or sending analytics. The crawler audit checks generated files and HTTP responses offline.
+
+The hosted worker retries a missing index block once. If a block stays unavailable, results show an incomplete count and offer **Retry datasets**. Completed blocks remain reusable. Previous script URLs and the standalone offline edition stay available.
+
+Public pages use a report-only script policy. Browser events stay on the device. The policy has no remote collector and does not block scripts. When the homepage bootstrap changes, review the generated hashes printed by `test_hosted_delivery.py` against the intended changes before updating the two homepage header values in `vercel.json`. Keep the policy in observation mode until real tag, advertising and revenue integrations have been validated.
+
 ## Run the application
 
 For the same browser request restrictions and directory links as the hosted site, run the following commands from the repository root.

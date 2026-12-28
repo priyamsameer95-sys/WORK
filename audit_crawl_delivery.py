@@ -21,6 +21,8 @@ BLOCKED = ("GPTBot", "ClaudeBot", "Applebot-Extended", "Meta-ExternalAgent", "CC
 OTHER = ("Bingbot", "Google-Agent", "ExaSearchBot", "Claude-Agent", "chatgpt-operator", "Applebot")
 RECORDS = {"api": "community-1579", "dataset": "aa9c1df20f70bdd8d0845616"}
 LISTINGS = "/(browse|browse/api/1|browse/dataset/1|directory|directory/.*|items|items/.*)"
+STATIC_PAGES = (r"/(agents|agents/|agents/index\.html|browse|browse/api/1|browse/dataset/1|"
+                r"directory|directory/.*|items|items/.*|catalog-entry/.*\.html|discovery/.*\.html|guide/.*\.html)")
 REWRITES = (
     ("/agents", "/agents/index.html"),
     ("/api/mcp", "/api/catalog?_route=mcp"),
@@ -101,6 +103,10 @@ def check_deployment():
     styles = (r"/(directory\.css|citations\.css|citations\.js|comparison\.css|comparison\.js|"
               r"contribute/style\.css|preview\.css|artwork\.css)")
     for rule in config["headers"]:
+        if rule["source"] in {STATIC_PAGES, r"/index\.html"}:
+            require([h["key"] for h in rule["headers"]] == ["Content-Security-Policy-Report-Only"],
+                    "Only a report-only policy belongs on static page aliases")
+            continue
         require(rule["source"] in {"/", styles, LISTINGS, "/fonts/(.*)", "/records/(.*)",
                                    "/catalog/(.*)", "/api/v1/(.*)", "/metadata/(.*)", "/openapi.json",
                                    "/catalog/data/(.*)", "/agents/openapi.json", "/agents/quickstart.py"},

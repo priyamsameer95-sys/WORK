@@ -1,0 +1,51 @@
+name: Offline catalog regression checks
+
+on:
+  push:
+    branches: [codex/catalog-reliability]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install application and browser test dependencies
+        run: |
+          python -m pip install -r requirements.txt playwright==1.56.0
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the inbox and hosted templates before building
+        run: |
+          python -B -m unittest test_hosted_delivery test_home_delivery test_edge_policy
+          node --test contributions/cases/test_live.cjs test_ci_analytics.cjs
+      - name: Build the hosted catalog from repository data
+        run: python -B publish.py
+      - name: Check crawler directives, HTML, metadata, cache and lookup responses offline
+        run: python -B audit_crawl_delivery.py
+      - name: Exercise the staged UI in Chrome with all requests intercepted
+        if: ${{ !cancelled() }}
+        run: python -B check_hosted_browser.py
+      - name: Run Python catalog, discovery and session tests
+        if: ${{ !cancelled() }}
+        run: python -B -m unittest discover
+      - name: Compare staged search results and run browser logic tests
+        if: ${{ !cancelled() }}
+        env:
+          CI_STAGED_SITE: dist
+        run: node --test --test-concurrency=1 test_*.cjs test_*.mjs contributions/test_*.cjs contributions/cases/test_*.cjs

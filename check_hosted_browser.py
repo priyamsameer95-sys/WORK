@@ -1,0 +1,186 @@
+"""Run against a staged release using the runner's Chrome. Intercept every URL."""
+from collections import Counter
+from urllib.parse import urlsplit
+import unittest
+
+from playwright.sync_api import sync_playwright
+from test_hosted_delivery import SITE, headers
+
+
+class HostedBrowser(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        runtime = sync_playwright().start()
+        cls.addClassCleanup(runtime.stop)
+        cls.browser = runtime.chromium.launch(channel="chrome", args=["--disable-background-networking"])
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        self.context = self.browser.new_context(service_workers="block")
+        self.addCleanup(self.context.close)
+        self.files, self.errors = Counter(), []
+        self.fault = self.block = None
+        self.tag_down = False
+        self.context.route("**/*", self.serve)
+        self.context.add_init_script("""
+            window.observed = [];
+            document.addEventListener('securitypolicyviolation', event => {
+              observed.push([event.disposition, event.effectiveDirective, event.blockedURI]);
+            });
+        """)
+        self.page = self.context.new_page()
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+        self.page.set_default_timeout(30000)
+
+    def serve(self, route):
+        url = urlsplit(route.request.url)
+        if url.netloc != "catalog.test":
+            self.errors.append("unexpected remote request")
+            return route.abort()
+        path = url.path
+        self.files[path] += 1
+        if self.tag_down and path == "/ci-analytics.js":
+            return route.fulfill(status=503, body="")
+        if path.startswith("/records/lookup/"):
+            self.block = self.block or path
+            if self.block == path and self.fault:
+                if self.fault == "once":
+                    self.fault = None
+                return route.fulfill(status=503, body="")
+        target = (SITE / (path.lstrip("/") or "index.html")).resolve()
+        if not target.is_relative_to(SITE.resolve()) or not target.is_file():
+            return route.fulfill(status=404, body="")
+        fields = {h["key"]: h["value"] for h in headers(path)} if path == "/" else {}
+        return route.fulfill(path=target, headers=fields)
+
+    def open(self, fragment=""):
+        self.page.goto("https://catalog.test/" + fragment, wait_until="domcontentloaded")
+
+    def results(self):
+        self.page.wait_for_selector('#results[aria-busy="false"] #datasetResults .rc-next')
+        self.page.wait_for_selector("#apiResults .rc-next")
+        self.assertFalse(self.page.locator('[data-act="retryDatasets"]').count())
+        return self.page.evaluate("""() => [
+          document.getElementById('counts').textContent,
+          Array.from(matches.s.ids.slice(0,50)), Array.from(matches.d.ids.slice(0,50))
+        ]""")
+
+    def assert_small(self):
+        for url in self.page.evaluate("[packed.files.datasets, packed.files.extendedDatasets]"):
+            self.assertTrue(url)
+            self.assertNotIn(url, self.files)
+        self.assertNotIn("/datasets.js", self.files)
+        self.assertNotIn("/api/v2/search", self.files)
+        self.assertEqual(self.errors, [])
+        self.assertEqual(self.page.evaluate("window.observed"), [])
+        self.assertEqual(self.page.locator('#results [data-act^="retryRow:"]').count(), 0)
+
+    def test_recovery_and_ranking(self):
+        # Literal mode exercises the worker instead of the precomputed snapshot.
+        fragment = "#q=weather&literal=1"
+        self.open(fragment)
+        expected = self.results()
+        self.assert_small()
+        for mode in ("once", "persistent"):
+            with self.subTest(mode=mode):
+                self.files.clear()
+                self.block, self.fault = None, mode
+                self.page.reload(wait_until="domcontentloaded")
+                if mode == "persistent":
+                    retry = self.page.locator('[data-act="retryDatasets"]')
+                    retry.wait_for()
+                    self.page.wait_for_selector("#apiResults .rc-next")
+                    self.assertEqual(self.files[self.block], 2)
+                    self.assert_small()
+                    self.fault = None
+                    retry.click()
+                self.assertEqual(self.results(), expected)
+                self.assertTrue(self.block)
+                for path, count in self.files.items():
+                    if path.startswith("/records/lookup/"):
+                        self.assertEqual(count, (2 if mode == "once" else 3) if path == self.block else 1, path)
+                self.assert_small()
+
+    def test_idle_then_ranked_and_report_only(self):
+        self.open()
+        self.page.wait_for_load_state("load")
+        self.assertFalse(any(p.startswith("/records/lookup/") or p.startswith("/records/start/") for p in self.files))
+        self.page.locator("#q").fill("weather")
+        self.page.locator("#searchForm").evaluate("form => form.requestSubmit()")
+        self.results()
+        self.assert_small()
+        self.assertEqual(self.page.locator('link[rel="canonical"]').get_attribute("href"), "https://commonindices.com/")
+        self.assertEqual(self.files["/ci-analytics.js"], 1)
+        # This harmless marker must generate a local report and still run.
+        self.page.evaluate("""() => {
+          observed.length = 0;
+          const script = document.createElement('script');
+          script.textContent = 'window.reportOnlyMarker = true';
+          document.head.append(script);
+        }""")
+        self.page.wait_for_function("observed.some(([mode,rule,uri]) => mode==='report' && rule.startsWith('script-src') && uri==='inline')")
+        self.assertTrue(self.page.evaluate("window.reportOnlyMarker"))
+
+    def test_native_close_never_submits_a_guide(self):
+        self.open()
+        self.page.evaluate("""() => {
+          window.exportsAttempted = 0;
+          document.getElementById('exportGuide').addEventListener('submit', event => {
+            event.preventDefault();
+            window.exportsAttempted++;
+          });
+        }""")
+        for dialog in ("info", "terms"):
+            self.page.evaluate("name => document.getElementById(name).showModal()", dialog)
+            self.page.locator(f'#{dialog} button[aria-label="Close"]').click()
+            self.assertFalse(self.page.locator(f"#{dialog}").evaluate("dialog => dialog.open"))
+        self.assertEqual(self.page.evaluate("window.exportsAttempted"), 0)
+        self.assertFalse(self.page.locator("#exportGuide").evaluate("form => form.checkValidity()"))
+        self.assertEqual(self.page.evaluate("window.observed"), [])
+        self.assertEqual(self.errors, [])
+
+    def test_search_and_detail_still_work_without_analytics(self):
+        self.tag_down = True
+        self.open("#q=weather")
+        before = self.results()
+        self.page.locator("#apiResults .rc-next").first.click()
+        self.page.wait_for_selector('#detail:not([hidden]) h1')
+        self.page.wait_for_selector('#detail .source-actions a[href^="/record/api/"]', state="attached")
+        self.page.go_back()
+        self.assertEqual(self.results(), before)
+        self.assertEqual(self.files["/ci-analytics.js"], 1)
+        self.assert_small()
+
+    def test_provider_text_copy_table_and_json(self):
+        self.open("#q=weather")
+        self.results()
+        self.assertIsNone(self.block)
+        example = '{"items":[{"name":"<em>Rain & जल</em>","id":9007199254740993}]}'
+        output = self.page.evaluate("""raw => {
+          const manual = document.createElement('div');
+          providerText(manual, raw, 'Copy response', raw);
+          const controls = document.createElement('div');
+          controls.innerHTML = '<button id="goLive"></button><div id="responsePanel"></div>';
+          document.body.append(controls);
+          view = {r:{},i:0,provider:'fixture',options:[{format:'json'}],
+                  response:{data:projectJSON(raw),rawJSON:raw,http:200}};
+          paintResponse();
+          const panel = document.getElementById('responsePanel');
+          const before = panel.querySelector('pre').copySource;
+          panel.querySelectorAll('.formats button')[1].click();
+          const cell = panel.querySelector('tbody').textContent;
+          const download = !panel.querySelector('#downloadTable').disabled;
+          const markup = manual.querySelector('em') || panel.querySelector('em');
+          panel.querySelectorAll('.formats button')[0].click();
+          return [manual.querySelector('pre').textContent,before,cell,download,!!markup,
+                  panel.querySelector('pre').copySource,panel.querySelector('pre').textContent];
+        }""", example)
+        self.assertEqual(output[:2], [example, example])
+        self.assertIn("<em>Rain & जल</em>", output[2])
+        self.assertEqual(output[3:6], [True, False, example])
+        self.assertIn("9007199254740993", output[6])
+        self.assert_small()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

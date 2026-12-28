@@ -1,5 +1,5 @@
 // Reuse in-flight and recent lookups on this page only. No search text is
-// persisted or sent to a server. Fall back to the original indexes on error.
+// persisted or sent to a server. Retry incomplete results on the next lookup.
 const hostedDatasets = (() => {
   const source = document.currentScript.dataset.worker;
   let worker, serial = 0;
@@ -40,7 +40,7 @@ const hostedDatasets = (() => {
       if (recent.size >= 6) recent.delete(recent.keys().next().value);
       recent.set(key,work);
       work.then(result => {
-        if ((!result || result.ids.length > 100000) && recent.get(key) === work) recent.delete(key);
+        if ((!result || result.partial || result.ids.length > 100000) && recent.get(key) === work) recent.delete(key);
       });
       return work;
     }
