@@ -233,8 +233,10 @@ const hostedDatasets = (() => {
       const cite = detail.querySelector('.above .source-actions a[href^="/record/"]');
       if (title && cite) {
         const [, , kind, id] = cite.pathname.split('/');
-        page = {type:'detail', kind, id, name:title.textContent};
-      } else if (title && detail.querySelector('.archiveNote, [role="alert"]')) {
+        const name = detail.querySelector('.sgMeta span')?.textContent || title.textContent;
+        page = {type:'detail', kind, id, name};
+      } else if (title && (detail.querySelector('.archiveNote, [data-act="retry-read"]') ||
+                 /^(Listing|Source) unavailable$/.test(title.textContent))) {
         page = {type:'unavailable'};
       } else return; // Still resolving the record.
     } else if (!results.hidden) {

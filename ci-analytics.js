@@ -24,8 +24,9 @@
   gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false});
   const clean = (text, max=100) => Array.from(String(text || '').replace(/\s+/g,' ').trim()).slice(0,max).join('');
   function resource({kind,id,name}) {
-    if (!['api','dataset'].includes(kind) || !id || !name || /[@]|https?:\/\//i.test(name)) return {};
-    return {resource_type:kind,resource_id:clean(id),resource_name:clean(name)};
+    if (!['api','dataset'].includes(kind) || !id || !name) return {};
+    const publicName = clean(name).replace(/https?:\/\/\S+|\S+@\S+/gi,'').trim();
+    return {resource_type:kind,resource_id:clean(id),resource_name:publicName || clean(id)};
   }
   let current, lastKey, since = null;
   const send = (name, extra={}) => {

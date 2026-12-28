@@ -10,7 +10,7 @@ from first_search import inline, substitute
 ROOT = Path(__file__).resolve().parent
 
 
-def ranked_client(previous):
+def ranked_client(previous, *, update_notice=True):
     source = previous
     def patch(old, new):
         nonlocal source
@@ -54,7 +54,9 @@ def ranked_client(previous):
           """  const row = firstSearch.ranked.record(i) || (await unpack('d' + Math.floor(i / 384)))[i % 384];""")
     patch("  const row=await smallDatasetRow(id).catch(()=>null);",
           "  const row=firstSearch.ranked.record(id)||await smallDatasetRow(id).catch(()=>null);")
-    # Keep prior search clients byte-for-byte intact. Only update the current privacy dialog.
+    # Older tabs may still request the previous asset by content hash.
+    if not update_notice:
+        return source
     patch("Recent suggestions use a short list of recognized topics stored on this device.",
           "We use Google Analytics for public page views, actions and time in focus. "
           "Search text and request inputs are excluded. "
@@ -71,7 +73,10 @@ def publish_ranked(site, assets=None):
     doc = (site/'index.html').read_text()
     match = re.search(r'data-search="/(records/ui/search-[0-9a-f]+\.js)"', doc)
     old = match[1]
-    js = ranked_client((site/old).read_text()).encode()
+    previous = (site/old).read_text()
+    legacy = ranked_client(previous, update_notice=False).encode()
+    (site/'records/ui'/('search-' + hashlib.sha256(legacy).hexdigest()[:20] + '.js')).write_bytes(legacy)
+    js = ranked_client(previous).encode()
     name = 'records/ui/search-' + hashlib.sha256(js).hexdigest()[:20] + '.js'
     (site/name).write_bytes(js)
     entry = re.search(r'const assets = (\{.+\});',doc)
