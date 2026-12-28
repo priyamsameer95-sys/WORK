@@ -1,5 +1,7 @@
 # Common Indices · v2 Alpha
 
+**[Review 1,618 proposed listings](intake/README.md)** · [Screenshots](intake/screenshots/Recovered-example.png) · [Source index](intake/listings.csv) · [Weekly growth measures](intake/README.md#growth-measurement)
+
 Find public APIs and datasets by topic, place or provider. The v2 catalog contains 11,865 API listings and 1,012,229 dataset records. A listing can be a restricted reference. Only supported examples can run in the browser.
 
 [Connect an agent](https://commonindices.com/agents) via read-only MCP, Python or OpenAPI. See the [agent examples](agents/README.md).
@@ -40,6 +42,14 @@ The root sitemap index is advertised in `robots.txt`. It includes every active p
 The hosted worker retries a missing index block once. If a block stays unavailable, results show an incomplete count and offer **Retry datasets**. Completed blocks remain reusable. Previous script URLs and the standalone offline edition stay available.
 
 Public pages use a report-only script policy. Browser events stay on the device. The policy has no remote collector and does not block scripts. When the homepage bootstrap changes, review the generated hashes printed by `test_hosted_delivery.py` against the intended changes before updating the two homepage header values in `vercel.json`. Keep the policy in observation mode until real tag, advertising and revenue integrations have been validated.
+
+### Public Web Analytics
+
+The shared deferred `ci-analytics.js` loads Google Tag Manager and Vercel Web Analytics on the production domains. Keep Web Analytics enabled for the Vercel project. The HTML integration uses the same-origin `/_vercel/insights/script.js` endpoint. There is no additional package or secret to configure. Do not add a second analytics snippet.
+
+Each distinct screen sends one Vercel pageview. Use the **Pages** report for public paths, including `/search/all`, tab-specific search paths and resolved records. **Routes** groups individual record paths by type. **Events** counts selected actions such as opening sources, copying examples, comparing resources and API trial outcomes. Events carry no custom properties. A share click indicates intent only. This integration does not measure crawler traffic, conversations or completed shares.
+
+Preview hosts, private screens, Global Privacy Control and Do Not Track are excluded. Vercel skips visits with unrecognized query parameters or sensitive external referrers. The page URL in the event omits the query and fragment. Run `node --test test_ci_analytics.cjs` to check privacy, navigation and failures. The staged Chrome test intercepts both analytics loaders and keeps all events in memory.
 
 ## Run the application
 

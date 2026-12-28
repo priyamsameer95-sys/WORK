@@ -2,7 +2,7 @@
 
 [Search results](screenshots/Recovered-results.png) · [Mobile view](screenshots/Recovered-mobile.png) · [Listing index](listings.csv) · [65 supplemental sources](supplement.json) · [Growth measurement](#growth-measurement)
 
-The branch builds on the [hosted reliability update](https://github.com/priyamsameer95-sys/WORK/commit/b51b334646708b72c563842f0a36e4f7f351cca7). The review adds **1,234 API listings and 384 datasets** to a separate search view. It keeps the public catalog, homepage, sitemaps, analytics configuration and report-only security policy unchanged.
+The branch combines the [hosted reliability update](https://github.com/priyamsameer95-sys/WORK/commit/b51b334646708b72c563842f0a36e4f7f351cca7) with [public analytics changes](https://github.com/priyamsameer95-sys/WORK/commit/83384ec33e2c37ef271557d0149d4f6bdf9143ff). The review adds **1,234 API listings and 384 datasets** to a separate search view. It keeps the public catalog, homepage, sitemaps and report-only security policy unchanged. Production analytics stay disabled on previews.
 
 ![Exchange-rate series, chart and table controls, two uses and provider links](screenshots/Recovered-example.png)
 
@@ -29,7 +29,7 @@ Each listing has a stable ID, publisher, geography, topic, format, use cases, ex
 
 ### Supplemental review
 
-The separate documentation handoff supplied 56 registry entries with reported documentation and terms plus nine provider documentation reviews. Their [source IDs, URLs, review notes and potential matches](supplement.json) form a separate queue. A match can refer to a broader service. These rows contribute **zero** to the headline count. The larger inventory includes overlapping directories, endpoints and verification candidates. Adding those totals would inflate catalog coverage.
+The documentation handoff supplied 56 registry entries with reported documentation and terms plus nine provider documentation reviews. Their [source IDs, URLs, review notes and potential matches](supplement.json) form a separate queue. The published catalog had four exact matches, four probable service aliases and five related entries. Malaysia's catalog API, ArgentinaDatos, OpenPLZ and API Colombia also overlap with records in this preview. These rows contribute **zero** to the headline count. The larger inventory includes overlapping directories, endpoints and verification candidates. Adding those totals would inflate catalog coverage.
 
 For each additional source, confirm the publisher, canonical ID, applicable terms, field meanings and units, update schedule and time coverage, pricing, authentication and limits. Test the specific endpoint, retain dated evidence, and choose an example that supports both use cases. Keep incomplete records out of public discovery.
 
@@ -70,7 +70,7 @@ See the reporter for aggregate column names. Use `--complete-cdn` only for full 
 
 ## Production plan
 
-1. Check the Linux build, both homepage script allowlists, the branch preview, and the separate analytics release. Reconcile the current main branch before promotion.
+1. Check the Linux build, both homepage script allowlists, the branch preview, and the separate analytics release. Reconcile the current main branch before promotion. The review branch includes analytics commit `83384ec` so it can be tested together without requiring a second tracker.
 2. Start with listings that have direct publisher evidence, a clear access path and confirmed rights. Build them into the pinned catalog, regenerate public search, record pages, structured metadata, sitemaps and feeds, then verify canonical and share links.
 3. After release approval, smoke-test the public search, API, citations and mobile chart view. Retain the previous release for rollback if lookup errors, duplicate pages or broken sources appear.
 4. Compare complete weekly periods. For outreach, lead with a reproducible chart, date, publisher credit and source link. Measure resulting visits and return usage separately from crawler traffic.

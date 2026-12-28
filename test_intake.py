@@ -1,6 +1,7 @@
 """Regression checks for the isolated local import. Run after the standard static build."""
 
 import collections
+import csv
 import json
 import unittest
 from urllib.parse import urlsplit
@@ -66,6 +67,24 @@ class IntakeTests(unittest.TestCase):
             if path.startswith("/intake/ci-") and path.endswith(".json")
         }
         self.assertTrue(exported.isdisjoint({r["row"] for r in self.removed}))
+
+    def test_review_files(self):
+        with (HERE / "listings.csv").open(encoding="utf-8", newline="") as stream:
+            index = list(csv.DictReader(stream))
+        self.assertEqual([r["id"] for r in index], [r["id"] for r in self.new])
+        for row, record in zip(index, self.new):
+            for field in ("docs", "endpoint", "checked"):
+                self.assertEqual(row[field], record[field])
+            self.assertEqual(row["visual"], record["visual"]["type"])
+        queue = json.loads((HERE / "supplement.json").read_bytes())["records"]
+        self.assertEqual(len(queue), 65)
+        self.assertEqual(len({item["source_id"] for item in queue}), 65)
+        known = {r["id"] for r in self.new}
+        for item in queue:
+            self.assertTrue(set(item["related_preview_ids"]) <= known)
+            self.assertTrue(item["requires_verification"])
+            self.assertTrue(item["documentation"])
+            self.assertNotIn("/intake/" + item["source_id"] + ".json", self.routes)
 
     def test_identity(self):
         for key in ("id", "title", "endpoint"):
