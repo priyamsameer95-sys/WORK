@@ -210,8 +210,10 @@ def write_site():
             else:
                 target.write_bytes(source)
         if (fresh/"index.html").is_file():
+            from hosted_delivery import publish_delivery
             from ranked_search import publish_ranked
             publish_ranked(fresh)
+            publish_delivery(fresh)
         build_pack(fresh, fresh_runtime / "catalog.pack")
         if (fresh/"catalog/index.json").is_file():
             from catalog_records import build_related

@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: catalog-checks-${{ github.ref }}
+  group: catalog-ui-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -29,15 +29,34 @@ jobs:
           node-version: 22
       - name: Install the repository's pinned dependencies
         run: |
-          python -m pip install -r requirements.txt
+          python -m pip install -r requirements.txt playwright==1.56.0
           npm ci --ignore-scripts --no-audit --no-fund
-      - name: Build the hosted catalog from repository data
-        run: python -B publish.py
-      - name: Check crawler directives, HTML, metadata, cache and lookup responses offline
-        run: python -B audit_crawl_delivery.py
-      - name: Run Python catalog, discovery and session tests
-        if: ${{ !cancelled() }}
-        run: python -B -m unittest discover
+      - name: Check hosted assets and inbox behavior
+        run: |
+          python -B -m unittest test_hosted_delivery test_home_delivery test_edge_policy
+          node --test contributions/cases/test_live.cjs test_ci_analytics.cjs
+      - name: Stage the actual homepage, compact catalog and workers
+        run: |
+          python -B - <<'PY'
+          from pathlib import Path
+          from publish import compile_site, instrument
+          from ranked_search import publish_ranked
+          from hosted_delivery import publish_delivery
+          site = Path('dist')
+          for name, data in compile_site():
+              target = site / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              if isinstance(data, Path):
+                  data = data.read_bytes()
+              target.write_bytes(instrument(data) if name == 'index.html' else data)
+              if name == 'ci-analytics.js':
+                  break
+          publish_ranked(site)
+          publish_delivery(site)
+          PY
+          python -B -m unittest test_hosted_delivery
+      - name: Exercise staged UI and recovery in Chrome with all requests intercepted
+        run: python -B check_hosted_browser.py
       - name: Compare staged search results and run browser logic tests
         if: ${{ !cancelled() }}
         env:
