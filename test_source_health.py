@@ -46,10 +46,18 @@ class SourceHealthTests(unittest.TestCase):
         manifest = json.loads(Path("source_health_manifest.json").read_text())
         examples = json.loads(Path("source/journey/guide_excerpts.json").read_text())
         approved = json.loads(Path("source/journey/approved-routes.json").read_text())
-        self.assertEqual(len(manifest["checks"]), 2)
+        self.assertEqual(len(manifest["checks"]), 8)
+        links = json.loads(Path("source/journey/satellite-links.json").read_text())
+        satellite_files = {url: Path(f"source/journey/samples/{number}.json")
+                           for number, url in links.items()
+                           if Path(f"source/journey/samples/{number}.json").is_file()}
         for item in manifest["checks"]:
             self.assertIn(item["url"], approved[item["id"]])
-            body = json.dumps(examples[item["url"]]["data"]).encode()
+            if item["url"] in examples:
+                fixture = examples[item["url"]]["data"]
+            else:
+                fixture = json.loads(satellite_files[item["url"]].read_text())
+            body = json.dumps(fixture).encode()
             self.assertEqual(check_one(item, {}, NOW, lambda *_: (200, "application/json", body))["source_status"], "verified")
         entry = manifest["checks"][0]
         error_body = b'{"success":false,"result":{"records":[]}}'
