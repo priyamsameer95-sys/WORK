@@ -21,6 +21,7 @@ class HostedBrowser(unittest.TestCase):
         self.files, self.errors = Counter(), []
         self.fault = self.block = None
         self.tag_down = False
+        self.host = "catalog.test"
         self.context.route("**/*", self.serve)
         self.context.add_init_script("""
             window.observed = [];
@@ -34,11 +35,30 @@ class HostedBrowser(unittest.TestCase):
 
     def serve(self, route):
         url = urlsplit(route.request.url)
-        if url.netloc != "catalog.test":
+        # Serve both tags from memory. Never forward a request to either provider.
+        if self.host == "commonindices.com" and url.netloc == "www.googletagmanager.com" and url.path == "/gtm.js":
+            return route.fulfill(content_type="application/javascript", body="/* Google fixture */")
+        if url.netloc != self.host:
             self.errors.append("unexpected remote request")
             return route.abort()
         path = url.path
         self.files[path] += 1
+        if path == "/_vercel/insights/script.js":
+            return route.fulfill(content_type="application/javascript", body="""
+              (() => {
+                if (!document.currentScript.dataset.disableAutoTrack) throw Error('automatic tracking on');
+                window.measured = [];
+                let redact, path;
+                window.va = (type, value) => {
+                  if (type === 'beforeSend') { redact = value; return; }
+                  if (type === 'pageview') path = value.path;
+                  const url = new URL(location.href);
+                  url.pathname = path;
+                  measured.push(redact({type, url:url.href, payload:type === 'event' ? value : undefined}));
+                };
+                window.vaq.forEach(args => window.va(...args));
+              })();
+            """)
         if self.tag_down and path == "/ci-analytics.js":
             return route.fulfill(status=503, body="")
         if path.startswith("/records/lookup/"):
@@ -54,7 +74,7 @@ class HostedBrowser(unittest.TestCase):
         return route.fulfill(path=target, headers=fields)
 
     def open(self, fragment=""):
-        self.page.goto("https://catalog.test/" + fragment, wait_until="domcontentloaded")
+        self.page.goto(f"https://{self.host}/" + fragment, wait_until="domcontentloaded")
 
     def results(self):
         self.page.wait_for_selector('#results[aria-busy="false"] #datasetResults .rc-next')
@@ -138,6 +158,26 @@ class HostedBrowser(unittest.TestCase):
         self.assertFalse(self.page.locator("#exportGuide").evaluate("form => form.checkValidity()"))
         self.assertEqual(self.page.evaluate("window.observed"), [])
         self.assertEqual(self.errors, [])
+
+    def test_manual_analytics_search_detail_and_back(self):
+        self.host = "commonindices.com"
+        self.open("#q=weather")
+        before = self.results()
+        self.page.wait_for_function("window.measured?.length > 0")
+        self.page.locator("#apiResults .rc-next").first.click()
+        self.page.wait_for_selector('#detail:not([hidden]) h1')
+        self.page.wait_for_function("measured.some(e => e.url.includes('/record/api/'))")
+        self.page.go_back()
+        self.assertEqual(self.results(), before)
+        events = self.page.evaluate("window.measured")
+        views = [event["url"] for event in events if event["type"] == "pageview"]
+        self.assertEqual(len(views), 3, views)
+        self.assertEqual(views[0], "https://commonindices.com/search/all")
+        self.assertTrue(views[1].startswith("https://commonindices.com/record/api/"))
+        self.assertEqual(views[2], views[0])
+        self.assertFalse(any("#" in event["url"] or "?" in event["url"] for event in events))
+        self.assertEqual(self.files["/_vercel/insights/script.js"], 1)
+        self.assert_small()
 
     def test_search_and_detail_still_work_without_analytics(self):
         self.tag_down = True

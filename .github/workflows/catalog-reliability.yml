@@ -2,7 +2,7 @@ name: Offline catalog regression checks
 
 on:
   push:
-    branches: [codex/catalog-reliability]
+    branches: [codex/catalog-reliability, codex/vercel-web-analytics]
   workflow_dispatch:
 
 permissions:
