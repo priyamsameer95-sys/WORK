@@ -268,3 +268,8 @@ def write_site():
 
 if __name__=="__main__":
     write_site()
+    # This branch has a separate review build. Production keeps the pinned catalog.
+    if (os.getenv("VERCEL_ENV") == "preview"
+            and os.getenv("VERCEL_GIT_COMMIT_REF") == "codex/reviewed-catalog-intake"):
+        from preview_intake import export_review
+        export_review(OUT)

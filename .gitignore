@@ -21,3 +21,6 @@ target/
 # Local contribution test storage
 /contributions/*.sqlite3*
 /local_cases/
+
+# Private evidence and disposition notes stay outside GitHub.
+/intake/review.json.gz
