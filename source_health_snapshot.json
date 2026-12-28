@@ -1,1 +1,18 @@
-{"version":1,"records":{}}
+{
+  "generated_at": "2026-12-28T17:03:29Z",
+  "records": {
+    "api:community-0": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:03:29Z",
+      "last_verified_at": "2026-12-28T17:03:29Z",
+      "source_status": "verified"
+    },
+    "api:water-001": {
+      "check_scope": "api_sample",
+      "last_checked_at": "2026-12-28T17:03:29Z",
+      "last_verified_at": "2026-12-28T17:03:29Z",
+      "source_status": "verified"
+    }
+  },
+  "version": 1
+}

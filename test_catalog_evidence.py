@@ -78,7 +78,7 @@ class EvidenceTests(unittest.TestCase):
                      license_url="https://user:password@example.org/",
                      last_verified_at="2026-01-01T10:00:00")
         with patch("catalog_facts._reviewed_terms", return_value={}):
-            result = facts(row)
+            result = facts(row, health={})
         for key in ("coverage_end", "published_at", "license_url", "last_verified_at",
                     "license"):
             self.assertNotIn(key, result)
