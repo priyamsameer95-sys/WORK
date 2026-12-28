@@ -1,24 +1,24 @@
 """Run on the same packed snapshot and MCP transport that ship to production."""
 from io import BytesIO
 import json
-from agent_gateway import serve_mcp
+from api import catalog as gateway
 from catalog_http import LazyCatalog
 
 
 def verify(path):
-    store = LazyCatalog(path)
+    gateway.store = LazyCatalog(path)
 
     def post(method, params=None, rid=1, origin=None, expected=200):
         payload = {"jsonrpc": "2.0", "method": method, "params": params or {}}
         if rid is not None:
             payload["id"] = rid
         data = json.dumps(payload).encode()
-        env = {"REQUEST_METHOD": "POST", "CONTENT_LENGTH": str(len(data)),
+        env = {"REQUEST_METHOD": "POST", "PATH_INFO": "/api/catalog", "QUERY_STRING": "_route=mcp", "CONTENT_LENGTH": str(len(data)),
                "CONTENT_TYPE": "application/json", "wsgi.input": BytesIO(data)}
         if origin:
             env["HTTP_ORIGIN"] = origin
         status = []
-        raw = b"".join(serve_mcp(store, env, lambda code, headers: status.append(int(code[:3]))))
+        raw = b"".join(gateway.app(env, lambda code, headers: status.append(int(code[:3]))))
         assert status == [expected], (status, method)
         return json.loads(raw) if raw else None
 
