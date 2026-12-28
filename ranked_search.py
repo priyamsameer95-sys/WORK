@@ -36,9 +36,9 @@ def ranked_client(previous, *, update_notice=True):
     patch("return {load,ensure,service,complete,references,tester,names,",
           "return {ranked,load,ensure,service,complete,references,tester,names,")
     # Don't expose a partial catalog to typing, unrelated routes or details.
-    patch("  const wait=term && !options.directMatch && firstSearch.ensure(term,strict);",
-          """  const wait=(!firstSearch.ranked.matches(term,strict) && firstSearch.ranked.expand()) ||
-    (term && !options.directMatch && firstSearch.ensure(term,strict));""")
+    patch("  const wait=topic && !options.directMatch && firstSearch.ensure(topic,strict);",
+          """  const wait=(!firstSearch.ranked.matches(topic,strict) && firstSearch.ranked.expand()) ||
+    (topic && !options.directMatch && firstSearch.ensure(topic,strict));""")
     patch("    const [item, evidence] = kind === 's'",
           """    if(kind==='s' || id<coreCounts.datasets)await firstSearch.ranked.expand();
     if (v !== routeVersion) return;

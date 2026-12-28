@@ -10,15 +10,17 @@
 <!-- utilities -->
 <footer class="home-footer">
   <div id="homeIntro">
-    <span class="sr">Search </span><button type="button" data-catalog="apis">@@API_COUNT@@ API listings</button>
+    <span class="browse-label">Browse</span>
+    <button type="button" data-catalog="apis">@@API_COUNT@@ API listings</button>
     <span aria-hidden="true">·</span>
     <button type="button" data-catalog="datasets">@@DATA_COUNT@@ datasets</button>
-    <span class="signup-note">No sign-up required</span>
+    <span class="signup-note">No account needed to search</span>
   </div>
   <nav aria-label="About Common Indices">
     <button type="button" data-act="about" aria-haspopup="dialog">About</button>
     <button type="button" data-home-panel="status" aria-haspopup="dialog">Index coverage</button>
-    <button type="button" data-home-panel="privacy" aria-haspopup="dialog">Privacy</button>
+    <a class="policy-link" href="/contribute/terms">Terms &amp; Conditions</a>
+    <a class="policy-link" href="/contribute/notice">Privacy Policy</a>
   </nav>
 </footer>
 <dialog id="homePanel" aria-labelledby="panelTitle">

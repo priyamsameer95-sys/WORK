@@ -44,13 +44,6 @@ def home_css():
 
 def behavior(js):
     js = swap(js, 'Search by name, topic, or what you want to build', PROMPT)
-    js = swap(js, "if (!n || ime || document.activeElement !== q)", "if ((!n && !offerExamples) || ime || document.activeElement !== q)")
-    js = swap(js, 'function showSuggestions() {', 'function showSuggestions(offerExamples = false) {')
-    js = swap(js, 'const hits = lookup(typed, true),', 'const hits = n ? lookup(typed, true) : {items: [],rules: []},')
-    js = swap(js, 'if (!hits.rules.length) {', '''if (!n) {
-    for (const button of document.querySelectorAll('.examples [data-query]')) addSuggestion(button.dataset.query, null, opts);
-  } else if (!hits.rules.length) {''')
-    js = swap(js, 'if (panel.hidden) showSuggestions();', 'if (panel.hidden) showSuggestions(true);')
     js = swap(js, 'else search(q.value);','else submitQuery();')
     js = swap(js, 'if (!ime) search(q.value);','if (!ime) submitQuery();')
     return js + """
@@ -296,7 +289,9 @@ for face in (p/'fonts').iterdir():
 for key in ('post_reads.py','request_rules.py','serve.py','test_serve.py'):
     copyfile(p/key,dest/key)
 (dest/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-(dest/'index.html').write_text(shell.replace('<main>','<noscript><style>body.start :is(main,.home-footer,.home-nav){display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/items">Read the reviewed guides without JavaScript</a>.</p><nav class="noJS" aria-label="Catalog resources"><a href="/directory/sources">Sources and coverage</a> · <a href="/catalog/index.json">Catalog manifest (JSON)</a> · <a href="/catalog/schema.json">Record schema (JSON)</a> · <a href="https://github.com/priyamsameer95-sys/WORK/issues/new">Contribute on GitHub</a></nav></noscript><main>').replace('</head>','<link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>'))
+no_script = """<noscript><style>body.start :is(main,.home-footer,.home-nav){display:none}</style><p class="noJS">Common Indices uses JavaScript for search. <a href="/browse">Explore all records without JavaScript</a>.</p>
+<nav class="noJS" aria-label="Catalog resources"><a href="/directory/sources">Sources and coverage</a> · <a href="/catalog/index.json">Catalog manifest (JSON)</a> · <a href="/catalog/schema.json">Record schema (JSON)</a> · <a href="/contribute">Contribute</a> · <a href="/contribute/terms">Terms &amp; Conditions</a> · <a href="/contribute/notice">Privacy Policy</a></nav></noscript>"""
+(dest/'index.html').write_text(shell.replace('<main>',no_script+'<main>').replace('</head>','<link rel="alternate" type="application/json" href="/api/v1/items" title="Reviewed guides"></head>'))
 (dest/'preview.js').write_text(client(True).rstrip()+'\n')
 (dest/'preview.css').write_text(style.rstrip()+'\n')
 library_doc=shell.split('</head>')[0].replace('href="/preview.css"','href="preview.css"')+'''</head><body><script src="preview.js"></script><script>

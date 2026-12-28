@@ -64,6 +64,8 @@ const searchIdeas = [
   'mandi prices',
   'books by ISBN',
   'books no key',
+  'exchange rates CSV',
+  'exchange rates Malaysia',
   'currency exchange',
   'stock prices',
   'countries',
@@ -159,8 +161,15 @@ function placeholder() {
     : 'Search by name, topic, or what you want to build';
 }
 placeholder();
+function shortSuggestions() {
+  return innerWidth <= 720 && (window.visualViewport?.height || innerHeight) <= 500;
+}
 function adjustHeight() {
   if (panel.hidden) return;
+  const compact = shortSuggestions();
+  document.body?.classList.toggle('short-suggestions', compact);
+  if (suggestionRender && suggestionRender.compact !== compact && selected < 0 && !locked &&
+      document.activeElement === q && !dismissal) return renderSuggestions(...suggestionRender.args);
   const h = window.visualViewport?.height || innerHeight,
     top = window.visualViewport?.offsetTop || 0;
   const space = h + top - panel.getBoundingClientRect().top - (searchHelp.offsetHeight || 0) - 12;
@@ -172,10 +181,11 @@ window.addEventListener('resize', () => {
 });
 window.visualViewport?.addEventListener('resize', adjustHeight);
 window.visualViewport?.addEventListener('scroll', adjustHeight);
-let suggestionRevision = 0, dismissal;
+let suggestionRevision = 0, dismissal, suggestionRender;
 function endSuggestionSession() {
   clearTimeout(dismissal);
   dismissal = undefined;
+  suggestionRender = undefined;
   for (const node of [panel, quickDock, searchHelp]) {
     node.hidden = true;
     node.innerHTML = '';
@@ -183,6 +193,7 @@ function endSuggestionSession() {
   }
   box.classList.remove('open');
   box.classList.remove('leaving');
+  document.body?.classList.toggle('short-suggestions', false);
 }
 function resetChoices() {
   suggestionRevision++;
@@ -204,176 +215,238 @@ function closeList(animate = false) {
 }
 function addSuggestion(label, d, opts) {
   const s = normalize(label);
-  if (!s || (!d && s === normalize(q.value)) || opts.some((v) => normalize(v.label) === s)) return;
+  if (!s || (!d && s === normalize(q.value))) return;
+  if (opts.some(v => d ? v.d?.kind === d.kind && v.d?.i === d.i : !v.d && normalize(v.label) === s)) return;
   opts.push({ label, d });
 }
 // Only offer shortcuts that have matches in the current scope. A file format
 // or a missing key does not establish whether a provider charges for access.
-function filterShortcuts(group, rules, kind) {
+function filterShortcuts(group, rules, kind, state = scope) {
   if (!group) return [];
   const actions = [];
   function offer(key, value, label, tone = '') {
     const index = facets.values[key].indexOf(value);
-    if (!scope[key] && group.totals[key][index])
+    if (!state[key] && group.totals[key][index])
       actions.push({ label, tone, patch: { [key]: value } });
   }
   if (kind === 's' && !rules.length) offer('access', 'No API key', 'No key', 'get');
   if (kind === 'd') offer('access', 'Open access', 'Open access', 'get');
-  if (kind === 's' && !scope.try && group.live)
+  if (kind === 's' && !state.try && group.live)
     actions.push({ label: 'Can test here', tone: '', patch: { try: true } });
   offer('type', 'CSV', 'CSV');
   offer('type', 'JSON', 'JSON');
   return actions;
 }
-function scopedHits(result) {
-  if (typeof scope === 'undefined') return result;
-  const allowed = scope.guides ? new Set(guideSelection('guides').filter(x => x.kind === 's').map(x => x.id)) : null;
-  return narrow('s', allowed ? result.ids.filter(id => allowed.has(id)) : result.ids, scope);
+function addDatasetFilters(actions, group, rules, state) {
+  for (const action of filterShortcuts(group, rules, 'd', state))
+    if (!actions.some(item => item.label === action.label)) actions.push(action);
 }
-// Completions must lead to matches in the current scope. Dataset matches
-// arrive separately, after typing settles, without blocking the field.
-function completionAvailable(term) {
-  if (typeof scope !== 'undefined' && scope.tab === 'datasets') return false;
-  return scopedHits(lookup(term)).ids.length > 0;
+function scopedHits(result, state = scope) {
+  const allowed = state.guides ? new Set(guideSelection('guides').filter(x => x.kind === 's').map(x => x.id)) : null;
+  return narrow('s', allowed ? result.ids.filter(id => allowed.has(id)) : result.ids, state);
 }
-function showSuggestions() {
+function suggestionQuery(raw) {
+  const state = resolveSearchScope(raw, {...scope, literal: false});
+  const term = formatIntent(raw)?.term ?? raw;
+  return {state, term};
+}
+function maySuggestDatasets(state) {
+  return !['apis', 'countries'].includes(state.tab) && supportsFilters('d', state);
+}
+// Reuse the compact reviewed metadata already in memory. The general dataset
+// lookup runs only after typing settles and only if more evidence is needed.
+function quickDatasetMatches(hits, state) {
+  if (!maySuggestDatasets(state)) return [];
+  const matches = [];
+  if (typeof intake !== 'undefined') {
+    const ids = intake.merge('d', [], hits.base, hits.flags);
+    for (const id of narrow('d', ids, state).ids.slice(0, 12)) {
+      const r = intake.row('d', id);
+      matches.push({...intake.model('d', id), code: r.identifier, i: id, kind: 'd'});
+    }
+  }
+  for (const guide of Object.values(pilotGuides)) {
+    if (guide.kind !== 'dataset' || !datasetAccessMatches(guide.position, hits.flags) ||
+        !narrow('d', [guide.position], state).ids.length) continue;
+    const access = facets.values.access[facets.d.access[guide.position]];
+    const info = facets.values.type[facets.d.type[guide.position]];
+    matches.push({title: guide.title, by: guide.provider, id: guide.stableId, info, access,
+      i: guide.position, kind: 'd'});
+  }
+  return matches.filter(row => isDatasetMatch(row, hits));
+}
+function isDatasetMatch(row, hits) {
+  if (!hits.query) return false;
+  if ([row.id, row.code, row.title].some(value => value && normalize(value) === hits.query) ||
+      matchedTask('d:' + row.i, hits.query)) return true;
+  const words = rankTerms(hits.query);
+  const title = rankField(row.title), context = rankField([row.by, row.region, row.summary].join(' '));
+  const inTitle = word => title.includes(' ' + word + ' ');
+  return words.some(inTitle) && words.every(word => inTitle(word) || context.includes(' ' + word + ' '));
+}
+function completionAvailable(raw, apiReady = true) {
+  const {state, term} = suggestionQuery(raw);
+  if (apiReady && state.tab !== 'datasets' && scopedHits(lookup(term), state).ids.length) return true;
+  const parsed = prepare(term);
+  return quickDatasetMatches({...parsed, query: parsed.corrected}, state).length > 0;
+}
+function apiSuggestions(hits, group, limit) {
+  if (!group || !hits.query) return [];
+  const intent = rankingIntent(hits.query, hits.base, hits.flags);
+  const possible = [];
+  for (const i of group.ids.slice(0, 12)) {
+    const row = modelForApi(head[i], i, false);
+    const [confidence] = evidenceRank(apiEvidence(i), intent, matchedTask(row.id, hits.query));
+    if (confidence >= 4) possible.push({...row, i, kind: 's', confidence});
+  }
+  return possible.sort((a, b) => b.confidence - a.confidence).slice(0, limit);
+}
+function combineSuggestions(recommended, api, datasets, typed) {
+  const opts = [...recommended];
+  // In All, leave room for one useful record of each kind.
+  const top = [api[0], datasets[0], ...(!api.length ? datasets.slice(1, 2) : !datasets.length ? api.slice(1, 2) : [])];
+  for (const row of top.filter(Boolean)) addSuggestion(row.title, row, opts);
+  if (!opts.length && typed) opts.push({label: typed, d: null, submit: true});
+  return opts;
+}
+function showSuggestions(offerExamples = false) {
   if (!ready) return;
-  const typed = q.value.trim(),
-    n = normalize(typed);
+  const typed = q.value.trim(), n = normalize(typed);
   if (dismissal) endSuggestionSession();
   resetChoices();
-  if (!n || ime || document.activeElement !== q) return closeList();
-  const hits = lookup(typed, true),
-    opts = [],
-    recommended = [];
-  if (hits.correction && completionAvailable(hits.correction)) addSuggestion(hits.correction, null, recommended);
+  if ((!n && !offerExamples) || ime || document.activeElement !== q) return closeList();
+  const revision = suggestionRevision;
+  const stale = () => revision !== suggestionRevision || selected >= 0 || locked || ime ||
+    document.activeElement !== q || q.value.trim() !== typed;
+  const apiReady = typeof firstSearch === 'undefined' || firstSearch.hasEngine();
+  if (!apiReady && (typed || recentTopics().length)) firstSearch.complete().then(() => {
+    if (!stale()) showSuggestions(offerExamples);
+  }).catch(() => { /* Submitted queries can still use the compact index. */ });
+  if (!n) {
+    const opts = [];
+    for (const button of document.querySelectorAll('.examples [data-query]')) addSuggestion(button.dataset.query, null, opts);
+    return renderSuggestions(opts, '', '', [], apiReady);
+  }
+  const {state, term} = suggestionQuery(typed);
+  const parsed = prepare(term);
+  const hits = apiReady ? lookup(term, true) : {...parsed, query: parsed.corrected};
+  const recommended = [];
+  if (hits.correction && completionAvailable(hits.correction, apiReady)) addSuggestion(hits.correction, null, recommended);
   if (!hits.rules.length) {
-    for (const [str, text] of prompts) {
-      if (text !== n && text.startsWith(n) && completionAvailable(str))
-        addSuggestion(str, null, recommended);
+    const choices = n === 'exchange rates by country' ? [['exchange rates', 'exchange rates']] : prompts;
+    for (const [label, text] of choices) {
+      if ((text.startsWith(n) || n === 'exchange rates by country') && completionAvailable(label, apiReady))
+        addSuggestion(label, null, recommended);
       if (recommended.length >= 2) break;
     }
-  } else if (hits.items.length && !hits.correction && n.length > 4) {
-    for (const [str, text] of prompts) {
-      if (text.startsWith(n) && completionAvailable(str)) addSuggestion(str, null, recommended);
-      if (recommended.length === 1) break;
-    }
   }
-  if (!n && typeof scope !== 'undefined') {
-    for (let i=opts.length-1;i>=0;i--) if (!completionAvailable(opts[i].label)) opts.splice(i,1);
-  }
-  for (const s of recommended) addSuggestion(s.label, null, opts);
-  // Even a term without completions can still be searched across the catalog.
-  if (n && !opts.length) opts.push({label: typed, d: null, submit: true});
-  // Avoid offering API shortcuts outside the selected result set.
-  const showAPIs = typeof scope === 'undefined' || scope.tab !== 'datasets';
-  if (!hits.rules.length && n.length >= 2 && typeof scope !== 'undefined' && typeof pilotGuides !== 'undefined' && !['apis','countries'].includes(scope.tab) && !scope.try) {
-    for (const g of Object.values(pilotGuides)) {
-      if (g.kind !== 'dataset' || opts.length >= 3 || !narrow('d', [g.position], scope).ids.length) continue;
-      const task = matchedTask('d:'+g.position, typed);
-      if (normalize(g.title).includes(n) || task)
-        addSuggestion(g.title, {i:g.position, kind:'d', host:g.provider}, opts);
-    }
-  }
-  // Filter before truncation so a valid result beyond the first group can surface.
-  const apiGroup = showAPIs && typeof scope !== 'undefined' && hits.ids
-    ? scopedHits(lookup(typed)) : null;
-  const quick = filterShortcuts(apiGroup, hits.rules, 's');
-  if (n.length >= 2 && typeof scope !== 'undefined' && scope.tab === 'all' && supportsFilters('d',scope))
-    quick.push({label:'Search datasets',tone:'',patch:{tab:'datasets'}});
-  const possible = !showAPIs ? [] : apiGroup
-    ? Array.from(apiGroup.ids.slice(0,8), i => ({
-        i, n:recordName(head[i]), host:head[i][3]||head[i][2]
-      }))
-    : hits.items;
-  for (const d of possible) {
-    if (opts.length >= 4) break;
-    if (
-      (n.length < 2 || (!hits.tokens.length && !hits.rules.length)) &&
-      !normalize(d.n).startsWith(n)
-    )
-      continue;
-    addSuggestion(d.n, d, opts);
-  }
-  if (n.length>=3 && typeof scope !== 'undefined' && scope.tab==='datasets' && supportsFilters('d',scope)) {
-    const revision = suggestionRevision;
-    // Only search the full dataset index for an intentional, settled dataset query.
-    timer=setTimeout(async()=>{
-      const stale=()=>revision!==suggestionRevision || selected>=0 || locked || ime ||
-        document.activeElement!==q || q.value.trim()!==typed || scope.tab!=='datasets';
-      if(stale())return;
-      try{
-        const ids=await datasetLookup(lookup(typed));
-        if(stale())return;
-        const group=narrow('d',ids,scope);
-        const candidates=Array.from(group.ids.slice(0,4));
-        const records=await Promise.allSettled(candidates.map(i=>drec(i)));
-        if(stale())return;
-        const next=opts.slice();
-        records.forEach((result,index)=>{
-          if(result.status==='fulfilled' && next.length<4){
-            const row=result.value;
-            addSuggestion((typeof datasetTitle==='function' && datasetTitle(row)) || row.service,{i:candidates[index],kind:'d',host:row.publisher||row.originName},next);
-          }
-        });
-        const datasetFilters=filterShortcuts(group,hits.rules,'d');
-        if(next.length>opts.length || datasetFilters.length)renderSuggestions(next,typed,n,datasetFilters);
-      }catch{ /* A suggestion failure must leave ordinary search available. */ }
-    },260);
-  }
-  renderSuggestions(opts,typed,n,quick);
+  const apiGroup = apiReady && state.tab !== 'datasets' ? scopedHits(hits, state) : null;
+  const api = apiSuggestions(hits, apiGroup, 2);
+  const datasets = n.length >= 3 ? quickDatasetMatches(hits, state) : [];
+  const quick = [];
+  if (state.inferredType) quick.push({label: 'Format · ' + state.type, removeFormat: true, term, tone: 'active'});
+  quick.push(...filterShortcuts(apiGroup, hits.rules, 's', state));
+  if (datasets.length)
+    addDatasetFilters(quick, narrow('d', datasets.map(row => row.i), state), hits.rules, state);
+  if (state.inferredType) quick.push({label: 'Search wording as typed', literal: true, tone: ''});
+  if (n.length >= 2 && state.tab === 'all' && maySuggestDatasets(state))
+    quick.push({label: 'Search datasets', tone: '', patch: {tab: 'datasets'}});
+  renderSuggestions(combineSuggestions(recommended, api, datasets, typed), typed, n, quick);
+  if (!apiReady || !hits.query || n.length < 3 || !maySuggestDatasets(state) || datasets.length) return;
+  timer = setTimeout(async () => {
+    if (stale()) return;
+    try {
+      const {ids} = await datasetLookup(lookup(term));
+      if (stale()) return;
+      const group = narrow('d', ids, state);
+      const candidates = Array.from(group.ids.slice(0, 8));
+      const records = await Promise.allSettled(candidates.map(i => drec(i)));
+      if (stale()) return;
+      records.forEach((result, index) => {
+        if (result.status !== 'fulfilled' || datasets.length >= 2) return;
+        const row = result.value, i = candidates[index];
+        const model = modelForDataset(row, i);
+        const formats = reportedFormats(row.format).filter(value => value !== 'Other format');
+        const choice = {...model, code: row.code, kind: 'd', i, info: formats.join(', ') || model.info};
+        if (isDatasetMatch(choice, hits)) datasets.push(choice);
+      });
+      const actions = [...quick];
+      addDatasetFilters(actions, group, hits.rules, state);
+      if (datasets.length || actions.length !== quick.length)
+        renderSuggestions(combineSuggestions(recommended, api, datasets, typed), typed, n, actions);
+    } catch { /* A suggestion failure must leave ordinary search available. */ }
+  }, 260);
 }
-function renderSuggestions(opts, typed, n, quick) {
-  const recent = n ? [] : recentTopics().filter(completionAvailable);
+function renderSuggestions(opts, typed, n, quick, apiReady = true) {
+  const compact = shortSuggestions();
+  const oldScroll = panel.hidden || suggestionRender?.compact !== compact ? 0 : panel.scrollTop;
+  const expanded = suggestionRender?.args[1] === typed &&
+    !!quickDock.querySelector?.('[data-more-filters][aria-expanded=true]');
+  suggestionRender = {compact, args: [opts, typed, n, quick, apiReady]};
+  const recent = n ? [] : recentTopics().filter(label => completionAvailable(label, apiReady));
   if (recent.length) {
-    opts = [...recent.map(label => ({label, recent:true})),
+    opts = [...recent.map(label => ({label, recent: true})),
       ...opts.filter(item => !recent.includes(item.label))].slice(0, 6);
     quick = [{label: 'Clear recent', clear: true, tone: ''}];
   }
   if (!opts.length) return closeList();
-  suggestions = opts;
-  quickOptions = quick;
+  quickOptions = [...quick].sort((a, b) => quickPriority(a) - quickPriority(b));
   quickDock.hidden = !quick.length;
-  quickDock.setAttribute('aria-label',recent.length ? 'Recent topics' : 'Quick filters');
-  quickDock.innerHTML = '<span aria-hidden="true">' + (recent.length ? 'Recent topics' : 'Filter') + '</span>' + quick.map((item, i) =>
-    '<button type="button" data-quick="' + i + '"><span data-tone="' + item.tone + '">' +
-    item.label + '</span></button>').join('');
-  const grouped = [[], [], []];
-  opts.forEach(({label, d, submit, recent}, i) => {
-    const attrs = 'role="option" aria-selected="false" id="sug'+i+'" data-choice="'+i+'"';
-    if (!d) {
-      const text = submit ? 'Search for “' + esc(label) + '”' :
-        n && normalize(label).startsWith(n)
-          ? esc(label.slice(0, typed.length)) + '<b>' + esc(label.slice(typed.length)) + '</b>'
-          : esc(label);
-      grouped[recent ? 2 : 0].push('<div class="query" '+attrs+'>'+
-        '<span class="phrase">'+text+'</span><kbd aria-hidden="true">Enter</kbd></div>');
-      return;
-    }
-    const dataset = d.kind === 'd';
-    const model = dataset ? null : modelForApi(head[d.i], d.i, false);
-    const detail = dataset ? d.host : model.summary;
-    const tag = dataset ? 'Dataset' : model.access;
-    const signal = dataset ? '' : accessSignal(tag);
-    grouped[1].push('<div class="service" '+attrs+'><span class="matchCopy">'+
-      '<strong>'+esc(label)+'</strong><span>'+esc(detail || (dataset ? 'Dataset' : d.host))+'</span></span>'+
-      '<span class="matchAccess" data-signal="'+signal+'">'+esc(tag)+'</span></div>');
-  });
-  panel.innerHTML = (recent.length ? '<div role="group" aria-label="Recent topics">'+grouped[2].join('')+'</div>' : '') +
-    (grouped[0].length ? '<div role="group" aria-label="Search suggestions">'+
-    (recent.length ? '<div aria-hidden="true" class="matchHeading">Try asking</div>' : '') +
-    grouped[0].join('')+'</div>' : '') + (grouped[1].length ?
-      '<div role="group" aria-label="Direct matches"><div aria-hidden="true" class="matchHeading">'+
-      (grouped[1].length === 1 ? 'Direct match' : 'Direct matches')+'</div>'+grouped[1].join('')+'</div>' : '');
-  searchHelp.innerHTML = '<span><kbd>↑↓</kbd> Navigate</span>' + (quick.length && !recent.length ? '<span><kbd>Tab</kbd> Filters</span>' : '') +
-    '<span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span>';
+  quickDock.setAttribute('aria-label', recent.length ? 'Recent topics' : 'Quick filters');
+  const buttons = quickOptions.map((item, i) => '<button type="button" data-quick="' + i + '"' +
+    (item.removeFormat ? ' aria-pressed="true" aria-label="Remove ' + esc(item.label) + '"' : '') +
+    '><span data-tone="' + item.tone + '">' + esc(item.label) + (item.removeFormat ? ' <span aria-hidden="true">×</span>' : '') + '</span></button>');
+  const more = buttons.length > 2;
+  quickDock.innerHTML = '<span aria-hidden="true">' + (recent.length ? 'Recent topics' : 'Filters') + '</span>' +
+    '<div class="quick-primary">' + buttons.slice(0, 2).join('') + '</div>' + (more ?
+    '<button type="button" data-more-filters aria-controls="quickExtra" aria-expanded="' + expanded + '"><span data-tone="">More filters</span></button>' +
+    '<div id="quickExtra" class="quick-extra"' + (expanded ? ' data-expanded' : '') + '>' + buttons.slice(2).join('') + '</div>' : '');
+  const groups = [
+    {name: 'Recent topics', rows: opts.filter(item => item.recent)},
+    {name: 'Search suggestions', heading: n ? 'Suggested searches' : recent.length ? 'Try asking' : '',
+      rows: opts.filter(item => !item.d && !item.recent)},
+    {name: 'Direct matches', heading: 'Direct matches', rows: opts.filter(item => item.d)},
+  ];
+  if (compact) groups.splice(1, 2, groups[2], groups[1]);
+  suggestions = groups.flatMap(g => g.rows);
+  let index = 0;
+  panel.innerHTML = groups.filter(g => g.rows.length).map(group =>
+    '<div role="group" aria-label="' + group.name + '">' + (group.heading ?
+    '<div aria-hidden="true" class="matchHeading">' + group.heading + '</div>' : '') +
+    group.rows.map(({label, d, submit}) => {
+      const i = index++;
+      const attrs = 'role="option" aria-selected="false" id="sug' + i + '" data-choice="' + i + '"';
+      if (!d) {
+        const text = submit ? 'Search for “' + esc(label) + '”' :
+          n && normalize(label).startsWith(n)
+            ? esc(label.slice(0, typed.length)) + '<b>' + esc(label.slice(typed.length)) + '</b>'
+            : esc(label);
+        return '<div class="query" ' + attrs + '><span class="phrase">' + text +
+          '</span><kbd aria-hidden="true">Enter</kbd></div>';
+      }
+      const kind = d.kind === 'd' ? 'Dataset' : 'API';
+      const meta = [d.info, d.kind === 'd' ? d.by : d.summary || d.by].filter(Boolean).join(' · ');
+      const access = d.access || 'Check access';
+      return '<div class="service" ' + attrs + '><span class="matchCopy">' +
+        '<strong dir="auto">' + esc(label) + ' <small class="matchKind">' + kind + '</small></strong>' +
+        '<span dir="auto">' + esc(meta) + '</span></span>' +
+        '<span class="matchAccess" data-signal="' + accessSignal(access) + '">' + esc(access) + '</span></div>';
+    }).join('') + '</div>').join('');
+  searchHelp.innerHTML = '<span><kbd>Enter</kbd> Search all or open selection</span><span><kbd>↑↓</kbd> Select</span>' +
+    (quick.length && !recent.length ? '<span><kbd>Tab</kbd> Filters</span>' : '') + '<span><kbd>Esc</kbd> Close</span>';
   searchHelp.hidden = panel.hidden = false;
   box.classList.add('open');
-  panel.scrollTop = 0;
+  panel.scrollTop = oldScroll;
   q.setAttribute('aria-expanded', 'true');
   adjustHeight();
   say(opts.length + (opts.length === 1 ? ' suggestion.' : ' suggestions.') +
     ' Use the arrow keys to choose or press Enter to search.' + (quick.length && !recent.length ? ' Tab for filters.' : ''), 'suggestions');
+}
+function quickPriority(item) {
+  if (item.removeFormat) return 0;
+  if (item.patch?.access === 'No API key') return 1;
+  if (item.patch?.type === 'CSV') return 2;
+  return 3;
 }
 function choose(i) {
   const s = suggestions[i];
@@ -396,7 +469,10 @@ function setOption(i) {
       b = panel.getBoundingClientRect();
     if (r.bottom > b.bottom) panel.scrollTop += r.bottom - b.bottom + 6;
     else if (r.top < b.top) panel.scrollTop -= b.top - r.top + 6;
-  } else q.removeAttribute('aria-activedescendant');
+  } else {
+    q.removeAttribute('aria-activedescendant');
+    adjustHeight();
+  }
 }
 function changed() {
   clear.hidden = !q.value;
@@ -426,16 +502,13 @@ q.addEventListener('keydown', (e) => {
   }
   if (e.key === 'Escape') {
     e.preventDefault();
-    if (panel.hidden && active && active !== q.value) {
-      q.value = active;
-      clear.hidden = false;
-    } else closeList(true);
+    closeList(true);
     return;
   }
   if (e.key === 'Tab') setOption(-1);
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
     e.preventDefault();
-    if (panel.hidden) showSuggestions();
+    if (panel.hidden) showSuggestions(true);
     if (!suggestions.length) return;
     if (e.key === 'ArrowDown') setOption(selected === suggestions.length - 1 ? -1 : selected + 1);
     else setOption(selected === -1 ? suggestions.length - 1 : selected - 1);
@@ -469,12 +542,24 @@ quickDock.addEventListener('keydown', (e) => {
   }
 });
 quickDock.addEventListener('click', (e) => {
+  const more = e.target.closest('[data-more-filters]');
+  if (more) {
+    const expanded = more.getAttribute('aria-expanded') === 'false';
+    more.setAttribute('aria-expanded', String(expanded));
+    el('quickExtra').toggleAttribute('data-expanded', expanded);
+    adjustHeight();
+    return;
+  }
   const button = e.target.closest('[data-quick]');
   const selectedFilter = button && quickOptions[button.dataset.quick];
   if (selectedFilter?.clear) {
     try { localStorage.removeItem(recentTopicKey); } catch {}
     q.focus();
     showSuggestions(true);
+  } else if (selectedFilter?.removeFormat) {
+    search(selectedFilter.term, false, {patch: {type: ''}});
+  } else if (selectedFilter?.literal) {
+    search(q.value, true);
   } else if (selectedFilter) {
     rememberTopic(q.value);
     search(q.value, false, {patch: selectedFilter.patch});

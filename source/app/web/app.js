@@ -264,6 +264,7 @@ function navigate() {
     kind = state.get('view');
   scope = readScope(state);
   if (['s', 'd'].includes(kind)) {
+    scope = resolveSearchScope(query, scope, Boolean(scope.type));
     active = query;
     q.value = query;
     clear.hidden = !query;
@@ -336,7 +337,7 @@ document.addEventListener('click', (e) => {
       search(a);
       break;
     case 'relax':
-      search(current.base || '', false, {browse:true});
+      search(current.base || '', false, {browse:true,patch:scope.inferredType?{type:scope.type}:undefined});
       break;
     case 'copy':
       copyBlock(button);

@@ -90,29 +90,11 @@ def split_client(runtime, client):
     replace("if(!hiddenData.has(i))d.ids[visible++]=i;", "if(!excluded[i])d.ids[visible++]=i;")
     replace("unpack('ev'+Math.floor(id/64)).catch(()=>null)])",
             "unpack('ev'+Math.floor(id/64)).catch(()=>null),firstSearch.tester()])")
-    replace("function showSuggestions(offerExamples = false) {\n  if (!ready) return;", """
-function showSuggestions(offerExamples = false) {
-  if (!ready) return;
-  if (!firstSearch.hasEngine()) {
-    if (ime || document.activeElement!==q) return closeList();
-    if (!q.value.trim() && !hasFilters() && !scope.guides && scope.tab==='all' && !recentTopics().length) {
-      if (!offerExamples) return closeList();
-      resetChoices();
-      const opts=[];
-      for(const button of document.querySelectorAll('.examples [data-query]'))addSuggestion(button.dataset.query,null,opts);
-      return renderSuggestions(opts,'','',[]);
-    }
-    const revision=suggestionRevision;
-    firstSearch.complete().then(()=>{
-      if(revision===suggestionRevision && document.activeElement===q)showSuggestions(offerExamples);
-    }).catch(()=>{ /* Submitted queries can still use the compact index. */ });
-    return;
-  }""")
     replace("  } else if (current.tokens.length > 1) {",
             "  } else if (current.tokens.length > 1 && firstSearch.hasEngine()) {")
     replace("  if(!term && !options.browse) return reset(true);", """
   if(!term && !options.browse) return reset(true);
-  const wait=term && !options.directMatch && firstSearch.ensure(term,strict);
+  const wait=topic && !options.directMatch && firstSearch.ensure(topic,strict);
   if(wait){
     const ticket=++routeVersion;
     closeList();

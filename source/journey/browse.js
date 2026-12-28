@@ -18,7 +18,7 @@ function routeURL(term,kind='',id='',state=scope) {
   const params=new URLSearchParams();
   if(term) params.set('q',term);
   if(state.tab!=='all'||!term) params.set('tab',state.tab);
-  for(const key of facetKeys) if(state[key]) params.set(key,state[key]);
+  for(const key of facetKeys) if(state[key] && !(key==='type'&&state.inferredType)) params.set(key,state[key]);
   if(state.tab==='explore'&&state.guides)params.set('guides','1');
   if(state.try&&state.tab!=='datasets') params.set('try','1');
   if(state.literal) params.set('literal','1');
@@ -32,18 +32,31 @@ function remember() {
   if(!results.hidden && history.state?.search)
     history.replaceState({...history.state,y:scrollY,focused:document.activeElement?.id||'',place:el('findPlace')?.value||'',shown},'');
 }
+function resolveSearchScope(raw,state=scope,explicitType=false) {
+  const type=state.inferredType?'':state.type;
+  const intent=state.literal?null:formatIntent(raw);
+  if(intent && !explicitType)
+    return {...state,type:intent.type,inferredType:true};
+  return {...state,type,inferredType:false};
+}
 function search(raw,strict=false,options={}) {
   if(!ready)return readyPromise.then(()=>{
     if(ready)return search(raw,strict,options);
     results.focus({preventScroll:true});
   });
   const term=raw.trim().slice(0,200);
+  const topic=strict?term:formatIntent(term)?.term??term;
   if(!term && !options.browse) return reset(true);
   cancelTrial();
   closeList();
   const v=++routeVersion;
   if(!options.restore) remember();
-  scope={...scope,...options.patch,literal:strict};
+  const patchType=Object.hasOwn(options.patch||{},'type');
+  const explicitType=patchType || !!scope.type && !scope.inferredType &&
+    (options.restore || options.browse && !options.directMatch);
+  const state={...scope,...options.patch,literal:strict};
+  if(patchType)state.inferredType=false;
+  scope=resolveSearchScope(term,state,explicitType);
   options.place=options.restore ? history.state?.place || '' :
     active===term ? el('findPlace')?.value || '' : '';
   if(scope.tab!=='explore')scope.guides=false;
@@ -74,11 +87,11 @@ function search(raw,strict=false,options={}) {
   if(!options.restore) window.scrollTo(0,0);
 
   // A tab or filter change reuses catalog lookups, including workers in flight.
-  const key=JSON.stringify([term,strict]);
+  const key=JSON.stringify([topic,strict]);
   if(lookupCache?.key!==key) {
-    current=term?lookup(term,false,strict):{ids:facets.s.ids,tokens:[],rules:[]};
-    lookupCache={key,ids:term?(normalize(term)?null:[]):facets.d.ids};
-    if(typeof publicQuery==='function'&&publicQuery(term))lookupCache.ids=publicData(term);
+    current=topic?lookup(topic,false,strict):{ids:facets.s.ids,tokens:[],rules:[]};
+    lookupCache={key,ids:topic?(normalize(topic)?null:[]):facets.d.ids};
+    if(typeof publicQuery==='function'&&publicQuery(topic))lookupCache.ids=publicData(topic);
   }
   const cache=lookupCache;
   const needsDatasets=scope.tab!=='apis' && !scope.try;
@@ -87,7 +100,7 @@ function search(raw,strict=false,options={}) {
     cache.loading=datasetLookup(pair)
       .then(({ids,unavailable,exact})=>{
         const extra=typeof publicData==='function'&&extension.publicItems?
-          publicData(pair.base||term,true).filter(id=>datasetAccessMatches(id,pair.flags)):[];
+          publicData(pair.base||topic,true).filter(id=>datasetAccessMatches(id,pair.flags)):[];
         cache.ids=extra.length?Uint32Array.from(new Set([...extra,...ids])):ids;
         cache.unavailable=unavailable;
         cache.exact=exact;
@@ -103,7 +116,8 @@ function search(raw,strict=false,options={}) {
   });
 }
 function refine(patch,focus) {
-  search(active,scope.literal,{browse:true,patch,focus});
+  const term=!scope.literal&&Object.hasOwn(patch,'type')?formatIntent(active)?.term??active:active;
+  search(term,scope.literal,{browse:true,patch,focus});
 }
 function switchTab(tab) {
   refine({tab,guides:false},'tab-'+tab);
@@ -411,9 +425,11 @@ function emptyResults(a,d) {
   const incompatible=(dataset||api)&&!supportsFilters(dataset?'d':'s',scope);
   if(!hasFilters()&&!scope.guides&&!dataset&&!api)return noMatches();
   const message=incompatible?'This view cannot match the selected filters. Remove a filter above or switch views.':
+    scope.type?'No matching listings report '+esc(scope.type)+' for this search.':
     scope.guides?'Try the full catalog or edit the search.':
     hasFilters()?'Remove a filter above or edit the search.':'Try a provider name or fewer words.';
   const alternative=scope.guides?'':incompatible?action(dataset?'tab:apis':'tab:datasets',dataset?'Show APIs':'Show datasets'):
+    scope.type?action('removeFacet:type','Remove format filter'):
     dataset&&a?action('tab:apis','See matching APIs'):api&&!scope.try&&!current.rules.length?action('tab:all','Search all'):'';
   const request=out('https://github.com/priyamsameer95-sys/WORK/issues/new?title='+encodeURIComponent('Request a dataset'+(active?' · '+active:'')), 'Request a dataset on GitHub');
   return '<div class="empty"><h2>No matching '+(scope.guides?'guides':dataset?'datasets':api?'APIs':'results')+'</h2><p>'+
@@ -473,7 +489,9 @@ async function paintResults(v,options) {
   }
   const resources=typeof publicGuides==='function'?publicGuides(active,scope):'';
   if(!content&&!resources&&!keepAPIs&&!pending&&!failed)content=emptyResults(a,d);
-  const correction=current.correction?'<p class="break">Including <strong>'+esc(current.correction.replace(/\bindia\b/g,'India'))+'</strong> · '+action('strict','Search as typed')+'</p>':'';
+  const correction=current.correction||scope.inferredType?'<p class="break">'+
+    (current.correction?'Including <strong>'+esc(current.correction.replace(/\bindia\b/g,'India'))+'</strong> · ':'')+
+    action('strict','Search as typed')+'</p>':'';
   const sourceNote=scope.country && tab!=='countries' && tab!=='apis' && d?
     '<p class="scope-note">Country uses the dataset’s source catalog. Individual records can cover other places.</p>':'';
   const failure=failed?'<div class="partial" role="alert">'+esc(unavailable.join(' and '))+
@@ -494,7 +512,13 @@ async function paintResults(v,options) {
   const tested=!scope.try&&tab!=='datasets'&&a&&a===matches.s.live&&!d&&!pending;
   const summary=scope.guides&&!pending&&!failed?count(a+d)+' reviewed '+(a+d===1?'guide':'guides'):
     (tab==='countries'?'Catalog · ':'')+total+(tested?' · Can test here':'');
-  const status=sourceNote+failure+resources;
+  const comparison=/^(?:currency )?exchange rates? by country$/.test(current.query||'')&&!scope.literal?
+    '<p class="scope-note">'+action('retry:exchange rates','Search “exchange rates”')+' · '+
+    action('exchange-places','Choose a country')+'</p>':'';
+  const weather=needsDatasets&&!pending&&!failed&&!d&&weatherForecast(current)?
+    '<p class="scope-note">No datasets match this forecast search. '+
+    action('retry:'+(current.rules.length?'weather no key':'weather'),'Search “weather”')+'</p>':'';
+  const status=sourceNote+failure+comparison+weather+resources;
   if(late){
     el('counts').textContent=summary;
     el('resultFilters').innerHTML=filters;
@@ -605,6 +629,8 @@ function browseAction(cmd,arg,event) {
       el('findPlace').value='';
       filterPlaces('');
       return el('findPlace').focus();
+    case 'exchange-places':
+      return search('exchange rates',false,{browse:true,patch:{tab:'countries'},focus:'findPlace'});
     case 'reload': return location.reload();
     case 'home': return reset(!event?.detail||!matchMedia('(pointer:coarse)').matches);
     case 'tab': return switchTab(arg);
