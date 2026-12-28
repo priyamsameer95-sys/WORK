@@ -76,7 +76,7 @@ def entry(row, *, include_evidence=True):
         from catalog_facts import facts
         values = facts(row)
         for key in ("source_url", "auth", "format", "protocol", "license", "license_url", "reuse_status", "pricing", "updated_at",
-                    "coverage_start", "coverage_end", "published_at", "last_checked_at",
+                    "coverage_start", "coverage_end", "coverage_source_url", "published_at", "last_checked_at",
                     "last_verified_at", "source_status", "check_scope"):
             if key in values:
                 result[key] = values[key]

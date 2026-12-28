@@ -21,8 +21,9 @@ import sys
 from tempfile import TemporaryDirectory
 import unicodedata
 from urllib.parse import parse_qsl
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from source_health import lookup, rank_status, read_snapshot
+from source_coverage import reviewed_coverage, lookup_coverage
 
 
 MANIFEST = "catalog/search/index.json"
@@ -323,7 +324,7 @@ def _cursor(value, release, signature):
         version, scope, group, row = data
         if not isinstance(version, str) or not isinstance(scope, str):
             raise ValueError
-        if type(group) is not int or group not in range(6) or type(row) is not int or row < 0:
+        if type(group) is not int or group not in range(18) or type(row) is not int or row < 0:
             raise ValueError
     except (ValueError, TypeError, UnicodeDecodeError) as error:
         raise SearchError(400, "Invalid catalog search cursor.") from error
@@ -435,9 +436,45 @@ def _enrich(record, kind):
     from catalog_facts import facts
     values = facts(record, health=lookup(kind, record["id"]))
     keys = ("license", "license_url", "reuse_status", "coverage_start", "coverage_end",
-            "published_at", "updated_at", "last_checked_at", "last_verified_at",
+            "coverage_source_url", "published_at", "updated_at", "last_checked_at", "last_verified_at",
             "source_status", "check_scope")
     return {key: values[key] for key in keys if key in values}
+
+
+def _time_intent(terms):
+    """Interpret one unambiguous temporal qualifier without changing titles."""
+    recent = [term for term in terms if term in ("latest", "recent", "current")]
+    years = [term for term in terms if re.fullmatch(r"(?:19|20)[0-9]{2}", term)]
+    if len(recent) + len(years) != 1:
+        return None, terms
+    marker = (recent or years)[0]
+    core = tuple(term for term in terms if term != marker)
+    return (marker, core) if core else (None, terms)
+
+
+def _coverage_candidates(terms, filters_keys, no_key, resolve, resolve_identity_ordinal):
+    marker, core = _time_intent(terms)
+    if not marker or not resolve or not resolve_identity_ordinal:
+        return marker, terms, {}
+    candidates = {}
+    for key, evidence in reviewed_coverage().items():
+        kind, _, identity = key.partition(":")
+        if kind not in KINDS or not identity:
+            continue
+        row = resolve(kind, identity)
+        if not row:
+            continue
+        keys = set(_index_keys(row))
+        if not set(filters_keys) <= keys:
+            continue
+        if no_key and not {"f:access:keyless", "f:access:open"}.intersection(keys):
+            continue
+        if any("w:" + term not in keys and "t:" + term not in keys for term in core):
+            continue
+        ordinal = resolve_identity_ordinal(kind, identity)
+        if ordinal is not None:
+            candidates[ordinal] = evidence
+    return (marker, core, candidates) if candidates else (None, terms, {})
 
 
 def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve_identity_ordinal=None):
@@ -468,15 +505,44 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
             ordinal = resolve_identity_ordinal(source_kind, identity)
             if ordinal is not None:
                 ranking[ordinal] = tier
-    effective_release = (sha256(_json((release, "runtime-health-v1", sorted(ranking.items())))).hexdigest()[:24]
-                         if ranking else release)
+    filters_keys = [f"f:{key}:{value}" for key, value in filters.items()]
+    original_terms = terms
+    marker, terms, coverage = _coverage_candidates(terms, filters_keys, no_key, resolve, resolve_identity_ordinal)
+    if kind:
+        coverage = {ordinal: item for ordinal, item in coverage.items()
+                    if (ordinal < manifest["api"]) == (kind == "api")}
+        if not coverage:
+            marker, terms = None, original_terms
+    if coverage:
+        if marker.isdigit():
+            requested_year = int(marker)
+            date_ranking = {ordinal: (0 if int(item["coverage_start"][:4]) <= requested_year
+                                       <= int(item["coverage_end"][:4]) else 2)
+                            for ordinal, item in coverage.items()}
+        else:
+            # A known observation from the last year is eligible for a boost.
+            # Unknown sources remain ahead of known older observations. An
+            # ending date in the future does not prove an observation exists.
+            today = now.date()
+            recent_boundary = today - timedelta(days=365)
+            date_ranking = {}
+            for ordinal, item in coverage.items():
+                observed = date.fromisoformat(item["coverage_end"])
+                date_ranking[ordinal] = (1 if observed > today else
+                                         0 if observed >= recent_boundary else 2)
+    else:
+        date_ranking = {}
+    if ranking or date_ranking:
+        effective_release = sha256(_json((release, "runtime-ranking-v2",
+                                          sorted(ranking.items()), sorted(date_ranking.items())))).hexdigest()[:24]
+    else:
+        effective_release = release
     cursor_release, after = _cursor(cursor, effective_release, signature)
     n_api = manifest["api"]
     n_dataset = manifest["dataset"]
     start = n_api if kind == "dataset" else 0
     end = n_api if kind == "api" else n_api + n_dataset
     prefix = f"catalog/search/v{VERSION}-{release}"
-    filters_keys = [f"f:{key}:{value}" for key, value in filters.items()]
     output = {"items": [], "total": 0, "counts": {"apis": 0, "datasets": 0}, "nextCursor": None,
               "release": cursor_release, "limit": limit}
 
@@ -502,9 +568,10 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
 
     words = ["w:" + term for term in terms]
     titles = ["t:" + term for term in terms]
+    original_titles = ["t:" + term for term in original_terms] if coverage else titles
     keyless = ["f:access:keyless", "f:access:open"] if no_key else []
     postings = _load_postings(read_asset, prefix, set(manifest["termBuckets"]),
-                              words + titles + filters_keys + keyless)
+                              words + titles + original_titles + filters_keys + keyless)
     if cursor_release != effective_release:
         _restore_previous_access(postings, filters.get("access"))
     required = [postings.get(key, ()) for key in filters_keys]
@@ -521,7 +588,9 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
     api_count = bisect_left(matching, n_api)
     output.update(total=total, counts={"apis": api_count, "datasets": total - api_count})
     if terms:
-        title_hits = _overlap([matching, *(postings.get(key, ()) for key in titles)], start, end)
+        title_hits = _overlap([matching, *(postings.get(key, ()) for key in original_titles)], start, end)
+        if not title_hits and original_titles != titles:
+            title_hits = _overlap([matching, *(postings.get(key, ()) for key in titles)], start, end)
         if 0 < len(title_hits) < total:
             skip = set(title_hits)
             other_hits = array("I", (row for row in matching if row not in skip))
@@ -530,11 +599,12 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
         groups = (title_hits, other_hits)
     else:
         groups = (matching, ())
-    if ranking:
-        buckets = [array("I") for _ in range(6)]
+    if ranking or date_ranking:
+        buckets = [array("I") for _ in range(18)]
         for relevance, group in enumerate(groups):
             for ordinal in group:
-                buckets[ranking.get(ordinal, 1) * 2 + relevance].append(ordinal)
+                index = date_ranking.get(ordinal, 1) * 6 + ranking.get(ordinal, 1) * 2 + relevance
+                buckets[index].append(ordinal)
         groups = tuple(buckets)
     selected, more = _page(groups, after, limit)
     if resolve_ordinal:
@@ -559,6 +629,21 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
                 record = resolve(item["kind"], item["id"])
                 if record is not None:
                     item.update(_enrich(record, item["kind"]))
+    if marker:
+        for item in output["items"]:
+            evidence = lookup_coverage(item["kind"], item["id"])
+            if not evidence:
+                continue
+            if marker.isdigit():
+                requested_year = int(marker)
+                item["coverage_match"] = (int(evidence["coverage_start"][:4]) <= requested_year
+                                          <= int(evidence["coverage_end"][:4]))
+            else:
+                observed = date.fromisoformat(evidence["coverage_end"])
+                item["observation_freshness"] = (
+                    "unknown" if observed > now.date() else
+                    "within_365_days" if observed >= now.date() - timedelta(days=365) else
+                    "older_than_365_days")
     if cursor_release != effective_release:
         for item in output["items"]:
             if item["kind"] == "api" and item["id"] == "community-1579":

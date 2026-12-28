@@ -61,7 +61,9 @@ def _search(store, query, kind, limit):
                   resolve=lambda k, key: remember(store.record(k, key)),
                   resolve_ordinal=lambda n: remember(store.record_at(n)),
                   resolve_identity_ordinal=getattr(store, "ordinal", None))
-    results = [compact(rows[item["kind"], item["id"]]) for item in page["items"]]
+    results = [{**compact(rows[item["kind"], item["id"]]),
+                **{field: item[field] for field in ("coverage_match", "observation_freshness") if field in item}}
+               for item in page["items"]]
     return {"query": query, "type": kind, "limit": limit, "count": len(results),
             "total": page["total"], "url": SITE + "/#q=" + quote(query, safe=""),
             "results": results}

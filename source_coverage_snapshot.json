@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "records": {
+    "dataset:cb45e90bf67afd186d289f8c": {
+      "coverage_start": "2019-01-01",
+      "coverage_end": "2021-10-27",
+      "coverage_source_url": "https://zenodo.org/records/15100345"
+    }
+  }
+}

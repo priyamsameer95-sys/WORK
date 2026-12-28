@@ -5,7 +5,7 @@
     "api/catalog.py": {
       "excludeFiles": "{dist/**,.vercel/cache/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/*.sqlite*,catalog_runtime/scale-run.json,contributions/**}",
       "maxDuration": 30,
-      "includeFiles": "{catalog_runtime/{catalog.pack,related.json,reviewed.json},source_health_snapshot.json}"
+      "includeFiles": "{catalog_runtime/{catalog.pack,related.json,reviewed.json},source_health_snapshot.json,source_coverage_snapshot.json}"
     },
     "api/auth.mjs": {
       "maxDuration": 20,

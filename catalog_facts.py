@@ -94,6 +94,8 @@ def facts(record: dict, *, health: dict | None = None) -> dict[str, str]:
     terms = _reviewed_terms().get(path, {}) if not reviewed and path.startswith("/items/") else {}
     if health is None:
         health = lookup(record["kind"], record["id"])
+    from source_coverage import lookup_coverage
+    coverage = lookup_coverage(record["kind"], record["id"])
     # A free key or keyless catalog index says nothing about usage fees.
     fields = {
         "source_url": clean_source(record.get("source")),
@@ -102,8 +104,9 @@ def facts(record: dict, *, health: dict | None = None) -> dict[str, str]:
         "license": record.get("license") or reviewed.get("licence") or terms.get("license"),
         "license_url": clean_source(record.get("license_url")),
         "reuse_status": record.get("reuse_status"),
-        "coverage_start": evidence_date(record.get("coverage_start")),
-        "coverage_end": evidence_date(record.get("coverage_end")),
+        "coverage_start": evidence_date(coverage.get("coverage_start") or record.get("coverage_start")),
+        "coverage_end": evidence_date(coverage.get("coverage_end") or record.get("coverage_end")),
+        "coverage_source_url": clean_source(coverage.get("coverage_source_url")),
         "published_at": evidence_date(record.get("published_at")),
         "last_checked_at": evidence_date(health.get("last_checked_at"), timestamp=True),
         "last_verified_at": evidence_date(health.get("last_verified_at"), timestamp=True),
@@ -192,7 +195,7 @@ def compact(record: dict) -> dict[str, str]:
             "summary": text, "url": url,
             **{key: values[key] for key in ("source_url", "format", "protocol", "auth", "license",
                                             "pricing", "updated_at", "license_url", "reuse_status",
-                                            "coverage_start", "coverage_end", "published_at",
+                                            "coverage_start", "coverage_end", "coverage_source_url", "published_at",
                                             "last_checked_at", "last_verified_at", "source_status",
                                             "check_scope") if key in values}}
 
