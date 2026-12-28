@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from urllib.parse import urlencode
 from unittest.mock import patch
 
-from catalog_search import SearchError, SearchIndexBuilder, search
+from catalog_search import SearchError, SearchIndexBuilder, search, _coverage_freshness
 from catalog_pack import open_catalog
 from catalog_facts import facts
 from test_catalog_search import record
@@ -77,6 +77,35 @@ class TimeIntentTests(unittest.TestCase):
             page = self.run_search("q=latest+rain&country=india")
         result = next(item for item in page["items"] if item["id"] == "new-data")
         self.assertEqual(result["observation_freshness"], "unknown")
+
+    def test_partial_precision_preserves_freshness_uncertainty(self):
+        today = date(2026, 12, 28)
+        for value, expected in [
+            ("2024", "older_than_365_days"),
+            ("2025-11", "older_than_365_days"),
+            ("2025-12", "unknown"),
+            ("2026-01", "within_365_days"),
+            ("2026", "unknown"),
+            ("2027", "unknown"),
+            ("2026-12-28", "within_365_days"),
+        ]:
+            with self.subTest(value=value):
+                self.assertEqual(_coverage_freshness({"coverage_end":value}, today), expected)
+
+    def test_year_and_month_coverage_overlaps_requested_year(self):
+        evidence = {
+            "dataset:old-data": {"coverage_start":"2014", "coverage_end":"2015-03",
+                                 "coverage_source_url":"https://example.org/a"},
+            "dataset:new-data": {"coverage_start":"2018-06", "coverage_end":"2021",
+                                 "coverage_source_url":"https://example.org/b"},
+        }
+        with patch("catalog_search.reviewed_coverage", return_value=evidence), patch(
+                "catalog_search.lookup_coverage",
+                side_effect=lambda kind, identity: evidence.get(f"{kind}:{identity}", {})):
+            page = self.run_search("q=rain+2014&country=india")
+        self.assertEqual(page["items"][0]["id"], "old-data")
+        self.assertIs(page["items"][0]["coverage_match"], True)
+        self.assertIs(page["items"][-1]["coverage_match"], False)
 
     def test_original_time_word_titles_remain_searchable(self):
         page = self.run_search("q=latest+rain&country=india")

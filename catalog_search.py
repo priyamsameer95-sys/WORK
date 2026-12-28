@@ -23,7 +23,7 @@ import unicodedata
 from urllib.parse import parse_qsl
 from datetime import date, datetime, timedelta, timezone
 from source_health import lookup, rank_status, read_snapshot
-from source_coverage import reviewed_coverage, lookup_coverage
+from source_coverage import reviewed_coverage, lookup_coverage, _period_start, _period_end
 
 
 MANIFEST = "catalog/search/index.json"
@@ -452,6 +452,18 @@ def _time_intent(terms):
     return (marker, core) if core else (None, terms)
 
 
+def _coverage_freshness(evidence, today):
+    """Preserve uncertainty when the publisher supplies only a year or month."""
+    earliest = _period_start(evidence["coverage_end"])
+    latest = _period_end(evidence["coverage_end"])
+    boundary = today - timedelta(days=365)
+    if latest < boundary:
+        return "older_than_365_days"
+    if earliest >= boundary and latest <= today:
+        return "within_365_days"
+    return "unknown"
+
+
 def _coverage_candidates(terms, filters_keys, no_key, resolve, resolve_identity_ordinal):
     marker, core = _time_intent(terms)
     if not marker or not resolve or not resolve_identity_ordinal:
@@ -523,13 +535,11 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
             # A known observation from the last year is eligible for a boost.
             # Unknown sources remain ahead of known older observations. An
             # ending date in the future does not prove an observation exists.
-            today = now.date()
-            recent_boundary = today - timedelta(days=365)
-            date_ranking = {}
-            for ordinal, item in coverage.items():
-                observed = date.fromisoformat(item["coverage_end"])
-                date_ranking[ordinal] = (1 if observed > today else
-                                         0 if observed >= recent_boundary else 2)
+            date_ranking = {
+                ordinal: {"within_365_days": 0, "unknown": 1, "older_than_365_days": 2}[
+                    _coverage_freshness(item, now.date())]
+                for ordinal, item in coverage.items()
+            }
     else:
         date_ranking = {}
     if ranking or date_ranking:
@@ -639,11 +649,7 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
                 item["coverage_match"] = (int(evidence["coverage_start"][:4]) <= requested_year
                                           <= int(evidence["coverage_end"][:4]))
             else:
-                observed = date.fromisoformat(evidence["coverage_end"])
-                item["observation_freshness"] = (
-                    "unknown" if observed > now.date() else
-                    "within_365_days" if observed >= now.date() - timedelta(days=365) else
-                    "older_than_365_days")
+                item["observation_freshness"] = _coverage_freshness(evidence, now.date())
     if cursor_release != effective_release:
         for item in output["items"]:
             if item["kind"] == "api" and item["id"] == "community-1579":

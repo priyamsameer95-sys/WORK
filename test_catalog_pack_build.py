@@ -11,7 +11,7 @@ import zipfile
 from catalog_pack_build import build_pack
 from catalog_records import LocatorBuilder
 from catalog_search import SearchIndexBuilder
-from catalog_pack import open_catalog
+from catalog_pack import CatalogStorageError, open_catalog
 from catalog_search import search
 
 
@@ -64,7 +64,7 @@ class PackTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_parts_and_determinism(self):
-        manifest = build_pack(self.dist, self.output, block_rows=1)
+        manifest = build_pack(self.dist, self.output, block_rows=1, block_codec="gzip")
         original = self.output.read_bytes()
         self.assertEqual(manifest["blocks"], {"api": [2, 1], "dataset": [2, 1]})
         with zipfile.ZipFile(self.output) as z:
@@ -82,7 +82,7 @@ class PackTests(unittest.TestCase):
                     else:
                         self.assertEqual(z.read(name), (self.dist / name).read_bytes())
             self.assertFalse(any("/rows/" in name for name in names))
-        build_pack(self.dist, self.output, block_rows=1)
+        build_pack(self.dist, self.output, block_rows=1, block_codec="gzip")
         self.assertEqual(original, self.output.read_bytes())
 
     def test_search_parity_without_summary_copies(self):
@@ -103,6 +103,27 @@ class PackTests(unittest.TestCase):
                                             resolve_ordinal=catalog.record_at))
         finally:
             catalog.close()
+
+    def test_xz_pack_is_deterministic_and_rejects_corrupt_block(self):
+        manifest = build_pack(self.dist, self.output, block_rows=2, block_codec="xz")
+        original = self.output.read_bytes()
+        self.assertEqual(manifest["blockCodec"], "xz")
+        catalog = open_catalog(self.output)
+        self.assertEqual(catalog.record("dataset", "dataset-1-0")["id"], "dataset-1-0")
+        catalog.close()
+        build_pack(self.dist, self.output, block_rows=2, block_codec="xz")
+        self.assertEqual(original, self.output.read_bytes())
+        with zipfile.ZipFile(self.output) as z:
+            contents = {n: z.read(n) for n in z.namelist()}
+        target = "blocks/dataset/0001/0000.jsonl.xz"
+        contents[target] = contents[target][:12]
+        with zipfile.ZipFile(self.output, "w", compression=zipfile.ZIP_STORED) as z:
+            for name, data in contents.items():
+                z.writestr(name, data)
+        catalog = open_catalog(self.output)
+        with self.assertRaises(CatalogStorageError):
+            catalog.record("dataset", "dataset-1-0")
+        catalog.close()
 
     def test_partial_block(self):
         result = build_pack(self.dist, self.output, block_rows=32)
