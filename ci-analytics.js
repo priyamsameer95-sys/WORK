@@ -28,6 +28,55 @@
     const publicName = clean(name).replace(/https?:\/\/\S+|\S+@\S+/gi,'').trim();
     return {resource_type:kind,resource_id:clean(id),resource_name:publicName || clean(id)};
   }
+  // One pageview per public screen, including navigation without a reload.
+  function publicVisit() {
+    // The client can attach document.referrer outside beforeSend. Skip unsafe
+    // referrals and private query inputs (also present in same-origin headers).
+    if (document.referrer) {
+      const from = new URL(document.referrer);
+      if (from.host !== location.host && (from.search || from.hash || from.username || from.password)) return false;
+    }
+    for (const key of new URLSearchParams(location.search).keys()) {
+      if (!/^(library|utm_(source|medium|campaign|content|term|id)|gclid|fbclid|ref)$/i.test(key)) return false;
+    }
+    return true;
+  }
+  function redact(event) {
+    if (event.type !== 'pageview' || !publicVisit()) return null;
+    const url = new URL(event.url);
+    if (url.origin !== location.origin) return null;
+    return {...event, url:url.origin + url.pathname};
+  }
+  let enabled = false;
+  function vercel(command, value) {
+    if (enabled) {
+      try { window.va(command, value); } catch { enabled = false; }
+    }
+  }
+  function loadVercel() {
+    if (window.va || window.vai || window.vaq || !publicVisit() ||
+        document.querySelector('script[src*="/_vercel/insights/"]')) return;
+    const tag = document.createElement('script');
+    tag.src = '/_vercel/insights/script.js';
+    tag.setAttribute('data-disable-auto-track','1');
+    tag.async = true;
+    tag.fetchPriority = 'low';
+    tag.referrerPolicy = 'no-referrer';
+    const queue = window.vaq = [];
+    window.va = function() { if (queue.length < 100) queue.push(arguments); };
+    enabled = true;
+    vercel('beforeSend', redact);
+    tag.onerror = () => { enabled = false; queue.length = 0; };
+    document.head.append(tag);
+  }
+  function measurePage(route, first) {
+    if (first) {
+      try { loadVercel(); } catch { enabled = false; }
+    }
+    const pattern = route.replace(/^\/record\/(api|dataset)\/[^/]+\/?$/, '/record/$1/[id]')
+                         .replace(/^\/contribute\/listing\/\d+\/?$/, '/contribute/listing/[id]');
+    vercel('pageview', {path:route, route:pattern});
+  }
   let current, lastKey, since = null;
   const send = (name, extra={}) => {
     if (current) gtag('event',name,{send_to:stream,...current,...extra});
@@ -74,6 +123,7 @@
     current = {page_type:page.type,page_title:title,page_location:root+route,
       page_referrer:first ? referrer() : current.page_location,
       resource_type:'',resource_id:'',resource_name:'',...res};
+    measurePage(route, first);
     gtag('set',{...current});
     if (first) {
       gtag('js', new Date());

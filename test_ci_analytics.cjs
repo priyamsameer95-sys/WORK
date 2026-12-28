@@ -10,15 +10,15 @@ const source = readFileSync(join(__dirname, 'ci-analytics.js'), 'utf8');
 const api = { kind: 'api', id: 'weather-api', name: 'Weather API' };
 const dataset = { kind: 'dataset', id: 'abc123456789012345678901', name: 'District rainfall' };
 
-function simulate(path = '/', data = {}, origin = 'https://commonindices.com', hash = '') {
+function simulate(path = '/', data = {}, origin = 'https://commonindices.com', hash = '', options = {}) {
   let now = 1000;
-  const location = new URL(path + '?token=PRIVATE_KEY' + hash, origin);
+  const location = new URL(path + (options.query ?? '?token=PRIVATE_KEY') + hash, origin);
   const attached = [];
   const append = element => attached.push(element);
   const script = { dataset: data, parentNode: { insertBefore: append } };
   const doc = Object.assign(new EventTarget(), {
     location, currentScript: script, readyState: 'interactive',
-    title: data.name || 'Common Indices', referrer: 'https://example.org/?q=PRIVATE_REFERRER',
+    title: data.name || 'Common Indices', referrer: options.referrer ?? 'https://example.org/?q=PRIVATE_REFERRER',
     visibilityState: 'visible', hidden: false, hasFocus: () => true,
     head: { append, appendChild: append }, body: { append, appendChild: append },
     getElementsByTagName: name => name === 'script' ? [script] : [],
@@ -26,7 +26,7 @@ function simulate(path = '/', data = {}, origin = 'https://commonindices.com', h
     createElement: () => ({setAttribute(key, value) { this[key] = value; }})
   });
   const win = Object.assign(new EventTarget(), {
-    document: doc, location, URL, URLSearchParams, Event, CustomEvent, navigator: {},
+    document: doc, location, URL, URLSearchParams, Event, CustomEvent, navigator: options.navigator || {},
     performance: { now: () => now }, Date: class extends Date {static now() { return now; }},
     setTimeout, clearTimeout, console,
     MutationObserver: class {observe() {} disconnect() {}}
@@ -39,7 +39,8 @@ function simulate(path = '/', data = {}, origin = 'https://commonindices.com', h
   doc.dispatchEvent(new Event('DOMContentLoaded'));
   const commands = () => Array.from(win.dataLayer || [], row => Array.from(row));
   return {
-    attached, commands,
+    attached, commands, win,
+    vercel: command => Array.from(win.vaq || []).filter(row => row[0] === command).map(row => row[1]),
     events: name => commands().filter(([cmd, event]) => cmd === 'event' && event === name).map(row => row[2]),
     navigate(detail) {
       doc.title = detail.name || 'PRIVATE_QUERY · Common Indices';
@@ -134,4 +135,77 @@ test('private forms and administrative routes are excluded', () => {
   for (const path of ['/admin', '/requests', '/contribute/mine', '/contribute/notice','/api/auth']) {
     assert.equal(simulate(path).commands().length, 0);
   }
+});
+
+
+function publicPage(path = '/', data = {}, hash = '', options = {}) {
+  return simulate(path, data, options.origin, hash, {query:'', referrer:'https://example.org/', ...options});
+}
+
+test('Vercel uses one manual view for each screen including history navigation', () => {
+  const page = publicPage();
+  const scripts = page.attached.filter(tag => tag.src === '/_vercel/insights/script.js');
+  assert.equal(scripts.length, 1);
+  assert.equal(scripts[0]['data-disable-auto-track'], '1');
+  assert.equal(scripts[0].referrerPolicy, 'no-referrer');
+  assert.equal(page.win.vaq[0][0], 'beforeSend');
+  page.navigate({type:'home'});
+  page.navigate({type:'search', tab:'apis'});
+  page.navigate({type:'search', tab:'apis'});
+  page.navigate({type:'detail', ...api});
+  page.navigate({type:'detail', ...api});
+  page.navigate({type:'search', tab:'apis'});
+  const views = page.vercel('pageview');
+  assert.deepEqual(views.map(v => v.path), ['/','/search/apis','/record/api/weather-api','/search/apis']);
+  assert.equal(views[2].route, '/record/api/[id]');
+  assert.equal(page.events('page_view').length, 3);
+  page.tick(1000);
+  page.hide(true);
+  assert.equal(page.vercel('event').length, 0);
+  assert.doesNotMatch(JSON.stringify(page.win.vaq), /PRIVATE_|Weather API/);
+});
+
+test('direct search and resolved deep links exclude queries, fragments and titles', () => {
+  const page = publicPage('/', {}, '#q=PRIVATE_QUERY&tab=datasets', {query:'?utm_source=example'});
+  page.navigate({type:'search', tab:'datasets'});
+  assert.deepEqual(page.vercel('pageview').map(v => v.path), ['/search/datasets']);
+  const [redact] = page.vercel('beforeSend');
+  const event = redact({type:'pageview',url:'https://commonindices.com/search/datasets?token=PRIVATE_KEY#q=PRIVATE_QUERY'});
+  assert.equal(event.url, 'https://commonindices.com/search/datasets');
+  assert.doesNotMatch(JSON.stringify(event), /PRIVATE_/);
+  assert.equal(redact({type:'event',url:page.win.location.href,payload:{name:'PRIVATE_NAME'}}), null);
+  assert.equal(redact({type:'pageview',url:'https://example.com/'}), null);
+  const detail = publicPage('/', {}, '#view=d&q=PRIVATE_QUERY&id=0');
+  assert.equal(detail.attached.length, 0);
+  detail.navigate({type:'detail', ...dataset});
+  assert.deepEqual(detail.vercel('pageview').map(v => v.path), ['/record/dataset/' + dataset.id]);
+  assert.doesNotMatch(JSON.stringify(detail.win.vaq), /PRIVATE_|rainfall/);
+});
+
+test('public sections opt in once, private traffic and privacy signals stay out', () => {
+  for (const path of ['/directory/guides','/agents','/browse','/contribute/listings','/contribute/terms','/contribute/listing/42']) {
+    assert.deepEqual(publicPage(path).vercel('pageview').map(v => v.path), [path]);
+  }
+  for (const path of ['/requests','/admin/dashboard','/auth','/contribute/notice','/contribute/mine','/api/v2/search']) {
+    assert.equal(publicPage(path).attached.length, 0);
+  }
+  for (const options of [{origin:'https://work-preview.vercel.app'},{origin:'http://localhost:8000'},
+    {navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}}]) {
+    assert.equal(publicPage('/', {}, '', options).attached.length, 0);
+  }
+  for (const options of [{query:'?token=PRIVATE_KEY'},{query:'?q=PRIVATE_QUERY'},
+    {referrer:'https://example.com/?q=PRIVATE_REFERRER'}]) {
+    const page = publicPage('/', {}, '', options);
+    assert.equal(page.win.vaq, undefined);
+    assert.doesNotMatch(JSON.stringify(page.commands()), /PRIVATE_/);
+  }
+});
+
+test('a blocked Vercel script never interrupts GA or accumulates a queue', () => {
+  const page = publicPage();
+  page.attached.find(t => t.src === '/_vercel/insights/script.js').onerror();
+  page.navigate({type:'search'});
+  assert.equal(page.win.vaq.length, 0);
+  assert.equal(page.events('catalog_search').length, 1);
+  assert.equal(page.events('page_view').length, 1);
 });
