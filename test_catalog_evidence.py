@@ -1,10 +1,12 @@
 """Regression tests for shared evidence on agent-facing catalog endpoints."""
 import unittest
+import json
 from unittest.mock import patch
 
 from catalog_facts import _guide_terms, compact, evidence_date, facts
 from catalog_guidance import SITE, entry
 from catalog_search import SearchIndexBuilder, search
+from scale_pipeline import generate
 
 
 def record(**changes):
@@ -17,6 +19,20 @@ def record(**changes):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_bulk_guidance_preserves_legacy_bytes_and_live_adds_evidence(self):
+        row = record(id="fixture", canonicalUrl=SITE + "/items/fixture")
+        expected = {"kind": "api", "id": "fixture", "title": "Groundwater",
+                    "canonicalUrl": SITE + "/items/fixture", "provider": "Water Agency",
+                    "source": "https://example.org/data", "level": "editorial",
+                    "rule": "reviewed-guide", "question": "Groundwater",
+                    "answer": "Look up groundwater levels.", "facts": [],
+                    "action": "Read the examples and access notes in the guide.",
+                    "caution": "Saved examples describe an earlier snapshot."}
+        output, data = next(generate("api", json.dumps({"records": [row]}).encode()))
+        self.assertEqual(output, expected)
+        self.assertEqual(data, json.dumps(expected, ensure_ascii=False, separators=(",", ":")).encode())
+        self.assertEqual(entry(row)["reuse_status"], "unknown")
+
     def test_real_water_guide_licence_reaches_agent_results(self):
         row = record()
         with patch("catalog_facts._reviewed_terms", return_value=_guide_terms()):

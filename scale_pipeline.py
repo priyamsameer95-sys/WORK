@@ -48,7 +48,9 @@ def generate(kind, raw):
     for row in rows:
         if row["kind"] != kind or not row["title"]:
             raise ValueError("Invalid input record")
-        item = entry(row)
+        # Keep the dated historical guidance snapshot stable. Live evidence is
+        # available from the record's API endpoint and changes independently.
+        item = entry(row, include_evidence=False)
         yield item,as_bytes(item)
 
 
