@@ -5,7 +5,7 @@ import re
 from urllib.parse import parse_qsl, quote, urlencode
 
 from catalog_facts import compact, facts
-from catalog_guidance import SITE, acceptable, clean_source, explain
+from catalog_guidance import SITE, acceptable, citation_evidence, clean_source, explain
 from catalog_records import VALID_ID, _related_topics
 from catalog_search import MAX_QUERY_BYTES, SearchError, search
 
@@ -88,7 +88,7 @@ def _details(store, kind, identity):
     row = store.record(kind, identity)
     if row is None:
         raise SearchError(404, "This slug or ID does not match an active public record.")
-    detail = {**compact(row), **facts(row), "guidance": explain(row)}
+    detail = {**compact(row), **facts(row), **citation_evidence(row), "guidance": explain(row)}
     for key in ("country", "catalog", "identifier", "method", "inputNotes", "outputNotes"):
         if acceptable(row.get(key)):
             detail[key] = row[key]

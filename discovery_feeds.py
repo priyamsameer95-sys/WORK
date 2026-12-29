@@ -12,6 +12,7 @@ from serve_extra import publication_rows, EXTRA_PROPERTIES
 from discovery_apis import indexable, iter_apis
 from discovery_datasets import choose_featured, iter_datasets
 from discovery_pages import DIRECTORY, SITE, SOURCES, as_json, stable_key
+from source_citations import apply_correction, load_corrections
 
 ROOT = Path(__file__).resolve().parent
 CREDITS = [
@@ -87,23 +88,31 @@ def feeds(catalog, expected, *, selected_apis=None):
     old_apis, old_datasets = set(prior["api"]), set(prior["dataset"])
     selected=featured_datasets()
     extra, expected = publication_rows(expected)
-    # Recreate the previous immutable URLs for clients loading an older manifest.
+    # Preserve both immutable search releases. Apply editorial corrections to
+    # the record feeds used by pages, REST and MCP after building the indexes.
     legacy=SearchIndexBuilder()
     search=SearchIndexBuilder()
+    corrections=load_corrections()
     paths: dict[str, list[str]] = {"apis":[],"datasets":[]}
     records=[]
     lookup={}
     api_rows=[describe(r,"api",reviewed,r["id"] in old_apis or indexable(r)) for r in iter_apis()]
+    api_rows.sort(key=lambda r: (r["topic"].casefold(),r["id"]))
+    for row in api_rows:
+        clean=public(row)
+        legacy.add(clean)
+        search.add(clean)
+    api_rows=[apply_correction(row, corrections) for row in api_rows]
     # Capture only the requested comparisons, even when a source is dynamic.
     if selected_apis is not None:
         selected_apis.update({r["id"]: r for r in api_rows if r["id"] in selected_apis})
         missing = [k for k, v in selected_apis.items() if not v]
         if missing:
             raise ValueError("Missing comparison APIs: " + ", ".join(missing))
-    api_rows.sort(key=lambda r: (r["topic"].casefold(),r["id"]))
-    for row in api_rows:
-        legacy.add(public(row))
-    api_rows.extend(describe(r, "api", reviewed, False) for r in extra["api"])
+    for record in extra["api"]:
+        row=describe(record, "api", reviewed, False)
+        search.add(public(row))
+        api_rows.append(apply_correction(row, corrections))
     api_parts=[]
     api_locator=LocatorBuilder("api")
     api_size=PART_SIZES["api"]
@@ -121,7 +130,6 @@ def feeds(catalog, expected, *, selected_apis=None):
             paths["apis"].append(row["path"])
             if not row["path"].startswith("/record/"):
                 records.append(row)
-            search.add(public(row))
     lookup["api"]=sorted(api_locator.buckets)
     yield from api_locator.assets()
 
@@ -137,14 +145,15 @@ def feeds(catalog, expected, *, selected_apis=None):
             identity=row["id"]
             row=describe(selected.get(identity,row),"dataset",reviewed,
                          identity in selected or identity in old_datasets)
-            paths["datasets"].append(row["path"])
-            if not row["path"].startswith("/record/"):
-                records.append(row)
             clean=public(row)
             if clean["catalog_key"] != "intake":
                 legacy.add(clean)
             search.add(clean)
-            group.append(clean)
+            corrected=apply_correction(row, corrections)
+            paths["datasets"].append(row["path"])
+            if not row["path"].startswith("/record/"):
+                records.append(corrected)
+            group.append(clean if corrected is row else public(corrected))
         dataset_locator.add(group,part)
         payload=gzip.compress(b"".join(as_json(r)+b"\n" for r in group),compresslevel=4,mtime=0)
         dataset_parts.append(dict(digest(name,payload,len(group)),
@@ -153,6 +162,8 @@ def feeds(catalog, expected, *, selected_apis=None):
         yield name,payload
     lookup["dataset"]=sorted(dataset_locator.buckets)
     yield from dataset_locator.assets()
+    if corrections:
+        raise ValueError("Missing catalog records for citation corrections: " + ", ".join(sorted(corrections)))
     for name, data in legacy.assets():
         if name == SEARCH_MANIFEST:
             if json.loads(data)["release"] != CORRECTED_RELEASE:
@@ -198,6 +209,7 @@ def feeds(catalog, expected, *, selected_apis=None):
         "fieldNotes":{
             "id":"Stable listing identifier within its kind. Use id, not position, to join releases.",
             "source":"Provider record, documentation or metadata reference. Never assume a direct download.",
+            "source_references":"Additional publisher documentation or archival evidence for this listing.",
             "country":"API scope or dataset catalog region. This does not define dataset observation coverage.",
             "interactiveUrl":"Interactive browser route for this release. Cite the record's canonicalUrl.",
             "date":"Catalog date, not the time of observation.",
@@ -216,12 +228,15 @@ def feeds(catalog, expected, *, selected_apis=None):
                ("id","title","topic","catalog","identifier","catalog_key","access","provider",
                 "description","country","format","endpoint","method","license","snapshot","date",
                 "category","collection","frequency","language","modality","notes","size","tags","task",
-                "protocol","caveat","usage","metadataCredit","inputNotes","outputNotes")},
+                "protocol","caveat","usage","metadataCredit","inputNotes","outputNotes","source_label","source_note")},
             **{k:{"type":"string","format":"uri"} for k in
-               ("source","interactiveUrl","canonicalUrl","metadataUrl","specification","exampleUrl","provenance","metadataSource")},
+               ("source","interactiveUrl","canonicalUrl","metadataUrl","specification","exampleUrl","provenance","metadataSource","license_url")},
             **{k:{"type":"array","items":{"type":"string"}} for k in
                ("parameters","outputs","tasks","specifications")},
             "kind":{"enum":["api","dataset"]},"position":{"type":"integer","minimum":0},
+            "source_references":{"type":"array","items":{"type":"object","required":["label","url"],
+                                "properties":{"label":{"type":"string","minLength":1},
+                                              "url":{"type":"string","format":"uri"}}}},
             "listingType":{"enum":["Access reference","Documented API","Unverified request template"]},
             "providerOperations":{"type":"array","description":"Extracted field names for selected routes in the provider specification. Independent of live preview support.",
                 "items":{"type":"object","required":["url","method","route","path","inputs","outputs","codes"],"properties":{

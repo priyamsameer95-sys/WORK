@@ -64,7 +64,8 @@ class CatalogFacts(unittest.TestCase):
         else:
             self.assertNotIn("dateModified", entity, "Snapshot and check dates do not date a resource")
         if record.get("license"):
-            self.assertEqual(entity["license"], {"@type": "CreativeWork", "name": record["license"]})
+            self.assertEqual(entity["license"], record.get("license_url") or
+                             {"@type": "CreativeWork", "name": record["license"]})
         else:
             self.assertNotIn("license", entity)
         if record.get("catalog_key") in ("hub", "fr"):
