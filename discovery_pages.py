@@ -204,10 +204,17 @@ def fact_block(record, related, topic_url):
 
     source = values.get("source_url")
     provider = values.get("provider")
+    citation = catalog_guidance.citation_evidence(record)
     if source:
-        add("Source", link(source, provider or urlsplit(source).hostname, original_source=True))
+        add("Source", link(source, citation.get("source_label") or provider or urlsplit(source).hostname,
+                           original_source=True))
     elif provider:
         add("Published by", prose(provider))
+    evidence = [link(ref["url"], ref["label"]) for ref in citation.get("source_references", [])]
+    if note := citation.get("source_note"):
+        evidence.append(prose(note))
+    if evidence:
+        add("Source evidence", "<br>".join(evidence))
     topic = values.get("topic")
     if topic:
         add("Topic", link(topic_url, topic) if topic_url else prose(topic))
@@ -224,7 +231,7 @@ def fact_block(record, related, topic_url):
     if "protocol" in values:
         add("Protocol", prose(values["protocol"]))
     license_name = values.get("license", "Not reported")
-    license_link = catalog_guidance.clean_source(license_name)
+    license_link = values.get("license_url") or catalog_guidance.clean_source(license_name)
     add("Reported license", link(license_link, license_name) if license_link else prose(license_name))
     alternatives = []
     for other in related[:2]:
@@ -498,7 +505,8 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
     actions = [link(destination,label,"primary")]
     refs=specifications(r)
     if catalog_guidance.clean_source(r.get("source")):
-        actions.append(link(r["source"],refs.pop(r["source"],"View original source"),original_source=True))
+        label=refs.pop(r["source"],"View original source")
+        actions.append(link(r["source"],r.get("source_label") or label,original_source=True))
     actions.append(link(r["metadataPath"],"JSON metadata"))
     intro = reach_notes.answer_block(task) if task else catalog_guidance.block(guidance)
     # Visitors often arrive directly on a record. Show the next actions before

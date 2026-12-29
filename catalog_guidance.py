@@ -30,6 +30,18 @@ def clean_source(value):
     return value
 
 
+def citation_evidence(row):
+    evidence = {key: row[key] for key in ("source_label", "source_note") if acceptable(row.get(key))}
+    supplied = row.get("source_references")
+    if isinstance(supplied, list):
+        links = [{"label": ref["label"], "url": url} for ref in supplied
+                 if isinstance(ref, dict) and acceptable(ref.get("label"))
+                 and (url := clean_source(ref.get("url")))]
+        if links:
+            evidence["source_references"] = links
+    return evidence
+
+
 def automatic(row):
     if row["kind"] == "api":
         from scale_api import api_notes
@@ -70,7 +82,7 @@ def entry(row, *, include_evidence=True):
     task = reach_notes.NOTES.get(row["id"]) if row["kind"] == "api" else None
     result = {"kind":row["kind"],"id":row["id"],"title":row["title"],
               "canonicalUrl":primary,"provider":row.get("provider",""),
-              "source":clean_source(row.get("source")) or None, **note}
+              "source":clean_source(row.get("source")) or None, **note, **citation_evidence(row)}
     if include_evidence:
         # Import lazily because catalog_facts shares the URL sanitizers above.
         from catalog_facts import facts

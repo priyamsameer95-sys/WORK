@@ -146,7 +146,9 @@ def details_entity(record: dict) -> dict[str, Any]:
             row["isBasedOn"] = values["source_url"]
         if "license" in values:
             license_name = values["license"]
-            row["license"] = clean_source(license_name) or {"@type": "CreativeWork", "name": license_name}
+            row["license"] = values.get("license_url") or clean_source(license_name) or {
+                "@type": "CreativeWork", "name": license_name,
+            }
         if "updated_at" in values:
             row["dateModified"] = values["updated_at"]
         if "provider" in values:

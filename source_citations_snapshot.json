@@ -1,0 +1,153 @@
+{
+  "api:water-002": {
+    "canonical": "https://commonindices.com/directory/apis/water-002",
+    "license": "Other (Open)",
+    "source_note": "The provider reports Other (Open) for this dataset. Its metadata supplies no license text or license URL.",
+    "source_references": [
+      {
+        "label": "National Water Data Portal dataset metadata",
+        "url": "https://nwdp.nwic.gov.in/api/3/action/package_show?id=ground-water-level-telemetry-hourly-central-ground-water-board-cgwb"
+      }
+    ]
+  },
+  "api:water-003": {
+    "canonical": "https://commonindices.com/directory/apis/water-003",
+    "license": "Other (Open)",
+    "source_note": "The provider reports Other (Open) for this dataset. Its metadata supplies no license text or license URL.",
+    "source_references": [
+      {
+        "label": "National Water Data Portal dataset metadata",
+        "url": "https://nwdp.nwic.gov.in/api/3/action/package_show?id=ground-water-quality-manual-chemical-parameters-cgwb-f-gfg"
+      }
+    ]
+  },
+  "api:ci-cdi99990714": {
+    "canonical": "https://commonindices.com/record/api/ci-cdi99990714",
+    "source_note": "The public directory lists GroundWaterLevel and ground_water_master. GroundWaterLevel returns Token Required at the service level. Check access and reuse terms for the layer you need.",
+    "source_references": [
+      {
+        "label": "West Bengal groundwater services directory (HTML)",
+        "url": "https://nhpgw.wb.gov.in/gisserver/rest/services"
+      }
+    ]
+  },
+  "api:community-397": {
+    "canonical": "https://commonindices.com/directory/apis/community-397",
+    "source": "https://web.archive.org/web/20220107085907/rates.hirak.site/",
+    "source_label": "Archived Hirak documentation (January 2022)",
+    "description": "Archived provider documentation describes a currency exchange-rate API. Current access, pricing and limits are unverified.",
+    "access": "Check with provider",
+    "source_note": "This citation preserves the original provider documentation from January 7, 2022. The live domain redirects, and current API access and reuse terms are unverified."
+  },
+  "dataset:7575d55cbc5fc8c532d5be25": {
+    "canonical": "https://commonindices.com/record/dataset/7575d55cbc5fc8c532d5be25",
+    "source": "https://data.melbourne.vic.gov.au/explore/dataset/bom-weather-at-olympic-park/information/",
+    "source_note": "The Bureau of Meteorology is the publisher of this historical dataset hosted by the City of Melbourne. The Bureau's station page provides current observations.",
+    "source_references": [
+      {
+        "label": "Bureau of Meteorology station observations",
+        "url": "https://www.bom.gov.au/products/IDV60901/IDV60901.95936.shtml"
+      }
+    ]
+  },
+  "dataset:8bdc33b17520a5f166cc9e4c": {
+    "canonical": "https://commonindices.com/record/dataset/8bdc33b17520a5f166cc9e4c",
+    "license": "Government Open Data License - India",
+    "license_url": "https://data.gov.in/Godl",
+    "reuse_status": "Government Open Data License - India terms apply",
+    "source_note": "The Ministry of Earth Sciences supplied the 2021 state and union territory table in Annexure II of its February 10, 2022 answer to Rajya Sabha Question 976.",
+    "source_references": [
+      {
+        "label": "Rajya Sabha Question 976, Annexure II",
+        "url": "https://sansad.in/getFile/annex/256/AU976.pdf?source=pqars#page=9"
+      },
+      {
+        "label": "data.gov.in API and license documentation for this dataset",
+        "url": "https://www.data.gov.in/backend/dataapi/v1/swagger/005d46a4-d358-480c-a4ca-921d1020c31f"
+      }
+    ]
+  },
+  "dataset:bcb9d3e762895a1e01af5567": {
+    "canonical": "https://commonindices.com/record/dataset/bcb9d3e762895a1e01af5567",
+    "license": "Government Open Data License - India",
+    "license_url": "https://data.gov.in/Godl",
+    "reuse_status": "Government Open Data License - India terms apply",
+    "source_note": "The official data.gov.in metadata identifies Rajya Sabha as the listing organization and credits the Ministry of Agriculture and Farmers Welfare as the data source.",
+    "source_references": [
+      {
+        "label": "data.gov.in API and license documentation for this dataset",
+        "url": "https://www.data.gov.in/backend/dataapi/v1/swagger/064b79a2-ad02-46d5-959c-33bf75e53098"
+      }
+    ]
+  },
+  "dataset:6609437bb958c37011684ca8": {
+    "canonical": "https://commonindices.com/record/dataset/6609437bb958c37011684ca8",
+    "source_note": "The ABS 2011–2031 release links this identification-change series for states, territories and Australia.",
+    "source_references": [
+      {
+        "label": "ABS Data Explorer: identification change by state and territory",
+        "url": "https://dataexplorer.abs.gov.au/vis?tm=ABORIGINAL_ID_POP_PROJ&pg=0&snb=1&df%5Bds%5D=PEOPLE_TOPICS&df%5Bid%5D=ABORIGINAL_ID_POP_PROJ&df%5Bag%5D=ABS&df%5Bvs%5D="
+      },
+      {
+        "label": "Archived ABS publication with Data Explorer links",
+        "url": "https://web.archive.org/web/20261214090051/https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/estimates-and-projections-australian-aboriginal-and-torres-strait-islander-population/latest-release"
+      }
+    ]
+  },
+  "dataset:925115a1c610e49821eebef1": {
+    "canonical": "https://commonindices.com/record/dataset/925115a1c610e49821eebef1",
+    "source_note": "The ABS 2011–2031 release links this identification-change series by Remoteness Areas.",
+    "source_references": [
+      {
+        "label": "ABS Data Explorer: identification change by remoteness",
+        "url": "https://dataexplorer.abs.gov.au/vis?tm=ABORIGINAL_ID_POP_PROJ_REMOTE&pg=0&snb=1&df%5Bds%5D=PEOPLE_TOPICS&df%5Bid%5D=ABORIGINAL_ID_POP_PROJ_REMOTE&df%5Bag%5D=ABS&df%5Bvs%5D="
+      },
+      {
+        "label": "Archived ABS publication with Data Explorer links",
+        "url": "https://web.archive.org/web/20261214090051/https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/estimates-and-projections-australian-aboriginal-and-torres-strait-islander-population/latest-release"
+      }
+    ]
+  },
+  "dataset:6b6a867f2a3275ed164d8387": {
+    "canonical": "https://commonindices.com/record/dataset/6b6a867f2a3275ed164d8387",
+    "source_note": "The ABS 2011–2031 release links this demographic projection series for states and territories.",
+    "source_references": [
+      {
+        "label": "ABS Data Explorer: projections by state and territory",
+        "url": "https://dataexplorer.abs.gov.au/vis?tm=1.%09ABORIGINAL_POP_PROJ&pg=0&snb=1&df%5Bds%5D=PEOPLE_TOPICS&df%5Bid%5D=ABORIGINAL_POP_PROJ&df%5Bag%5D=ABS&df%5Bvs%5D="
+      },
+      {
+        "label": "Archived ABS publication with Data Explorer links",
+        "url": "https://web.archive.org/web/20261214090051/https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/estimates-and-projections-australian-aboriginal-and-torres-strait-islander-population/latest-release"
+      }
+    ]
+  },
+  "dataset:c6841caf471490afaf73e054": {
+    "canonical": "https://commonindices.com/record/dataset/c6841caf471490afaf73e054",
+    "source_note": "The ABS 2011–2031 release links this demographic projection series by Remoteness Areas.",
+    "source_references": [
+      {
+        "label": "ABS Data Explorer: projections by remoteness",
+        "url": "https://dataexplorer.abs.gov.au/vis?tm=ABORIGINAL_POP_PROJ_REMOTE&pg=0&snb=1&df%5Bds%5D=PEOPLE_TOPICS&df%5Bid%5D=ABORIGINAL_POP_PROJ_REMOTE&df%5Bag%5D=ABS&df%5Bvs%5D="
+      },
+      {
+        "label": "Archived ABS publication with Data Explorer links",
+        "url": "https://web.archive.org/web/20261214090051/https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/estimates-and-projections-australian-aboriginal-and-torres-strait-islander-population/latest-release"
+      }
+    ]
+  },
+  "dataset:f6dab73c36efbdb0366a02a0": {
+    "canonical": "https://commonindices.com/record/dataset/f6dab73c36efbdb0366a02a0",
+    "source_note": "The ABS 2011–2031 release links this demographic projection series by Indigenous Regions.",
+    "source_references": [
+      {
+        "label": "ABS Data Explorer: projections by Indigenous Region",
+        "url": "https://dataexplorer.abs.gov.au/vis?tm=ABS_ABORIGINAL_POPPROJ_INDREGION&pg=0&snb=1&df%5Bds%5D=PEOPLE_TOPICS&df%5Bid%5D=ABS_ABORIGINAL_POPPROJ_INDREGION&df%5Bag%5D=ABS&df%5Bvs%5D="
+      },
+      {
+        "label": "Archived ABS publication with Data Explorer links",
+        "url": "https://web.archive.org/web/20261214090051/https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/estimates-and-projections-australian-aboriginal-and-torres-strait-islander-population/latest-release"
+      }
+    ]
+  }
+}
