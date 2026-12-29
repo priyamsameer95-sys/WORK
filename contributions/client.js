@@ -11,6 +11,7 @@ const values = () => Object.fromEntries(new FormData(form))
 let owner
 let contactRequest = 0
 let verifiedAddress = ''
+let publicationProtection
 
 function add(parent, tag, value, className = '') {
   const node = document.createElement(tag)
@@ -20,11 +21,43 @@ function add(parent, tag, value, className = '') {
   return node
 }
 
+async function publicationProof(data, headers) {
+  const controller = new AbortController()
+  let timer
+  const check = async () => {
+    publicationProtection ||= import('/contribute/botid-client.js').catch(error => {
+      publicationProtection = undefined
+      throw error
+    })
+    await publicationProtection
+    const response = await fetch('/api/contribution-botid', {
+      method:'POST', headers, body:data, cache:'no-store', signal:controller.signal,
+    })
+    const result = await response.json().catch(() => ({}))
+    if (!response.ok || !result.proof) {
+      throw Error(result.error || 'Browser verification is temporarily unavailable. Try again.')
+    }
+    return result.proof
+  }
+  const timeout = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      controller.abort()
+      reject(Error('Browser verification timed out. Reload the page and try again.'))
+    }, 15_000)
+  })
+  try { return await Promise.race([check(), timeout]) }
+  finally { clearTimeout(timer) }
+}
+
 async function request(path, data) {
   const headers = {}
   const token = await window.Clerk.session?.getToken()
   if (!token || window.Clerk.user?.id !== owner) throw Error('Sign in again to continue.')
   headers.Authorization = 'Bearer ' + token
+  if (path === '' && data && document.documentElement.dataset.botid === 'basic') {
+    headers['X-CI-Contribution-Proof'] = await publicationProof(data, headers)
+    if (!owner || window.Clerk.user?.id !== owner) throw Error('The account changed. Reload to continue.')
+  }
   const response = await fetch('/contribute' + path, {
     method: data ? 'POST' : 'GET', headers, body: data, cache: 'no-store'
   })

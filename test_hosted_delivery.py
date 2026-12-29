@@ -2,11 +2,13 @@
 import base64
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 
-from catalog_http import PUBLIC_SCRIPT_POLICY, send_html, send_json
+from catalog_http import PUBLIC_PAGE_REPORT_POLICY, PUBLIC_PAGE_RULES, PUBLIC_SCRIPT_POLICY, send_html, send_json
 from hosted_delivery import native_dialog_buttons, preview_client, search_client, search_worker
 from hosted_search import hosted_client, worker_source
 
@@ -21,29 +23,58 @@ def headers(path):
 
 
 class PublicDeliveryTests(unittest.TestCase):
-    def test_policy_only_observes_public_documents(self):
+    def test_static_documents_use_their_report_only_policy(self):
         for path in ["/", "/index.html", "/agents", "/agents/index.html", "/browse",
                      "/browse/api/1", "/browse/dataset/1", "/directory", "/directory/guides",
                      "/items", "/items/example", "/guide/index.html", "/discovery/index.html"]:
             with self.subTest(path=path):
                 values = [h["value"] for h in headers(path) if h["key"] == POLICY]
                 self.assertEqual(len(values), 1)
-                self.assertEqual(re.sub(r" 'sha256-[A-Za-z0-9+/=]+'", "", values[0]), PUBLIC_SCRIPT_POLICY)
+                if path in ("/", "/index.html"):
+                    self.assertEqual(re.sub(r" 'sha256-[A-Za-z0-9+/=]+'", "", values[0]), PUBLIC_SCRIPT_POLICY)
+                else:
+                    self.assertEqual(values[0], PUBLIC_PAGE_REPORT_POLICY)
                 self.assertFalse(any(h["key"] in ("Content-Security-Policy", "Reporting-Endpoints",
                                                   "X-Robots-Tag") for h in headers(path)))
         for path in ["/api/v2/search", "/contribute", "/admin", "/auth", "/requests",
                      "/agents/openapi.json", "/llms.txt", "/robots.txt", "/records/a.bin", "/sitemap.xml"]:
             self.assertFalse(any(h["key"] == POLICY for h in headers(path)), path)
-        for status in (200, 404):
-            fields = send_html(status, b"sample")[1]
-            self.assertEqual(fields[POLICY], PUBLIC_SCRIPT_POLICY)
-            self.assertNotIn("Content-Security-Policy", fields)
-            self.assertNotIn(POLICY, send_json(status, {})[1])
         self.assertIn("https://www.googletagmanager.com", PUBLIC_SCRIPT_POLICY)
         self.assertIn("worker-src 'self' blob:", PUBLIC_SCRIPT_POLICY)
         self.assertIn("'wasm-unsafe-eval'", PUBLIC_SCRIPT_POLICY)
+        self.assertNotIn("connect-src", PUBLIC_SCRIPT_POLICY)
         self.assertNotIn("'unsafe-inline'", PUBLIC_SCRIPT_POLICY)
         self.assertNotIn("report-uri", PUBLIC_SCRIPT_POLICY)
+
+    def test_runtime_policy_enforcement_is_preview_html_only(self):
+        enforced = "Content-Security-Policy"
+        for environment in ("", "production", "preview"):
+            with self.subTest(environment=environment), patch.dict(os.environ, {"VERCEL_ENV": environment}):
+                for status in (200, 404):
+                    fields = send_html(status, b"sample")[1]
+                    if environment == "preview":
+                        self.assertEqual(fields[enforced], PUBLIC_PAGE_RULES)
+                        self.assertNotIn(POLICY, fields)
+                    else:
+                        self.assertEqual(fields[POLICY], PUBLIC_PAGE_REPORT_POLICY)
+                        self.assertNotIn(enforced, fields)
+                    self.assertNotIn("Reporting-Endpoints", fields)
+                    machine = send_json(status, {})[1]
+                    self.assertNotIn(enforced, machine)
+                    self.assertNotIn(POLICY, machine)
+        self.assertIn("default-src 'none'", PUBLIC_PAGE_RULES)
+        self.assertIn("connect-src 'self' https://www.googletagmanager.com", PUBLIC_PAGE_RULES)
+        self.assertIn("frame-ancestors 'none'", PUBLIC_PAGE_RULES)
+        self.assertNotIn("wasm-unsafe-eval", PUBLIC_PAGE_RULES)
+
+    def test_agent_example_has_no_inline_script(self):
+        page = (ROOT / "agents/index.html").read_text()
+        self.assertEqual(re.findall(r"<script\b[^>]*>", page),
+                         ['<script defer src="/agents/catalog.js">'])
+        self.assertIn('run.addEventListener("click"', (ROOT / "agents/catalog.js").read_text())
+        if (SITE / "agents/index.html").exists():
+            self.assertEqual((SITE / "agents/catalog.js").read_bytes(),
+                             (ROOT / "agents/catalog.js").read_bytes())
 
     def test_native_close_controls(self):
         shell = (ROOT / "index.html").read_text().split('<script id="packed"', 1)[0]

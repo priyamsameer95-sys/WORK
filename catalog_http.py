@@ -1,5 +1,6 @@
 """Shared production and localhost HTTP behavior for the public catalog."""
 from http import HTTPStatus
+from os import getenv
 from pathlib import Path
 from threading import RLock
 import re
@@ -98,19 +99,33 @@ def send_json(status, payload, cache="no-store"):
     }, as_json(payload)
 
 
-# Observe violations in the browser only. No reporting endpoint is configured
-# to collect document URLs or send provider details off the page.
+# The interactive homepage uses a worker, WebAssembly and hashed boot scripts.
+# It intentionally connects to the public provider selected by the visitor.
 PUBLIC_SCRIPT_POLICY = (
     "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; "
     "script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; "
-    "base-uri 'self'; report-to ci-browser"
+    "base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to ci-browser"
 )
+PUBLIC_PAGE_RULES = (
+    "default-src 'none'; script-src 'self' https://www.googletagmanager.com; "
+    "script-src-attr 'none'; style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com "
+    "https://*.analytics.google.com; font-src 'self'; "
+    "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com "
+    "https://*.analytics.google.com; object-src 'none'; base-uri 'none'; "
+    "frame-ancestors 'none'; form-action 'self'"
+)
+# Observe production violations locally. The group has no reporting endpoint.
+PUBLIC_PAGE_REPORT_POLICY = PUBLIC_PAGE_RULES + "; report-to ci-browser"
 
 
 def send_html(status, body, cache="no-store"):
     headers = {"Content-Type":"text/html; charset=utf-8", "Cache-Control":cache,
-               "X-Content-Type-Options":"nosniff",
-               "Content-Security-Policy-Report-Only":PUBLIC_SCRIPT_POLICY}
+               "X-Content-Type-Options":"nosniff"}
+    if getenv("VERCEL_ENV") == "preview":
+        headers["Content-Security-Policy"] = PUBLIC_PAGE_RULES
+    else:
+        headers["Content-Security-Policy-Report-Only"] = PUBLIC_PAGE_REPORT_POLICY
     if status == 200 and cache == STALE_CACHE:
         headers["CDN-Cache-Control"] = "public, s-maxage=86400, stale-while-revalidate=604800"
     if status >= 400:

@@ -12,6 +12,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from ci_analytics import instrument
 
+from .botid import valid_proof
 from .identity import Clerk
 from .publication import TERMS_VERSION, sensitive, valid_email, valid_link, validate, validate_source
 from .store import Conflict, Limited, Store
@@ -226,9 +227,10 @@ def anonymous_public_page(environ, path):
 
 
 class ContributionApp:
-    def __init__(self, store, auth, origin, *, preview=False):
+    def __init__(self, store, auth, origin, *, preview=False, botid_secret=None):
         self.store, self.auth, self.origin = store, auth, origin
         self.preview = preview
+        self.botid_secret = botid_secret
 
     def _serve(self, environ, method, path, params, origin, *, analytics=False):
         if not origin:
@@ -260,6 +262,7 @@ class ContributionApp:
                 preload=login_preloads(self.auth),
                 issuer=escape(self.auth.issuer, quote=True), key=escape(self.auth.key, quote=True),
                 proxy=escape(getattr(self.auth, "proxy_url", ""), quote=True),
+                botid=' data-botid="basic"' if path == "/contribute" and self.botid_secret else "",
                 content=content, preview=('<div class="local">Test environment <span>Use fictional listing data</span></div>'
                                           if self.preview else ""))
             return response(html)
@@ -315,8 +318,8 @@ class ContributionApp:
             length = int(environ.get("CONTENT_LENGTH") or "0")
             if not 0 < length <= 32_768:
                 return error("Check the form size.", 413)
-            raw = environ["wsgi.input"].read(length).decode("utf-8", errors="strict")
-            data = read_form(raw)
+            raw = environ["wsgi.input"].read(length)
+            data = read_form(raw.decode("utf-8", errors="strict"))
         except (ValueError, UnicodeError):
             return error("Invalid submission.", 400)
         if path == "/contribute/report":
@@ -332,6 +335,10 @@ class ContributionApp:
         if path == "/contribute":
             if not (self.preview or self.auth.configured_for_publication):
                 return error("Publication is temporarily unavailable.", 503)
+            if self.botid_secret and not valid_proof(
+                    self.botid_secret, environ.get("HTTP_X_CI_CONTRIBUTION_PROOF", ""),
+                    origin, environ.get("HTTP_AUTHORIZATION", ""), raw):
+                return error("Browser verification failed. Reload the page and try publishing again.", 403)
             if data.get("edit") and (not number(data["edit"]) or not number(data.get("revision"))):
                 return error("Reload the listing to get its current version.", 400)
             email = self.auth.verified_email(owner) if data.get("contactMode") == "verified" else None
@@ -475,5 +482,7 @@ def deployment_app():
     from .cases.inbox import Inbox
     from .cases.service import Support
     store = Inbox(dsn) if uri and uri.scheme in ("postgres", "postgresql") and uri.hostname else None
-    app = ContributionApp(store, auth, lambda env: release_origin(env, os.environ), preview=mode == "preview")
+    botid_secret = os.getenv("CI_CONTRIBUTOR_BOTID_SECRET") if mode in ("preview", "production") else None
+    app = ContributionApp(store, auth, lambda env: release_origin(env, os.environ),
+                          preview=mode == "preview", botid_secret=botid_secret)
     return Support(app, secret, os.getenv("CI_ADMIN_EMAIL",""))

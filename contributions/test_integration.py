@@ -1,9 +1,12 @@
 """Cover publication, privacy and authorization at the same WSGI entry point Vercel uses."""
 from io import BytesIO
+from hashlib import sha256
+import hmac
 import json
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import time
 from unittest import TestCase
 from urllib.parse import urlencode, urlsplit
 
@@ -46,7 +49,7 @@ class ContributionIntegration(TestCase):
             notes="Check the provider for quotas and rate limits.", display="Transit test team",
             authority="yes", terms=TERMS_VERSION, contactMode="none")
 
-    def request(self, uri, data=None, *, token="", origin=ORIGIN, method=None, accept=""):
+    def request(self, uri, data=None, *, token="", origin=ORIGIN, method=None, accept="", proof=""):
         path = urlsplit(uri)
         body = urlencode(data).encode() if data is not None else b""
         seen = {}
@@ -55,6 +58,7 @@ class ContributionIntegration(TestCase):
         result = b"".join(self.app({
             "PATH_INFO": path.path, "QUERY_STRING": path.query, "HTTP_ACCEPT": accept,
             "HTTP_AUTHORIZATION": "Bearer " + token, "HTTP_ORIGIN": origin,
+            "HTTP_X_CI_CONTRIBUTION_PROOF": proof,
             "REQUEST_METHOD": method or ("GET" if data is None else "POST"),
             "CONTENT_TYPE": "application/x-www-form-urlencoded",
             "CONTENT_LENGTH": str(len(body)), "wsgi.input": BytesIO(body),
@@ -96,6 +100,32 @@ class ContributionIntegration(TestCase):
         self.assertNotIn('id="editor"', html)
         self.assertEqual(self.request("/contribute/history")[0], 401)
         self.assertEqual(self.request("/contribute/check", {"url": self.payload["url"], "kind":"API"})[0], 401)
+
+    def test_opted_in_publication_requires_botid_verdict_for_exact_form_and_session(self):
+        secret = "de" * 32
+        self.app.botid_secret = secret
+        self.assertIn('data-botid="basic"', self.request("/contribute")[1])
+        self.assertNotIn('data-botid="basic"', self.request("/contribute/mine")[1])
+        self.assertEqual(self.request("/contribute", self.payload, token="first")[0], 403)
+        self.assertEqual(self.request("/api/contribute?_ci_route=editor", self.payload, token="first")[0], 403)
+        self.assertEqual(self.request("/contribute/check", {"url": self.payload["url"], "kind":"API"}, token="first")[0], 200)
+        self.assertEqual(self.store.page(2**63 - 1)[0], [])
+
+        def sign(expires):
+            signed = json.dumps([
+                "ci-contribution-botid-v1", expires, ORIGIN, sha256(b"Bearer first").hexdigest(),
+                sha256(urlencode(self.payload).encode()).hexdigest(),
+            ], separators=(",", ":")).encode()
+            return f"{expires}.{hmac.new(bytes.fromhex(secret), signed, sha256).hexdigest()}"
+
+        stale = sign(int(time()) - 10)
+        proof = sign(int(time()) + 60)
+        altered = dict(self.payload, name="Different content")
+        self.assertEqual(self.request("/contribute", self.payload, token="first", proof=stale)[0], 403)
+        self.assertEqual(self.request("/contribute", altered, token="first", proof=proof)[0], 403)
+        self.assertEqual(self.request("/contribute", self.payload, token="second", proof=proof)[0], 403)
+        self.assertEqual(self.request("/contribute", self.payload, token="first", proof=proof)[0], 201)
+        self.assertEqual(self.request("/contribute", self.payload, token="first", proof=proof)[0], 409)
 
     def test_on_site_editor_and_sign_in_methods(self):
         status, html = self.request("/api/contribute?_ci_route=editor")

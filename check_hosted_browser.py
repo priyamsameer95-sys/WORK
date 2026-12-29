@@ -1,8 +1,10 @@
 """Run against a staged release using the runner's Chrome. Intercept every URL."""
 from collections import Counter
 import json
+import os
 from urllib.parse import urlsplit
 import unittest
+from unittest.mock import patch
 
 from playwright.sync_api import sync_playwright
 from catalog_http import dispatch, local_catalog
@@ -69,7 +71,7 @@ class HostedBrowser(unittest.TestCase):
             """)
         if self.tag_down and path == "/ci-analytics.js":
             return route.fulfill(status=503, body="")
-        if path.startswith("/record/"):
+        if path.startswith(("/record/", "/api/v2/")):
             status, fields, body = dispatch(self.catalog, path, url.query)
             return route.fulfill(status=status, headers=fields, body=body)
         if path.startswith("/records/lookup/"):
@@ -78,10 +80,11 @@ class HostedBrowser(unittest.TestCase):
                 if self.fault == "once":
                     self.fault = None
                 return route.fulfill(status=503, body="")
-        target = (SITE / (path.lstrip("/") or "index.html")).resolve()
+        name = "agents/index.html" if path in ("/agents", "/agents/") else path.lstrip("/") or "index.html"
+        target = (SITE / name).resolve()
         if not target.is_relative_to(SITE.resolve()) or not target.is_file():
             return route.fulfill(status=404, body="")
-        fields = {h["key"]: h["value"] for h in headers(path)} if path == "/" else {}
+        fields = {h["key"]: h["value"] for h in headers(path)}
         return route.fulfill(path=target, headers=fields)
 
     def open(self, fragment=""):
@@ -151,6 +154,35 @@ class HostedBrowser(unittest.TestCase):
         }""")
         self.page.wait_for_function("observed.some(([mode,rule,uri]) => mode==='report' && rule.startsWith('script-src') && uri==='inline')")
         self.assertTrue(self.page.evaluate("window.reportOnlyMarker"))
+
+    def test_agent_example_loads_the_public_catalog_under_report_only(self):
+        self.page.goto("https://catalog.test/agents", wait_until="domcontentloaded")
+        self.page.get_by_role("button", name="Run example").click()
+        self.page.wait_for_function("document.querySelectorAll('#results article').length === 2")
+        self.assertEqual(self.page.locator("#results article code").all_text_contents(), ["water-001", "water-004"])
+        self.assertEqual(self.files["/agents/catalog.js"], 1)
+        self.assertEqual(self.page.evaluate("window.observed"), [])
+        self.assertEqual(self.errors, [])
+
+    def test_preview_record_enforces_policy_and_keeps_citations_available(self):
+        self.host = "commonindices.com"
+        dataset_id = "6609437bb958c37011684ca8"
+        with patch.dict(os.environ, {"VERCEL_ENV": "preview"}):
+            response = self.page.goto(f"https://{self.host}/record/dataset/{dataset_id}#cite")
+        self.assertIn("content-security-policy", response.headers)
+        self.page.get_by_role("button", name="Copy citation").wait_for()
+        self.page.wait_for_function("window.speedMetric?.url")
+        self.assertEqual(self.page.evaluate("window.observed"), [])
+        self.page.evaluate("""() => {
+          const script = document.createElement('script');
+          script.textContent = 'window.enforcedPolicyMarker = true';
+          document.head.append(script);
+        }""")
+        self.page.wait_for_function(
+            "observed.some(([mode, rule, uri]) => mode === 'enforce' && rule.startsWith('script-src') && uri === 'inline')"
+        )
+        self.assertIsNone(self.page.evaluate("window.enforcedPolicyMarker"))
+        self.assertEqual(self.errors, [])
 
     def test_native_close_never_submits_a_guide(self):
         self.open()
