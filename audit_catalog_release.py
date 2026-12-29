@@ -274,8 +274,8 @@ def run(baseline, candidate, pack, evidence, expected_counts=None, expected_site
     evidence.mkdir(parents=True, exist_ok=True)
     reader = open_catalog(pack)
     manifest = json.loads((baseline / "catalog/index.json").read_bytes())
-    expected_counts = expected_counts or {"apis": 13099, "datasets": 1012613}
-    expected_sitemap = expected_sitemap or {"apis": 13099, "datasets": 1012613, "pages": 102}
+    expected_counts = expected_counts or {"apis": 13121, "datasets": 1012667}
+    expected_sitemap = expected_sitemap or {"apis": 13121, "datasets": 1012667, "pages": 102}
     if manifest["counts"] != expected_counts:
         fail("Baseline counts changed; establish a new independently verified baseline")
     if reader.manifest()["counts"] != manifest["counts"]:
@@ -287,7 +287,7 @@ def run(baseline, candidate, pack, evidence, expected_counts=None, expected_site
         counts, children = sitemap_urls(baseline, candidate, db)
         if dict(counts) != expected_sitemap:
             fail("Sitemap counts differ from the independently recorded baseline")
-        if expected_sitemap["datasets"] == 1012613 and children != 105:
+        if expected_sitemap["datasets"] == 1012667 and children != 105:
             fail("Sitemap child count differs from the independently recorded baseline")
         compare_assets(baseline, candidate, reader)
         baseline_search = json.loads((baseline / "catalog/search/index.json").read_bytes())

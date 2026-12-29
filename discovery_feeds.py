@@ -88,9 +88,13 @@ def feeds(catalog, expected, *, selected_apis=None):
     old_apis, old_datasets = set(prior["api"]), set(prior["dataset"])
     selected=featured_datasets()
     extra, expected = publication_rows(expected)
-    # Preserve both immutable search releases. Apply editorial corrections to
+    # Preserve earlier immutable search releases. Apply editorial corrections to
     # the record feeds used by pages, REST and MCP after building the indexes.
     legacy=SearchIndexBuilder()
+    # The previous intake is an immutable prefix within each kind. Adding APIs
+    # moves dataset ordinals in the new index, so preserve both prefixes.
+    expanded=SearchIndexBuilder()
+    prior_counts = {"api": 13099, "dataset": 1012613}
     search=SearchIndexBuilder()
     corrections=load_corrections()
     paths: dict[str, list[str]] = {"apis":[],"datasets":[]}
@@ -100,8 +104,7 @@ def feeds(catalog, expected, *, selected_apis=None):
     api_rows.sort(key=lambda r: (r["topic"].casefold(),r["id"]))
     for row in api_rows:
         clean=public(row)
-        legacy.add(clean)
-        search.add(clean)
+        search.add(clean, also=(legacy, expanded))
     api_rows=[apply_correction(row, corrections) for row in api_rows]
     # Capture only the requested comparisons, even when a source is dynamic.
     if selected_apis is not None:
@@ -111,7 +114,8 @@ def feeds(catalog, expected, *, selected_apis=None):
             raise ValueError("Missing comparison APIs: " + ", ".join(missing))
     for record in extra["api"]:
         row=describe(record, "api", reviewed, False)
-        search.add(public(row))
+        previous = (expanded,) if expanded.counts["api"] < prior_counts["api"] else ()
+        search.add(public(row), also=previous)
         api_rows.append(apply_correction(row, corrections))
     api_parts=[]
     api_locator=LocatorBuilder("api")
@@ -146,9 +150,10 @@ def feeds(catalog, expected, *, selected_apis=None):
             row=describe(selected.get(identity,row),"dataset",reviewed,
                          identity in selected or identity in old_datasets)
             clean=public(row)
+            previous = (expanded,) if expanded.counts["dataset"] < prior_counts["dataset"] else ()
             if clean["catalog_key"] != "intake":
-                legacy.add(clean)
-            search.add(clean)
+                previous += (legacy,)
+            search.add(clean, also=previous)
             corrected=apply_correction(row, corrections)
             paths["datasets"].append(row["path"])
             if not row["path"].startswith("/record/"):
@@ -164,12 +169,13 @@ def feeds(catalog, expected, *, selected_apis=None):
     yield from dataset_locator.assets()
     if corrections:
         raise ValueError("Missing catalog records for citation corrections: " + ", ".join(sorted(corrections)))
-    for name, data in legacy.assets():
-        if name == SEARCH_MANIFEST:
-            if json.loads(data)["release"] != CORRECTED_RELEASE:
-                raise ValueError("Legacy search release has changed")
-        else:
-            yield name, data
+    for frozen, release in ((legacy, CORRECTED_RELEASE), (expanded, "56bbf530a484a9c673e29cb3")):
+        for name, data in frozen.assets():
+            if name == SEARCH_MANIFEST:
+                if json.loads(data)["release"] != release:
+                    raise ValueError("Legacy search release has changed: " + release)
+            else:
+                yield name, data
     yield from search.assets()
 
     if { (r["kind"],r["id"]) for r in records if r.get("reviewed") } != set(reviewed):

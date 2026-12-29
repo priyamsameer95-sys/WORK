@@ -188,18 +188,26 @@ class SearchIndexBuilder:
         self._directory = TemporaryDirectory(prefix="ci-search-")
         self._finished = False
 
-    def add(self, row):
+    def add(self, row, *, also=()):
         kind = row.get("kind")
-        if self._finished or kind not in KINDS or kind == "api" and self.counts["dataset"]:
+        indexes = (self, *also)
+        if kind not in KINDS or any(idx._finished or kind == "api" and idx.counts["dataset"]
+                                    for idx in indexes):
             raise ValueError("Add each API before the first dataset, before emitting assets.")
         if not all(row.get(key) for key in ("id", "title", "canonicalUrl", "metadataUrl")):
             raise ValueError("Search rows require stable IDs and both publication URLs.")
-        position = self.counts["api"] + self.counts["dataset"]
         summary = tuple(row.get(key) for key in SUMMARY_FIELDS)
         keys = _index_keys(row)
+        # Reuse tokenization across releases. Each index has its own ordinals.
+        payload = _json((kind, summary, keys))
+        for index in indexes:
+            index._append(kind, summary, keys, payload)
+
+    def _append(self, kind, summary, keys, payload):
+        position = self.counts["api"] + self.counts["dataset"]
         for key in keys:
             self._postings[key].append(position)
-        self._digest.update(_json((kind, summary, keys)))
+        self._digest.update(payload)
         self.counts[kind] += 1
         self._rows.append(summary)
         if len(self._rows) == ROW_BLOCK:

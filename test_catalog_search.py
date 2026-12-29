@@ -48,6 +48,14 @@ class CatalogSearchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.assets = build(fixture())
 
+    def test_shared_indexing_preserves_previous_assets_and_separate_ordinals(self):
+        rows = fixture()
+        previous, current = SearchIndexBuilder(), SearchIndexBuilder()
+        for i, row in enumerate(rows):
+            current.add(row, also=() if i in (1, 4) else (previous,))
+        self.assertEqual(dict(previous.assets()), build([row for i, row in enumerate(rows) if i not in (1, 4)]))
+        self.assertEqual(dict(current.assets()), self.assets)
+
     def test_enumerates_mixed_rank_groups_without_losing_rows(self):
         first = search("q=weather&limit=3", self.assets.__getitem__)
         self.assertEqual(ids(first), ["api-b", "api-a", "dataset-a"])
