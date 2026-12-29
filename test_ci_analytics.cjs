@@ -221,7 +221,7 @@ test('tabbed detail counts only a rendered public record and restores search onc
   let href = '/intake/weather-api.json';
   const detail = {
     hidden:true, classList:{contains: name => name === 'ciIntake'},
-    querySelector: () => ({getAttribute: () => href})
+    querySelector: selector => selector === 'h1' ? {textContent:'Weather API'} : {getAttribute: () => href}
   };
   const page = publicPage('/', {}, '#q=PRIVATE_QUERY', {detail});
   page.win.location.hash = '#q=PRIVATE_QUERY&view=s&id=4';
@@ -235,7 +235,11 @@ test('tabbed detail counts only a rendered public record and restores search onc
   page.navigate({type:'search'});
   assert.deepEqual(page.vercel('pageview').map(e => e.path),
     ['/search/all','/record/api/weather-api','/search/all']);
-  assert.equal(page.events('view_resource').length, 0);
+  assert.equal(page.events('view_resource').length, 1);
+  assert.deepEqual(page.events('page_view').map(e => e.page_location),
+    ['https://commonindices.com/record/api/weather-api', 'https://commonindices.com/search/all']);
+  assert.equal(page.events('view_resource')[0].resource_id, 'weather-api');
+  assert.doesNotMatch(JSON.stringify(page.commands()), /PRIVATE_|id=4/);
   assert.doesNotMatch(JSON.stringify(page.win.vaq), /PRIVATE_|id=4/);
   detail.hidden = false;
   href = '/intake/PRIVATE_INPUT.json?token=PRIVATE_KEY';
@@ -244,6 +248,11 @@ test('tabbed detail counts only a rendered public record and restores search onc
   href = '/intake/abc123.json';
   detail.changed();
   assert.deepEqual(direct.vercel('pageview').map(e => e.path), ['/record/dataset/abc123']);
-  assert.equal(direct.attached.length, 1);
+  assert.equal(direct.attached.length, 2, 'start both trackers for a direct record arrival');
+  assert.equal(direct.events('view_resource')[0].resource_id, 'abc123');
+  assert.equal(direct.events('page_view').length, 0, 'the Google tag owns the first page view');
+  detail.changed();
+  assert.equal(direct.events('view_resource').length, 1);
+  assert.doesNotMatch(JSON.stringify(direct.commands()), /PRIVATE_|id=7/);
   assert.doesNotMatch(JSON.stringify(direct.win.vaq), /PRIVATE_|id=7/);
 });

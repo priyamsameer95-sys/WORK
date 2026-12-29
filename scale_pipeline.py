@@ -33,6 +33,23 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
+def cached_parts(old, signature):
+    """Treat a missing or malformed previous manifest as a cold cache."""
+    try:
+        prior = load(old / MANIFEST) if old else {}
+        if not isinstance(prior, dict) or prior.get("generator") != signature:
+            return {}
+        entries = prior.get("parts", [])
+        if not isinstance(entries, list):
+            return {}
+        return {p["url"]: p for p in entries if isinstance(p, dict)
+                and isinstance(p.get("url"), str)
+                and all(isinstance(p.get(k), str) and re.fullmatch(r"[0-9a-f]{64}", p[k])
+                        for k in ("sourceSha256", "sha256"))}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
 def parts(index):
     for key,folder,suffix in (("apis","services","json"),("datasets","data","jsonl.gz")):
         for part in index[key]["parts"]:
@@ -63,9 +80,8 @@ def build(fresh,private,old=None,previous=None):
         raise ValueError("Expected an empty staging area")
     if previous and (previous/STATE).is_file():
         shutil.copy2(previous/STATE,private/STATE)
-    prior = load(old/MANIFEST) if old and (old/MANIFEST).is_file() else {}
     sig = version()
-    cache = {part["url"]:part for part in prior.get("parts",[])} if prior.get("generator")==sig else {}
+    cache = cached_parts(old, sig)
     levels,rules,kinds = Counter(),Counter(),Counter()
     source_links,reused,total_bytes = 0,0,0
     report = dict(name="Common Indices catalog guidance",version=1,generator=sig,
@@ -86,10 +102,13 @@ def build(fresh,private,old=None,previous=None):
             cached = cache.get(url)
             packed = None
             if cached and cached["sourceSha256"]==part["sha256"] and (old/dest).is_file():
-                candidate = (old/dest).read_bytes()
-                if digest(candidate)==cached["sha256"]:
-                    packed=candidate
-                    reused+=1
+                try:
+                    candidate = (old/dest).read_bytes()
+                    if digest(candidate)==cached["sha256"]:
+                        packed=candidate
+                        reused+=1
+                except OSError:
+                    pass
             if packed:
                 rows = ((json.loads(line),line) for line in gzip.decompress(packed).splitlines())
             else:

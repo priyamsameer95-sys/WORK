@@ -186,15 +186,16 @@
   const detail = document.getElementById('detail');
   const results = document.getElementById('results');
   // The tabbed detail layout exposes a public ID through its metadata link
-  // instead of a Cite link. Keep this fallback independent of Google events.
+  // instead of a Cite link. Report the rendered screen to both trackers.
   if (detail && (path === '/' || path === '/index.html')) {
     function measureTabbedDetail() {
       if (detail.hidden || !detail.classList.contains('ciIntake')) return;
       const link = detail.querySelector('a[data-ci-action="download_metadata"]');
       const match = /^\/intake\/([A-Za-z0-9][\w.:-]{0,199})\.json$/.exec(link?.getAttribute('href'));
       const view = new URLSearchParams(location.hash.slice(1)).get('view');
-      if (match && (view === 's' || view === 'd')) {
-        measurePage('/record/' + (view === 's' ? 'api' : 'dataset') + '/' + match[1]);
+      const title = detail.querySelector('h1');
+      if (match && title && (view === 's' || view === 'd')) {
+        show({type:'detail', kind:view === 's' ? 'api' : 'dataset', id:match[1], name:title.textContent});
       }
     }
     new MutationObserver(measureTabbedDetail).observe(detail, {
