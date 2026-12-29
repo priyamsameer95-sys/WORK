@@ -2008,9 +2008,13 @@ function extensionDetails(r,prepared=false) {
   const text=data?(hub?[r.raw[7],r.raw[6],r.raw[9]].filter(Boolean).join(' · ').replaceAll('_',' '):r.raw[7]||''):r.description;
   const example=typeof plans!=='undefined'&&plans[r.id]?.[0]?.url||r.url;
   const field=(title,value)=>value?.length>510?toggle(title,para(value)):sect(title,para(value));
-  const links=[out(r.docs_url,label),r.spec&&r.spec!==r.docs_url&&out(r.spec,'Specification'),!prepared&&example&&r.method==='GET'&&model.access==='No API key required'&&!/[{}]/.test(example)&&out(example,'View provider response')].filter(Boolean).join(' ');
   const source=data?r.source_url:r.source;
-  const sourceLink=source!==r.docs_url&&source!==r.spec?out(source,data?'Source metadata':'Source reference'):'';
+  const links=[
+    out(r.docs_url,label,r.docs_url===source),
+    r.spec&&r.spec!==r.docs_url&&out(r.spec,'Specification',r.spec===source),
+    !prepared&&example&&r.method==='GET'&&model.access==='No API key required'&&!/[{}]/.test(example)&&out(example,'View provider response')
+  ].filter(Boolean).join(' ');
+  const sourceLink=source!==r.docs_url&&source!==r.spec?out(source,data?'Source metadata':'Source reference',true):'';
   detail.innerHTML='<div class="above">'+action('back','← Back to results','back')+'</div>'+
     '<header class="identity rc-'+safeScene(model.topic,model.variant)+'"><div class="byline">'+
     resultIcon(model.icon)+esc(r.publisher)+(data?' · Dataset':' · API')+'</div><h1>'+esc(data?model.title:r.service)+'</h1>'+
@@ -3261,12 +3265,12 @@ function href(s) {
   } catch {}
   return '';
 }
-function out(url, label) {
+function out(url, label, originalSource = false) {
   let h = href(url);
   return h
     ? '<a class="smallLink" href="' +
         esc(h) +
-        '" rel="noreferrer">' +
+        '" rel="noreferrer"' + (originalSource ? ' data-ci-action="open_original_source"' : '') + '>' +
         esc(label) +
         svg('external') +
         '</a>'

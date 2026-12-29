@@ -14,10 +14,10 @@
     },
     "api/auth.mjs": {
       "maxDuration": 20,
-      "excludeFiles": "{dist/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
+      "excludeFiles": "{dist/**,.vercel/cache/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
     },
     "api/contribute.py": {
-      "excludeFiles": "{dist/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/test_*.py,contributions/test_*.cjs,contributions/cases/test_*,contributions/.env*,contributions/*.sqlite*}",
+      "excludeFiles": "{dist/**,.vercel/cache/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/test_*.py,contributions/test_*.cjs,contributions/cases/test_*,contributions/.env*,contributions/*.sqlite*}",
       "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,header.html,form.html,terms.html,notice.html}",
       "maxDuration": 20
     }

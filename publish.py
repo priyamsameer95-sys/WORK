@@ -198,6 +198,8 @@ def write_site():
         work = Path(temp_dir)
         fresh, fresh_runtime = work / "dist", work / "catalog_runtime"
         old, old_runtime = work / "previous-dist", work / "previous-runtime"
+        production = os.getenv("VERCEL_ENV") == "production"
+        cache = ROOT / ".vercel/cache"
         for name, source in compile_site():
             target = fresh / name
             target.parent.mkdir(exist_ok=True, parents=True)
@@ -212,7 +214,7 @@ def write_site():
         if (fresh/"index.html").is_file():
             from hosted_delivery import publish_delivery
             from ranked_search import publish_ranked
-            publish_ranked(fresh)
+            publish_ranked(fresh, cache=cache / "ranked-search" if production else None)
             publish_delivery(fresh)
         build_pack(fresh, fresh_runtime / "catalog.pack")
         if (fresh/"catalog/index.json").is_file():
@@ -222,15 +224,17 @@ def write_site():
             build_reviewed(fresh_runtime)
             from release_assets import restore_assets, verify_discovery_files
             from sitemap_dates import apply_lastmod
-            from scale_pipeline import STATE, build
+            from scale_pipeline import MANIFEST, STATE, build
             from sitemap_dates import LEDGER
             history = ROOT / ".vercel/cache/catalog-history"
-            production = os.getenv("VERCEL_ENV") == "production"
             previous = RUNTIME
             if production and not (RUNTIME / STATE).exists() and all(
                     (history / name).is_file() for name in (STATE, LEDGER)):
                 previous = history
-            build(fresh, fresh_runtime, OUT, previous)
+            guidance = OUT
+            if production and not (OUT / MANIFEST).is_file():
+                guidance = cache / "catalog-guidance/current"
+            build(fresh, fresh_runtime, guidance, previous)
             apply_lastmod(fresh, fresh_runtime, previous)
             verify_discovery_files(fresh)
             restore_assets(fresh)
@@ -265,6 +269,12 @@ def write_site():
             if had_runtime and old_runtime.exists():
                 old_runtime.rename(RUNTIME)
             raise
+        if production and (OUT / "catalog/guidance.json").is_file():
+            from build_cache import save_guidance
+            try:
+                save_guidance(OUT, cache / "catalog-guidance")
+            except (OSError, ValueError) as exc:
+                print("Guidance cache could not be saved:", exc, flush=True)
     print("Published the interactive edition and private catalog")
 
 

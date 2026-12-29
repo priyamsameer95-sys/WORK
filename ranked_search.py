@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from time import monotonic
 
 from first_search import inline, substitute
+from build_cache import ranked_fingerprint, restore_ranked, save_ranked
 
 ROOT = Path(__file__).resolve().parent
 
@@ -65,11 +67,28 @@ def ranked_client(previous, *, update_notice=True):
     return source
 
 
-def publish_ranked(site, assets=None):
+def publish_ranked(site, assets=None, cache=None):
     if assets is None:
-        result = subprocess.run(['node', '--max-old-space-size=2304', str(ROOT/'build_ranked.cjs'), str(site.resolve())],
-                                cwd=ROOT, stdout=subprocess.PIPE, check=True)
-        assets = json.loads(result.stdout)
+        start = monotonic()
+        fingerprint = None
+        if cache is not None:
+            try:
+                fingerprint = ranked_fingerprint(site)
+                assets = restore_ranked(site, cache, fingerprint)
+            except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+                print('Ranked-search cache unavailable:', exc, flush=True)
+        if assets is None:
+            result = subprocess.run(['node', '--max-old-space-size=2304', str(ROOT/'build_ranked.cjs'), str(site.resolve())],
+                                    cwd=ROOT, stdout=subprocess.PIPE, check=True)
+            assets = json.loads(result.stdout)
+            if cache is not None and fingerprint:
+                try:
+                    save_ranked(site, cache, fingerprint, assets)
+                except (OSError, ValueError) as exc:
+                    print('Ranked-search cache could not be saved:', exc, flush=True)
+            print(f'Built ranked-search snapshots in {monotonic()-start:.2f}s', flush=True)
+        else:
+            print(f'Reused validated ranked-search snapshots in {monotonic()-start:.2f}s', flush=True)
     doc = (site/'index.html').read_text()
     match = re.search(r'data-search="/(records/ui/search-[0-9a-f]+\.js)"', doc)
     old = match[1]

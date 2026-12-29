@@ -47,6 +47,25 @@ class Delivery(unittest.TestCase):
         self.assertIsNone(event["latency_ms"])
         self.assertIsNone(logs.cdn_event({"type": "summary"}))
 
+    def test_perplexity_report_counts_identities_and_statuses_separately(self):
+        def cdn(bot, path, status):
+            return logs.cdn_event({"clientUserAgent": f"{bot}/1.0",
+                                   "requestPath": path, "httpStatus": status, "timestamp": "now"})
+
+        report = logs.perplexity_report([
+            cdn("PerplexityBot", "/robots.txt", 200),
+            cdn("Perplexity-User", "/record/api/api-0363?test=private", 200),
+            cdn("Perplexity-User", "/record/api/api-0363", 429),
+            cdn("Googlebot", "/robots.txt", 200),
+        ])
+        self.assertEqual(report["identity_source"], "user_agent")
+        self.assertEqual(report["bots"]["PerplexityBot"]["requests"], 1)
+        self.assertEqual(report["bots"]["Perplexity-User"], {"requests": 2, "paths": [
+            {"path": "/record/api/api-0363", "status_code": 200, "requests": 1},
+            {"path": "/record/api/api-0363", "status_code": 429, "requests": 1},
+        ]})
+        self.assertEqual(logs.perplexity_report([])["bots"]["Perplexity-User"]["requests"], 0)
+
     def test_logging_drops_when_full(self):
         with patch.object(logs, "_pending", logs.Queue(maxsize=1)):
             for _ in range(2):

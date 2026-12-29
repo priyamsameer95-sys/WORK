@@ -68,6 +68,15 @@ vercel logs requests --environment production --since 1h --limit 10000 --json | 
 
 For large windows, use smaller time slices or follow the CLI pagination cursor. The origin emits a separate asynchronous sample with response preparation time. Do not add those events to CDN counts. Unavailable duration or cache fields are null. No queries, IPs or cookies are copied into the normalized events. This deliberately avoids forwarding a second request to measure a cache hit.
 
+For Perplexity, start with the [verified PerplexityBot traffic view](https://vercel.com/priyam-sameers-projects/work/firewall/bot-management/bot/perplexitybot?bots=perplexitybot&by=requestPath). PerplexityBot indexes pages for search. Perplexity-User retrieves pages in response to a user's request and has its own identity in Vercel Bot Management. If an identity is missing from the filter for a period, use the CDN request log to inspect matching user-agent claims separately:
+
+```sh
+vercel logs requests --environment production --since 1h --limit 10000 --json |
+  python3 -B bot_telemetry.py --perplexity
+```
+
+The report gives each identity's count and breaks requests down by path and HTTP status. Treat these as user-agent claims in the retrieved window. On a truncated page, follow the CLI pagination cursor or shorten the window before interpreting a zero. Use an actual Perplexity answer to check its citation links.
+
 The private catalog change history lives outside the public build. Keep the production build cache enabled to preserve the SQLite snapshot and date ledger. A fresh history establishes a baseline. Future additions and changes receive a date when the build first observes the revision. A cold build without previous state omits unverified dates.
 
 ## Search privacy

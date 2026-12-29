@@ -70,7 +70,8 @@
     const r=dialog.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
   });
-  $('.ci-copy').onclick=async ()=>{
+  const copy = $('.ci-copy');
+  copy.onclick=async ()=>{
     const text = output.textContent;
     try {
       await navigator.clipboard.writeText(text);
@@ -80,7 +81,9 @@
       const sel=window.getSelection(),range=document.createRange();
       range.selectNodeContents(output);sel.removeAllRanges();sel.addRange(range);
       status.textContent='Citation selected. Use your device’s Copy command.';
+      return;
     }
+    copy.dispatchEvent(new CustomEvent('ci:citation-copied',{bubbles:true}));
   };
   $('.ci-download').onclick=()=>{
     const [,ext,type] = formats[selected];
