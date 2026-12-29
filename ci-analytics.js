@@ -47,6 +47,30 @@
     if (url.origin !== location.origin) return null;
     return {...event, url:url.origin + url.pathname};
   }
+  function loadSpeedInsights() {
+    const src = '/_vercel/speed-insights/script.js';
+    // These are document loads. Hash-based search is part of the homepage.
+    const route = path.replace(/^\/record\/(api|dataset)\/[A-Za-z0-9][\w.:-]{0,199}\/?$/, '/record/$1/[id]');
+    if (!['/', '/index.html', '/record/api/[id]', '/record/dataset/[id]'].includes(route) ||
+        location.search || !publicVisit() || window.si || window.sil || window.siq ||
+        document.querySelector(`script[src="${src}"]`)) return;
+    const tag = document.createElement('script');
+    tag.src = src;
+    tag.async = true;
+    tag.fetchPriority = 'low';
+    tag.referrerPolicy = 'no-referrer';
+    tag.setAttribute('data-route', route);
+    tag.setAttribute('data-soft-navs', 'false');
+    // Also reject queries when sending. A same-origin Referer may include them.
+    window.siq = [['beforeSend', event => {
+      const url = new URL(event.url);
+      if (event.type !== 'vital' || location.search || url.search ||
+          url.origin !== location.origin || url.pathname !== path) return null;
+      return {...event, url:url.origin + path};
+    }]];
+    document.head.append(tag);
+  }
+  loadSpeedInsights();
   let enabled = false;
   function vercel(command, value) {
     if (enabled) {
@@ -148,6 +172,7 @@
   window.addEventListener('pagehide',flush);
   window.addEventListener('pageshow',start);
   document.addEventListener('ci:page',e=>show(e.detail));
+  document.addEventListener('ci:citation-copied',()=>send('copy_citation'));
   if (path === '/' || path === '/index.html') {
     document.dispatchEvent(new CustomEvent('ci:ready'));
     const initial = new URLSearchParams(location.hash.slice(1));
@@ -172,21 +197,22 @@
     if (!el || el.closest('.credit,#account,#reportPanel,form:not(#searchForm)')) return;
     const data = cardData(el);
     const href = el.getAttribute('href') || '';
+    const external = /^https?:\/\//i.test(href) && el.origin !== location.origin;
+    if (external && el.matches('a[data-ci-action="open_original_source"]')) send('open_original_source',data);
     if (el.matches('[data-act^="open:"]')) send('select_resource',data);
     else if (el.matches('summary.ci-cite') || /^\/record\/.*#cite$/.test(href)) send('open_citation',data);
     else if (href.startsWith('/directory/guides#build=')) send('compare_resource',data);
     else if (el.matches('a[download]')) send('download_click',data);
     else if (/^\/(api\/v[12]\/|metadata\/)/.test(href)) send('open_metadata',data);
     else if (el.matches('.actions .primary') && href.includes('#')) send('open_interactive',data);
-    else if (/^https?:\/\//i.test(href) && el.origin !== location.origin) send('source_click',data);
+    else if (external) send('source_click',data);
     else if (el.matches('[data-act="try"],[data-act^="removeFacet:"]')) send('filter_change');
   },true);
 
   // Only read status flags, never the request, response, clipboard or URL.
   const detail = document.getElementById('detail');
   const results = document.getElementById('results');
-  // The tabbed detail layout exposes a public ID through its metadata link
-  // instead of a Cite link. Report the rendered screen to both trackers.
+  // The tabbed detail layout exposes a public ID through its metadata link.
   if (detail && (path === '/' || path === '/index.html')) {
     function measureTabbedDetail() {
       if (detail.hidden || !detail.classList.contains('ciIntake')) return;
@@ -217,7 +243,7 @@
           else if (status === 'del') send('api_request_error');
           else if (/cancelled/i.test(target.textContent)) send('api_request_cancel');
         }
-      } else if (target.closest('button') && target.textContent === 'Copied') send('copy_example');
+      } else if (target.closest('button:not([data-ci-action="copy_citation"])') && target.textContent === 'Copied') send('copy_example');
     }
   }).observe(detail,{subtree:true,childList:true});
   if (results) new MutationObserver(mutations=>{

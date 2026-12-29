@@ -118,7 +118,7 @@ const intake=(()=>{
 function showIntake(r){
   const e=t=>esc(String(t??''));
   const num=n=>n.toLocaleString('en-US',{maximumFractionDigits:8});
-  const link=(url,label,action=url===r.source?'open_provider':url===r.docs?'open_docs':'open_evidence')=>
+  const link=(url,label,action=url===r.source?'open_original_source':url===r.docs?'open_docs':'open_evidence')=>
     '<a data-ci-action="'+action+'" href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+e(label)+' <span aria-hidden="true">↗</span></a>';
   const list=(a,tag='ul')=>'<'+tag+'>'+a.map(x=>'<li dir="auto">'+e(x)+'</li>').join('')+'</'+tag+'>';
   const facts=rows=>'<dl class="ciFields">'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(([k,v])=>
@@ -212,6 +212,7 @@ function showIntake(r){
         await navigator.clipboard.writeText(value);
         if(share)shareStatus.textContent='Listing link copied.';
         else b.textContent='Copied';
+        if(b.dataset.copy==='citation') b.dispatchEvent(new CustomEvent('ci:citation-copied',{bubbles:true}));
       }catch{
         if(share){
           shareStatus.textContent='Clipboard unavailable. Copy the link below.';

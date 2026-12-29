@@ -1,9 +1,11 @@
 """Run against a staged release using the runner's Chrome. Intercept every URL."""
 from collections import Counter
+import json
 from urllib.parse import urlsplit
 import unittest
 
 from playwright.sync_api import sync_playwright
+from catalog_http import dispatch, local_catalog
 from test_hosted_delivery import SITE, headers
 
 
@@ -22,6 +24,7 @@ class HostedBrowser(unittest.TestCase):
         self.fault = self.block = None
         self.tag_down = False
         self.host = "catalog.test"
+        self.catalog = local_catalog(SITE)
         self.context.route("**/*", self.serve)
         self.context.add_init_script("""
             window.observed = [];
@@ -59,8 +62,16 @@ class HostedBrowser(unittest.TestCase):
                 window.vaq.forEach(args => window.va(...args));
               })();
             """)
+        if path == "/_vercel/speed-insights/script.js":
+            return route.fulfill(content_type="application/javascript", body="""
+              const [, redact] = window.siq.find(([command]) => command === 'beforeSend');
+              window.speedMetric = redact({type:'vital', url:location.href});
+            """)
         if self.tag_down and path == "/ci-analytics.js":
             return route.fulfill(status=503, body="")
+        if path.startswith("/record/"):
+            status, fields, body = dispatch(self.catalog, path, url.query)
+            return route.fulfill(status=status, headers=fields, body=body)
         if path.startswith("/records/lookup/"):
             self.block = self.block or path
             if self.block == path and self.fault:
@@ -177,7 +188,53 @@ class HostedBrowser(unittest.TestCase):
         self.assertEqual(views[2], views[0])
         self.assertFalse(any("#" in event["url"] or "?" in event["url"] for event in events))
         self.assertEqual(self.files["/_vercel/insights/script.js"], 1)
+        self.assertEqual(self.files["/_vercel/speed-insights/script.js"], 1)
+        self.assertEqual(self.page.evaluate("speedMetric.url"), "https://commonindices.com/")
         self.assert_small()
+
+    def test_citation_actions_on_canonical_and_tabbed_records(self):
+        self.host = "commonindices.com"
+        row = next(r for r in json.loads((SITE / "intake/summary.json").read_text()) if r["kind"] == "api")
+        self.context.add_init_script("""
+            Object.defineProperty(navigator.clipboard, 'writeText', {value: async () => {
+              if (window.rejectClipboard) throw Error('Clipboard unavailable');
+            }});
+            document.addEventListener('click', event => {
+              if (event.target.closest('a[data-ci-action="open_original_source"]')) event.preventDefault();
+            });
+        """)
+        dataset_id = "6609437bb958c37011684ca8"
+        cases = [
+            (f'/record/dataset/{dataset_id}#cite', dataset_id, 'dialog .ci-copy', '.ci-status',
+             'Citation copied.', 'Citation selected'),
+            (f'/#view=s&id={row["index"]}', row['id'], '#detail [data-copy="citation"]',
+             '#detail [data-copy="citation"]', 'Copied', 'Copy unavailable'),
+        ]
+        for path, resource_id, selector, status, success, failure in cases:
+            with self.subTest(path=path):
+                self.page.goto(f'https://{self.host}{path}', wait_until="domcontentloaded")
+                if path.startswith('/#'):
+                    self.page.locator('#ciTab-sources').click()
+                self.page.locator(selector).click()
+                self.page.wait_for_function("([s, message]) => document.querySelector(s)?.textContent.includes(message)",
+                                            arg=[status, success])
+                self.page.evaluate("window.rejectClipboard = true")
+                self.page.locator(selector).click()
+                self.page.wait_for_function("([s, message]) => document.querySelector(s)?.textContent.includes(message)",
+                                            arg=[status, failure])
+                if path.startswith('/record/'):
+                    self.page.locator('dialog .ci-close').click()
+                    source = self.page.locator('.actions a[data-ci-action="open_original_source"]')
+                else:
+                    source = self.page.locator('#ci-sources a[data-ci-action="open_original_source"]').first
+                source.click()
+                actions = self.page.evaluate("""
+                    dataLayer.filter(entry => entry[0] === 'event' &&
+                      ['copy_citation', 'open_original_source', 'copy_example'].includes(entry[1]))
+                    .map(entry => [entry[1], entry[2].resource_id])
+                """)
+                self.assertEqual(actions, [["copy_citation", resource_id], ["open_original_source", resource_id]])
+        self.assertEqual(self.errors, [])
 
     def test_search_and_detail_still_work_without_analytics(self):
         self.tag_down = True

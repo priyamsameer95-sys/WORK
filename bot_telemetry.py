@@ -6,6 +6,8 @@ vercel logs requests --environment production --since 1h --limit 10000 --json |
 Use the CDN log as the visit count. Origin timings are the subset served by the
 Python function, never additional visits. No IP, referrer, cookies or query terms.
 """
+from argparse import ArgumentParser
+from collections import Counter
 from datetime import datetime, timezone
 import json
 from queue import Full, Queue
@@ -14,7 +16,8 @@ import sys
 from threading import Thread
 from time import perf_counter
 
-SEARCH_BOTS = ("PerplexityBot", "Perplexity-User", "OAI-SearchBot", "ChatGPT-User",
+PERPLEXITY_BOTS = ("PerplexityBot", "Perplexity-User")
+SEARCH_BOTS = (*PERPLEXITY_BOTS, "OAI-SearchBot", "ChatGPT-User",
                "Claude-SearchBot", "Claude-User", "Googlebot", "Google-Extended")
 _NAMES = {name.lower(): name for name in SEARCH_BOTS}
 _MATCH = re.compile(r"(?<![a-z0-9_-])(" + "|".join(SEARCH_BOTS) + r")(?![a-z0-9_-])", re.I | re.ASCII)
@@ -40,6 +43,30 @@ def cdn_event(line):
         return event(record["timestamp"], name, record["requestPath"], record["httpStatus"],
                      record.get("cacheResult"), record.get("durationMs"), "cdn")
     return None
+
+
+def perplexity_report(events):
+    """Summarize observed user-agent claims by identity, path, and status."""
+    counts = {bot: Counter() for bot in PERPLEXITY_BOTS}
+    for item in events:
+        bot = item["bot_name"]
+        if bot in counts:
+            counts[bot][item["path"], item["status_code"]] += 1
+    return {
+        "identity_source": "user_agent",
+        "bots": {
+            bot: {
+                "requests": sum(paths.values()),
+                "paths": [
+                    {"path": path, "status_code": status, "requests": count}
+                    for (path, status), count in sorted(
+                        paths.items(), key=lambda item: (-item[1], item[0])
+                    )
+                ],
+            }
+            for bot, paths in counts.items()
+        },
+    }
 
 
 _pending: Queue[dict] = Queue(maxsize=1024)
@@ -69,9 +96,15 @@ def record_visit(name, path, status, started, *, source="origin"):
 
 
 if __name__ == "__main__":
-    for line in sys.stdin:
-        value = cdn_event(json.loads(line))
-        if value:
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--perplexity", action="store_true",
+                        help="summarize Perplexity user-agent claims by path and status")
+    args = parser.parse_args()
+    events = filter(None, (cdn_event(json.loads(line)) for line in sys.stdin if line.strip()))
+    if args.perplexity:
+        print(json.dumps(perplexity_report(events), indent=2))
+    else:
+        for value in events:
             print(json.dumps(value, separators=(",", ":")))
 else:
     Thread(target=_write, name="bot-telemetry", daemon=True).start()

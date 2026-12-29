@@ -48,6 +48,18 @@ function simulate(path = '/', data = {}, origin = 'https://commonindices.com', h
     attached, commands, win,
     vercel: command => Array.from(win.vaq || []).filter(row => row[0] === command).map(row => row[1]),
     events: name => commands().filter(([cmd, event]) => cmd === 'event' && event === name).map(row => row[2]),
+    clickLink(href, originalSource = false) {
+      const link = {
+        origin: new URL(href, location.origin).origin,
+        getAttribute: () => href,
+        matches: selector => originalSource && selector === 'a[data-ci-action="open_original_source"]',
+        closest: selector => selector.startsWith('a,') ? link : null
+      };
+      const event = new Event('click');
+      Object.defineProperty(event, 'target', {value:link});
+      doc.dispatchEvent(event);
+    },
+    copiedCitation() { doc.dispatchEvent(new Event('ci:citation-copied')); },
     navigate(detail) {
       doc.title = detail.name || 'PRIVATE_QUERY · Common Indices';
       doc.dispatchEvent(new CustomEvent('ci:page', {detail}));
@@ -182,7 +194,7 @@ test('direct search and resolved deep links exclude queries, fragments and title
   assert.equal(redact({type:'event',url:page.win.location.href,payload:{name:'PRIVATE_NAME'}}), null);
   assert.equal(redact({type:'pageview',url:'https://example.com/'}), null);
   const detail = publicPage('/', {}, '#view=d&q=PRIVATE_QUERY&id=0');
-  assert.equal(detail.attached.length, 0);
+  assert.deepEqual(detail.attached.map(tag=>tag.src), ['/_vercel/speed-insights/script.js']);
   detail.navigate({type:'detail', ...dataset});
   assert.deepEqual(detail.vercel('pageview').map(v => v.path), ['/record/dataset/' + dataset.id]);
   assert.doesNotMatch(JSON.stringify(detail.win.vaq), /PRIVATE_|rainfall/);
@@ -216,12 +228,55 @@ test('a blocked Vercel script never interrupts GA or accumulates a queue', () =>
   assert.equal(page.events('page_view').length, 1);
 });
 
+test('Speed Insights observes public document loads with a redacted URL', () => {
+  const page = publicPage('/', {}, '#q=PRIVATE_QUERY');
+  const src = '/_vercel/speed-insights/script.js';
+  const script = page.attached.find(tag => tag.src === src);
+  assert.equal(script.referrerPolicy, 'no-referrer');
+  assert.equal(script['data-soft-navs'], 'false');
+  assert.equal(script['data-route'], '/');
+  page.navigate({type:'detail', ...api});
+  assert.equal(page.attached.filter(tag => tag.src === src).length, 1);
+  const [[command, redact]] = page.win.siq;
+  assert.equal(command, 'beforeSend');
+  const vital = {type:'vital', url:page.win.location.href};
+  assert.equal(redact(vital).url, 'https://commonindices.com/');
+  assert.equal(redact({...vital, url:'https://commonindices.com/?token=PRIVATE_KEY'}), null);
+  assert.equal(redact({...vital, url:'https://commonindices.com/admin'}), null);
+  assert.equal(redact({...vital, url:'https://example.com/'}), null);
+  page.win.location.search = '?q=PRIVATE_QUERY';
+  assert.equal(redact(vital), null);
+  const record = publicPage('/record/api/' + api.id, api);
+  assert.equal(record.attached.find(tag => tag.src === src)['data-route'], '/record/api/[id]');
+  assert.equal(publicPage('/requests').win.siq, undefined);
+  assert.equal(publicPage('/', {}, '', {query:'?q=PRIVATE_QUERY'}).win.siq, undefined);
+  assert.equal(publicPage('/', {}, '', {query:'?utm_source=example'}).win.siq, undefined);
+  assert.equal(publicPage('/', {}, '', {referrer:'https://example.org/?token=PRIVATE_KEY'}).win.siq, undefined);
+});
+
+test('GA4 distinguishes original-source clicks from other links and receives no raw action data', () => {
+  const page = publicPage('/record/api/' + api.id, api, '#q=PRIVATE_QUERY');
+  page.clickLink('https://catalog.example/original?secret=PRIVATE_SOURCE', true);
+  page.clickLink('https://catalog.example/docs?secret=PRIVATE_DOCS');
+  page.clickLink('/metadata/record.json', true);
+  page.copiedCitation();
+  assert.equal(page.events('source_click').length, 2);
+  assert.equal(page.events('open_original_source').length, 1);
+  assert.equal(page.events('copy_citation').length, 1);
+  assert.equal(page.events('copy_citation')[0].resource_id, api.id);
+  assert.doesNotMatch(JSON.stringify(page.commands()), /PRIVATE_|catalog\.example/);
+  const optedOut = publicPage('/record/api/' + api.id, api, '', {navigator:{globalPrivacyControl:true}});
+  optedOut.clickLink('https://catalog.example/original', true);
+  optedOut.copiedCitation();
+  assert.equal(optedOut.commands().length, 0);
+});
+
 
 test('tabbed detail counts only a rendered public record and restores search once', () => {
   let href = '/intake/weather-api.json';
   const detail = {
     hidden:true, classList:{contains: name => name === 'ciIntake'},
-    querySelector: selector => selector === 'h1' ? {textContent:'Weather API'} : {getAttribute: () => href}
+    querySelector: selector => selector === 'h1' ? {textContent:'Tabbed record'} : {getAttribute: () => href}
   };
   const page = publicPage('/', {}, '#q=PRIVATE_QUERY', {detail});
   page.win.location.hash = '#q=PRIVATE_QUERY&view=s&id=4';
@@ -248,11 +303,15 @@ test('tabbed detail counts only a rendered public record and restores search onc
   href = '/intake/abc123.json';
   detail.changed();
   assert.deepEqual(direct.vercel('pageview').map(e => e.path), ['/record/dataset/abc123']);
-  assert.equal(direct.attached.length, 2, 'start both trackers for a direct record arrival');
   assert.equal(direct.events('view_resource')[0].resource_id, 'abc123');
   assert.equal(direct.events('page_view').length, 0, 'the Google tag owns the first page view');
   detail.changed();
   assert.equal(direct.events('view_resource').length, 1);
+  direct.clickLink('https://catalog.example/original', true);
+  direct.copiedCitation();
+  assert.equal(direct.events('copy_citation')[0].resource_id, 'abc123');
+  assert.equal(direct.events('open_original_source')[0].resource_id, 'abc123');
+  assert.equal(direct.attached.filter(tag => tag.src.includes('googletagmanager.com')).length, 1);
   assert.doesNotMatch(JSON.stringify(direct.commands()), /PRIVATE_|id=7/);
   assert.doesNotMatch(JSON.stringify(direct.win.vaq), /PRIVATE_|id=7/);
 });

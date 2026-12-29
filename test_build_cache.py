@@ -21,7 +21,10 @@ class BuildCacheTests(unittest.TestCase):
         site = self.root / name
         (site / "records/start").mkdir(parents=True)
         (site / "records/lookup").mkdir()
-        (site / "index.html").write_text("<p>Search</p>")
+        (site / "index.html").write_text(
+            '<p>Search</p><script data-search="/records/ui/search.js" '
+            'data-preview="/records/ui/preview.js" data-worker="/records/ui/worker.js"></script>'
+            '<button data-query="weather">Weather</button>')
         (site / "records/start/input.bin").write_bytes(b"input")
         (site / "records/lookup/index.bin").write_bytes(b"lookup")
         return site
@@ -33,34 +36,46 @@ class BuildCacheTests(unittest.TestCase):
         a, b = (sha256(data).hexdigest()[:32] for data in (outline, snapshot))
         for key, data in ((a, outline), (b, snapshot)):
             (first / "records/start" / (key + ".bin")).write_bytes(data)
-        assets = {"outline": a, "manifest": {"weather": b, "rain": b}}
+        assets = {"outline": a, "manifest": {"weather": b, "india": b}}
         cache = self.root / "ranked"
         save_ranked(first, cache, fingerprint, assets)
 
         second = self.ranked_inputs("second")
+        page = second / "index.html"
+        page.write_text(page.read_text().replace("<p>Search</p>", "<p>Search public records</p>"))
         self.assertEqual(ranked_fingerprint(second), fingerprint)
         self.assertEqual(restore_ranked(second, cache, fingerprint), assets)
         self.assertEqual((second / "records/start" / (b + ".bin")).read_bytes(), snapshot)
+        cache_manifest = cache / fingerprint / "manifest.json"
+        original_manifest = cache_manifest.read_bytes()
+        damaged = json.loads(original_manifest)
+        damaged["assets"]["manifest"]["india"] = a
+        cache_manifest.write_text(json.dumps(damaged))
+        self.assertIsNone(restore_ranked(second, cache, fingerprint))
+        cache_manifest.write_bytes(original_manifest)
 
         changed = self.ranked_inputs("changed")
         (changed / "records/lookup/index.bin").write_bytes(b"changed lookup")
         changed_key = ranked_fingerprint(changed)
         self.assertNotEqual(changed_key, fingerprint)
         self.assertIsNone(restore_ranked(changed, cache, changed_key))
+        changed_query = self.ranked_inputs("changed-query") / "index.html"
+        changed_query.write_text(changed_query.read_text().replace('data-query="weather"', 'data-query="rain"'))
+        self.assertNotEqual(ranked_fingerprint(changed_query.parent), fingerprint)
 
         (cache / fingerprint / (b + ".bin")).write_bytes(b"corrupt")
         third = self.ranked_inputs("third")
         self.assertIsNone(restore_ranked(third, cache, fingerprint))
         self.assertFalse((third / "records/start" / (a + ".bin")).exists())
-        (cache / fingerprint / "manifest.json").write_text("[]")
+        cache_manifest.write_text("[]")
         self.assertIsNone(restore_ranked(third, cache, fingerprint))
 
-    def guidance_inputs(self, name):
+    def guidance_inputs(self, name, api=b"api source"):
         site = self.root / name
         catalog = site / "catalog"
         (catalog / "services").mkdir(parents=True)
         (catalog / "data").mkdir()
-        api, dataset = b"api source", b"dataset source"
+        dataset = b"dataset source"
         (catalog / "services/1.json").write_bytes(api)
         (catalog / "data/1.jsonl.gz").write_bytes(dataset)
         def part(path, body):
@@ -92,6 +107,10 @@ class BuildCacheTests(unittest.TestCase):
             self.assertEqual(warm["changes"]["unchanged"], 2)
             self.assertEqual((second / "catalog/guidance/api/1.jsonl.gz").read_bytes(),
                              (first / "catalog/guidance/api/1.jsonl.gz").read_bytes())
+
+            changed = self.guidance_inputs("guidance-changed", api=b"updated API source")
+            _, updated = scale_pipeline.build(changed, self.root / "private-changed", cache / "current", private2)
+            self.assertEqual((updated["reused"], updated["rebuilt"]), (1, 1))
 
             (cache / "current/catalog/guidance/api/1.jsonl.gz").write_bytes(b"corrupt")
             third = self.guidance_inputs("guidance-third")

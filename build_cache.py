@@ -23,11 +23,21 @@ def _file_digest(path):
 
 def ranked_fingerprint(site):
     """Hash every staged input the ranked builder can read, plus its code/runtime."""
-    digest = sha256(b"common-indices-ranked-cache-v1\0")
-    node = subprocess.run(["node", "--version"], check=True, capture_output=True).stdout
+    digest = sha256(b"common-indices-ranked-cache-v2\0")
+    node = subprocess.run(["node", "-p", "JSON.stringify(process.versions)"],
+                          check=True, capture_output=True).stdout
     digest.update(node + b"\0")
     inputs = [("builder/" + name, ROOT / name) for name in ("build_ranked.cjs", "dataset_shards.js")]
-    inputs.append(("index.html", site / "index.html"))
+    # The builder uses the first script reference of each type and the ordered
+    # navigation queries. Other shell changes do not affect the snapshots.
+    html = (site / "index.html").read_bytes()
+    for kind in (b"search", b"preview", b"worker"):
+        match = re.search(rb'data-' + kind + rb'="/([^"\n]+)"', html)
+        if not match or not re.fullmatch(rb'records/ui/[^/]+\.js', match[1]):
+            raise ValueError("Missing ranked-search input script")
+        digest.update(kind + b"\0" + match[1] + b"\0")
+    for query in re.findall(rb'data-query="([^"]+)"', html):
+        digest.update(query + b"\0")
     inputs.extend((p.relative_to(site).as_posix(), p) for p in sorted((site / "records").rglob("*"))
                   if p.is_file())
     for name, path in inputs:
@@ -41,12 +51,16 @@ def _ranked_keys(assets):
     if not isinstance(assets, dict) or set(assets) != {"outline", "manifest"}:
         raise ValueError("Invalid ranked-search manifest")
     manifest = assets["manifest"]
-    if not isinstance(manifest, dict) or not manifest:
-        raise ValueError("Empty ranked-search manifest")
+    if not isinstance(manifest, dict) or not {"india", "weather"}.issubset(manifest):
+        raise ValueError("Missing common query snapshot")
     values = [assets["outline"], *manifest.values()]
     if not all(isinstance(v, str) and SHORT_HASH.fullmatch(v) for v in values):
         raise ValueError("Invalid ranked-search asset identifier")
     return sorted(set(values))
+
+
+def _manifest_digest(assets):
+    return sha256(json.dumps(assets, separators=(",", ":")).encode()).hexdigest()
 
 
 def restore_ranked(site, cache_root, fingerprint):
@@ -59,19 +73,21 @@ def restore_ranked(site, cache_root, fingerprint):
             return None
         assets = data["assets"]
         keys = _ranked_keys(assets)
+        if _manifest_digest(assets) != data.get("manifestSha256"):
+            return None
         target = site / "records/start"
         for key in keys:
             source = entry / (key + ".bin")
             existing = target / (key + ".bin")
             if (source.is_symlink() or not source.is_file() or _file_digest(source)[:32] != key
-                    or (existing.exists() and (existing.is_symlink() or _file_digest(existing)[:32] != key))):
+                    or existing.is_symlink() or (existing.exists() and _file_digest(existing)[:32] != key)):
                 return None
         target.mkdir(parents=True, exist_ok=True)
         for key in keys:
             existing = target / (key + ".bin")
             if not existing.exists():
-                shutil.copyfile(entry / (key + ".bin"), existing)
                 created.append(existing)
+                shutil.copyfile(entry / (key + ".bin"), existing)
         return assets
     except (OSError, ValueError, KeyError, TypeError):
         for path in created:
@@ -93,11 +109,11 @@ def save_ranked(site, cache_root, fingerprint, assets):
             if source.is_symlink() or _file_digest(source)[:32] != key:
                 raise ValueError("Ranked-search output does not match its name")
             shutil.copyfile(source, staged / source.name)
-        (staged / "manifest.json").write_text(json.dumps({"fingerprint": fingerprint, "assets": assets}))
+        (staged / "manifest.json").write_text(json.dumps({
+            "fingerprint": fingerprint, "assets": assets, "manifestSha256": _manifest_digest(assets)
+        }))
         target = cache_root / fingerprint
-        if target.exists():
-            shutil.rmtree(target)
-        staged.rename(target)
+        _replace_entry(staged, target)
     for candidate in cache_root.iterdir():
         if candidate != target and candidate.is_dir() and FULL_HASH.fullmatch(candidate.name):
             shutil.rmtree(candidate)
@@ -111,7 +127,16 @@ def save_guidance(site, cache_root):
         (staged / "catalog").mkdir(parents=True)
         shutil.copyfile(site / "catalog/guidance.json", staged / "catalog/guidance.json")
         shutil.copytree(site / "catalog/guidance", staged / "catalog/guidance")
-        target = cache_root / "current"
-        if target.exists():
-            shutil.rmtree(target)
+        _replace_entry(staged, cache_root / "current")
+
+
+def _replace_entry(staged, target):
+    previous = staged.parent / "previous"
+    if target.exists():
+        target.rename(previous)
+    try:
         staged.rename(target)
+    except OSError:
+        if previous.exists():
+            previous.rename(target)
+        raise

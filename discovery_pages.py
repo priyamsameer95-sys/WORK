@@ -71,11 +71,13 @@ def label_text(value):
     return ' lang="ko"', esc(raw)
 
 
-def link(url, text, cls="", *, note=None):
+def link(url, text, cls="", *, note=None, original_source=False):
     if not (url.startswith("/") and not url.startswith("//") or
             url.startswith(("https://","http://")) and urlsplit(url).hostname):
         return esc(text)
     attrs=' class="'+cls+'"' if cls else ''
+    if original_source:
+        attrs+=' data-ci-action="open_original_source"'
     lang, body = label_text(text)
     if note is None:
         return '<a href="'+esc(url)+'"'+attrs+lang+'>'+body+'</a>'
@@ -203,7 +205,7 @@ def fact_block(record, related, topic_url):
     source = values.get("source_url")
     provider = values.get("provider")
     if source:
-        add("Source", link(source, provider or urlsplit(source).hostname))
+        add("Source", link(source, provider or urlsplit(source).hostname, original_source=True))
     elif provider:
         add("Published by", prose(provider))
     topic = values.get("topic")
@@ -496,7 +498,7 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
     actions = [link(destination,label,"primary")]
     refs=specifications(r)
     if catalog_guidance.clean_source(r.get("source")):
-        actions.append(link(r["source"],refs.pop(r["source"],"View original source")))
+        actions.append(link(r["source"],refs.pop(r["source"],"View original source"),original_source=True))
     actions.append(link(r["metadataPath"],"JSON metadata"))
     intro = reach_notes.answer_block(task) if task else catalog_guidance.block(guidance)
     # Visitors often arrive directly on a record. Show the next actions before

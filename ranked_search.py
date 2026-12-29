@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from time import monotonic
 
 from first_search import inline, substitute
 from build_cache import ranked_fingerprint, restore_ranked, save_ranked
@@ -68,6 +69,7 @@ def ranked_client(previous, *, update_notice=True):
 
 def publish_ranked(site, assets=None, cache=None):
     if assets is None:
+        start = monotonic()
         fingerprint = None
         if cache is not None:
             try:
@@ -84,8 +86,9 @@ def publish_ranked(site, assets=None, cache=None):
                     save_ranked(site, cache, fingerprint, assets)
                 except (OSError, ValueError) as exc:
                     print('Ranked-search cache could not be saved:', exc, flush=True)
+            print(f'Built ranked-search snapshots in {monotonic()-start:.2f}s', flush=True)
         else:
-            print('Reused validated ranked-search snapshots', flush=True)
+            print(f'Reused validated ranked-search snapshots in {monotonic()-start:.2f}s', flush=True)
     doc = (site/'index.html').read_text()
     match = re.search(r'data-search="/(records/ui/search-[0-9a-f]+\.js)"', doc)
     old = match[1]
