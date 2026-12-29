@@ -88,7 +88,8 @@ def feeds(catalog, expected, *, selected_apis=None):
     old_apis, old_datasets = set(prior["api"]), set(prior["dataset"])
     selected=featured_datasets()
     extra, expected = publication_rows(expected)
-    # Recreate the previous immutable URLs for clients loading an older manifest.
+    # Preserve both immutable search releases. Apply editorial corrections to
+    # the record feeds used by pages, REST and MCP after building the indexes.
     legacy=SearchIndexBuilder()
     search=SearchIndexBuilder()
     corrections=load_corrections()
@@ -98,7 +99,9 @@ def feeds(catalog, expected, *, selected_apis=None):
     api_rows=[describe(r,"api",reviewed,r["id"] in old_apis or indexable(r)) for r in iter_apis()]
     api_rows.sort(key=lambda r: (r["topic"].casefold(),r["id"]))
     for row in api_rows:
-        legacy.add(public(row))
+        clean=public(row)
+        legacy.add(clean)
+        search.add(clean)
     api_rows=[apply_correction(row, corrections) for row in api_rows]
     # Capture only the requested comparisons, even when a source is dynamic.
     if selected_apis is not None:
@@ -106,7 +109,10 @@ def feeds(catalog, expected, *, selected_apis=None):
         missing = [k for k, v in selected_apis.items() if not v]
         if missing:
             raise ValueError("Missing comparison APIs: " + ", ".join(missing))
-    api_rows.extend(apply_correction(describe(r, "api", reviewed, False), corrections) for r in extra["api"])
+    for record in extra["api"]:
+        row=describe(record, "api", reviewed, False)
+        search.add(public(row))
+        api_rows.append(apply_correction(row, corrections))
     api_parts=[]
     api_locator=LocatorBuilder("api")
     api_size=PART_SIZES["api"]
@@ -124,7 +130,6 @@ def feeds(catalog, expected, *, selected_apis=None):
             paths["apis"].append(row["path"])
             if not row["path"].startswith("/record/"):
                 records.append(row)
-            search.add(public(row))
     lookup["api"]=sorted(api_locator.buckets)
     yield from api_locator.assets()
 
@@ -140,15 +145,15 @@ def feeds(catalog, expected, *, selected_apis=None):
             identity=row["id"]
             row=describe(selected.get(identity,row),"dataset",reviewed,
                          identity in selected or identity in old_datasets)
-            if row["catalog_key"] != "intake":
-                legacy.add(public(row))
-            row=apply_correction(row, corrections)
+            clean=public(row)
+            if clean["catalog_key"] != "intake":
+                legacy.add(clean)
+            search.add(clean)
+            corrected=apply_correction(row, corrections)
             paths["datasets"].append(row["path"])
             if not row["path"].startswith("/record/"):
-                records.append(row)
-            clean=public(row)
-            search.add(clean)
-            group.append(clean)
+                records.append(corrected)
+            group.append(clean if corrected is row else public(corrected))
         dataset_locator.add(group,part)
         payload=gzip.compress(b"".join(as_json(r)+b"\n" for r in group),compresslevel=4,mtime=0)
         dataset_parts.append(dict(digest(name,payload,len(group)),

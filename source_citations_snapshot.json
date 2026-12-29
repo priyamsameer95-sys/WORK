@@ -72,8 +72,12 @@
     "license": "Government Open Data License - India",
     "license_url": "https://data.gov.in/Godl",
     "reuse_status": "Government Open Data License - India terms apply",
-    "source_note": "The official data.gov.in metadata identifies Rajya Sabha as the listing organization and credits the Ministry of Agriculture and Farmers Welfare as the data source.",
+    "source_note": "These Kharif 2016 figures match the Ministry of Agriculture and Farmers Welfare's statement on PMFBY and RWBCIS in its February 2, 2018 answer to Rajya Sabha Question 23.",
     "source_references": [
+      {
+        "label": "Rajya Sabha Question 23, Kharif 2016 table",
+        "url": "https://cms.rajyasabha.nic.in/UploadedFiles/Debates/OfficialDebatesDatewise/Floor/245/F02.02.2018.pdf#page=116"
+      },
       {
         "label": "data.gov.in API and license documentation for this dataset",
         "url": "https://www.data.gov.in/backend/dataapi/v1/swagger/064b79a2-ad02-46d5-959c-33bf75e53098"
