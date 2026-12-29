@@ -499,7 +499,9 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
         actions.append(link(r["source"],refs.pop(r["source"],"View original source")))
     actions.append(link(r["metadataPath"],"JSON metadata"))
     intro = reach_notes.answer_block(task) if task else catalog_guidance.block(guidance)
-    content=fact_block(r, related, topic_url)+intro+citations.record_controls(r, compare=not task)+'<div class="actions">'+"".join(actions)+'</div>'
+    # Visitors often arrive directly on a record. Show the next actions before
+    # the long metadata table so they can inspect the source or interactive view.
+    content='<div class="actions">'+"".join(actions)+'</div>'+fact_block(r, related, topic_url)+intro+citations.record_controls(r, compare=not task)
     fields = [("Catalog","catalog"),("Catalog region" if dataset else "Coverage","country"),
               ("Method","method"),("Source identifier","identifier"),
               ("Update frequency","frequency"),("Subject terms","tags"),
