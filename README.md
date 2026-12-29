@@ -39,7 +39,19 @@ The root sitemap index is advertised in `robots.txt`. It includes every active p
 
 The hosted worker retries a missing index block once. If a block stays unavailable, results show an incomplete count and offer **Retry datasets**. Completed blocks remain reusable. Previous script URLs and the standalone offline edition stay available.
 
-Public pages use a report-only script policy. Browser events stay on the device. The policy has no remote collector and does not block scripts. When the homepage bootstrap changes, review the generated hashes printed by `test_hosted_delivery.py` against the intended changes before updating the two homepage header values in `vercel.json`. Keep the policy in observation mode until real tag, advertising and revenue integrations have been validated.
+### Public browser security policy
+
+Production public HTML reports Content Security Policy violations locally in the browser. Vercel preview deployments enforce the stricter policy on records and browse pages served by the catalog function. The homepage, agent page, and other static pages use the report-only headers in `vercel.json`. The reporting group has no remote endpoint.
+
+| Page | Browser assets and connections |
+| --- | --- |
+| Homepage and interactive search | Same-origin scripts plus the hashed inline bootstrap, a search worker, and WebAssembly. API preview requests can connect directly to the selected public provider from the browser. |
+| Public records, agent example, directory, and guides | Same-origin scripts and styles. The agent example and comparison builder fetch the same-origin catalog. Outbound provider links are ordinary navigations. Google Tag Manager loads the existing GA4 integration. GA4 hosts and the same-origin Vercel Web Analytics and Speed Insights endpoints are included where used. |
+| Contribution editor and private support pages | The contribution service owns its separate enforced policy. The editor's Clerk sign-in can load Clerk Protect and Cloudflare challenge scripts, frames, and workers. The support pages have a narrower policy and their sign-in paths have their own allowances. |
+
+Run `python3 -B -m unittest test_hosted_delivery` and the [staged Chrome checks](check_hosted_browser.py) before deploying. In Vercel preview, open a record and exercise its citation and download controls. Check the directory, compare tools, agent example, interactive API previews, contributor sign-in, and callbacks. Review browser policy reports and check the production-host-specific analytics endpoints separately because public analytics starts only on the canonical site hostnames. When the homepage bootstrap changes, compare the generated hashes in `test_hosted_delivery.py` with the two homepage headers in `vercel.json`.
+
+To roll back the policy on a deployment, restore the preceding release. To remove preview enforcement while keeping the updated reports, remove the preview branch in `catalog_http.py` and serve `Content-Security-Policy-Report-Only` there. Confirm a record and a browse response carry the expected header, and repeat the relevant browser checks.
 
 ## Run the application
 

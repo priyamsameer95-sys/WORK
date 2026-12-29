@@ -17,6 +17,10 @@
       "maxDuration": 20,
       "excludeFiles": "{dist/**,.vercel/cache/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
     },
+    "api/contribution-botid.mjs": {
+      "maxDuration": 15,
+      "excludeFiles": "{dist/**,.vercel/cache/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
+    },
     "api/contribute.py": {
       "excludeFiles": "{dist/**,.vercel/cache/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/{test_*.py,test_*.cjs,cases/test_*,.env*,*.sqlite*}}",
       "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,header.html,form.html,terms.html,notice.html}",
@@ -139,7 +143,7 @@
         },
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-ZvRNz0D/VOCGEQc0lUuFsSubLCTvRqPy/jg187JAzAE=' 'sha256-G7tCDTY6zk99SxGWKY12rU9gHjWQ7bvrm26mHApqWCQ='; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; report-to ci-browser"
+          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-ZvRNz0D/VOCGEQc0lUuFsSubLCTvRqPy/jg187JAzAE=' 'sha256-G7tCDTY6zk99SxGWKY12rU9gHjWQ7bvrm26mHApqWCQ='; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to ci-browser"
         }
       ]
     },
@@ -148,7 +152,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-ZvRNz0D/VOCGEQc0lUuFsSubLCTvRqPy/jg187JAzAE=' 'sha256-G7tCDTY6zk99SxGWKY12rU9gHjWQ7bvrm26mHApqWCQ='; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; report-to ci-browser"
+          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-ZvRNz0D/VOCGEQc0lUuFsSubLCTvRqPy/jg187JAzAE=' 'sha256-G7tCDTY6zk99SxGWKY12rU9gHjWQ7bvrm26mHApqWCQ='; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to ci-browser"
         }
       ]
     },
@@ -157,7 +161,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; report-to ci-browser"
+          "value": "default-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to ci-browser"
         }
       ]
     },

@@ -5,6 +5,7 @@ import base64
 import gzip
 import shutil
 import os
+import subprocess
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -174,7 +175,7 @@ def compile_site():
     verification = ROOT / "googleb8eb0fb552c3fe7f.html"
     yield verification.name, verification
     yield "ci-analytics.js", ROOT / "ci-analytics.js"
-    for name in ("index.html", "openapi.json", "quickstart.py"):
+    for name in ("index.html", "catalog.js", "openapi.json", "quickstart.py"):
         yield "agents/" + name, ROOT / "agents" / name
     for name in ("preview.css", "artwork.css", "datasets.js"):
         yield name, ROOT/name
@@ -185,6 +186,15 @@ def compile_site():
             yield "fonts/"+font.name, font
     for asset in ("style.css", "auth.js", "client.js"):
         yield "contribute/"+asset, ROOT/"contributions"/asset
+    if os.getenv("VERCEL_ENV") in ("preview", "production") and os.getenv("CI_CONTRIBUTOR_BOTID_SECRET"):
+        bundle = subprocess.run([
+            str(ROOT / "node_modules/.bin/esbuild"), "contributions/botid-client.mjs",
+            "--bundle", "--minify", "--format=esm", '--define:process.env.NODE_ENV="production"',
+        ], cwd=ROOT, check=True, stdout=subprocess.PIPE).stdout
+        yield "contribute/botid-client.js", bundle
+        if os.getenv("VERCEL_ENV") == "preview":
+            for asset in ("botid-preview.html", "botid-preview.js"):
+                yield "contribute/" + asset, ROOT / "contributions" / asset
     for asset in ("design.css","live.js","signin.js"):
         yield "contribute/cases/"+asset, ROOT/"contributions"/"cases"/asset
     catalog = json.loads((ROOT/"pilot-catalog.v1.json").read_bytes())
