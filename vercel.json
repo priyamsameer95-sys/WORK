@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "codex/common-indices-search-release-pr": false
+      "codex/common-indices-search-release-pr": false,
+      "codex/vercel-pro-common-indices": false
     }
   },
   "buildCommand": "python3 -B publish.py",

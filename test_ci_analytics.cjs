@@ -291,6 +291,10 @@ test('tabbed detail counts only a rendered public record and restores search onc
   assert.deepEqual(page.vercel('pageview').map(e => e.path),
     ['/search/all','/record/api/weather-api','/search/all']);
   assert.equal(page.events('view_resource').length, 1);
+  assert.deepEqual(page.events('page_view').map(e => e.page_location),
+    ['https://commonindices.com/record/api/weather-api', 'https://commonindices.com/search/all']);
+  assert.equal(page.events('view_resource')[0].resource_id, 'weather-api');
+  assert.doesNotMatch(JSON.stringify(page.commands()), /PRIVATE_|id=4/);
   assert.doesNotMatch(JSON.stringify(page.win.vaq), /PRIVATE_|id=4/);
   detail.hidden = false;
   href = '/intake/PRIVATE_INPUT.json?token=PRIVATE_KEY';
@@ -299,10 +303,15 @@ test('tabbed detail counts only a rendered public record and restores search onc
   href = '/intake/abc123.json';
   detail.changed();
   assert.deepEqual(direct.vercel('pageview').map(e => e.path), ['/record/dataset/abc123']);
+  assert.equal(direct.events('view_resource')[0].resource_id, 'abc123');
+  assert.equal(direct.events('page_view').length, 0, 'the Google tag owns the first page view');
+  detail.changed();
+  assert.equal(direct.events('view_resource').length, 1);
   direct.clickLink('https://catalog.example/original', true);
   direct.copiedCitation();
   assert.equal(direct.events('copy_citation')[0].resource_id, 'abc123');
   assert.equal(direct.events('open_original_source')[0].resource_id, 'abc123');
   assert.equal(direct.attached.filter(tag => tag.src.includes('googletagmanager.com')).length, 1);
+  assert.doesNotMatch(JSON.stringify(direct.commands()), /PRIVATE_|id=7/);
   assert.doesNotMatch(JSON.stringify(direct.win.vaq), /PRIVATE_|id=7/);
 });

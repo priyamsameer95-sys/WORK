@@ -102,12 +102,18 @@ class CatalogFacts(unittest.TestCase):
         api = next(row for row in iter_apis() if row["id"] == "api-0002")
         featured = describe(api, "api", {}, True)
         topic = "/directory/topics/" + slug(featured["topic"])
-        self.check_detail(featured, record_page(featured, (), topic).decode())
+        api_page = record_page(featured, (), topic).decode()
+        self.check_detail(featured, api_page)
         dataset = next(row for row in iter_datasets() if row["id"] == "6609437bb958c37011684ca8")
         sparse = public(describe(dataset, "dataset", {}, False))
         body, redirect = public_html(sparse)
         self.assertIsNone(redirect)
-        self.check_detail(sparse, body.decode())
+        dataset_page = body.decode()
+        self.check_detail(sparse, dataset_page)
+        for page, label in ((api_page, 'Edit preview inputs'), (dataset_page, 'Open interactive details')):
+            actions = page.index('<div class="actions">')
+            self.assertLess(actions, page.index('<dl class="catalog-facts"'))
+            self.assertIn(label, page[actions:page.index('</div>', actions)])
 
     @unittest.skipUnless(DIST.is_dir(), "Build dist with python3 -B publish.py first")
     def test_reviewed_terms_are_distinct_from_key_requirements(self):
