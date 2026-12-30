@@ -405,6 +405,68 @@ def _overlap(lists, start, end):
     return result
 
 
+_REQUEST = re.compile(
+    r"^(?:please\s+)?(?:(?:could|can|would)\s+you\s+)?"
+    r"(?:(?:find|show|give|get)(?:\s+me)?|search\s+for|i\s+(?:need|want)|i\s+am\s+looking\s+for)\s+",
+    re.I,
+)
+# These are alternative searches only. A different word can change the
+# scientific meaning of a request, so its rows must never enter exact results.
+_RELATED = {
+    "rainfall": "precipitation", "precipitation": "rainfall",
+    "rain": "rainfall", "flood": "flooding", "flooding": "flood", "floods": "flood",
+    "earthquake": "earthquakes", "earthquakes": "earthquake",
+    "pincode": "postal", "zipcode": "postal",
+}
+
+
+def _word_rows(postings, word):
+    # Title and secondary postings are disjoint. Preserve the separate title
+    # list for ranking after calculating the ordered union.
+    body, title = postings.get("w:" + word, ()), postings.get("t:" + word, ())
+    return array("I", merge(body, title)) if body and title else body or title
+
+
+def _retries(terms, rows, constraints, no_key, start, end, related):
+    """Only suggest nonempty queries. At most one extra word lookup per miss."""
+    if not terms or any(word in {"no", "not", "never", "except", "exclude", "excluding", "without",
+                                 "free", "paid", "open", "only", "private", "key", "keys", "token",
+                                 "latest", "recent", "current"} or word.isdigit() for word in terms):
+        return []
+    choices = []
+
+    def offer(words, reason, drop_country=False):
+        if len(choices) >= 3 or not words or all(word in STOP_WORDS for word in words):
+            return
+        query = " ".join(words) + (" without an API key" if no_key else "")
+        if len(query) > 200 or any(s["q"] == query for s in choices):
+            return
+        required = [value for key, value in constraints.items() if not (drop_country and key == "country")]
+        total = len(_overlap(required + [rows[w] for w in words], start, end))
+        if total:
+            suggestion = {"q": query, "total": total, "reason": reason}
+            if drop_country:
+                suggestion["removeFilter"] = "country"
+            choices.append(suggestion)
+
+    for word in terms:
+        other = _RELATED.get(word)
+        if other and other not in terms:
+            try:
+                rows[other] = related(other)
+            except SearchError:
+                # Optional alternatives cannot invalidate an exact answer.
+                break
+            offer([other if w == word else w for w in terms], "related terms")
+            break
+    if 2 <= len(terms) <= 4:
+        for i in reversed(range(len(terms))):
+            offer(terms[:i] + terms[i + 1:], "fewer terms")
+    if "country" in constraints:
+        offer(terms, "all countries", drop_country=True)
+    return choices
+
+
 def _page(groups, after, limit):
     if after:
         group, row = after
@@ -587,16 +649,33 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
                               words + titles + original_titles + filters_keys + keyless)
     if cursor_release != effective_release:
         _restore_previous_access(postings, filters.get("access"))
-    required = [postings.get(key, ()) for key in filters_keys]
-    for word_key, title_key in zip(words, titles):
-        word_rows, title_rows = postings.get(word_key, ()), postings.get(title_key, ())
-        # Title and secondary postings are disjoint, so their ordered union has
-        # each matching record once while keeping a separate title ranking tier.
-        rows = array("I", merge(word_rows, title_rows)) if word_rows and title_rows else word_rows or title_rows
-        required.append(rows)
+    constraints = {key: postings.get(f"f:{key}:{value}", ()) for key, value in filters.items()}
     if no_key:
-        required.append(array("I", merge(*(postings.get(key, ()) for key in keyless))))
-    matching = _overlap(required, start, end)
+        constraints["no_key"] = array("I", merge(*(postings.get(key, ()) for key in keyless)))
+    word_rows = {word: _word_rows(postings, word) for word in terms}
+    matching = _overlap([*constraints.values(), *word_rows.values()], start, end)
+    if not matching and not marker and not q.startswith("ci-"):
+        # Retry a conversational prefix only after literal search fails. Do
+        # not drop content words, dates, or filters. Reuse the loaded index.
+        shorter = _REQUEST.sub("", q, count=1).strip()
+        if shorter and shorter != q:
+            core = tuple(dict.fromkeys(_tokens(NO_KEY.sub(" ", shorter))))
+            core = tuple(w for w in core if w not in STOP_WORDS) or core
+            if core and core != terms and set(core) <= word_rows.keys():
+                terms = core
+                titles = original_titles = ["t:" + word for word in core]
+                matching = _overlap([*constraints.values(), *(word_rows[w] for w in core)], start, end)
+                if matching:
+                    output["matchedQuery"] = shorter
+        if not matching and not after:
+            def related(word):
+                extra = _load_postings(read_asset, prefix, set(manifest["termBuckets"]),
+                                       ["w:" + word, "t:" + word])
+                return _word_rows(extra, word)
+
+            suggestions = _retries(terms, word_rows, constraints, no_key, start, end, related)
+            if suggestions:
+                output["suggestions"] = suggestions
     total = len(matching)
     api_count = bisect_left(matching, n_api)
     output.update(total=total, counts={"apis": api_count, "datasets": total - api_count})

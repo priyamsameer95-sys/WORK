@@ -93,13 +93,15 @@ class MCPObservationTests(unittest.TestCase):
     def test_empty_results_use_server_rows_not_the_total(self):
         req = tool("search_catalog", query=PRIVATE)
         req["params"]["_meta"] = {gateway.VERSION_KEY: gateway.STATELESS, gateway.CAPABILITIES_KEY: {}}
-        with patch("agent_gateway.search_catalog", return_value={"results": [], "total": 8}):
+        suggestions = [{"q": PRIVATE, "reason": "fewer terms", "total": 12}]
+        with patch("agent_gateway.search_catalog", return_value={"results": [], "total": 8,
+                                                                  "suggestions": suggestions}):
             status, _, body = self.request(req, HTTP_MCP_PROTOCOL_VERSION=gateway.STATELESS,
                                            HTTP_MCP_METHOD="tools/call", HTTP_MCP_NAME="search_catalog")
             self.assertEqual(status, 200)
             self.assertEqual(json.loads(body)["result"]["resultType"], "complete")
             self.assertEqual(self.event["outcome"], "empty")
-        with patch("catalog_search.search", return_value={"items": [], "total": 12}):
+        with patch("catalog_search.search", return_value={"items": [], "total": 12, "suggestions": suggestions}):
             self.request(tool("search_catalog", q=PRIVATE))
             self.assertEqual(self.event["outcome"], "empty")
         self.assertEqual(self.observe.call_args_list, [call(KEY, "search_catalog", "empty", [])] * 2)

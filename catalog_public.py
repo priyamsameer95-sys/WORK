@@ -14,25 +14,26 @@ KINDS = ("dataset", "api")
 
 
 def search_http(store, query_string):
-    """Parse the external v1 contract separately from v2 cursor and filter syntax."""
+    """Validate the compact v1 parameters before opening the catalog."""
     try:
         if (len(query_string) > MAX_QUERY_BYTES
                 or re.search(r"%(?![0-9A-Fa-f]{2})", query_string)):
             raise ValueError
         pairs = parse_qsl(query_string, keep_blank_values=True, strict_parsing=True,
-                          errors="strict", max_num_fields=3)
+                          errors="strict", max_num_fields=6)
     except ValueError as exc:
         raise SearchError(400, "Invalid catalog search parameters.") from exc
     args = dict(pairs)
-    if set(args) - {"q", "type", "limit"} or len(args) != len(pairs):
-        raise SearchError(400, "Use q, type and limit at most once each.")
+    if set(args) - {"q", "type", "limit", "country", "format", "cursor"} or len(args) != len(pairs):
+        raise SearchError(400, "Use q, type, limit, country, format and cursor at most once each.")
     limit = args.get("limit", str(DEFAULT_LIMIT))
     if not re.fullmatch(r"[1-9][0-9]?", limit):
         raise SearchError(400, "Use an integer limit from 1 to 25.")
-    return search_catalog(store, args.get("q"), args.get("type", "all"), int(limit))
+    return search_catalog(store, args.get("q"), args.get("type", "all"), int(limit),
+                          country=args.get("country"), format=args.get("format"), cursor=args.get("cursor"))
 
 
-def search_catalog(store, query, type="all", limit=DEFAULT_LIMIT):
+def search_catalog(store, query, type="all", limit=DEFAULT_LIMIT, *, country=None, format=None, cursor=None):
     if (not isinstance(query, str) or not query.strip() or len(query) > 200
             or re.search(r"[\x00-\x1f\x7f\ud800-\udfff]", query)):
         raise SearchError(400, "Use a nonempty search query of up to 200 characters.")
@@ -40,11 +41,16 @@ def search_catalog(store, query, type="all", limit=DEFAULT_LIMIT):
         raise SearchError(400, "Use type=api, dataset or all.")
     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 25:
         raise SearchError(400, "Use an integer limit from 1 to 25.")
-    # Canonicalize whitespace before caching. IDs can be case-sensitive.
-    return deepcopy(_search(store, " ".join(query.split()), type, limit))
+    for name, value in (("country", country), ("format", format)):
+        if value is not None and (not isinstance(value, str) or not value.strip() or len(value) > 100
+                                  or re.search(r"[\x00-\x1f\x7f\ud800-\udfff]", value)):
+            raise SearchError(400, f"Use a nonempty {name} up to 100 characters.")
+    if cursor is not None and (not isinstance(cursor, str) or not re.fullmatch(r"[A-Za-z0-9_-]{10,160}", cursor)):
+        raise SearchError(400, "Invalid catalog search cursor.")
+    return deepcopy(_search(store, " ".join(query.split()), type, limit, country, format, cursor))
 
 
-def _search(store, query, kind, limit):
+def _search(store, query, kind, limit, country, format, cursor):
     # v2 projects each selected record into a shorter summary. Capture the full
     # rows as the index resolves them, avoiding another lookup for every result.
     rows = {}
@@ -55,6 +61,9 @@ def _search(store, query, kind, limit):
         return row
 
     params = {"q": query, "limit": limit}
+    for key, value in (("country", country), ("format", format), ("cursor", cursor)):
+        if value is not None:
+            params[key] = value
     if kind != "all":
         params["kind"] = kind
     page = search(urlencode(params), store.read_asset,
@@ -66,7 +75,8 @@ def _search(store, query, kind, limit):
                for item in page["items"]]
     return {"query": query, "type": kind, "limit": limit, "count": len(results),
             "total": page["total"], "url": SITE + "/#q=" + quote(query, safe=""),
-            "results": results}
+            "results": results,
+            **{key: page[key] for key in ("nextCursor", "matchedQuery", "suggestions") if page.get(key)}}
 
 
 @lru_cache(maxsize=1)

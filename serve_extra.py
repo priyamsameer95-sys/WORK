@@ -16,6 +16,8 @@ import math
 from ipaddress import ip_address
 from urllib.parse import urlsplit, parse_qsl
 
+DOCS_ONLY = "Provider documentation only"
+
 REQUIRED = (
     "title",
     "provider",
@@ -148,16 +150,16 @@ def _access(label):
     return label
 
 
-def publication_rows(expected, *, archive=None):
+def publication_rows(expected, *, archive=None, expansion=None):
     """Return rows grouped by kind and updated totals without mutating the base report."""
     if archive is None:
         archive = Path(__file__).resolve().parent / "intake" / "catalog.json.gz"
     released = json.loads(gzip.decompress(Path(archive).read_bytes()))
     if not isinstance(released, list) or not released:
         raise ValueError("Missing intake release")
-    starts = json.loads((Path(__file__).parent / "expansion.json").read_bytes())[
-        "stats"
-    ]
+    if expansion is None:
+        expansion = Path(__file__).parent / "expansion.json"
+    starts = json.loads(Path(expansion).read_bytes())["stats"]
     positions = {
         k: starts["original"][k] + starts["added"][k] for k in ("apis", "datasets")
     }
@@ -223,6 +225,7 @@ def publication_rows(expected, *, archive=None):
         if (
             record["endpoint"].startswith("https://")
             and record["method"] == "GET"
+            and record.get("scope") != DOCS_ONLY
             and row["access"] in {"Open access", "Keyless index", "No API key required"}
             and not re.search(r"[{}]", record["endpoint"])
         ):

@@ -61,6 +61,7 @@ def verify_requests():
 
     for name, args in (
         ("search_catalog", {"query": "water", "q": "water"}),
+        ("search_catalog", {"query": "water", "type": "dataset", "kind": "api"}),
         ("search_catalog", {"query": "water", "limit": 26}),
         ("search_catalog", {"query": "water", "limit": True}),
         ("search_catalog", {"query": "water", "type": "unknown"}),
@@ -79,6 +80,15 @@ def verify_requests():
     page = run("search_catalog", {"q": "groundwater", "country": "India", "kind": "api", "limit": 5})
     ids = {row["id"] for row in page["items"]}
     assert {"water-001", "water-004"} <= ids
+    compact = run("search_catalog", {"query": "groundwater", "country": "India", "type": "api", "limit": 5},
+                  modern=True)
+    assert [row["id"] for row in compact["results"]] == [row["id"] for row in page["items"]]
+    # Test zero-result recovery with a stable positive control on the packed index.
+    missing = run("search_catalog", {"query": "groundwater zzznomatchingcatalogtermzzz",
+                                      "country": "India", "type": "api"}, modern=True)
+    assert missing["total"] == 0 and not missing["results"]
+    assert any(s["q"] == "groundwater" and s["total"] == compact["total"]
+               and "removeFilter" not in s for s in missing["suggestions"])
     for identity in ("water-001", "water-004"):
         row = run("get_guidance", {"kind": "api", "id": identity})
         assert row["id"] == identity and row["source"] and row["caution"]

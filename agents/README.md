@@ -4,7 +4,11 @@ Search public APIs and datasets and read a source’s access notes, citation and
 
 ## Compact search
 
-Use `GET /api/v1/search?q=groundwater&type=api&limit=5`. The query is required. Type defaults to `all` and accepts `api` or `dataset`. Limit defaults to 10 and ranges from 1 to 25. Cite the canonical `url` in each result. Missing metadata stays absent. A provider snapshot is separate from an update date.
+Use `GET /api/v1/search?q=groundwater&type=api&country=India&limit=5`. Supply search terms in `q`. Set `type` to `api`, `dataset` or `all` (default). Optionally narrow the search with `country` and `format`. The country is the catalog listing’s country or region and can differ from the place being measured. Limit defaults to 10 and ranges from 1 to 25.
+
+When a page includes `nextCursor`, send its value as `cursor` with unchanged terms and filters. If the catalog changes and returns HTTP 409, restart without a cursor. The optional `matchedQuery` shows which terms matched after introductory request words were removed.
+
+An empty result can include up to three `suggestions`. Each provides `q`, a match count in `total` and a `reason`. To try one, put its `q` in the search field (`query` on compact MCP), omit the cursor and keep the same filters. If `removeFilter` is `country`, remove the country filter only if a wider search is useful. Review each chosen record and cite its canonical `url`. Missing metadata stays absent. A provider snapshot is separate from an update date.
 
 For a single year or the words latest, recent or current, matching may use publisher-reviewed observation coverage. A year match is reported as `coverage_match` when known. The optional `observation_freshness` describes whether the last known observation is within 365 days; this is a ranking rule, not a guarantee that a source updates at any particular frequency. Unknown coverage remains available. Currently one source has reviewed coverage. Multiple years and ambiguous expressions use the normal search.
 
@@ -14,9 +18,11 @@ Search responses use no-store. Each warm instance accepts up to 60 compact searc
 
 Add a remote HTTP MCP server at `https://commonindices.com/api/mcp`. Use a server-side client. The endpoint accepts JSON POST requests with a content length, no authentication and protocol versions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26. It has no session state or outbound provider calls. Cross-origin browser requests are restricted. For a web app use the public REST API or connect through your backend.
 
-Call `search_catalog` with `{"query":"weather","type":"all","limit":5}`. For a returned id, call `get_dataset_details` or `get_api_details` with `slug_or_id`. Search queries are not retained in the application query-result cache.
+Call `search_catalog` with `{"query":"groundwater","type":"api","country":"India","limit":5}`. Pass `query` alone to search both APIs and datasets. To narrow the results, add `country`, `type` or `format` (for example `CSV`). Choose a relevant record from `results` and pass its `id` to `get_api_details` or `get_dataset_details` as `slug_or_id`. For citation and access guidance, pass its `kind` and `id` to `get_guidance`. Search queries are not retained in the application query-result cache.
 
-Older clients can call `search_catalog` with `{"q":"groundwater","country":"India","kind":"api","limit":5}`, then `get_guidance` with `{"kind":"api","id":"water-001"}` if that ID is present. Use the same filters when passing the next cursor. For a transport and data smoke test on a built checkout, run `python3 -B -c 'from verify_agents import verify; verify("catalog_runtime/catalog.pack")'`.
+Older clients can call `search_catalog` with `{"q":"groundwater","country":"India","kind":"api","limit":5}`, then `get_guidance` with `{"kind":"api","id":"water-001"}` if that ID is present. Use exactly one search field. The `query` field returns `results` with a default limit of 10. The `q` field returns `items` with a default limit of 5. Both support limits from 1 to 25 and accept `kind` as an alias for `type` when filtering by API or dataset. If the response provides a `nextCursor`, send it as `cursor` with the same search and filters to get the next page.
+
+For a transport and data smoke test on a built checkout, run `python3 -B -c 'from verify_agents import verify; verify("catalog_runtime/catalog.pack")'`.
 
 ## Optional verification for recurring work
 
@@ -66,7 +72,7 @@ Use `kind="dataset"` for datasets or `kind=None` to search both. Pass `cursor=pa
 
 ## OpenAPI
 
-Import [openapi.json](openapi.json) as a custom tool in [Dify](https://docs.dify.ai/en/cloud/use-dify/workspace/tools) by pasting the JSON. Select no authentication. Call `searchCommonIndices` with `q=groundwater`, `kind=api`, `country=India` and `limit=5`. Pass the matching kind and ID to `getCommonIndicesGuidance` with `include=guidance`.
+Import [openapi.json](openapi.json) as a custom tool in [Dify](https://docs.dify.ai/en/cloud/use-dify/workspace/tools) by pasting the JSON. Select no authentication. For a compact response, call `searchCommonIndicesCompact` with `q=groundwater`, `type=api` and `country=India`. For the v2 response, call `searchCommonIndices` with `q=groundwater`, `kind=api`, `country=India` and `limit=5`. Pass the matching kind and ID to `getCommonIndicesGuidance` with `include=guidance`.
 
 ## Optional local receipt
 

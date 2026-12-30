@@ -62,9 +62,9 @@ article{margin-top:10px;padding-top:12px;border-top:1px solid #d8dde3}
 </section>
 <section>
 <h2>Compact search</h2>
-<p>Use up to 12 search terms in <code>q</code> (200 characters maximum). Set <code>type</code> to <code>dataset</code>, <code>api</code> or <code>all</code> (default). Set <code>limit</code> from 1 to 25. The default is 10.</p>
-<div class="sample"><span class="method">GET</span> <a href="/api/v1/search?q=groundwater&amp;type=api&amp;limit=5"><code>https://commonindices.com/api/v1/search?q=groundwater&amp;type=api&amp;limit=5</code></a></div>
-<p class="note">Each entry in <code>results</code> includes its ID, type, title, summary and canonical <code>url</code>. Cite <code>source_url</code> when available. Missing fields are unknown. The <code>updated_at</code> date comes from the source. Use the <a href="/api/v2/search?q=groundwater&amp;country=India&amp;kind=api&amp;limit=5">v2 search</a> for filters and pagination.</p>
+<p>Use up to 12 search terms in <code>q</code> (200 characters maximum). Set <code>type</code> to <code>dataset</code>, <code>api</code> or <code>all</code> (default). Set <code>limit</code> from 1 to 25. The default is 10. Optionally narrow the results with <code>country</code> and <code>format</code>.</p>
+<div class="sample"><span class="method">GET</span> <a href="/api/v1/search?q=groundwater&amp;type=api&amp;country=India&amp;limit=5"><code>https://commonindices.com/api/v1/search?q=groundwater&amp;type=api&amp;country=India&amp;limit=5</code></a></div>
+<p class="note">Each entry in <code>results</code> includes its ID, type, title, summary and canonical <code>url</code>. Cite <code>source_url</code> when available. Missing fields are unknown. The <code>updated_at</code> date comes from the source. For more results, send <code>nextCursor</code> as <code>cursor</code> with unchanged filters. When a search returns no matches, check <code>suggestions</code> for another query to try.</p>
 </section>
 <section>
 <h2>MCP</h2>
@@ -72,17 +72,18 @@ article{margin-top:10px;padding-top:12px;border-top:1px solid #d8dde3}
 <div class="sample"><span class="method">POST</span> <code>https://commonindices.com/api/mcp</code></div>
 <div class="grid">
 <div><h3>1. Find candidates</h3><code>search_catalog</code>
-<code class="sample">{"query":"groundwater","type":"api","limit":5}</code></div>
+<code class="sample">{"query":"groundwater","type":"api","country":"India","limit":5}</code></div>
 <div><h3>2. Read a matching API</h3><code>get_api_details</code>
 <code class="sample">{"slug_or_id":"water-001"}</code></div>
 </div>
-<p>For datasets, call <code>search_catalog</code> with <code>type</code> set to <code>dataset</code>, then pass a matching ID to <code>get_dataset_details</code> as <code>slug_or_id</code>. Check the provider, access rules and caveats before choosing a source.</p>
-<p class="note">Existing clients can still use <code>search_catalog</code> with <code>{"q":"groundwater","country":"India","kind":"api","limit":5}</code> and call <code>get_guidance</code> with <code>{"kind":"api","id":"water-001"}</code>.</p>
+<p>Start with <code>query</code> alone or add <code>type</code>, <code>country</code> or <code>format</code> to narrow your search. Choose a matching ID from <code>results</code>. For a dataset, pass the ID to <code>get_dataset_details</code> as <code>slug_or_id</code>. Check the provider, access rules and caveats before choosing a source.</p>
+<p>For the next page, pass <code>nextCursor</code> as <code>cursor</code> with the same search and filters.</p>
+<p class="note">Older clients can use <code>q</code> in place of <code>query</code> for <code>items</code>. Both forms accept <code>kind</code> as an alias for <code>type</code>. For citation guidance, call <code>get_guidance</code> with a returned kind and ID, for example <code>{"kind":"api","id":"water-001"}</code>.</p>
 </section>
 <section class="grid">
 <div><h2>OpenAPI</h2>
 <p>Paste <a href="/agents/openapi.json">openapi.json</a> into a custom tool in Dify. Select no authentication.</p>
-<p class="note">Call <code>searchCommonIndicesCompact</code> for concise results. For filtered searches, call <code>searchCommonIndices</code>, then <code>getCommonIndicesGuidance</code> with the matching kind, ID and <code>include=guidance</code>.</p></div>
+<p class="note">Call <code>searchCommonIndicesCompact</code> for concise results or <code>searchCommonIndices</code> for the v2 format. Both support country and format filters. Call <code>getCommonIndicesGuidance</code> with the matching kind, ID and <code>include=guidance</code>.</p></div>
 <div><h2>Python 3.9+</h2>
 <p>Download <a href="/agents/quickstart.py" download>quickstart.py</a> and run this command in the same folder.</p>
 <code class="sample">python3 quickstart.py groundwater --country India</code>

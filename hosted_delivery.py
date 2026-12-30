@@ -6,7 +6,7 @@ import re
 from first_search import inline, substitute
 
 
-def search_client(source):
+def search_client(source, *, retries=True):
     # The compact worker already covers both collections. On a persistent error
     # preserve API, reviewed task and public-source hits and use the existing
     # partial-results notice and Retry datasets action. Never start either bulk
@@ -17,8 +17,47 @@ def search_client(source):
     if(pair.flags&1){""")
     start = source.index("  const settled=await Promise.allSettled([coreLookup(pair),searchMetadata(pair)]);")
     end = source.index("  return {ids:mergeDatasetHits(...hits,pair),unavailable};", start)
-    return substitute(source, source[start:source.index("\n", end)], """  unavailable.push('Dataset search');
+    source = substitute(source, source[start:source.index("\n", end)], """  unavailable.push('Dataset search');
   return {ids:mergeDatasetHits(null,null,pair),unavailable};""")
+    return search_retries(source) if retries else source
+
+
+def search_retries(source):
+    # Only the unfiltered empty state reaches noMatches. Keep the dedicated
+    # no-key and railway messages. A compact search need not load the full
+    # API index to offer a rewrite, and a rewrite is never a claimed match.
+    start = source.index("  } else if (current.tokens.length > 1", source.index("function noMatches() {"))
+    end = source.index("  }\n  return (", start)
+    source = substitute(source, source[start:end], """  } else {
+    alt = retrySearches();
+""")
+    return substitute(source, "function noMatches() {", r"""function retrySearches() {
+  if (scope.literal || (current.flags & 4) || !/^[\p{L}\p{M}\p{N}\s]+\??$/u.test(active)) return '';
+  // A broader topic must not undo exclusions or access and format requirements.
+  const query = normalize(active);
+  if (/\b(?:no|not|never|without|except|excluding|exclude|avoid|only|free|paid|open|public|private|access|keys?|tokens?|login|auth|authentication|registration|signup|credentials?|licenses?|licences?|format)\b/.test(query) ||
+      query.split(' ').some(word => Object.hasOwn(typedFormats, word))) return '';
+  // Keep phrases together across connectors, e.g. “rainfall in South Africa”.
+  const parts = active.replace(/\?$/, '').replace(/\s+/g, ' ')
+    .replace(/[\p{L}\p{M}\p{N}]+/gu, word =>
+      taskNoise.has(normalize(word)) || /^(?:have|looking|need|there|where)$/i.test(word) ? '|' : word)
+    .split('|').map(part => part.trim()).filter(Boolean);
+  const cleaned = parts.join(' ');
+  const choices = parts.length > 1 ? parts : cleaned.split(' ');
+  const time = /^(?:daily|weekly|monthly|quarterly|yearly|annually|annual|hourly|latest|today|now|current|historical|recent|last|past|years?|months?|days?|weeks?|hours?|minutes?|january|february|march|april|may|june|july|august|september|october|november|december)$/;
+  const seen = new Set([query]);
+  let links = '';
+  for (const term of [cleaned, ...choices]) {
+    const key = normalize(term);
+    if (seen.has(key) || key.length < 3 || term.length > 64 ||
+        !key.split(' ').some(word => /\p{L}/u.test(word) && !time.test(word))) continue;
+    seen.add(key);
+    links += action('retry:' + term, 'Try “' + term + '”');
+    if (seen.size === 4) break;
+  }
+  return links;
+}
+function noMatches() {""")
 
 
 def search_worker(source):
@@ -109,7 +148,12 @@ def publish_delivery(site):
         pattern = rf'data-{kind}="/(records/ui/([a-z]+)-[0-9a-f]+\.js)"'
         match = re.search(pattern, doc)
         old, prefix = match.groups()
-        data = transform((site / old).read_text()).encode()
+        source = (site / old).read_text()
+        if kind == "search":
+            # Preserve the URL referenced by the preceding hosted edition.
+            legacy = search_client(source, retries=False).encode()
+            (site / f"records/ui/search-{hashlib.sha256(legacy).hexdigest()[:20]}.js").write_bytes(legacy)
+        data = transform(source).encode()
         name = f"records/ui/{prefix}-{hashlib.sha256(data).hexdigest()[:20]}.js"
         (site / name).write_bytes(data)
         doc = substitute(doc, match[0], f'data-{kind}="/{name}"')

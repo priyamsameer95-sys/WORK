@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -101,6 +102,60 @@ class PublicDeliveryTests(unittest.TestCase):
         self.assertIn("pre.textContent = text(value)", preview)
         self.assertNotIn("code(printable,", preview)
         self.assertNotIn("code(body,'Copy response')", preview)
+
+    def test_empty_search_retries_are_local_and_explicit(self):
+        source = (ROOT / "index.html").read_text().split('<script src="/preview.js"></script><script>')[1]
+        previous = hosted_client(source, ["a"*64]).decode()
+        # Reproduce the guard added for the hosted compact search engine.
+        previous = previous.replace("current.tokens.length > 1) {",
+                                    "current.tokens.length > 1 && firstSearch.hasEngine()) {")
+        self.assertNotIn("retrySearches", search_client(previous, retries=False))
+        client = search_client(previous)
+
+        def section(start, end="\n"):
+            i = client.index(start)
+            return client[i:client.index(end, i)]
+
+        # Run the shipped renderer without a search engine, network or storage.
+        js = "\n".join([
+            section("const normalize =", "function formatIntent("),
+            section("function prepare(raw)", "function lookup("),
+            section("const taskNoise="), section("const esc =", "const paths ="),
+            section("const action =", "const meta ="),
+            section("const facetLabels =", "function accessGroup("),
+            section("function hasFilters()"),
+            section("function emptyResults(", "function datasetCount("),
+            section("function retrySearches()", "// Retain a small stack"),
+        ])
+        subprocess.run(["node", "-"], text=True, check=True, input=js + r"""
+const assert = require('node:assert/strict');
+const out = () => '', supportsFilters = () => true;
+let active, current;
+function retries(text, state = {}) {
+  scope = {...freshScope(), ...state};
+  active = text;
+  current = prepare(active);
+  const html = emptyResults(0, 0);
+  assert.match(html, /Edit search/);
+  return Array.from(html.matchAll(/data-act="retry:([^"]+)">Try “\1”/g), m => m[1]);
+}
+assert.deepEqual(retries('Pakistan rainfall'), ['Pakistan', 'rainfall']);
+assert.deepEqual(retries('Can you find datasets for rainfall in Pakistan?'),
+                 ['rainfall Pakistan', 'rainfall', 'Pakistan']);
+assert.deepEqual(retries('rainfall in South Africa'), ['rainfall South Africa', 'rainfall', 'South Africa']);
+assert.deepEqual(retries('जल भारत'), ['भारत']);
+assert.deepEqual(retries('Rainfall rainfall 2023'), ['Rainfall']);
+assert.deepEqual(retries('Pakistan monthly rainfall'), ['Pakistan', 'rainfall']);
+assert.equal(retries('one two three four five').length, 3);
+for (const text of ['rainfall', 'a', 'in', 'UK US', 'an api for me', 'Pakistan rainfall no key',
+                    'rainfall except Pakistan', 'not Pakistan rainfall', 'rainfall without signup',
+                    'free rainfall APIs', 'CSV rainfall Pakistan', 'open data for rainfall', 'January 2020',
+                    'https://example.org/rainfall', '<b>Pakistan</b> rainfall', '"Pakistan rainfall"'])
+  assert.deepEqual(retries(text), [], text);
+for (const state of [{literal:true}, {guides:true}, {try:true}, {country:'Pakistan'},
+                     {type:'JSON'}, {topic:'water'}, {access:'Open access'}, {tab:'datasets'}, {tab:'apis'}])
+  assert.deepEqual(retries('Pakistan rainfall', state), [], JSON.stringify(state));
+""")
 
     @unittest.skipUnless((SITE / "index.html").exists(), "Run publish.py first")
     def test_staged_assets_and_preloads(self):

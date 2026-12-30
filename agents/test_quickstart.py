@@ -79,10 +79,19 @@ class TestQuickstart(unittest.TestCase):
         compact = spec["paths"]["/api/v1/search"]["get"]
         self.assertEqual(compact["operationId"], "searchCommonIndicesCompact")
         fields = {field["name"]: field for field in compact["parameters"]}
-        self.assertEqual(set(fields), {"q", "type", "limit"})
+        self.assertEqual(set(fields), {"q", "type", "limit", "country", "format", "cursor"})
         self.assertTrue(fields["q"]["required"])
         self.assertEqual(set(fields["type"]["schema"]["enum"]), {"all", "api", "dataset"})
         self.assertEqual(fields["limit"]["schema"], {"type":"integer", "minimum":1, "maximum":25, "default":10})
+        for name in ("country", "format"):
+            self.assertEqual(fields[name]["schema"], {"type":"string", "minLength":1, "maxLength":100})
+        self.assertEqual(fields["cursor"]["schema"]["maxLength"], 160)
+        schema = compact["responses"]["200"]["content"]["application/json"]["schema"]
+        for name in ("matchedQuery", "nextCursor", "suggestions"):
+            self.assertIn(name, schema["properties"])
+            self.assertNotIn(name, schema["required"])
+        self.assertEqual(schema["properties"]["suggestions"]["items"]["required"], ["q", "total", "reason"])
+        self.assertIn("409", compact["responses"])
         self.assertIn("429", compact["responses"])
         for op in spec["paths"].values():
             self.assertEqual(list(op), ["get"])
