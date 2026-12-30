@@ -68,11 +68,10 @@ class CatalogFacts(unittest.TestCase):
                              {"@type": "CreativeWork", "name": record["license"]})
         else:
             self.assertNotIn("license", entity)
-        if record.get("catalog_key") in ("hub", "fr"):
-            self.assertEqual(entity["distribution"],
-                             {"@type": "DataDownload", "encodingFormat": record["format"]})
-        elif not record.get("format"):
-            self.assertNotIn("distribution", entity)
+        if kind == "Dataset" and record.get("format"):
+            self.assertEqual(entity["encodingFormat"], record["format"])
+        self.assertNotIn("distribution", entity,
+                         "A format or provider landing page is not a verified file download")
 
         body = re.sub(r"<(script|style|template)\b[^>]*>.*?</\1>", "", source, flags=re.I | re.S)
         heading, = re.findall(r"<h1\b[^>]*>(.*?)</h1>", body, re.S)

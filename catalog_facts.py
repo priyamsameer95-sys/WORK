@@ -163,10 +163,11 @@ def details_entity(record: dict) -> dict[str, Any]:
             row["keywords"] = list(dict.fromkeys(keywords))
         if "format" in values:
             row["encodingFormat"] = values["format"]
-            # These adapters report resource/file formats. Never label a source
-            # landing page or a metadata API as a downloadable content URL.
-            if record.get("catalog_key") in ("fr", "hub"):
-                row["distribution"] = {"@type": "DataDownload", "encodingFormat": values["format"]}
+            # The current adapters supply formats, not verified file URLs.
+            # Keep the format on Dataset instead of advertising an incomplete
+            # DataDownload. A provider landing page or metadata API is not a
+            # contentUrl; add distribution only when an adapter supplies an
+            # actual downloadable resource with its source evidence.
     else:
         if "source_url" in values:
             row["documentation"] = values["source_url"]
