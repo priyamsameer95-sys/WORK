@@ -122,12 +122,39 @@ def hubs(records,topics,regions,ambiguous_titles,questions):
     for kind,name in (("api","APIs"),("dataset","Datasets")):
         path=DIRECTORY+"/"+kind+"s"
         count=sum(r["kind"]==kind for r in records)
-        msg=("Check authentication, requests and response fields before choosing a provider." if kind=="api"
-             else "Compare publishers, update information, formats and source links.")
-        yield path,collection(path,name+" by topic",
-            f"Browse {count:,} featured {name if kind=='api' else 'datasets'} by subject. "+msg,
-            overview(topics,"topic","topics",kind),
-            extra='<div class="actions">'+link(f"/browse/{kind}/1","Browse all "+name,"primary")+'</div>')
+        if kind=="api":
+            title="Public API directory"
+            summary=("Browse public APIs by topic and provider. Read authentication notes, request examples "
+                     "and response fields, then open the original documentation.")
+            intro=section("Choose an API",
+                '<p>Start with the subject you need, then compare what each service returns. '
+                'Record pages link to provider documentation and show reported authentication, '
+                'pricing and request details when available. Some services require an API key, '
+                'an account or payment; public documentation does not mean free access.</p>'
+                '<p>Supported previews let you try a documented request. Other listings provide '
+                'a source link or access instructions. Confirm current quotas, commercial-use '
+                'terms and availability with the provider before integrating a service.</p>')
+        else:
+            title="Public dataset search"
+            summary=("Find public datasets by topic, country, format and provider. Check source coverage, "
+                     "reported licenses and access notes before using the data.")
+            intro=section("Find a dataset you can use",
+                '<p>Choose a subject to compare dataset records and their original sources. '
+                'Check the publisher, geographic and time coverage, reported formats and update '
+                'information against the question you want to answer. A catalog region can '
+                'differ from the places covered by its observations.</p>'
+                '<p>A public record does not establish permission to reuse its data. Check the '
+                'source license and access instructions, including any registration or download '
+                'requirements. Missing rights or attribution remain marked as not reported. '
+                'Source record dates can differ from observation dates.</p>')
+        entries=overview(topics,"topic","topics",kind)
+        intro+=f'<p>This collection contains {count:,} featured {name if kind=="api" else "datasets"}. '
+        intro+='Use the full index for the complete catalog.</p>'
+        intro+='<div class="actions">'+link(f"/browse/{kind}/1","Browse all "+name,"primary")
+        intro+=link(SOURCES,"Sources and coverage")+'</div>'
+        yield path,directory_page(path,title,summary,
+            intro+section("Browse "+name.lower()+" by topic",links(entries)),
+            collection=True,entity=listing([(x[0],x[1]) for x in entries]))
     for route,groups,field,title,summary in (
         ("topics",topics,"topic","APIs and datasets by topic",
          "Compare documented services and datasets that answer related questions."),

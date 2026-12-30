@@ -17,7 +17,7 @@ DIRECTORY = "/directory"
 MANIFEST = "/catalog/index.json"
 SOURCES = "/directory/sources"
 GH = "https://github.com/priyamsameer95-sys/WORK"
-HOME = (BRAND+" – Search public APIs and datasets",
+HOME = ("Public API & Dataset Search Engine | "+BRAND,
         "Find public APIs and datasets by topic, country or provider. Compare access requirements, read examples and test supported requests in your browser.")
 
 
@@ -179,6 +179,10 @@ def home(doc):
     end = doc.index('</a>', start) + 4
     doc = doc[:end] + '<a class="compare-entry" href="/directory/guides#compare">Compare</a>' + doc[end:]
     doc = doc.replace('class="home-nav" aria-label="Contributions"', 'class="home-nav" aria-label="Main"')
+    doc = doc.replace('<nav aria-label="About Common Indices">',
+                      '<nav aria-label="About Common Indices">'
+                      '<a class="directory-link" href="/directory/apis">API directory</a>'
+                      '<a class="directory-link" href="/directory/datasets">Dataset search</a>', 1)
     doc = doc.replace('</head>', """<style>
 .home-footer .policy-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none}
 .home-footer .policy-link:focus-visible{text-decoration:underline;text-underline-offset:4px}
