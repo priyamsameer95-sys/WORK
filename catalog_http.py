@@ -183,7 +183,7 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
         if path == "/api/v2/privacy":
             return send_json(200, {
                 "mcp": "The server receives tool arguments, including search terms. Avoid sending secrets or confidential information.",
-                "learning": "Optional Helpful or Not relevant ratings from the browser, API or MCP can adjust nearby results on the same search. A separate store retains keyed search, listing and network tags, interface, rating and time. Votes expire after 30 days and are purged on refresh. No raw search text, IP, account ID or prompts are stored there. Network tags limit repeat votes.",
+                "learning": "Optional Helpful or Not relevant ratings from the browser, API or MCP can adjust nearby results on the same search. A separate store retains keyed search, listing and network tags, interface, rating and time. Votes expire after 30 days and are removed on the next rating. No raw search text, IP, account ID or prompts are stored there. Network tags limit repeat votes.",
                 "application": "The application does not intentionally log request bodies or retain search query-result caches. Search responses are no-store.",
                 "outcomes": "Production MCP outcome logs contain only the event label, method category, known tool name, outcome, HTTP status and whether a correctly formatted verification header is present. Hosting log retention applies.",
                 "verification": "Verification is optional. Enrolled operators can send X-CI-Integration-Key in a request header to link tool outcomes to their workflow. Keep it out of URLs, prompts and arguments. Anonymous search and MCP require no key.",

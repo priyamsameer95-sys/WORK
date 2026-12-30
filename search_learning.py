@@ -3,9 +3,9 @@
 No search text or raw network address is saved. Build jobs, offline sessions
 and the verification ledger have no access to this state.
 """
+from collections import OrderedDict
 from contextlib import contextmanager
 from contextvars import ContextVar
-import hashlib
 import hmac
 import ipaddress
 import json
@@ -25,10 +25,15 @@ _window = Window(limit=20, seconds=60)
 _log = logging.getLogger(__name__)
 _token = re.compile(r"v1\.([ba])([01])\.([0-9]{9,11})\.([0-9a-f]{32})\.([0-9a-f]{24})\.([0-9a-f]{24})\.([0-9a-f]{40})")
 _schema_lock = threading.Lock()
-_refresh_lock = threading.Lock()
 _ready = False
-_state = (0., {})
-_next = 0.
+_cache_lock = threading.Lock()
+_cache = OrderedDict()
+_pending = {}
+CACHE_SECONDS = 30
+MAX_SCOPES = 256
+MAX_READS = 6
+CONNECT_SECONDS = 2
+READ_SECONDS = CONNECT_SECONDS + 0.25
 
 
 def config():
@@ -110,48 +115,105 @@ def initialize(cfg):
 def aggregate(rows):
     """Three independent networks, majority >= 2/3, a prior, and age decay."""
     result = {}
-    for scope, listing, n, total, net, mass in rows:
+    for listing, n, total, net, mass in rows:
         if n < 3 or abs(total) * 3 < n or total * net <= 0:
             continue
         adjustment = 0.065 * float(net) / (4.0 + float(mass))
         if abs(adjustment) >= 0.008:
-            result.setdefault(scope, {})[listing] = adjustment
+            result[listing] = adjustment
     return result
 
 
-def refresh(cfg):
-    global _state, _next
+_WEIGHTS = """SELECT listing,COUNT(*),SUM(outcome),SUM(outcome*weight),SUM(weight)
+              FROM (SELECT listing,outcome,
+                     (CASE WHEN channel='b' THEN 1.0 ELSE 0.65 END) *
+                     (CASE WHEN stamp>? THEN 1.0 WHEN stamp>? THEN 0.65 ELSE 0.35 END) AS weight
+                    FROM listing_feedback_v1 WHERE scope=? AND stamp>?) AS votes
+              GROUP BY listing HAVING COUNT(*)>=3
+              ORDER BY COUNT(*) DESC, listing LIMIT 100"""
+
+
+def _postgres_rows(dsn, params):
+    import psycopg
+    # The synchronous WSGI request owns the whole read. Pipeline the settings
+    # and query in one round trip without relying on a process-local event loop.
+    with psycopg.connect(dsn, autocommit=True, connect_timeout=CONNECT_SECONDS,
+                         sslmode="require", prepare_threshold=None) as conn:
+        try:
+            with conn.pipeline():
+                conn.execute("BEGIN")
+                conn.execute("SET LOCAL statement_timeout = '150ms'")
+                conn.execute("SET LOCAL lock_timeout = '50ms'")
+                conn.execute("SET LOCAL search_path = ci_search_learning,pg_catalog")
+                cursor = conn.execute(_WEIGHTS.replace("?", "%s"), params)
+                conn.execute("COMMIT")
+            return cursor.fetchall()
+        except psycopg.errors.UndefinedTable:
+            # The first feedback write creates the schema. Reads never require DDL.
+            return None
+
+
+def _read_scope(cfg, scope):
+    _, dsn, lite = cfg
+    now = int(time.time())
+    params = (now-7*DAY, now-14*DAY, scope, now-TTL)
+    if not lite:
+        rows = _postgres_rows(dsn, params)
+        return aggregate(rows) if rows is not None else None
+    conn = sqlite3.connect(dsn, timeout=0.1)
     try:
-        initialize(cfg)
-        now = int(time.time())
-        with transaction(cfg) as db:
-            db("DELETE FROM listing_feedback_v1 WHERE stamp<=?", (now-TTL,))
-            rows = db("""SELECT scope,listing,COUNT(*),SUM(outcome),
-                         SUM(outcome*weight),SUM(weight)
-                    FROM (SELECT scope,listing,outcome,
-                           (CASE WHEN channel='b' THEN 1.0 ELSE 0.65 END) *
-                           (CASE WHEN stamp>? THEN 1.0 WHEN stamp>? THEN 0.65 ELSE 0.35 END) AS weight
-                          FROM listing_feedback_v1 WHERE stamp>?) AS votes
-                    GROUP BY scope,listing HAVING COUNT(*)>=3
-                    ORDER BY COUNT(*) DESC, scope, listing LIMIT 10000""",
-                      (now-7*DAY, now-14*DAY, now-TTL)).fetchall()
-        _state = (time.monotonic(), aggregate(rows))
-        _next = time.monotonic()+30
+        deadline = time.monotonic() + 0.15
+        conn.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='listing_feedback_v1'").fetchone():
+            return None
+        return aggregate(conn.execute(_WEIGHTS, params).fetchall())
+    finally:
+        conn.close()
+
+
+def _invalidate(scope):
+    with _cache_lock:
+        _cache.pop(scope, None)
+        # A lookup begun before this commit must not refill the cache afterwards.
+        if event := _pending.pop(scope, None):
+            event.set()
+
+
+def refresh_if_due(cfg, scope):
+    """Return per-listing weights or None on failure. Cache only keyed tags."""
+    with _cache_lock:
+        entry = _cache.get(scope)
+        if entry and entry[0] > time.monotonic():
+            _cache.move_to_end(scope)
+            return entry[1]
+        event = _pending.get(scope)
+        leader = event is None
+        if leader:
+            if len(_pending) >= MAX_READS:
+                return None
+            event = _pending[scope] = threading.Event()
+    if not leader:
+        if not event.wait(READ_SECONDS):
+            return None
+        with _cache_lock:
+            entry = _cache.get(scope)
+            return entry[1] if entry and entry[0] > time.monotonic() else None
+
+    try:
+        changes = _read_scope(cfg, scope)
     except Exception as exc:
         _log.warning("Feedback refresh unavailable (%s)", type(exc).__name__)
-        _next = time.monotonic()+45
-    finally:
-        _refresh_lock.release()
-
-
-def refresh_if_due(cfg, force=False):
-    if (force or time.monotonic() >= _next) and _refresh_lock.acquire(blocking=False):
-        try:
-            # Reading the catalog never waits for a database connection. A
-            # feedback write commits synchronously even when workers are frozen.
-            threading.Thread(target=refresh, args=(cfg,), daemon=True).start()
-        except RuntimeError:
-            _refresh_lock.release()
+        changes = None
+    ttl = CACHE_SECONDS if changes is not None else 3
+    with _cache_lock:
+        if _pending.get(scope) is event:
+            _pending.pop(scope)
+            _cache[scope] = (time.monotonic() + ttl, changes)
+            _cache.move_to_end(scope)
+            if len(_cache) > MAX_SCOPES:
+                _cache.popitem(last=False)
+            event.set()
+    return changes
 
 
 def listing_tag(key, hit):
@@ -199,9 +261,10 @@ def prepare(result, q, kind, filters, browser=False):
     address, check = ctx
     scope = _tag(key,"scope"," ".join(q.split()),kind or "all",filters,size=32)
     voter = _tag(key,"voter",scope,address)
-    refresh_if_due(cfg)
-    stamp, weights = _state
-    changes = weights.get(scope,{}) if time.monotonic()-stamp < 300 else {}
+    changes = refresh_if_due(cfg, scope)
+    if check:
+        # An empty but successfully read scope is distinct from an unavailable DB.
+        result["feedback_scope_loaded"] = changes is not None
     # All eligible results have already passed the same filters and evidence checks.
     if changes:
         apply_order(result, {(h["kind"],h["id"]): changes.get(listing_tag(key,h),0)
@@ -235,6 +298,9 @@ def submit(token, outcome, channel=None):
     try:
         initialize(cfg)
         with transaction(cfg, rollback=check=="1") as db:
+            # Use the expiry index on writes, keeping search read-only. Expired
+            # votes never contribute, even when there have been no recent writes.
+            db("DELETE FROM listing_feedback_v1 WHERE stamp<=?", (now-TTL,))
             # One contribution per network, listing and query across channels.
             # Retries and additional searches do not add more weight.
             db("""INSERT INTO listing_feedback_v1(scope,listing,voter,channel,outcome,stamp)
@@ -244,8 +310,10 @@ def submit(token, outcome, channel=None):
                 if not db("SELECT 1 FROM listing_feedback_v1 WHERE scope=? AND listing=? AND voter=?",
                           (scope,listing,voter)).fetchone():
                     raise RuntimeError("Feedback transaction failed")
+                # Verify that the ranking query itself runs before rolling back.
+                aggregate(db(_WEIGHTS, (now-7*DAY, now-14*DAY, scope, now-TTL)).fetchall())
         if check!="1":
-            refresh_if_due(cfg, force=True)
+            _invalidate(scope)
         return {"accepted":True, **({"test_only":True} if check=="1" else {})}
     except Exception as exc:
         _log.warning("Feedback write unavailable (%s)",type(exc).__name__)

@@ -16,7 +16,8 @@ import catalog_search as native
 # never the size of an unfiltered catalog or an internal candidate pool.
 WINDOW = 100
 CURSOR = re.compile(r"A1_([0-9a-f]{24})_([0-9a-f]{24})_([1-9][0-9]?)")
-PUBLIC_FIELDS = ("ranking", "ranker", "semantic_enabled", "contextual_enabled", "answer", "notes")
+PUBLIC_FIELDS = ("ranking", "ranker", "semantic_enabled", "contextual_enabled", "answer", "notes",
+                 "feedback_scope_loaded")
 RESTART = "Ranking changed. Restart this search without its previous cursor."
 
 
@@ -63,7 +64,13 @@ def _guidance(result):
             or not isinstance(answer["text"], str) or not _strings(answer["citations"])
             or not _strings(result["notes"]) or not isinstance(result["ranker"], str)):
         raise ValueError("Invalid Atlas guidance")
-    return {"ranking": "atlas", "ranker": result["ranker"],
+    diagnostic = {}
+    if type(result.get("feedback_scope_loaded")) is bool:
+        from search_learning import request
+        ctx = request.get()
+        if ctx and ctx[1]:
+            diagnostic["feedback_scope_loaded"] = result["feedback_scope_loaded"]
+    return {"ranking": "atlas", "ranker": result["ranker"], **diagnostic,
             "semantic_enabled": result.get("semantic_enabled") is True,
             "contextual_enabled": result.get("contextual_enabled") is True,
             "notes": result["notes"], "answer": {
