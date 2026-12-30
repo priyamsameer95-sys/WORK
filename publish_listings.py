@@ -13,7 +13,7 @@ from discovery_pages import SITE
 HERE = Path(__file__).resolve().parent / "intake"
 
 
-def browser_client(script):
+def _intake_client(script):
     # Use the complete facet columns. The production query shortcuts are
     # intentionally pinned to the previous counts and cannot include this batch.
     edits = [
@@ -66,6 +66,77 @@ def browser_client(script):
         (
             "const heading=active?(scope.guides?",
             "const heading=intake.collection(active)?(normalize(active)==='recovered sources'?'Recovered sources':'New sources'):active?(scope.guides?",
+        ),
+    ]
+    for old, new in edits:
+        script = substitute(script, old, new)
+    return script
+
+
+def browser_client(script, *, atlas=True):
+    script = _intake_client(script)
+    if not atlas:
+        return script
+    edits = [
+        (
+            "const readyPromise = firstSearch.load()",
+            (HERE.parent / "atlas_client.js").read_text()
+            + "\nconst readyPromise = firstSearch.load()",
+        ),
+        (
+            "const resources=!intake.collection(active)",
+            "const resources=!lookupCache.atlas&&!intake.collection(active)",
+        ),
+        # Start local keyword lookup only if the submitted search needs it.
+        # Reuse the router's existing wait, stale-response and focus handling.
+        (
+            "const first=route.has('view') || selected ? null : ensure(raw,route.has('literal'));",
+            "const first=null;",
+        ),
+        (
+            """  const wait=(!firstSearch.ranked.matches(topic,strict) && firstSearch.ranked.expand()) ||
+    (topic && !options.directMatch && firstSearch.ensure(topic,strict));""",
+            """  const wait=atlasSearch.begin(topic,strict,options) ||
+    (!options.atlas && topic && !options.directMatch && firstSearch.ensure(topic,strict));""",
+        ),
+        (
+            "    status.textContent='Searching the catalog…';",
+            """    status.textContent='Searching the catalog…';
+    // The initial bootstrap also hides its loader when readyPromise settles.
+    readyPromise.then(()=>{if(ticket===routeVersion)status.hidden=false;});""",
+        ),
+        (
+            "  if(lookupCache?.key!==key) {",
+            """  if(options.atlas){
+    const atlas=options.atlas;
+    current={...prepare(topic),query:normalize(topic),ids:atlas.s};
+    lookupCache={atlas,ids:atlas.d};
+  }else if(lookupCache?.key!==key) {""",
+        ),
+        (
+            "    content=groups.map(k=>groupMarkup(k,preview)).join('');",
+            """    if(lookupCache.atlas?.first==='d')groups.reverse();
+    content=groups.map(k=>groupMarkup(k,preview)).join('');""",
+        ),
+        (
+            "  const status=sourceNote+failure+comparison+weather+resources;",
+            """  const status=lookupCache.atlas?sourceNote+atlasSearch.notice(lookupCache.atlas):
+    sourceNote+failure+comparison+weather+resources;""",
+        ),
+        (
+            "  if(active){\n    if(scope.literal)parts.push('This search uses your terms as typed.');",
+            """  if(lookupCache?.atlas){
+    parts.push('Atlas ranks up to 100 matches by relevance. Filters apply to those results.');
+  }else if(active){
+    if(scope.literal)parts.push('This search uses your terms as typed.');""",
+        ),
+        (
+            "Keyword search runs in your browser. Exact Common Indices dataset IDs are checked against our catalog.",
+            "Submitted searches go to Common Indices. Suggestions are generated in your browser.",
+        ),
+        (
+            "Keyword search runs in your browser. The Korean public register",
+            "Common Indices handles submitted searches. The Korean public register",
         ),
     ]
     for old, new in edits:
@@ -134,9 +205,13 @@ def publish_listings(site):
     doc = home.read_text()
     match = re.search(r'data-search="/(records/ui/search-[0-9a-f]+[.]js)"', doc)
     previous = match[1]
-    code = browser_client((site / previous).read_text()).encode()
-    asset = "records/ui/search-" + hashlib.sha256(code).hexdigest()[:20] + ".js"
-    (site / asset).write_bytes(code)
+    # An idle homepage opened before this deployment still needs the
+    # previous content-addressed script when the visitor starts searching.
+    source = (site / previous).read_text()
+    for atlas in (False, True):
+        code = browser_client(source, atlas=atlas).encode()
+        asset = "records/ui/search-" + hashlib.sha256(code).hexdigest()[:20] + ".js"
+        (site / asset).write_bytes(code)
     if doc.count("/" + previous) != 2:
         raise ValueError("Unexpected homepage asset references")
     doc = doc.replace("/" + previous, "/" + asset)

@@ -80,7 +80,7 @@ class MCPObservationTests(unittest.TestCase):
 
     def test_legacy_results_and_guidance(self):
         row = {"kind": "api", "id": RECORD, "title": PRIVATE}
-        with patch("catalog_search.search", return_value={"items": [row]}):
+        with patch("catalog_atlas.search", return_value={"items": [row]}):
             self.request(tool("search_catalog", q=PRIVATE))
         with patch("api.catalog.store") as store, patch("catalog_guidance.entry", return_value=row):
             self.request(tool("get_guidance", id=RECORD, record_type="api"))
@@ -99,7 +99,7 @@ class MCPObservationTests(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertEqual(json.loads(body)["result"]["resultType"], "complete")
             self.assertEqual(self.event["outcome"], "empty")
-        with patch("catalog_search.search", return_value={"items": [], "total": 12}):
+        with patch("catalog_atlas.search", return_value={"items": [], "total": 12}):
             self.request(tool("search_catalog", q=PRIVATE))
             self.assertEqual(self.event["outcome"], "empty")
         self.assertEqual(self.observe.call_args_list, [call(KEY, "search_catalog", "empty", [])] * 2)

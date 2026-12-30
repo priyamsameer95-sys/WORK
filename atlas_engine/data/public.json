@@ -1,0 +1,690 @@
+[
+  {
+    "kind": "api",
+    "id": "public-dk-001",
+    "ref": "DK-001",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-dk-002",
+    "ref": "DK-002",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-dk-003",
+    "ref": "DK-003",
+    "aliases": [
+      "Uddannelsesstatistik API",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0121",
+    "ref": "DK-004",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-dk-006-1",
+    "ref": "DK-006",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-dk-006-2",
+    "ref": "DK-006",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0119",
+    "ref": "DK-007",
+    "aliases": [
+      "DMI",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-dk-008",
+    "ref": "DK-008",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0089",
+    "ref": "EU-001",
+    "aliases": [
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0158",
+    "ref": "EU-001",
+    "aliases": [
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-001",
+    "ref": "FI-001",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-003",
+    "ref": "FI-003",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-004",
+    "ref": "FI-004",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-005",
+    "ref": "FI-005",
+    "aliases": [
+      "Finna",
+      "Finna Open REST API",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-006",
+    "ref": "FI-006",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0166",
+    "ref": "FI-007",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-008-1",
+    "ref": "FI-008",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-008-2",
+    "ref": "FI-008",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0164",
+    "ref": "FI-009",
+    "aliases": [
+      "FMI Weather",
+      "Finnish weather",
+      "FMI Open Data WFS / REST",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-010",
+    "ref": "FI-010",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0064",
+    "ref": "IN-001",
+    "aliases": [
+      "OGD India",
+      "data.gov.in",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0084",
+    "ref": "IN-002",
+    "aliases": [
+      "API Setu",
+      "APISetu",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0073",
+    "ref": "IN-003",
+    "aliases": [
+      "MoSPI",
+      "esankhyiki",
+      "eSankhyiki Official API + `mospi-esankhyiki` Python SDK",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "community-6",
+    "ref": "IN-005",
+    "aliases": [
+      "ONDC",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "in-ondc-mobility",
+    "ref": "IN-005",
+    "aliases": [
+      "ONDC",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "in-ondc-finance",
+    "ref": "IN-005",
+    "aliases": [
+      "ONDC",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "community-1096",
+    "ref": "IN-007",
+    "aliases": [
+      "IFSC",
+      "Razorpay IFSC",
+      "Razorpay IFSC Open API & Dataset",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "dataset",
+    "id": "35463779c8f60fe6b52f9930",
+    "ref": "IN-008",
+    "aliases": [
+      "AMFI",
+      "NAV",
+      "AMFI Daily Mutual Fund NAV Text Feed",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0034",
+    "ref": "IN-009",
+    "aliases": [
+      "AGMARKNET",
+      "mandi",
+      "मंडी",
+      "Daily Mandi Agricultural Commodity Prices",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0038",
+    "ref": "IN-010",
+    "aliases": [
+      "MCA",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-in-010-2",
+    "ref": "IN-010",
+    "aliases": [
+      "LEI",
+      "GLEIF",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0083",
+    "ref": "IN-017",
+    "aliases": [
+      "IMD",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0057",
+    "ref": "IN-018",
+    "aliases": [
+      "CPCB",
+      "AQI",
+      "air quality in India",
+      "air pollution readings",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-in-019",
+    "ref": "IN-019",
+    "aliases": [
+      "ISRO",
+      "Bhoonidhi",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "community-2473",
+    "ref": "IN-021",
+    "aliases": [
+      "pincode",
+      "PIN Code",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0036",
+    "ref": "IN-021",
+    "aliases": [
+      "pincode",
+      "PIN Code",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0046",
+    "ref": "IN-022",
+    "aliases": [
+      "LGD",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0077",
+    "ref": "IN-023",
+    "aliases": [
+      "census india",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0003",
+    "ref": "IN-024",
+    "aliases": [
+      "MoSPI",
+      "AISHE",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0028",
+    "ref": "IN-024",
+    "aliases": [
+      "MoSPI",
+      "UDISE",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "dataset",
+    "id": "d15d6335d05274f5d448ac35",
+    "ref": "IN-025",
+    "aliases": [
+      "Delhi GTFS",
+      "Delhi bus",
+      "GTFS",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "dataset",
+    "id": "a9af37519c67e6c5f07f501f",
+    "ref": "IN-027",
+    "aliases": [
+      "Lok Dhaba",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "dataset",
+    "id": "87f6da892f76da4a224fae90",
+    "ref": "IN-030",
+    "aliases": [
+      "TCPD IAS",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "dataset",
+    "id": "cecf92287784ae6cef522308",
+    "ref": "IN-032",
+    "aliases": [
+      "Indian court judgments",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "dataset",
+    "id": "da9c08f7b37e3c6928f4ae08",
+    "ref": "IN-032",
+    "aliases": [
+      "Indian court judgments",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-in-034",
+    "ref": "IN-034",
+    "aliases": [
+      "India budget",
+      "Union budget",
+      "Indian Data Project",
+      "public sources"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-no-001",
+    "ref": "NO-001",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-no-002",
+    "ref": "NO-002",
+    "aliases": [
+      "NVA / Cristin Public API",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-no-003",
+    "ref": "NO-003",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "world-v3-b00f1b9bf19e74",
+    "ref": "NO-004",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-no-005-1",
+    "ref": "NO-005",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-no-005-2",
+    "ref": "NO-005",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0221",
+    "ref": "NO-006",
+    "aliases": [
+      "SSB",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0216",
+    "ref": "NO-007",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0319",
+    "ref": "SE-001",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-002",
+    "ref": "SE-002",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-003",
+    "ref": "SE-003",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-004",
+    "ref": "SE-004",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-005",
+    "ref": "SE-005",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-006-1",
+    "ref": "SE-006",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-006-2",
+    "ref": "SE-006",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-007",
+    "ref": "SE-007",
+    "aliases": [
+      "Researchdata.se OAI-PMH & Filtered RSS",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-008",
+    "ref": "SE-008",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "api-0255",
+    "ref": "SE-009",
+    "aliases": [
+      "SCB",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-010-1",
+    "ref": "SE-010",
+    "aliases": [
+      "JobTech",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-010-2",
+    "ref": "SE-010",
+    "aliases": [
+      "JobTech",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-se-011",
+    "ref": "SE-011",
+    "aliases": [
+      "SMHI forecast",
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  },
+  {
+    "kind": "api",
+    "id": "public-fi-002",
+    "ref": "FI-002",
+    "aliases": [
+      "public sources",
+      "Nordic",
+      "Nordics"
+    ]
+  }
+]

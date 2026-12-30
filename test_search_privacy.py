@@ -26,7 +26,7 @@ class SearchPrivacyTests(unittest.TestCase):
             self.assertNotIn('CDN-Cache-Control', headers)
         class Store:
             read_asset = record = record_at = lambda *args: None
-        with patch('catalog_search.search', return_value={'items': []}):
+        with patch('catalog_atlas.search', return_value={'items': []}):
             status, headers, body = dispatch(Store(), '/api/v2/search', 'q='+marker)
             self.assertEqual(headers['Cache-Control'], 'no-store')
 

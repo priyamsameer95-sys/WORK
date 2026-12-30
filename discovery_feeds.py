@@ -340,6 +340,9 @@ def openapi(records):
     paths["/api/v1/search"] = agent_spec["paths"]["/api/v1/search"]
     add("/api/v2/search","searchCatalog","Search the complete catalog with facet filters and cursor pagination")
     query=paths["/api/v2/search"]["get"]
+    agent_response = agent_spec["paths"]["/api/v2/search"]["get"]["responses"]["200"]
+    query["responses"]["200"]["description"] = agent_response["description"]
+    shared = agent_response["content"]["application/json"]["schema"]["properties"]
     query["parameters"]=[
         {"name":name,"in":"query","schema":schema,"example":example_value}
         for name,schema,example_value in (
@@ -357,9 +360,9 @@ def openapi(records):
                                "description":"The nextCursor from the previous response with the same search and filters."})
     query["responses"]["200"]["content"]["application/json"]["schema"]={
         "type":"object","required":["items","total","counts","nextCursor","release","limit"],
-        "properties":{"items":{"type":"array","items":{"type":"object",
+        "properties":{**shared,"items":{"type":"array","items":{"type":"object",
             "required":["kind","id","position","title","canonicalUrl","metadataUrl"],
-            "properties":{"kind":{"enum":["api","dataset"]},"id":{"type":"string"},
+            "properties":{**shared["items"]["items"]["properties"],"kind":{"enum":["api","dataset"]},"id":{"type":"string"},
                 "position":{"type":"integer","minimum":0},"title":{"type":"string"},
                 "canonicalUrl":{"type":"string","format":"uri"},"metadataUrl":{"type":"string","format":"uri"}}}},
             "total":{"type":"integer","minimum":0},

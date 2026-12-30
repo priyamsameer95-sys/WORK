@@ -289,4 +289,14 @@ def write_site():
 
 
 if __name__=="__main__":
-    write_site()
+    if os.getenv("VERCEL") == "1" or os.getenv("BUILD_ATLAS") == "1":
+        import sys
+        # Fail fast on unavailable dependencies before rebuilding a million listings.
+        python = ROOT / ".venv/bin/python"
+        command = [str(python) if python.is_file() else sys.executable, "-B", "-u", "build_atlas.py"]
+        with TemporaryDirectory(prefix="atlas-models-") as models:
+            subprocess.run([*command, "--prepare", models], cwd=ROOT, check=True)
+            write_site()
+            subprocess.run([*command, "--build", models], cwd=ROOT, check=True)
+    else:
+        write_site()

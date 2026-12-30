@@ -104,7 +104,10 @@ class HostedBrowser(unittest.TestCase):
             self.assertTrue(url)
             self.assertNotIn(url, self.files)
         self.assertNotIn("/datasets.js", self.files)
-        self.assertNotIn("/api/v2/search", self.files)
+        if self.page.evaluate("scope.literal"):
+            self.assertNotIn("/api/v2/search", self.files)
+        else:
+            self.assertIn("/api/v2/search", self.files)
         self.assertEqual(self.errors, [])
         self.assertEqual(self.page.evaluate("window.observed"), [])
         self.assertEqual(self.page.locator('#results [data-act^="retryRow:"]').count(), 0)
@@ -140,6 +143,7 @@ class HostedBrowser(unittest.TestCase):
         self.page.wait_for_load_state("load")
         self.assertFalse(any(p.startswith("/records/lookup/") or p.startswith("/records/start/") for p in self.files))
         self.page.locator("#q").fill("weather")
+        self.assertNotIn("/api/v2/search", self.files)
         self.page.locator("#searchForm").evaluate("form => form.requestSubmit()")
         self.results()
         self.assert_small()

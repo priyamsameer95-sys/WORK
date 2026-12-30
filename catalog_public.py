@@ -4,10 +4,11 @@ from functools import lru_cache
 import re
 from urllib.parse import parse_qsl, quote, urlencode
 
+from catalog_atlas import PUBLIC_FIELDS, search
 from catalog_facts import compact, facts
 from catalog_guidance import SITE, acceptable, citation_evidence, clean_source, explain
 from catalog_records import VALID_ID, _related_topics
-from catalog_search import MAX_QUERY_BYTES, SearchError, search
+from catalog_search import MAX_QUERY_BYTES, SearchError
 
 DEFAULT_LIMIT = 10
 KINDS = ("dataset", "api")
@@ -66,7 +67,7 @@ def _search(store, query, kind, limit):
                for item in page["items"]]
     return {"query": query, "type": kind, "limit": limit, "count": len(results),
             "total": page["total"], "url": SITE + "/#q=" + quote(query, safe=""),
-            "results": results}
+            "results": results, **{key: page[key] for key in PUBLIC_FIELDS if key in page}}
 
 
 @lru_cache(maxsize=1)

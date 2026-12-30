@@ -1,4 +1,5 @@
 """Shared production and localhost HTTP behavior for the public catalog."""
+from functools import lru_cache
 from http import HTTPStatus
 from os import getenv
 from pathlib import Path
@@ -10,11 +11,25 @@ from catalog_records import browse_page, public_html
 from catalog_pack import open_catalog
 from ci_analytics import instrument
 from discovery_pages import as_json
+from source_citations import apply_correction, load_corrections
 
 PAGE = re.compile(r"/record/(api|dataset)/([^/]+)")
 METADATA = re.compile(r"/api/v2/records/(api|dataset)/([^/]+)")
 BROWSE = re.compile(r"/browse/(api|dataset)/([1-9][0-9]{0,7})")
 STALE_CACHE = "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800"
+
+
+@lru_cache(maxsize=1)
+def _corrections():
+    return load_corrections()
+
+
+def _reviewed(row):
+    # A published pack may predate a reviewed source correction. Use the
+    # same canonical-URL check as the feed builder and Atlas on both lookups.
+    if row and f'{row["kind"]}:{row["id"]}' in _corrections():
+        return apply_correction(row, _corrections().copy())
+    return row
 
 
 class LazyCatalog:
@@ -35,10 +50,10 @@ class LazyCatalog:
         return self._catalog().manifest()
 
     def record(self, kind, identity):
-        return self._catalog().record(kind, identity)
+        return _reviewed(self._catalog().record(kind, identity))
 
     def record_at(self, ordinal):
-        return self._catalog().record_at(ordinal)
+        return _reviewed(self._catalog().record_at(ordinal))
 
     def ordinal(self, kind, identity):
         return self._catalog().ordinal(kind, identity)
@@ -184,7 +199,8 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
                 return send_json(exc.status, {"error": str(exc)})
             return send_json(200, data, "no-store")
         if path == "/api/v2/search":
-            from catalog_search import SearchError, search
+            from catalog_atlas import search
+            from catalog_search import SearchError
             try:
                 result = search(query,catalog.read_asset,resolve=catalog.record,
                                 resolve_ordinal=getattr(catalog, 'record_at', None),

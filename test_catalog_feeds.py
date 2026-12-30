@@ -131,7 +131,11 @@ class FeedTests(unittest.TestCase):
                 self.assertEqual(status, 200)
                 page = json.loads(body)
                 schema = operation["responses"]["200"]["content"]["application/json"]["schema"]
-                self.assertEqual(set(page), set(schema["required"]))
+                self.assertTrue(set(schema["required"]) <= page.keys() <= schema["properties"].keys())
+                if "ranking" in page:
+                    self.assertEqual(page["ranking"], "atlas")
+                    self.assertLessEqual(page["total"], 100)
+                    self.assertIn(page["answer"]["status"], ("listing", "partial", "abstain"))
                 self.assertEqual(page["query"], args["q"])
                 self.assertEqual(page["count"], len(page["results"]))
                 self.assertLessEqual(page["count"], args["limit"])

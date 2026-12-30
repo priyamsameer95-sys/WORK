@@ -16,6 +16,10 @@ Add a remote HTTP MCP server at `https://commonindices.com/api/mcp`. Use a serve
 
 Call `search_catalog` with `{"query":"weather","type":"all","limit":5}`. For a returned id, call `get_dataset_details` or `get_api_details` with `slug_or_id`. Search queries are not retained in the application query-result cache.
 
+When `ranking` is `atlas`, `total` counts up to 100 ranked matches across all pages. Read `notes` and `answer.status` before selecting a source. A `listing` describes the leading catalog entry. A `partial` answer identifies unconfirmed requirements. An `abstain` answer has no reliable matches or citations. These answers describe sources without fetching live observations. The `ranker`, `semantic_enabled` and `contextual_enabled` fields identify the ranking version and enabled models.
+
+If Atlas is unavailable when you start a search, standard catalog search returns its usual fields and counts all matching records. Continue with the same query and filters. If a ranking change invalidates your cursor, restart without it. After a temporary failure, retry the same cursor or restart the search.
+
 Older clients can call `search_catalog` with `{"q":"groundwater","country":"India","kind":"api","limit":5}`, then `get_guidance` with `{"kind":"api","id":"water-001"}` if that ID is present. Use the same filters when passing the next cursor. For a transport and data smoke test on a built checkout, run `python3 -B -c 'from verify_agents import verify; verify("catalog_runtime/catalog.pack")'`.
 
 ## Optional verification for recurring work

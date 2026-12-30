@@ -20,7 +20,7 @@
         ],
         "responses": {
           "200": {
-            "description":"Ranked catalog results. Count is the number returned and total is the number of matches.",
+            "description":"Count is the number returned. For Atlas, total counts up to 100 ranked matches. Standard search counts every matching record.",
             "content":{"application/json":{"schema":{
               "type":"object",
               "required":["query","type","limit","count","total","url","results"],
@@ -31,6 +31,18 @@
                 "count":{"type":"integer","minimum":0,"maximum":25},
                 "total":{"type":"integer","minimum":0},
                 "url":{"type":"string","format":"uri","description":"Common Indices search page."},
+                "ranking":{"type":"string","enum":["atlas"]},
+                "ranker":{"type":"string","description":"Atlas ranking version."},
+                "semantic_enabled":{"type":"boolean"},
+                "contextual_enabled":{"type":"boolean"},
+                "notes":{"type":"array","items":{"type":"string"}},
+                "answer":{"type":"object","required":["status","text","citations"],
+                  "description":"The leading source for the query. Partial means some requirements remain unconfirmed. Abstain means no reliable match. No live observations are fetched.",
+                  "properties":{
+                    "status":{"type":"string","enum":["listing","partial","abstain"]},
+                    "text":{"type":"string"},
+                    "citations":{"type":"array","items":{"type":"string","format":"uri"}}
+                  }},
                 "results":{"type":"array","maxItems":25,"items":{
                   "type":"object","required":["id","type","title","summary","url"],
                   "properties":{
@@ -84,12 +96,24 @@
         ],
         "responses": {
           "200": {
-            "description":"Ranked catalogue matches, possibly empty.",
+            "description":"For Atlas, total and counts describe up to 100 ranked matches across all pages. Standard search and browse count all matching records. Continue with nextCursor until null.",
             "content":{"application/json":{"schema":{
               "type":"object",
               "required":["items","total","nextCursor"],
               "properties":{
                 "total":{"type":"integer","minimum":0},
+                "ranking":{"type":"string","enum":["atlas"]},
+                "ranker":{"type":"string","description":"Atlas ranking version."},
+                "semantic_enabled":{"type":"boolean"},
+                "contextual_enabled":{"type":"boolean"},
+                "notes":{"type":"array","items":{"type":"string"}},
+                "answer":{"type":"object","required":["status","text","citations"],
+                  "description":"The leading source for the query. Partial means some requirements remain unconfirmed. Abstain means no reliable match. No live observations are fetched.",
+                  "properties":{
+                    "status":{"type":"string","enum":["listing","partial","abstain"]},
+                    "text":{"type":"string"},
+                    "citations":{"type":"array","items":{"type":"string","format":"uri"}}
+                  }},
                 "items":{"type":"array","items":{
                   "type":"object","required":["kind","id","title","canonicalUrl"],
                   "properties":{
@@ -97,6 +121,11 @@
                     "id":{"type":"string"},"title":{"type":"string"},
                     "provider":{"type":"string"},"access":{"type":"string"},
                     "canonicalUrl":{"type":"string","format":"uri"},
+                    "position":{"type":"integer","minimum":0,"description":"Interactive position in this release. Use kind and id for lookups."},
+                    "source_url":{"type":"string","format":"uri"},
+                    "matchStatus":{"type":"string","enum":["listing","partial"]},
+                    "scopeNote":{"type":"string"},
+                    "unconfirmed":{"type":"array","items":{"type":"string"}},
                     "license":{"type":"string"},"license_url":{"type":"string","format":"uri"},
                     "reuse_status":{"type":"string"},"coverage_start":{"type":"string"},
                     "coverage_end":{"type":"string"},"coverage_source_url":{"type":"string","format":"uri"},
