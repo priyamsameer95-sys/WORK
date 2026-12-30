@@ -9,9 +9,9 @@
   "outputDirectory": "dist",
   "functions": {
     "api/catalog.py": {
-      "excludeFiles": "{dist/**,.vercel/cache/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/{guidance,sitemap}.sqlite*,catalog_runtime/scale-run.json,contributions/**}",
+      "excludeFiles": "{dist/**,.vercel/cache/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/{guidance.sqlite*,sitemap.sqlite*,scale-run.json},contributions/**}",
       "maxDuration": 30,
-      "includeFiles": "{catalog_runtime/{catalog.pack,related.json,reviewed.json,index.sqlite,atlas.sqlite,atlas-ready.json,semantic/**,rerank/**},atlas_engine/**,atlas_runtime.py,catalog_atlas.py,source_citations_snapshot.json,source_health_snapshot.json,source_coverage_snapshot.json}"
+      "includeFiles": "{catalog_runtime/{catalog.pack,related.json,reviewed.json,index.sqlite,atlas.sqlite,atlas-ready.json,semantic/**,rerank/**},atlas_engine/**,atlas_runtime.py,catalog_atlas.py,source_{citations,health,coverage}_snapshot.json}"
     },
     "api/auth.mjs": {
       "maxDuration": 20,
