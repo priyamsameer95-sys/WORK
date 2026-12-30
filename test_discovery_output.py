@@ -261,7 +261,7 @@ class PublishedDiscovery(unittest.TestCase):
                 if dest.hostname != "commonindices.com":
                     continue
                 self.assertEqual(dest.scheme, "https", (url, href))
-                if dest.path in PUBLIC_CONTRIBUTION_ROUTES:
+                if dest.path in PUBLIC_CONTRIBUTION_ROUTES or dest.path == "/agents/verify":
                     self.assertTrue(any(re.fullmatch(rule["source"].replace(":path(", "("), dest.path)
                                         for rule in RULES if rule["destination"].startswith("/api/contribute?")))
                     continue
