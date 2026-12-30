@@ -126,12 +126,19 @@ class FeedTests(unittest.TestCase):
                     path=path.replace("{"+field["name"]+"}",str(field["example"]))
             if path == "/api/v1/search":
                 operation = operations["get"]
-                args = {field["name"]: field["example"] for field in operation["parameters"]}
+                args = {field["name"]: field["example"] for field in operation["parameters"]
+                        if field["name"] in {"q", "type", "limit", "country"}}
                 status, _, body = dispatch(catalog, path, urlencode(args))
                 self.assertEqual(status, 200)
                 page = json.loads(body)
                 schema = operation["responses"]["200"]["content"]["application/json"]["schema"]
-                self.assertEqual(set(page), set(schema["required"]))
+                self.assertTrue(set(schema["required"]) <= page.keys() <= schema["properties"].keys())
+                if page.get("nextCursor"):
+                    status, _, following = dispatch(catalog, path, urlencode(dict(args, cursor=page["nextCursor"])))
+                    self.assertEqual(status, 200)
+                    self.assertTrue(json.loads(following)["results"])
+                    self.assertTrue({r["id"] for r in page["results"]}.isdisjoint(
+                        r["id"] for r in json.loads(following)["results"]))
                 self.assertEqual(page["query"], args["q"])
                 self.assertEqual(page["count"], len(page["results"]))
                 self.assertLessEqual(page["count"], args["limit"])

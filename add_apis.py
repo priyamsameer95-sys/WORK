@@ -25,6 +25,9 @@ LINKS = {"source", "docs", "endpoint", "evidence"}
 ACCESS = ("No API key required", "API key required", "Account required", "Open access", "Keyless index")
 COLUMNS = "id kind title country provider topic docs endpoint checked scope visual use_1 use_2".split()
 ARCHIVE, LISTINGS, REPORT = "intake/catalog.json.gz", "intake/listings.csv", "report.json"
+# Release 56bbf530. Keep all previously approved intake records in their original order.
+BASE_APIS, BASE_DATASETS, BASE_INTAKE = 13099, 1012613, 1618
+BASE_DIGEST = "d2de9eed97f0a9c104c80069ffca944721d6eab22a9935c74d636d9eee4509e8"
 
 
 def _unique(pairs):
@@ -165,6 +168,30 @@ def _listings(records):
     return output.getvalue().encode()
 
 
+def approved_ids(records, report):
+    """Check the original archive and reconstruct every subsequent operation."""
+    base = json.dumps(records[:BASE_INTAKE], sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    if hashlib.sha256(base.encode()).hexdigest() != BASE_DIGEST:
+        raise ValueError("Existing intake records changed or moved")
+    ids = []
+    for record in records[BASE_INTAKE:]:
+        raw = {key: record.get(key) for key in FIELDS}
+        raw.update(reviewed="yes", scope="docs" if record.get("scope") == DOCS_ONLY else "tested",
+                   evidence=record["evidence"][0]["url"])
+        if _record(raw, report["topics"]) != record:
+            raise ValueError("Invalid appended API or inconsistent review evidence")
+        ids.append(record["id"])
+    if (len(set(ids)) != len(ids) or report["apis"] != BASE_APIS + len(ids)
+            or report["datasets"] != BASE_DATASETS):
+        raise ValueError("Unexpected appended API IDs or release totals")
+    return ids
+
+
+def release_additions(root=ROOT):
+    return approved_ids(json.loads(gzip.decompress((root / ARCHIVE).read_bytes())),
+                        json.loads((root / REPORT).read_bytes()))
+
+
 def _replace(root, stage, originals):
     # The fixed backup directory also excludes concurrent applies. Leave it in
     # place on interrupted recovery so a human can restore the previous release.
@@ -226,6 +253,7 @@ def run(path, *, apply=False, root=ROOT):
     if errors:
         raise ValueError("\n".join(errors))
     updated = dict(report, apis=report["apis"] + len(added))
+    approved_ids(records, updated)
     # Keep hand-formatted historical counts and the priorCatalog offsets unchanged.
     report_bytes = re.sub(rb'("apis"\s*:\s*)\d+', lambda m: m[1] + str(updated["apis"]).encode(),
                           originals[REPORT], count=1)

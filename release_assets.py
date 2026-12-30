@@ -12,9 +12,12 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 
-from sitemap_dates import LEDGER, normalized_maps
+from sitemap_dates import LEDGER
+from add_apis import BASE_APIS, BASE_DATASETS, release_additions
+from intake_sitemaps import normalized_intake_maps
 
 PREVIOUS = "v2-18d546cff24814c56ad715ed"
 CURRENT = "v2-d213b9a719f462d3dd489759"
@@ -58,7 +61,8 @@ def verify_discovery_files(dist):
                 raise ValueError("Unexpected robots.txt rules")
             fingerprint = bytes.fromhex(OLD_ROBOTS)
         digest.update(path.name.encode() + b"\0" + fingerprint)
-    for name, raw in normalized_maps(dist, dist.parent / "catalog_runtime" / LEDGER):
+    additions = release_additions()
+    for name, raw in normalized_intake_maps(dist, dist.parent / "catalog_runtime" / LEDGER, additions):
         digest.update(name.encode() + b"\0" + sha256(raw).digest())
     if digest.hexdigest() != DISCOVERY_TREE:
         raise ValueError("Sitemaps, robots or Google verification differ from the approved catalog")
@@ -126,6 +130,18 @@ def _historical_header(raw):
     return raw
 
 
+def _approved_search(manifest, additions):
+    """Allow only an exact historic edition or its verified API-only extension."""
+    version = f'v{manifest["version"]}-{manifest["release"]}'
+    if (manifest.get("api"), manifest.get("dataset")) != (BASE_APIS + len(additions), BASE_DATASETS):
+        return False
+    if not additions:
+        return version == EXPANDED
+    return (manifest["version"] == 2 and version != EXPANDED
+            and re.fullmatch(r"v2-[0-9a-f]{24}", version) is not None
+            and manifest.get("baselineRelease") == EXPANDED[3:])
+
+
 def restore_assets(dist: Path):
     """Write the retired URLs in a fresh staging directory. Fail before the swap."""
     search = dist / "catalog/search"
@@ -133,8 +149,7 @@ def restore_assets(dist: Path):
     version = f'v{manifest["version"]}-{manifest["release"]}'
     if version != CURRENT:
         # The augmented release emits and validates CURRENT separately.
-        if (version != EXPANDED or not (search / CURRENT).is_dir()
-                or (manifest.get("api"), manifest.get("dataset")) != (13099, 1012613)):
+        if not (search / CURRENT).is_dir() or not _approved_search(manifest, release_additions()):
             raise ValueError("Unexpected search version for legacy asset restoration")
     ui = dist / "records/ui"
     current_path = ui / f"search-{NEW_JS[:20]}.js"

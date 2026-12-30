@@ -9,6 +9,7 @@ from pathlib import Path
 from catalog_records import LocatorBuilder, PART_SIZES, metadata_path, part_asset
 from catalog_search import SearchIndexBuilder, MANIFEST as SEARCH_MANIFEST, CORRECTED_RELEASE
 from serve_extra import publication_rows, EXTRA_PROPERTIES
+from add_apis import BASE_APIS
 from discovery_apis import indexable, iter_apis
 from discovery_datasets import choose_featured, iter_datasets
 from discovery_pages import DIRECTORY, SITE, SOURCES, as_json, stable_key
@@ -91,7 +92,7 @@ def feeds(catalog, expected, *, selected_apis=None):
     # Preserve both immutable search releases. Apply editorial corrections to
     # the record feeds used by pages, REST and MCP after building the indexes.
     legacy=SearchIndexBuilder()
-    search=SearchIndexBuilder()
+    search=SearchIndexBuilder(baseline_apis=BASE_APIS)
     corrections=load_corrections()
     paths: dict[str, list[str]] = {"apis":[],"datasets":[]}
     records=[]

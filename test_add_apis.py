@@ -11,10 +11,11 @@ import unittest
 from unittest.mock import patch
 
 import add_apis
+import release_assets
 from discovery_feeds import describe, public
 from serve_extra import publication_rows
-from test_catalog_search import build
-from catalog_search import search
+from test_catalog_search import build, fixture
+from catalog_search import search, SearchIndexBuilder, MANIFEST
 
 
 def candidate(**overrides):
@@ -68,6 +69,7 @@ class ApiImportTests(unittest.TestCase):
         self.assertEqual(self.original, self.snapshot())
         self.assertEqual(ids, add_apis.run(self.batch(*rows), apply=True, root=self.root))
         applied = self.snapshot()
+        self.assertEqual(add_apis.release_additions(self.root), ids)
         old = json.loads(self.original[add_apis.REPORT])
         report = json.loads(applied[add_apis.REPORT])
         self.assertEqual(report, dict(old, apis=old["apis"] + 3))
@@ -87,6 +89,38 @@ class ApiImportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate endpoint"):
             add_apis.run(batch, apply=True, root=self.root)
         self.assertEqual(self.snapshot(), applied)
+
+    def test_existing_records_cannot_change_during_append(self):
+        archive = self.root / add_apis.ARCHIVE
+        original = json.loads(gzip.decompress(archive.read_bytes()))
+        original[0]["title"] += " changed"
+        archive.write_bytes(gzip.compress(json.dumps(original).encode()))
+        with self.assertRaisesRegex(ValueError, "changed or moved"):
+            add_apis.release_additions(self.root)
+
+    def test_search_build_retains_legacy_fingerprint_after_api_insert(self):
+        source = fixture()
+        prior = json.loads(build(source)[MANIFEST])
+        self.assertNotIn("baselineRelease", prior)
+        extra = dict(source[0], id="ci-new", title="New API")
+        def extended(rows):
+            builder = SearchIndexBuilder(baseline_apis=prior["api"])
+            for row in rows:
+                builder.add(row)
+            return json.loads(dict(builder.assets())[MANIFEST])
+        rows = [*source[:2], extra, *source[2:]]
+        current = extended(rows)
+        self.assertNotEqual(current["release"], prior["release"])
+        self.assertEqual(current["baselineRelease"], prior["release"])
+        with patch.multiple(release_assets, BASE_APIS=prior["api"], BASE_DATASETS=prior["dataset"],
+                            EXPANDED="v2-" + prior["release"]):
+            self.assertTrue(release_assets._approved_search(prior, []))
+            self.assertTrue(release_assets._approved_search(current, ["ci-new"]))
+            self.assertFalse(release_assets._approved_search(current, []))
+            for index in (0, -1):
+                changed = list(rows)
+                changed[index] = dict(changed[index], title="Changed")
+                self.assertFalse(release_assets._approved_search(extended(changed), ["ci-new"]))
 
     def test_bad_batch_including_core_and_intake_duplicates_leaves_release_intact(self):
         rows = json.loads(gzip.decompress(self.original[add_apis.ARCHIVE]))

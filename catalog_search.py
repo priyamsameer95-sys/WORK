@@ -179,8 +179,10 @@ def _bucket(key):
 class SearchIndexBuilder:
     """Add all API rows before dataset rows. Consume assets once after the last row."""
 
-    def __init__(self):
+    def __init__(self, *, baseline_apis=None):
         self.counts = {"api": 0, "dataset": 0}
+        self._baseline_apis = baseline_apis
+        self._baseline_digest = None
         self._rows = []
         self._blocks = 0
         self._postings = defaultdict(lambda: array("I"))
@@ -199,7 +201,14 @@ class SearchIndexBuilder:
         keys = _index_keys(row)
         for key in keys:
             self._postings[key].append(position)
-        self._digest.update(_json((kind, summary, keys)))
+        encoded = _json((kind, summary, keys))
+        # Check the prior release without building a third copy of the index.
+        # Appended APIs precede all datasets in the packed release.
+        if kind == "api" and self.counts["api"] == self._baseline_apis:
+            self._baseline_digest = self._digest.copy()
+        if kind == "dataset" and self._baseline_digest is not None:
+            self._baseline_digest.update(encoded)
+        self._digest.update(encoded)
         self.counts[kind] += 1
         self._rows.append(summary)
         if len(self._rows) == ROW_BLOCK:
@@ -240,6 +249,8 @@ class SearchIndexBuilder:
                 "version": VERSION, "release": release, "api": self.counts["api"],
                 "dataset": self.counts["dataset"], "termBuckets": sorted(buckets),
                 "rowBlock": ROW_BLOCK,
+                **({"baselineRelease": self._baseline_digest.hexdigest()[:24]}
+                   if self._baseline_digest is not None else {}),
             })
         finally:
             self._directory.cleanup()
