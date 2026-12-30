@@ -226,7 +226,7 @@ def write_site():
             from ranked_search import publish_ranked
             publish_ranked(fresh, cache=cache / "ranked-search" if production else None)
             publish_delivery(fresh)
-        build_pack(fresh, fresh_runtime / "catalog.pack")
+        build_pack(fresh, fresh_runtime / "catalog.pack", block_rows=128, block_codec="gzip")
         if (fresh/"catalog/index.json").is_file():
             from catalog_records import build_related
             from catalog_facts import build_reviewed

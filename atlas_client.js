@@ -1,41 +1,33 @@
 // Only submitted searches reach the same-origin catalog. Suggestions, browse,
 // literal matching and the two local collections keep their existing engines.
 const atlasSearch=(()=>{
+  const local={mode:'same-origin',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer'};
   async function load(params,kind){
-    const hit={key:params.toString(),s:[],d:[],notes:[]};
-    const seen=new Set();
-    // Atlas ranks at most 100 rows. Keep both pages for the existing facet
-    // counts, tab previews, keyboard navigation and More buttons.
-    for(let page=0;page<2;page++){
-      const response=await fetch('/api/v2/search?'+params,{
-        mode:'same-origin',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',
-        signal:AbortSignal.timeout(5000)
-      });
-      if(!response.ok)throw Error('Search unavailable');
-      const data=await response.json();
-      if(data.ranking!=='atlas'||!Array.isArray(data.items)||data.items.length>50)
-        throw Error('Unexpected search response');
-      if(!page){
-        hit.answer=data.answer;
-        if(Array.isArray(data.notes))hit.notes=data.notes.filter(note=>typeof note==='string');
-        if(hit.answer?.status==='abstain')break;
-      }
-      for(const row of data.items){
-        const api=row.kind==='api', id=row.position, group=api?'s':'d';
-        // Catalog ordinals are different from the positions used by the UI.
-        // Reject a mismatched release instead of opening a different record.
-        if((!api&&row.kind!=='dataset')||(kind&&row.kind!==kind)||
-           typeof row.id!=='string'||!row.id||!Number.isInteger(id)||id<0||
-           (api?head[id]?.[0]!==row.id||hiddenAPIs.has(id):id>=stats.datasets||hiddenData.has(id))||
-           (intake.row(group,id)&&intake.row(group,id).id!==row.id)||seen.has(group+id))
-          throw Error('Search record mismatch');
-        seen.add(group+id);
-        hit.first ||= group;
-        hit[group].push(id);
-      }
-      if(!data.nextCursor)break;
-      if(page||typeof data.nextCursor!=='string')throw Error('Unexpected search cursor');
-      params.set('cursor',data.nextCursor);
+    // The bootstrap can start a request before this script has downloaded.
+    const response=await (globalThis.ciInstant?.(params) ?? fetch('/api/v2/instant?'+params,{
+      ...local,signal:AbortSignal.timeout(5000)
+    }));
+    if(!response.ok)throw Error('Search unavailable');
+    const data=await response.json();
+    if(data.ranking!=='atlas'||!Array.isArray(data.items)||data.items.length>100||
+       data.nextCursor||(data.total!=null&&data.total!==data.items.length))
+      throw Error('Unexpected search response');
+    const hit={key:params.toString(),s:[],d:[],rows:new Map(),answer:data.answer,
+      notes:Array.isArray(data.notes)?data.notes.filter(note=>typeof note==='string'):[]};
+    if(hit.answer?.status==='abstain')return hit;
+    for(const row of data.items){
+      const api=row.kind==='api',id=row.position,group=api?'s':'d';
+      // Catalog ordinals are different from the positions used by the UI.
+      // Reject a mismatched release instead of opening a different record.
+      const extra=intake.row(group,id);
+      if((!api&&row.kind!=='dataset')||(kind&&row.kind!==kind)||
+         typeof row.id!=='string'||!row.id||!Number.isInteger(id)||id<0||
+         (api?head[id]?.[0]!==row.id||hiddenAPIs.has(id):id>=stats.datasets||hiddenData.has(id))||
+         (extra&&extra.id!==row.id)||hit.rows.has(group+id))
+        throw Error('Search record mismatch');
+      hit.rows.set(group+id,{row});
+      hit.first ||= group;
+      hit[group].push(id);
     }
     return hit;
   }
@@ -43,14 +35,13 @@ const atlasSearch=(()=>{
     if(!topic||strict||options.directMatch||intake.collection(topic)||Object.hasOwn(options,'atlas'))return;
     const tab=options.patch?.tab??scope.tab;
     const kind=tab==='apis'?'api':tab==='datasets'?'dataset':'';
-    const params=new URLSearchParams({q:topic,limit:50});
+    const params=new URLSearchParams({q:topic});
     if(kind)params.set('kind',kind);
     if(lookupCache?.atlas?.key===params.toString()){
       options.atlas=lookupCache.atlas;
       return;
     }
-    // The search router already discards a stale wait when a visitor edits
-    // the query or navigates away. Keep replies on that route's own options.
+    // The search router discards stale replies after edits and navigation.
     return load(params,kind).then(hit=>{options.atlas=hit;},()=>{options.atlas=null;});
   }
   function notice(hit){
@@ -59,5 +50,59 @@ const atlasSearch=(()=>{
     if(hit.answer?.status==='abstain'&&typeof hit.answer.text==='string')notes.unshift(hit.answer.text);
     return notes.map(note=>'<p class="scope-note">'+esc(note)+'</p>').join('');
   }
-  return {begin,notice};
+  // The first dataset cards can render without waiting on detail shards.
+  // Opening a card still loads its full record through the standard reader.
+  function dataset(index){
+    const row=lookupCache?.atlas?.rows.get('d'+index)?.row;
+    if(!row||!/^[a-f0-9]{24}$/.test(row.id)||!row.title||!row.provider||
+       ![row.title,row.provider,row.access,row.country,row.format,row.description].every(
+         value=>value==null||typeof value==='string'))return;
+    const code=datasetSkin[index];
+    return {id:row.id,index,type:'d',topic:topicKeys[code>>2]||'data',variant:(code&3)+1,
+      icon:'dataset',title:row.title,by:row.provider,region:row.country||'',
+      summary:row.description||'',access:row.access||'Check access',info:row.format||'Dataset',live:false};
+  }
+  // Tokens stay in the active result set, out of markup, URLs and analytics.
+  function card(html,key){
+    const item=lookupCache?.atlas?.rows.get(key);
+    if(typeof item?.row.feedback_token!=='string'||!item.row.feedback_token)return html;
+    const title='hit-'+key+'-title';
+    const controls='<div class="ci-rating" data-rating="'+key+'" role="group" aria-label="Result feedback">'+
+      '<button type="button" data-vote="helpful" aria-describedby="'+title+'">Helpful</button>'+
+      '<button type="button" data-vote="irrelevant" aria-describedby="'+title+'">Not relevant</button>'+
+      '<span role="status"></span></div>';
+    const boundary='</div><div class="rc-foot">';
+    return html.replace(boundary,controls+boundary);
+  }
+  function refresh(key,item){
+    if(lookupCache?.atlas?.rows.get(key)!==item)return;
+    const panel=results.querySelector('[data-rating="'+key+'"]');
+    if(!panel)return;
+    for(const button of panel.querySelectorAll('button')){
+      button.setAttribute('aria-disabled',String(!!(item.pending||item.vote)));
+      if(item.vote)button.setAttribute('aria-pressed',String(button.dataset.vote===item.vote));
+    }
+    panel.querySelector('[role=status]').textContent=item.vote?'Thanks for your feedback.':
+      item.pending?'Saving…':item.failed?'Couldn’t save. Try again.':'';
+  }
+  results.addEventListener('click',async event=>{
+    if(!event.isTrusted||results.hidden)return;
+    const button=event.target.closest('button[data-vote]');
+    const key=button?.closest('[data-rating]')?.dataset.rating;
+    const item=key&&lookupCache?.atlas?.rows.get(key);
+    if(!item||item.pending||item.vote)return;
+    const token=item.row.feedback_token,outcome=button.dataset.vote;
+    if(!token||!['helpful','irrelevant'].includes(outcome))return;
+    item.pending=true;
+    refresh(key,item);
+    try{
+      const response=await fetch('/api/v2/feedback',{...local,method:'POST',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({token,outcome}),
+        signal:AbortSignal.timeout(5000)});
+      if(!response.ok||(await response.json()).accepted!==true)throw Error('Not accepted');
+      item.vote=outcome;
+    }catch{item.failed=true;}
+    finally{item.pending=false;refresh(key,item);}
+  });
+  return {begin,notice,dataset,card,refresh};
 })();

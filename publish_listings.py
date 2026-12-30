@@ -77,10 +77,16 @@ def browser_client(script, *, atlas=True):
     script = _intake_client(script)
     if not atlas:
         return script
+    return atlas_client(script)
+
+
+def atlas_client(script, *, previous=False):
+    """Attach the current Atlas client, or reproduce the first Atlas release."""
+    client = "compat/atlas_client-v1.js" if previous else "atlas_client.js"
     edits = [
         (
             "const readyPromise = firstSearch.load()",
-            (HERE.parent / "atlas_client.js").read_text()
+            (HERE.parent / client).read_text()
             + "\nconst readyPromise = firstSearch.load()",
         ),
         (
@@ -139,9 +145,45 @@ def browser_client(script, *, atlas=True):
             "Common Indices handles submitted searches. The Korean public register",
         ),
     ]
+    if not previous:
+        edits.extend([
+            # Overlap the intake summary and the larger facet columns.
+            ("  async function install(){",
+             """  const summary=get('summary').catch(()=>null);
+  async function install(){"""),
+            ("additions=await get('summary');", "additions=await summary;"),
+            ("    return cardMarkup(model,routeURL(active,kind,id),true);",
+             "    return atlasSearch.card(cardMarkup(model,routeURL(active,kind,id),true),kind+id);"),
+            ("  return drec(id).then(r=>asCard(modelForDataset(r,id)));",
+             """  const instant=atlasSearch.dataset(id);
+  if(instant)return asCard(instant);
+  return drec(id).then(r=>asCard(modelForDataset(r,id)));"""),
+            ("    group.insertAdjacentHTML('beforeend',html.join(''));",
+             """    group.insertAdjacentHTML('beforeend',html.join(''));
+    for(const {kind,id} of entries){
+      const item=lookupCache?.atlas?.rows.get(kind+id);
+      if(item?.pending||item?.vote||item?.failed)atlasSearch.refresh(kind+id,item);
+    }"""),
+        ])
     for old, new in edits:
         script = substitute(script, old, new)
     return script
+
+
+def instant_home(doc):
+    # The instant endpoint supplies the canonical ID, not the source's key/code pair.
+    doc = substitute(doc, "if (kind==='d' && /^ci-[a-zA-Z0-9_.:-]+$/.test(raw))",
+                     "if (kind==='d' && /^(?:[a-f0-9]{24}|ci-[a-zA-Z0-9_.:-]+)$/.test(raw))")
+    return substitute(doc, "</head>", """<style>
+#results .rc-card .rc-copy{isolation:auto}
+#results .ci-rating{position:relative;z-index:3;width:fit-content;display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;margin-top:5px;color:var(--ci-mute);font:400 13px/1.5 var(--ci-body)}
+#results .ci-rating button{color:inherit;min-height:32px;padding:0;font:inherit;background:none;border:0}
+#results .ci-rating button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--ci-ink);text-decoration:underline;text-underline-offset:4px}
+#results .ci-rating button[aria-disabled=true]{cursor:default}
+#results .ci-rating button[aria-pressed=true]{font-weight:600}
+#results .rc-card:has(.ci-rating:is(:hover,:focus-within)) h2{text-decoration:none}
+@media(pointer:coarse){#results .ci-rating button{min-height:44px}}
+</style></head>""")
 
 
 def publish_listings(site):
@@ -207,9 +249,9 @@ def publish_listings(site):
     previous = match[1]
     # An idle homepage opened before this deployment still needs the
     # previous content-addressed script when the visitor starts searching.
-    source = (site / previous).read_text()
-    for atlas in (False, True):
-        code = browser_client(source, atlas=atlas).encode()
+    source = _intake_client((site / previous).read_text())
+    for version in (source, atlas_client(source, previous=True), atlas_client(source)):
+        code = version.encode()
         asset = "records/ui/search-" + hashlib.sha256(code).hexdigest()[:20] + ".js"
         (site / asset).write_bytes(code)
     if doc.count("/" + previous) != 2:
@@ -234,4 +276,4 @@ def publish_listings(site):
     )
     for key, base in config["priorCatalog"].items():
         doc = doc.replace(f"{base:,}", f"{config[key]:,}")
-    home.write_text(doc)
+    home.write_text(instant_home(doc))

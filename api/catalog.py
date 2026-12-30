@@ -11,6 +11,13 @@ store = deployment_catalog()
 
 
 def app(environ, start_response):
+    from search_learning import interaction
+    env_key = "HTTP_X_REAL_IP" if getenv("VERCEL") == "1" else "REMOTE_ADDR"
+    with interaction(environ.get(env_key), environ.get("HTTP_X_CI_FEEDBACK_CHECK") == "1"):
+        return serve(environ, start_response)
+
+
+def serve(environ, start_response):
     method = environ.get("REQUEST_METHOD","GET")
     path = environ.get("PATH_INFO", "/api/catalog")
     query = environ.get("QUERY_STRING", "")
@@ -42,6 +49,16 @@ def app(environ, start_response):
             return result
 
         start_response = observe
+    if method == "POST" and not mcp:
+        from search_learning import feedback_http
+        try:
+            route, params = original_route(path, query)
+        except ValueError:
+            route = ""
+        if route == "/api/v2/feedback":
+            status, headers, body = feedback_http(environ, params)
+            start_response(f"{status} {HTTPStatus(status).phrase}",list(headers.items())+[("Content-Length", str(len(body)))])
+            return [body]
     if mcp:
         from agent_gateway import serve_mcp
         return serve_mcp(store, environ, start_response)

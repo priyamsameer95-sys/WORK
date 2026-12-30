@@ -373,6 +373,50 @@ def openapi(records):
     query["responses"].update({"400":{"description":"Invalid query or cursor"},
         "409":{"description":"Cursor belongs to an older catalog release"},
         "503":{"description":"Search index temporarily unavailable"}})
+    # The agent import document stays read-only. Website search and the
+    # explicit feedback write are documented only in the full public spec.
+    fields = shared["items"]["items"]["properties"]
+    search_fields = query["responses"]["200"]["content"]["application/json"]["schema"]["properties"]
+    add("/api/v2/instant", "instantCatalogSearch", "Get compact Atlas matches for the interactive website")
+    instant = paths["/api/v2/instant"]["get"]
+    instant["parameters"] = [
+        {"name":"q", "in":"query", "required":True, "example":"weather",
+         "schema":{"type":"string", "minLength":1, "maxLength":200}},
+        {"name":"kind", "in":"query", "example":"api", "schema":fields["kind"]}]
+    instant["responses"]["200"]["content"]["application/json"]["schema"] = {
+        "type":"object", "required":["ranking","items","answer","notes","total"],
+        "properties":{
+            **{key:search_fields[key] for key in ("ranking","answer","notes","semantic_enabled","contextual_enabled",
+                                                  "counts","ranker","nextCursor","release","limit")},
+            "total":{"type":"integer", "minimum":0, "maximum":100},
+            "items":{"type":"array", "maxItems":100, "items":{
+                "type":"object", "required":["kind","id","position"],
+                "properties":{
+                    **{key:fields[key] for key in ("kind","id","position","feedback_token")},
+                    "url":{"type":"string","format":"uri"},
+                    **{key:{"type":"string"} for key in ("title","provider","description","country","topic","access","format")}}}}}}
+    instant["responses"].update({"400":{"description":"Invalid search terms or kind"},
+                                 "503":{"description":"Atlas search unavailable"}})
+    paths["/api/v2/feedback"] = {"post":{
+        "operationId":"reportSearchFeedback",
+        "summary":"Submit optional feedback on one selected search result",
+        "description":"Only after explicit user opt-in and evaluation for a real task. Use the selected row’s "
+                      "feedback_token. Keep it out of URLs and logs. Never rate test or preview searches.",
+        "requestBody":{"required":True, "content":{"application/json":{"schema":{
+            "type":"object", "required":["token","outcome"], "additionalProperties":False,
+            "properties":{
+                "token":{**fields["feedback_token"], "description":"The opaque feedback_token on the evaluated listing."},
+                "outcome":{"type":"string","enum":["helpful","irrelevant"]}}}}}},
+        "responses":{
+            "200":{"description":"Feedback accepted", "content":{"application/json":{"schema":{
+                "type":"object", "required":["accepted"], "properties":{
+                    "accepted":{"type":"boolean","const":True},
+                    "test_only":{"type":"boolean","description":"The service rolled back this check."}}}}}},
+            "400":{"description":"Invalid request or expired feedback token"},
+            "403":{"description":"Origin is not allowed"},
+            "415":{"description":"Use application/json"},
+            "429":{"description":"Feedback rate limit reached"},
+            "503":{"description":"Feedback temporarily unavailable"}}}}
     return as_json({"openapi":"3.1.0","info":{"title":"Common Indices catalog","version":"1.0.0",
-          "description":"Read-only metadata. Start with the manifest or directory and use the links returned. No provider requests are made by these endpoints."},
+          "description":"Read catalog metadata and optionally submit feedback about a selected search result. These endpoints make no provider requests."},
           "servers":[{"url":SITE}], "paths":paths})

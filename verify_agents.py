@@ -44,8 +44,11 @@ def verify_requests():
     assert post("notifications/initialized", rid=None, expected=202) is None
     post("ping", origin="https://invalid.example", expected=403)
     tools = post("tools/list")["result"]["tools"]
-    assert {row["name"] for row in tools} == {"search_catalog", "get_guidance", "get_api_details", "get_dataset_details"}
-    assert all(row["annotations"]["readOnlyHint"] and not row["annotations"]["destructiveHint"] for row in tools)
+    reads = {"search_catalog", "get_guidance", "get_api_details", "get_dataset_details"}
+    assert {row["name"] for row in tools} == reads | {"report_search_feedback"}
+    for row in tools:
+        assert row["annotations"]["readOnlyHint"] is (row["name"] in reads)
+        assert not row["annotations"]["destructiveHint"]
     discovery = post("server/discover", modern=True)["result"]
     assert STATELESS in discovery["supportedVersions"] and discovery["resultType"] == "complete"
     assert discovery["cacheScope"] == "public" and discovery["ttlMs"] > 0
@@ -66,6 +69,8 @@ def verify_requests():
         ("search_catalog", {"query": "water", "type": "unknown"}),
         ("get_dataset_details", {"slug_or_id": "../catalog.pack"}),
         ("get_api_details", {"slug_or_id": "no-such-api-ci"}),
+        ("report_search_feedback", {"outcome": "helpful"}),
+        ("report_search_feedback", {"token": "invalid", "outcome": "unrated"}),
     ):
         assert post("tools/call", {"name": name, "arguments": args})["result"]["isError"]
 
@@ -95,7 +100,17 @@ def verify_requests():
         replies: list[tuple[int, dict]] = []
         body = b"".join(gateway.app(env, lambda code, headers: replies.append((int(code[:3]), dict(headers)))))
         (status, headers), = replies
-        assert status == 200 and json.loads(body) == response
+        assert status == 200
+        compact = json.loads(body)
+        # Opaque tokens can vary between requests. Compare their presence and
+        # validity while preserving exact equality for all other public fields.
+        for page in (compact, response):
+            for row in page["results"]:
+                if "feedback_token" in row:
+                    token = row["feedback_token"]
+                    assert isinstance(token, str) and token.strip() and len(token) <= 1024
+                    row["feedback_token"] = "<token>"
+        assert compact == response
         assert headers["Cache-Control"] == "no-store"
         assert "CDN-Cache-Control" not in headers
         for match in response["results"]:

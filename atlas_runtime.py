@@ -60,6 +60,11 @@ def _load():
 def ranked_search(q, kind, limit, filters):
     if type(limit) is not int or not 1 <= limit <= 100:
         raise ValueError("Invalid Atlas window")
+    from atlas_snapshots import lookup
+    if limit == 100:
+        snapshot = lookup(q, kind, filters)
+        if snapshot is not None:
+            return snapshot
     start = time.perf_counter()
     if not _slots.acquire(timeout=1.5):
         raise TimeoutError("Atlas search busy")

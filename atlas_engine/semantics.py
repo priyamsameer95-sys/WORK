@@ -5,7 +5,7 @@ No model or network service is contacted by the serving or build path.
 """
 
 import argparse
-from functools import lru_cache
+from functools import cached_property, lru_cache
 import hashlib
 import json
 import os
@@ -80,7 +80,7 @@ def quantize(matrix):
 
 
 class Encoder:
-    def __init__(self, folder):
+    def __init__(self, folder, query_index=None):
         if np is None:
             raise ImportError("Install requirements-semantic.txt to enable semantic search.")
         # Full digests are checked by the release build. Avoid scanning the
@@ -89,8 +89,11 @@ class Encoder:
             for fname, sha in FILES.items():
                 if digest(folder / fname) != sha:
                     raise ValueError("Multilingual encoder checksum mismatch.")
-        tok = Tokenizer.from_file(str(folder / "tokenizer.json"))
-        self.tokenizer = tok.compile() if hasattr(tok, "compile") else tok
+        self.folder = folder
+        self.query_tokenizer = None
+        if query_index is not None:
+            from fast_atlas import QueryTokenizer
+            self.query_tokenizer = QueryTokenizer(query_index)
         # Map this exact pinned, single-tensor artifact read-only. Avoid a 512 MB
         # process-local copy from eager tensor loading. Never deserialize Python code.
         path = folder / "model.safetensors"
@@ -107,8 +110,18 @@ class Encoder:
             path, dtype="<f4", mode="r", offset=offset + 8, shape=(TOKENS, DIM)
         )
 
+    @cached_property
+    def tokenizer(self):
+        # Offline embedding batches and older snapshots still use the full
+        # native model. New query workers don't need to compile it.
+        tok = Tokenizer.from_file(str(self.folder / "tokenizer.json"))
+        return tok.compile() if hasattr(tok, "compile") else tok
+
     def query(self, text):
-        ids = [i for i in self.tokenizer.encode(text, add_special_tokens=False).ids if i > 1]
+        if self.query_tokenizer is not None:
+            ids = self.query_tokenizer.ids(text)
+        else:
+            ids = [i for i in self.tokenizer.encode(text, add_special_tokens=False).ids if i > 1]
         if not ids:
             return None
         vec = self.weights[ids].sum(axis=0)
@@ -149,8 +162,8 @@ class Encoder:
 
 
 @lru_cache(maxsize=1)
-def encoder(folder):
-    return Encoder(folder)
+def encoder(folder, query_index=None):
+    return Encoder(folder, query_index)
 
 
 def assign(rows, centers):
@@ -176,6 +189,7 @@ def train(vectors, rng):
 
 
 def build(catalog, home=HOME):
+    import fast_atlas
     start = time.perf_counter()
     model = encoder(home / "model")
     count, apis = catalog.total, catalog.counts["apis"]
@@ -186,6 +200,12 @@ def build(catalog, home=HOME):
         tmp = Path(tmp)
         work = tmp / "vectors"
         work.mkdir()
+        fast_atlas.build(home / "model" / "tokenizer.json", work / fast_atlas.NAME)
+        fast = fast_atlas.QueryTokenizer(work / fast_atlas.NAME)
+        for text in ("weather forecast", "서울시 대기질", "水質", "मौसम 2023", "eau à Paris"):
+            ids = model.tokenizer.encode(text, add_special_tokens=False).ids
+            if fast.ids(text) != [i for i in ids if i > 1]:
+                raise ValueError("Query tokenizer disagrees with the document encoder")
         raw = np.memmap(tmp / "raw", dtype=np.int8, mode="w+", shape=(count, DIM))
         for i in range(0, count, batch):
             end = min(count, i + batch)
@@ -311,8 +331,9 @@ class SemanticIndex:
             raise ValueError("Semantic index is stale.")
         if not re.fullmatch(r"vectors-[0-9a-f]{16}", meta["directory"]):
             raise ValueError("Invalid vector generation.")
-        self.model = encoder(self.home / "model")
         folder = self.home / meta["directory"]
+        from fast_atlas import NAME
+        self.model = encoder(self.home / "model", folder / NAME if NAME in meta["hashes"] else None)
 
         def array(name):
             return np.load(folder / (name + ".npy"), allow_pickle=False, mmap_mode="r")

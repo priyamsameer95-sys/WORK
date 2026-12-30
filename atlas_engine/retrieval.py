@@ -275,6 +275,7 @@ def card(row, score, reasons):
         )
     }
     result.update(
+        position=row.get("position"),
         source=info.get("source_url", ""),
         evidence=info,
         accessClass=v2.ACCESS.get(fold(result["access"]), "unknown"),
@@ -290,6 +291,7 @@ def ranking_version():
     names = ("atlas", "atlas_index", "build", "intent", "language", "translations",
              "retrieval", "semantics", "rerank", "storage")
     h = hashlib.sha256()
+    h.update((root.parent/"fast_atlas.py").read_bytes())
     for path in [root/(n+".py") for n in names]+[root/"data"/n for n in ("public.json","tasks.json")]:
         h.update(path.read_bytes())
     for path in (root/"weights.json", DATA/"semantic"/"index.json"):

@@ -40,7 +40,8 @@ class LocalCatalogIntegrationTests(unittest.TestCase):
             (root/'catalog_runtime').mkdir()
             (root/'dist'/'marker').write_text('old public')
             (root/'catalog_runtime'/'catalog.pack').write_text('old private')
-            def make_pack(fresh, target):
+            def make_pack(fresh, target, *, block_rows, block_codec):
+                self.assertEqual((block_rows, block_codec), (128, "gzip"))
                 target.parent.mkdir(parents=True)
                 target.write_text('new private')
             original=Path.rename

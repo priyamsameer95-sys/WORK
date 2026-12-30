@@ -193,7 +193,7 @@ def source_page(manifest,records):
                ("API answers","/catalog/answers.json","Task examples and original references"),
                ("Comparisons and citations","/catalog/citations.json","Canonical guides, limitations and source credits"),
                ("Record schema","/catalog/schema.json","JSON Schema"),
-               ("Read-only endpoints","/openapi.json","OpenAPI 3.1"),
+               ("Catalog endpoints","/openapi.json","OpenAPI 3.1"),
                ("Browse all records","/browse","Standalone catalog pages"),
                ("Featured and reviewed pages","/catalog/pages.json","HTML pages and metadata URLs for the guided collections"),
                ("Search endpoint","/api/v2/search","Paginated JSON search of the full catalog"),

@@ -75,6 +75,16 @@ def finish():
                 or not page.get("contextual_enabled") or not page.get("items")
                 or not page.get("answer", {}).get("citations")):
             raise RuntimeError("Atlas production search self-check failed")
+    from atlas_snapshots import build as build_snapshots
+    build_snapshots()
+    from atlas_snapshots import bootstrap
+    home = ROOT / "dist/index.html"
+    home.write_text(bootstrap(home.read_text()))
+    for q in ("weather","air+quality+in+India"):
+        code, _, raw = dispatch(deployment_catalog(), "/api/v2/instant", f"q={q}")
+        doc = json.loads(raw)
+        if code != 200 or not doc.get("items") or doc["nextCursor"] or len(doc["items"])!=doc["total"]:
+            raise RuntimeError("Single-request search check failed")
     verify(DATA/"catalog.pack")
     print("Atlas catalog, models, v2 and MCP verified:", meta["ranker"][:12], meta["release"], flush=True)
 

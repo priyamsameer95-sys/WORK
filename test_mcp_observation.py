@@ -4,11 +4,13 @@ from io import BytesIO, StringIO
 import json
 import os
 import sys
+from tempfile import TemporaryDirectory
 from types import ModuleType
 import unittest
 from unittest.mock import Mock, call, patch
 
 import agent_gateway as gateway
+import search_learning
 from api.catalog import app
 from catalog_http import dispatch
 
@@ -27,8 +29,11 @@ class MCPObservationTests(unittest.TestCase):
     def setUp(self):
         ledger = ModuleType("agent_ledger")
         self.observe = ledger.observe = Mock()
+        self.real_submit = search_learning.submit
+        self.submit = Mock(return_value={"accepted": True, "private": PRIVATE})
         for context in (patch.dict(sys.modules, agent_ledger=ledger),
-                        patch.dict(os.environ, VERCEL_ENV="production")):
+                        patch.dict(os.environ, VERCEL_ENV="production", CI_FEEDBACK_DISABLED="1"),
+                        patch("search_learning.submit", self.submit)):
             context.start()
             self.addCleanup(context.stop)
 
@@ -61,7 +66,7 @@ class MCPObservationTests(unittest.TestCase):
         return status, fields, body
 
     def test_compact_search_and_alias_details_use_returned_records(self):
-        rows = [{"type": "api", "id": RECORD, "url": PRIVATE},
+        rows = [{"type": "api", "id": RECORD, "url": PRIVATE, "feedback_token": PRIVATE},
                 {"kind": "dataset", "id": "second-id", "title": PRIVATE}]
         with patch("agent_gateway.search_catalog", return_value={"results": rows, "query": PRIVATE}):
             req = tool("search_catalog", query=PRIVATE)
@@ -77,9 +82,10 @@ class MCPObservationTests(unittest.TestCase):
             call(KEY, "get_api_details", "ok", [("api", RECORD)]),
             call(KEY, "get_dataset_details", "ok", [("dataset", "second-id")]),
         ])
+        self.submit.assert_not_called()
 
     def test_legacy_results_and_guidance(self):
-        row = {"kind": "api", "id": RECORD, "title": PRIVATE}
+        row = {"kind": "api", "id": RECORD, "title": PRIVATE, "feedback_token": PRIVATE}
         with patch("catalog_atlas.search", return_value={"items": [row]}):
             self.request(tool("search_catalog", q=PRIVATE))
         with patch("api.catalog.store") as store, patch("catalog_guidance.entry", return_value=row):
@@ -89,6 +95,103 @@ class MCPObservationTests(unittest.TestCase):
             call(KEY, "search_catalog", "ok", [("api", RECORD)]),
             call(KEY, "get_guidance", "ok", [("api", RECORD)]),
         ])
+        self.submit.assert_not_called()
+
+    def test_feedback_is_an_optional_write_in_discovery(self):
+        _, _, body = self.request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+        tools = {t["name"]: t for t in json.loads(body)["result"]["tools"]}
+        feedback = tools.pop("report_search_feedback")
+        self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in tools.values()))
+        self.assertFalse(feedback["annotations"]["readOnlyHint"])
+        self.assertFalse(feedback["annotations"]["destructiveHint"])
+        self.assertFalse(feedback["annotations"]["idempotentHint"])
+        self.assertIn("opt-in", feedback["description"])
+        schema = feedback["inputSchema"]
+        self.assertFalse(schema["additionalProperties"])
+        self.assertEqual(set(schema["required"]), {"token", "outcome"})
+        self.assertEqual(schema["properties"]["token"]["maxLength"], 1024)
+        self.assertEqual(schema["properties"]["outcome"]["enum"], ["helpful", "irrelevant"])
+        self.submit.assert_not_called()
+
+    def test_feedback_legacy_and_modern_are_redacted_and_unlinked(self):
+        name = "report_search_feedback"
+        for modern, outcome, key in ((False, "helpful", KEY), (True, "irrelevant", None)):
+            req = tool(name, token=PRIVATE, outcome=outcome)
+            req["id"] = 1
+            headers = {}
+            if modern:
+                req["params"]["_meta"] = {gateway.VERSION_KEY: gateway.STATELESS, gateway.CAPABILITIES_KEY: {}}
+                headers = {"HTTP_MCP_PROTOCOL_VERSION": gateway.STATELESS, "HTTP_MCP_METHOD": "tools/call",
+                           "HTTP_MCP_NAME": name}
+            status, _, body = self.request(req, key=key, **headers)
+            self.assertEqual(status, 200)
+            self.assertNotIn(PRIVATE.encode(), body)
+            result = json.loads(body)["result"]
+            self.assertFalse(result["isError"])
+            self.assertEqual(json.loads(result["content"][0]["text"]), {"accepted": True})
+            if modern:
+                self.assertEqual(result["resultType"], "complete")
+            self.assertEqual((self.event["tool"], self.event["outcome"]), (name, "ok"))
+            self.assertNotIn(outcome, json.dumps(self.event))
+        self.assertEqual(self.submit.call_args_list, [
+            call(PRIVATE, "helpful", channel="ai"), call(PRIVATE, "irrelevant", channel="ai")])
+        self.observe.assert_not_called()
+
+    def test_feedback_check_uses_the_http_context_and_rolls_back(self):
+        # Keep verification isolated from deployed state, including its refresh thread.
+        def search(store, query):
+            result = {"results": [{"kind": "api", "id": RECORD}]}
+            search_learning.prepare(result, query, "all", {})
+            return result
+
+        self.submit.side_effect = self.real_submit
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, VERCEL="0"), \
+                patch.object(search_learning, "_ready", False), \
+                patch.object(search_learning, "_window", search_learning.Window()), \
+                patch.object(search_learning, "refresh_if_due"), \
+                patch.object(search_learning, "config", return_value=(b"x"*32, tmp + "/test.sqlite", True)), \
+                patch("agent_gateway.search_catalog", side_effect=search):
+            _, _, body = self.request(tool("search_catalog", query=PRIVATE), key=None, HTTP_X_CI_FEEDBACK_CHECK="1")
+            token = json.loads(json.loads(body)["result"]["content"][0]["text"])["results"][0]["feedback_token"]
+            _, _, reply = self.request(tool("report_search_feedback", token=token, outcome="helpful"), key=None)
+            self.assertNotIn(token.encode(), reply)
+            self.assertEqual(json.loads(json.loads(reply)["result"]["content"][0]["text"]),
+                             {"accepted": True, "test_only": True})
+            with search_learning.transaction(search_learning.config()) as db:
+                self.assertEqual(db("SELECT COUNT(*) FROM listing_feedback_v1").fetchone()[0], 0)
+            self.assertIsNone(search_learning.request.get())
+
+    def test_malformed_feedback_and_notifications_never_submit(self):
+        name = "report_search_feedback"
+        args = {"token": PRIVATE, "outcome": "helpful"}
+        for bad in ({}, {"token": PRIVATE}, {"outcome": "helpful"}, dict(args, query=PRIVATE),
+                    dict(args, channel="human"), dict(args, outcome="other"), dict(args, outcome=[]),
+                    dict(args, token=True), dict(args, token=" "), dict(args, token="x"*1025)):
+            with self.subTest(bad=bad):
+                _, _, body = self.request(tool(name, **bad))
+                self.assertTrue(json.loads(body)["result"]["isError"])
+                self.assertEqual(self.event["outcome"], "tool_error")
+        req = tool(name, **args)
+        del req["id"]
+        self.assertEqual(self.request(req)[0], 202)
+        self.submit.assert_not_called()
+        self.observe.assert_not_called()
+
+    def test_feedback_failures_do_not_echo_tokens_or_backend_errors(self):
+        req = tool("report_search_feedback", token=PRIVATE, outcome="irrelevant")
+        req["id"] = 1
+        for exc, word in ((ValueError(PRIVATE), "expired"), (OverflowError(PRIVATE), "rate limit"),
+                          (RuntimeError(PRIVATE), "unavailable"),
+                          (OSError(PRIVATE), "unavailable"), (None, "not accepted")):
+            self.submit.side_effect = exc
+            self.submit.return_value = {"accepted": False, "error": PRIVATE}
+            _, _, body = self.request(req)
+            result = json.loads(body)["result"]
+            self.assertTrue(result["isError"])
+            self.assertNotIn(PRIVATE.encode(), body)
+            self.assertIn(word, result["content"][0]["text"])
+            self.assertEqual(self.event["outcome"], "tool_error")
+        self.observe.assert_not_called()
 
     def test_empty_results_use_server_rows_not_the_total(self):
         req = tool("search_catalog", query=PRIVATE)

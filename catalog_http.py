@@ -95,6 +95,10 @@ def original_route(path, query):
             path = f"/api/v2/records/{kind}/{identity}"
         elif action == "compact":
             path = "/api/v1/search"
+        elif action == "instant":
+            path = "/api/v2/instant"
+        elif action == "feedback":
+            path = "/api/v2/feedback"
         elif action == "search":
             path = "/api/v2/search"
         elif action == "privacy":
@@ -179,6 +183,7 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
         if path == "/api/v2/privacy":
             return send_json(200, {
                 "mcp": "The server receives tool arguments, including search terms. Avoid sending secrets or confidential information.",
+                "learning": "Optional Helpful or Not relevant ratings from the browser, API or MCP can adjust nearby results on the same search. A separate store retains keyed search, listing and network tags, interface, rating and time. Votes expire after 30 days and are purged on refresh. No raw search text, IP, account ID or prompts are stored there. Network tags limit repeat votes.",
                 "application": "The application does not intentionally log request bodies or retain search query-result caches. Search responses are no-store.",
                 "outcomes": "Production MCP outcome logs contain only the event label, method category, known tool name, outcome, HTTP status and whether a correctly formatted verification header is present. Hosting log retention applies.",
                 "verification": "Verification is optional. Enrolled operators can send X-CI-Integration-Key in a request header to link tool outcomes to their workflow. Keep it out of URLs, prompts and arguments. Anonymous search and MCP require no key.",
@@ -198,13 +203,13 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
             except SearchError as exc:
                 return send_json(exc.status, {"error": str(exc)})
             return send_json(200, data, "no-store")
-        if path == "/api/v2/search":
+        if path in ("/api/v2/search","/api/v2/instant"):
             from catalog_atlas import search
             from catalog_search import SearchError
             try:
                 result = search(query,catalog.read_asset,resolve=catalog.record,
                                 resolve_ordinal=getattr(catalog, 'record_at', None),
-                                resolve_identity_ordinal=getattr(catalog, 'ordinal', None))
+                                resolve_identity_ordinal=getattr(catalog, 'ordinal', None), instant=path.endswith('/instant'))
             except SearchError as exc:
                 return send_json(exc.status,{"error":str(exc)})
             # Search uses only the immutable snapshot bundled in this deployment.

@@ -104,13 +104,43 @@ class HostedBrowser(unittest.TestCase):
             self.assertTrue(url)
             self.assertNotIn(url, self.files)
         self.assertNotIn("/datasets.js", self.files)
+        self.assertNotIn("/api/v2/search", self.files)
         if self.page.evaluate("scope.literal"):
-            self.assertNotIn("/api/v2/search", self.files)
+            self.assertNotIn("/api/v2/instant", self.files)
         else:
-            self.assertIn("/api/v2/search", self.files)
+            self.assertIn("/api/v2/instant", self.files)
         self.assertEqual(self.errors, [])
         self.assertEqual(self.page.evaluate("window.observed"), [])
         self.assertEqual(self.page.locator('#results [data-act^="retryRow:"]').count(), 0)
+
+    def test_feedback_requires_a_choice_on_the_result_card(self):
+        # Intercept both endpoints. Never send a test vote to a live service.
+        seen, submissions = [], []
+        record = self.catalog.record("api", "community-0")
+        item = {k: record[k] for k in ("kind", "id", "position", "title", "provider")}
+        item.update(url=record["canonicalUrl"], feedback_token="fixture-only")
+
+        def instant(route):
+            seen.append(urlsplit(route.request.url).query)
+            route.fulfill(json={"ranking": "atlas", "total": 1, "items": [item], "notes": []})
+
+        def feedback(route):
+            submissions.append(route.request.post_data_json)
+            route.fulfill(json={"accepted": True})
+
+        self.page.route("**/api/v2/instant?*", instant)
+        self.page.route("**/api/v2/feedback", feedback)
+        self.open("#q=weather")
+        choice = self.page.locator("#apiResults [data-vote=helpful]")
+        choice.wait_for()
+        self.assertEqual(seen, ["q=weather"])
+        self.assertNotIn("fixture-only", self.page.locator("#apiResults").inner_html())
+        choice.evaluate("button => button.click()")
+        self.assertFalse(submissions)
+        choice.click()
+        self.page.get_by_text("Thanks for your feedback.", exact=True).wait_for()
+        self.assertEqual(submissions, [{"token": "fixture-only", "outcome": "helpful"}])
+        self.assertFalse(self.errors)
 
     def test_recovery_and_ranking(self):
         # Literal mode exercises the worker instead of the precomputed snapshot.
@@ -143,7 +173,7 @@ class HostedBrowser(unittest.TestCase):
         self.page.wait_for_load_state("load")
         self.assertFalse(any(p.startswith("/records/lookup/") or p.startswith("/records/start/") for p in self.files))
         self.page.locator("#q").fill("weather")
-        self.assertNotIn("/api/v2/search", self.files)
+        self.assertNotIn("/api/v2/instant", self.files)
         self.page.locator("#searchForm").evaluate("form => form.requestSubmit()")
         self.results()
         self.assert_small()

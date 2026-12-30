@@ -50,6 +50,8 @@ def _item(row, hit, filters, no_key, marker):
         item["unconfirmed"] = hit["unconfirmed"]
     if url := clean_source(row.get("source")):
         item["source_url"] = url
+    if "feedback_token" in hit:
+        item["feedback_token"] = hit["feedback_token"]
     return item
 
 
@@ -82,9 +84,14 @@ def _ranked_set(result, kind):
     return guidance, version, {"apis": apis, "datasets": len(keys) - apis}
 
 
-def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve_identity_ordinal=None):
+def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve_identity_ordinal=None, *, instant=False):
     # Keep the public query grammar and all validation ahead of model work.
     q, terms, no_key, kind, filters, limit, cursor, _ = native._query(query_string)
+
+    if instant:
+        if cursor is not None or not terms or any(k not in ("q", "kind") for k,_ in native.parse_qsl(query_string)):
+            raise native.SearchError(400, "Supply q and optionally kind.")
+        limit = WINDOW
 
     def original(error=None):
         if error is not None:
@@ -93,6 +100,8 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
             if cursor:
                 # Switching engines mid-search would silently skip or repeat rows.
                 raise native.SearchError(503, "Ranking unavailable. Retry or restart without a cursor.") from None
+        if instant:
+            raise native.SearchError(503, "Instant search is temporarily unavailable.")
         return native.search(query_string, read_asset, resolve, resolve_ordinal, resolve_identity_ordinal)
 
     if cursor is not None and not cursor.startswith("A1_"):
@@ -124,6 +133,8 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
             if manifest["version"] != native.VERSION or release != result["release"].split(".", 1)[0]:
                 raise ValueError("Ranked snapshot differs from active catalog")
             phase = "result validation"
+            from search_learning import prepare
+            prepare(result, q, kind, filters, browser=instant)
             guidance, version, counts = _ranked_set(result, kind)
     except Exception as error:
         return original(error)
@@ -142,6 +153,23 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
     items = []
     try:
         for hit in hits[offset:offset + limit]:
+            if instant:
+                # Atlas reads these public fields from the same immutable catalog.
+                # Avoid opening and decompressing up to 100 blocks a second time.
+                pos = hit.get("position")
+                if type(pos) is not int or pos < 0:
+                    raise ValueError("Missing public position")
+                link = hit["canonicalUrl"]
+                if link.startswith("/") and not link.startswith("//"):
+                    link = "https://commonindices.com" + link
+                if not link.startswith("https://commonindices.com/"):
+                    raise ValueError("Unexpected canonical host")
+                row = {k:hit[k] for k in ("id","kind","position","title","provider","feedback_token") if k in hit}
+                row["url"] = link
+                if sum(a["kind"]==row["kind"] for a in items) < 12:
+                    row.update({k:(hit.get(k) or "")[:360] for k in ("country","topic","access","format","description")})
+                items.append(row)
+                continue
             if hit.get("ordinal") is not None and resolve_ordinal and hit["id"] != q:
                 row = resolve_ordinal(hit["ordinal"])
             else:

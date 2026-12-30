@@ -22,6 +22,19 @@ If Atlas is unavailable when you start a search, standard catalog search returns
 
 Older clients can call `search_catalog` with `{"q":"groundwater","country":"India","kind":"api","limit":5}`, then `get_guidance` with `{"kind":"api","id":"water-001"}` if that ID is present. Use the same filters when passing the next cursor. For a transport and data smoke test on a built checkout, run `python3 -B -c 'from verify_agents import verify; verify("catalog_runtime/catalog.pack")'`.
 
+## Optional search feedback
+
+Search and record reads never submit a rating. Only report feedback when the user explicitly opts in and you have evaluated a selected listing for a real task. Skip tests, previews and any result without a `feedback_token`. A click or a high rank alone cannot tell you whether a source helped.
+
+Use the selected row’s `feedback_token` from `results` or `items`. Send that value unchanged as `token` and choose `helpful` if the source helped with the task or `irrelevant` if it did not address the request. Use one of these methods once per evaluation.
+
+- Call the MCP tool `report_search_feedback` with `{"token":"<selected feedback_token>","outcome":"helpful"}`.
+- Send the same JSON body to `POST /api/v2/feedback` with `Content-Type: application/json`. See the [public API schema](https://commonindices.com/openapi.json). The [agent import](openapi.json) remains read-only.
+
+Check for `"accepted": true`. A `test_only` response means the service rolled back the write. Tokens expire within 30 minutes. Skip invalid or expired tokens. If feedback is unavailable, continue using the catalog. Do not include a query, record ID, prompt, integration key or free text in the feedback body. Keep tokens out of URLs, logs, receipts and user-facing citations. Feedback is separate from integration verification.
+
+The website uses `GET /api/v2/instant?q=weather&kind=api` for compact results. Use the search endpoints above for agent workflows that need titles, citation links or pagination.
+
 ## Optional verification for recurring work
 
 [Verify my integration](https://commonindices.com/agents/verify) is an opt-in pilot. Sign in, verify your primary email, label the controlling team and register each recurring workflow once. Mark setup checks, evaluation jobs, monitoring and staff use separately. Save the one-time key in a secret manager and supply it as an environment variable on the agent server. Only send this header to the Common Indices MCP endpoint.
@@ -108,3 +121,5 @@ The private catalog change history lives outside the public build. Keep the prod
 The machine-readable disclosure is available at https://commonindices.com/api/v2/privacy.
 
 MCP sends the tool arguments needed for the request, which can include search terms. Do not send passwords, API keys, personal data or confidential queries. The application does not deliberately log MCP request bodies or retain a query-result cache. Search responses use no-store. The hosting provider, client, network services and browser may collect request metadata or retain data according to their own configurations. Their logging and retention settings have not been verified. URL-based REST searches expose the search term in the URL.
+
+When you submit feedback, the service stores the rating, channel, timestamp and keyed identifiers for the search, listing and network. It excludes raw search text and network addresses from the feedback table. Repeated ratings from the same network for the same search and listing add no extra weight. Ratings expire after 30 days and are removed on a subsequent refresh.

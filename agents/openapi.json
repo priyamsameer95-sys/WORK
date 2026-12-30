@@ -47,6 +47,8 @@
                   "type":"object","required":["id","type","title","summary","url"],
                   "properties":{
                     "id":{"type":"string"},
+                    "feedback_token":{"type":"string","minLength":1,"maxLength":1024,
+                      "description":"Optional opaque token for this listing. Only after explicit opt-in and evaluation, send it as token to POST /api/v2/feedback. Keep it out of URLs and logs."},
                     "type":{"type":"string","enum":["api","dataset"]},
                     "kind":{"type":"string","enum":["api","dataset"],"description":"Record kind, identical to type."},
                     "title":{"type":"string"},
@@ -122,6 +124,8 @@
                     "provider":{"type":"string"},"access":{"type":"string"},
                     "canonicalUrl":{"type":"string","format":"uri"},
                     "position":{"type":"integer","minimum":0,"description":"Interactive position in this release. Use kind and id for lookups."},
+                    "feedback_token":{"type":"string","minLength":1,"maxLength":1024,
+                      "description":"Optional opaque token for this listing. Only after explicit opt-in and evaluation, send it as token to POST /api/v2/feedback. Keep it out of URLs and logs."},
                     "source_url":{"type":"string","format":"uri"},
                     "matchStatus":{"type":"string","enum":["listing","partial"]},
                     "scopeNote":{"type":"string"},

@@ -9,12 +9,38 @@ from xml.etree import ElementTree as ET
 
 from catalog_http import dispatch, local_catalog
 from catalog_records import locator_asset, locator_bucket
+from discovery_feeds import openapi
 from discovery_pages import SITE, head
 
 OUT = Path(__file__).resolve().parent / "dist"
 
 
 class DiscoveryHead(unittest.TestCase):
+    def test_optional_feedback_and_website_search_contracts(self):
+        records = [{"kind": kind, "id": "sample-" + kind} for kind in ("api", "dataset")]
+        paths = json.loads(openapi(records))["paths"]
+        agent = json.loads((OUT.parent/"agents/openapi.json").read_bytes())["paths"]
+        self.assertTrue(all(set(operations) == {"get"} for operations in agent.values()))
+        self.assertNotIn("/api/v2/instant", agent)
+        self.assertEqual(list(paths["/api/v2/feedback"]), ["post"])
+        post = paths["/api/v2/feedback"]["post"]
+        schema = post["requestBody"]["content"]["application/json"]["schema"]
+        self.assertTrue(post["requestBody"]["required"])
+        self.assertEqual(set(schema["required"]), {"token", "outcome"})
+        self.assertFalse(schema["additionalProperties"])
+        self.assertEqual(schema["properties"]["outcome"]["enum"], ["helpful", "irrelevant"])
+        self.assertEqual(schema["properties"]["token"]["maxLength"], 1024)
+        for path, key in (("/api/v1/search", "results"), ("/api/v2/search", "items"), ("/api/v2/instant", "items")):
+            operation = paths[path]["get"]
+            result = operation["responses"]["200"]["content"]["application/json"]["schema"]
+            item = result["properties"][key]["items"]
+            self.assertNotIn("feedback_token", item["required"])
+            for field in ("type", "minLength", "maxLength"):
+                self.assertEqual(item["properties"]["feedback_token"][field], schema["properties"]["token"][field])
+            if path == "/api/v2/instant":
+                self.assertEqual(set(item["required"]), {"kind", "id", "position"})
+                self.assertEqual(set(result["required"]), {"ranking", "items", "answer", "notes", "total"})
+
     def test_untrusted_titles(self):
         result = head("/example","A < B",'</script><script>alert("hi")</script> & text')
         self.assertEqual(result.count("</script>"),1)
@@ -120,6 +146,11 @@ class FeedTests(unittest.TestCase):
         agent_spec = json.loads((OUT/"agents/openapi.json").read_bytes())
         self.assertEqual(spec["paths"]["/api/v1/search"], agent_spec["paths"]["/api/v1/search"])
         for path,operations in spec["paths"].items():
+            if path == "/api/v2/feedback":
+                # Never submit production feedback while verifying a build.
+                self.assertEqual(list(operations), ["post"])
+                self.assertIn("200", operations["post"]["responses"])
+                continue
             self.assertEqual(list(operations),["get"])
             for field in operations["get"].get("parameters",[]):
                 if field["in"]=="path":
@@ -146,6 +177,25 @@ class FeedTests(unittest.TestCase):
                     self.assertEqual(result["type"], args["type"])
                     record = catalog.record(result["type"], result["id"])
                     self.assertEqual(result["url"], record["canonicalUrl"])
+                continue
+            if path == "/api/v2/instant":
+                from atlas_runtime import is_enabled
+                operation = operations["get"]
+                args = {field["name"]: field["example"] for field in operation["parameters"]}
+                status, _, body = dispatch(catalog, path, urlencode(args))
+                self.assertEqual(status, 200 if is_enabled() else 503)
+                if status == 200:
+                    page = json.loads(body)
+                    schema = operation["responses"]["200"]["content"]["application/json"]["schema"]
+                    self.assertTrue(set(schema["required"]) <= page.keys() <= schema["properties"].keys())
+                    self.assertEqual(page["ranking"], "atlas")
+                    self.assertTrue(page["items"])
+                    item_schema = schema["properties"]["items"]["items"]
+                    for result in page["items"]:
+                        self.assertTrue(set(item_schema["required"]) <= result.keys() <= item_schema["properties"].keys())
+                        self.assertEqual(result["kind"], args["kind"])
+                        record = catalog.record(result["kind"], result["id"])
+                        self.assertEqual(result["position"], record["position"])
                 continue
             if path.startswith("/api/v2/"):
                 self.assertEqual(dispatch(catalog,path)[0],200,path)
