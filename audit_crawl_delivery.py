@@ -24,6 +24,10 @@ LISTINGS = "/(browse|browse/api/1|browse/dataset/1|directory|directory/.*|items|
 STATIC_PAGES = (r"/(agents|agents/|agents/index\.html|browse|browse/api/1|browse/dataset/1|"
                 r"directory|directory/.*|items|items/.*|catalog-entry/.*\.html|discovery/.*\.html|guide/.*\.html)")
 REWRITES = (
+    ("/agents/verify", "/api/contribute?_ci_route=pilot"),
+    ("/agents/verify/client.js", "/api/contribute?_ci_route=pilot-js"),
+    ("/agents/verify/style.css", "/api/contribute?_ci_route=pilot-css"),
+    ("/agents/verify/state", "/api/contribute?_ci_route=pilot-state"),
     ("/agents", "/agents/index.html"),
     ("/api/mcp", "/api/catalog?_route=mcp"),
     ("/api/v2/privacy", "/api/catalog?_route=privacy"),

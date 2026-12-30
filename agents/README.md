@@ -18,6 +18,26 @@ Call `search_catalog` with `{"query":"weather","type":"all","limit":5}`. For a r
 
 Older clients can call `search_catalog` with `{"q":"groundwater","country":"India","kind":"api","limit":5}`, then `get_guidance` with `{"kind":"api","id":"water-001"}` if that ID is present. Use the same filters when passing the next cursor. For a transport and data smoke test on a built checkout, run `python3 -B -c 'from verify_agents import verify; verify("catalog_runtime/catalog.pack")'`.
 
+## Optional verification for recurring work
+
+[Verify my integration](https://commonindices.com/agents/verify) is an opt-in pilot. Sign in, verify your primary email, label the controlling team and register each recurring workflow once. Mark setup checks, evaluation jobs, monitoring and staff use separately. Save the one-time key in a secret manager and supply it as an environment variable on the agent server. Only send this header to the Common Indices MCP endpoint.
+
+```python
+import os
+
+headers = {"X-CI-Integration-Key": os.environ["CI_INTEGRATION_KEY"]}
+```
+
+Start a run in the private register. Use one job at a time. Within 30 minutes, call `search_catalog`, choose a returned record, and call its matching details tool or `get_guidance`. Refresh the register to see the receipt. An empty result, a mismatched record, a failed tool call or an unavailable register gives no receipt. If your client cannot attach a header, request a witnessed walkthrough through the [contact form](https://commonindices.com/contribute/notice#contact).
+
+For a real output, show a redacted example privately to the reviewer. Enter two distinct reference codes for the dated output and confirmation of use. Never paste a URL, key, prompt, source document or search text. Record failed attempts too. Rotation preserves your workflow ID and ends an open run. Revocation stops attribution. Deletion withdraws that workflow and its evidence. See [retention and privacy](https://commonindices.com/contribute/notice#agent-verification).
+
+### Pilot review and measurement
+
+The existing owner account can open Review after a fresh Google sign-in. Verify control and assign the same private code to all operators in one organisation. Assign failed trials as well. Reject duplicates, internal checks and unsupported claims. Correct decisions in the same review. Only a server receipt plus an independently approved output counts toward verified integrations. Manual walkthroughs are tracked separately and a later verified integration supersedes its manual count.
+
+Activation uses the first attempt and six following calendar days in India. The January 2027 cohort takes the first 25 qualifying teams with trials by 18 January and approved outputs by 25 January. Weekly windows begin 30 January, 6 February, 13 February and 20 February. A team needs a fresh approved output each week for retention. Withdrawals leave empty slots. Anonymous volume is measured separately in production logs. For observed tool calls, divide the count of `ci_mcp_outcome` events with `method=tools/call` and `key_present=false` by all logged tool calls. Header presence alone does not authenticate a client.
+
 ## Python 3.9+
 
 From this directory, run the standard-library example.

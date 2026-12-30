@@ -162,7 +162,15 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
 
     try:
         if path == "/api/v2/privacy":
-            return send_json(200, {"mcp": "The server receives tool arguments, including search terms. Avoid sending secrets or confidential information.", "application": "The application does not intentionally log request bodies or retain search query-result caches. Search responses are no-store.", "platform": "Hosting, clients, browsers and network services may retain request metadata. URL-based REST searches include query terms in the URL. Platform log retention and request body handling have not been independently verified.", "scope": "This describes the catalogue service, not a host assistant or upstream data provider."})
+            return send_json(200, {
+                "mcp": "The server receives tool arguments, including search terms. Avoid sending secrets or confidential information.",
+                "application": "The application does not intentionally log request bodies or retain search query-result caches. Search responses are no-store.",
+                "outcomes": "Production MCP outcome logs contain only the event label, method category, known tool name, outcome, HTTP status and whether a correctly formatted verification header is present. Hosting log retention applies.",
+                "verification": "Verification is optional. Enrolled operators can send X-CI-Integration-Key in a request header to link tool outcomes to their workflow. Keep it out of URLs, prompts and arguments. Anonymous search and MCP require no key.",
+                "verification_privacy": "A verification run matches searches to record reads for up to 30 minutes. Run counters expire after 30 days and review evidence after 90 days. Expired records are removed on the next authenticated pilot visit. The ledger excludes raw keys, record IDs, search text, tool arguments and response bodies.",
+                "platform": "Hosting, clients, browsers and network services may retain request metadata. URL-based REST searches include query terms in the URL. Platform log retention and request body handling have not been independently verified.",
+                "scope": "This describes the catalogue service, not a host assistant or upstream data provider.",
+            })
         if path == "/api/v1/search":
             from catalog_limits import search_limit
             from catalog_public import search_http

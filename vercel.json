@@ -23,11 +23,27 @@
     },
     "api/contribute.py": {
       "excludeFiles": "{dist/**,.vercel/cache/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/{test_*.py,test_*.cjs,cases/test_*,.env*,*.sqlite*}}",
-      "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,header.html,form.html,terms.html,notice.html}",
+      "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,header.html,form.html,terms.html,notice.html,pilot.html,pilot.js,pilot.css}",
       "maxDuration": 20
     }
   },
   "rewrites": [
+    {
+      "source": "/agents/verify",
+      "destination": "/api/contribute?_ci_route=pilot"
+    },
+    {
+      "source": "/agents/verify/client.js",
+      "destination": "/api/contribute?_ci_route=pilot-js"
+    },
+    {
+      "source": "/agents/verify/style.css",
+      "destination": "/api/contribute?_ci_route=pilot-css"
+    },
+    {
+      "source": "/agents/verify/state",
+      "destination": "/api/contribute?_ci_route=pilot-state"
+    },
     {
       "source": "/agents",
       "destination": "/agents/index.html"

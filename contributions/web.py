@@ -94,6 +94,7 @@ def policy_page(path, preview):
     if not terms:
         info = '<p class="test-note">Preview only. Use fictional details. This form saves a test report without sending it to the live service.</p>' if preview else ''
         body = body.replace("<!-- Contact form -->", info + report_form())
+    updated, shown = (TERMS_VERSION[:10], "28 December 2026") if terms else ("2026-12-30", "30 December 2026")
     edition = "Preview draft" if preview else "Last updated"
     other = ('<a href="/contribute/notice">Read the Privacy Policy</a>' if terms else
              '<a href="/contribute/terms">Read the Terms &amp; Conditions</a>')
@@ -107,7 +108,7 @@ def policy_page(path, preview):
 <a class="mobile-contact" href="/contribute/notice#contact">Contact</a>
 <nav aria-label="Policies">{policies}</nav></header>
 <main class="legal" id="document">
-<div class="intro"><p class="version">India <span>·</span> {edition} <span>·</span> <time datetime="{TERMS_VERSION[:10]}">28 December 2026</time></p>
+<div class="intro"><p class="version">India <span>·</span> {edition} <span>·</span> <time datetime="{updated}">{shown}</time></p>
 <h1>{title}</h1></div>
 <aside><nav aria-label="On this page"><strong>On this page</strong>{contents}</nav>
 <a class="help" href="/contribute/notice#contact">Report a concern <span aria-hidden="true">↗</span></a></aside>
@@ -237,6 +238,9 @@ class ContributionApp:
             return error("Open Common Indices to continue.", 403)
         if method not in ("GET", "HEAD", "POST"):
             return error("Use GET or POST.", 405)
+        if path == "/agents/verify" or path.startswith("/agents/verify/"):
+            from .pilot import serve
+            return serve(self, environ, method, path, origin)
         if method == "POST":
             return self._post(environ, path, origin)
         filename = path.removeprefix("/contribute/")
@@ -388,7 +392,7 @@ class ContributionApp:
             params = read_form(environ.get("QUERY_STRING", ""), max_fields=32)
             path = rewrite_path(environ.get("PATH_INFO", ""), params)
             origin = self.origin(environ)
-            if origin == "https://www.commonindices.com" and method in ("GET", "HEAD") and path in EDITOR:
+            if origin == "https://www.commonindices.com" and method in ("GET", "HEAD") and (path in EDITOR or path == "/agents/verify"):
                 # Keep OAuth, session storage and draft restoration on one origin.
                 query = urlencode({k:v for k,v in params.items() if k in ("edit", "resume", "ci_auth")})
                 target = "https://commonindices.com" + path + ("?" + query if query else "")
@@ -458,6 +462,9 @@ def rewrite_path(path, params):
         identity = params.pop("_ci_id", "")
         if route in ("listing", "owned", "public") and number(identity):
             return f"/contribute/{route}/{identity}"
+        if route.startswith("pilot") and not identity:
+            from .pilot import ROUTES
+            return ROUTES.get(route, "")
         if route == "editor" and not identity:
             return "/contribute"
         if not identity and re.fullmatch(r"[a-z-]+", route):

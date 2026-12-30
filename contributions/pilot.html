@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"$session>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Verify my integration · Common Indices</title>
+<link rel="stylesheet" href="/agents/verify/style.css">
+$auth_assets
+<script defer src="/agents/verify/client.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to verification</a>
+<header class="wrap top">
+  <a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 34 36" width="27" height="29" fill="currentColor"><rect y="5" width="21" height="5"/><rect x="7" y="15.5" width="20" height="5"/><rect x="13" y="26" width="21" height="5"/><rect x="16" y="2" width="2" height="32"/></svg>Common Indices</a>
+  <nav aria-label="Account"><a href="/agents">Agent setup</a><button hidden class="quiet" id="signout" type="button">Sign out</button></nav>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="eyebrow"><svg aria-hidden="true" width="15" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="7" width="11" height="8" rx="1"/><path d="M5 7V4.5a3 3 0 0 1 6 0V7M8 10v2"/></svg>Private pilot</div>
+  <h1 id="title">Verify my integration</h1>
+  <p id="intro" class="lead">Check that your MCP agent opened a record from its search results. Then confirm how you used the source.</p>
+  <p id="alert" role="alert" tabindex="-1"></p>
+  <p id="notice" role="status"></p>
+  <section id="welcome" class="split">
+    <div>
+      <h2>How verification works</h2>
+      <ol class="steps">
+        <li><strong>Connect your workflow</strong><p>Add a private key to your server’s MCP headers. It only links activity to this workflow.</p></li>
+        <li><strong>Open a 30-minute window</strong><p>Ask your agent to search the catalog, then open one of the results. A match creates a receipt.</p></li>
+        <li><strong>Confirm how you used the source</strong><p>Give a reviewer two private reference codes for your dated output and confirmation. The reviewer checks independent use.</p></li>
+      </ol>
+    </div>
+    <div id="signinPanel" class="panel">
+      <h2>Your private history</h2>
+      <p>Sign in with a verified email to see your runs, errors and receipts. Reviewers must use Google sign-in.</p>
+      <button hidden id="signin" type="button">Sign in to verify</button>
+      <p id="availability" role="status" class="muted">Checking sign-in availability…</p>
+      <noscript><p>Enable JavaScript to sign in and manage verification.</p></noscript>
+      <p class="anon">Verification is optional. <a href="/agents">Use MCP anonymously</a> for free.</p>
+    </div>
+    <div id="login" hidden></div>
+  </section>
+  <div id="private" hidden>
+    <div class="bar" id="tools">
+      <nav aria-label="Verification views">
+        <button class="tab" type="button" aria-pressed="true" id="mine">My workflows</button>
+        <button class="tab" type="button" aria-pressed="false" id="review" hidden>Review queue</button>
+      </nav>
+      <button type="button" class="quiet" id="refresh">Refresh</button>
+    </div>
+    <div id="secret" hidden class="panel" tabindex="-1">
+      <h2>Save your key now</h2>
+      <p id="owner"></p>
+      <p>Store it in a secret manager as <code>CI_INTEGRATION_KEY</code>. This is the only time it appears. Keep it out of prompts, URLs, logs and tool arguments.</p>
+      <input id="value" type="password" readonly aria-label="Private integration key" autocomplete="off" spellcheck="false">
+      <div class="actions">
+        <button type="button" id="copy">Copy key</button>
+        <button type="button" class="secondary" id="show">Show key</button>
+        <button type="button" class="quiet" id="clear">Dismiss key</button>
+      </div>
+      <p id="copyStatus" role="status"></p>
+    </div>
+    <section id="workflows" hidden>
+      <details id="register">
+        <summary>Add a workflow</summary>
+        <form id="enroll" method="post" autocomplete="off">
+          <p>Register each recurring task once. Use short labels without names of people, emails, private queries or credentials.</p>
+          <div class="fields">
+            <label>Team or independent builder label<input name="team" minlength="2" maxlength="72" required placeholder="Team label"></label>
+            <label>Workflow name<input name="name" minlength="2" maxlength="72" required placeholder="Weekly price brief"></label>
+          </div>
+          <label>Purpose<select required name="kind">
+            <option value="">Choose a purpose</option>
+            <option value="external">Independent work</option>
+            <option value="test">Test or setup</option>
+            <option value="internal">Common Indices staff</option>
+            <option value="monitor">Monitoring or health check</option>
+            <option value="evaluation">Evaluation or audit</option>
+          </select></label>
+          <p class="muted">Only independent work is eligible for verification. Separate tests and monitoring from real runs.</p>
+          <p>We link this account and workflow to run times, tool outcomes and private evidence codes. Operational events expire after 30 days and evidence after 90 days. Delete the workflow to withdraw.</p>
+          <label class="check"><input name="consent" required type="checkbox"><span>I control this workflow and agree to the <a href="#privacy">pilot data use</a>.</span></label>
+          <button type="submit">Create workflow and key</button>
+        </form>
+      </details>
+      <div id="picker"></div>
+      <div id="current"></div>
+    </section>
+    <section id="admin" hidden></section>
+  </div>
+  <section id="privacy" tabindex="-1">
+    <h2>What stays private</h2>
+    <p>The pilot records account and workflow details, check times, tool outcomes, receipts and review decisions. It excludes prompts, raw tool arguments and response bodies. Use only public search terms. Hosting providers may retain separate technical logs.</p>
+    <p>Record matching lasts up to 30 minutes. Tool activity expires after 30 days. Run history and evidence expire after 90 days. Expired records are cleared on the next signed-in pilot visit. You can revoke a key or delete the workflow. For a manual walkthrough or help with your account, <a href="/contribute/notice#contact">contact us privately</a> without sending secrets or documents.</p>
+  </section>
+</main>
+<footer class="wrap"><a href="/agents">Agent setup</a><a href="/contribute/notice">Privacy notice</a><a href="/contribute/terms">Terms</a></footer>
+</body>
+</html>

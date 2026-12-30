@@ -69,8 +69,8 @@ def verify_requests():
     ):
         assert post("tools/call", {"name": name, "arguments": args})["result"]["isError"]
 
-    def run(name, args, modern=False):
-        result = post("tools/call", {"name": name, "arguments": args}, modern=modern)["result"]
+    def run(name, args, modern=False, headers=None):
+        result = post("tools/call", {"name": name, "arguments": args}, modern=modern, headers=headers)["result"]
         if modern:
             assert result["resultType"] == "complete"
         assert not result["isError"], result["content"][0]["text"][:120]
@@ -106,4 +106,36 @@ def verify_requests():
             detail = run(f"get_{kind}_details", {"slug_or_id": first["id"]}, modern=True)
             assert detail["url"] == first["url"] and detail["guidance"]["answer"]
             assert detail["source_url"] and detail["id"] == first["id"]
+    verify_attribution(run)
     print("MCP and compact search build checks passed on the release catalog.")
+
+
+def verify_attribution(run):
+    """Exercise both transports on the release pack, never the hosted register."""
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    import secrets
+    import agent_ledger as ledger
+    with TemporaryDirectory() as tmp, patch.object(ledger, "runtime_ledger") as get:
+        dbstore = get.return_value = ledger.Ledger(tmp + "/verification.db", sqlite=True)
+        for modern in (False, True):
+            wid, rid = ledger.new_id(), ledger.new_id()
+            key = "ci1_" + secrets.token_urlsafe(32)
+            headers = {"HTTP_X_CI_INTEGRATION_KEY": key}
+            stamp = ledger.now()
+            with dbstore.transaction() as db:
+                db("""INSERT INTO pilot_workflows(id,actor,team,name,kind,consent,credential)
+                      VALUES(?,?,?,?,?,?,?)""", (wid, "build", "CI", wid, "test", stamp, ledger.fingerprint(key)))
+                db("""INSERT INTO pilot_runs(id,workflow,started,expires,status,channel) VALUES(?,?,?,?,?,?)""",
+                   (rid, wid, stamp, stamp + ledger.WINDOW, "open", "server"))
+            if modern:
+                page = run("search_catalog", {"query":"weather", "type":"dataset", "limit":2}, True, headers)
+                run("get_dataset_details", {"slug_or_id":page["results"][0]["id"]}, True, headers)
+            else:
+                run("search_catalog", {"q":"groundwater","country":"India","kind":"api","limit":5}, False, headers)
+                run("get_guidance", {"kind":"api","id":"water-001"}, False, headers)
+            with dbstore.transaction() as db:
+                item = db("SELECT * FROM pilot_runs WHERE id=?", (rid,)).fetchone()
+                assert item["status"] == "connected" and item["receipt"] and item["ok"] == 2
+                assert not item["tags"] and not item["review"]
+    print("Two isolated MCP verification runs passed on the release catalog.")
