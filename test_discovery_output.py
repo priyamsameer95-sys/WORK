@@ -219,6 +219,22 @@ class PublishedDiscovery(unittest.TestCase):
                 self.assertTrue(left_page.descriptions[0])
                 self.assertTrue(right_page.descriptions[0])
 
+    def test_agent_and_climate_landing_pages_are_discoverable(self):
+        agent_url = SITE + "/agents"
+        self.assertIn(agent_url, self.urls, "The agent page should be in the sitemap")
+        agent = self.urls[agent_url]
+        self.assertIn("MCP Server for Public Data", agent.titles[0])
+        self.assertTrue({"/directory/apis", "/directory/datasets", "/directory/topics/climate"}
+                        <= agent.anchors)
+        for path in ("/directory/apis", "/directory/datasets"):
+            self.assertIn("/agents", self.urls[SITE + path].anchors)
+        climate = self.urls[SITE + "/directory/topics/climate"]
+        self.assertTrue({"/agents", "/directory/apis/env-climate-data-online", "/items/community-0"}
+                        <= climate.anchors)
+        source = resolve("/directory/topics/climate").read_text(encoding="utf-8")
+        self.assertIn("San Francisco Bay Area", source)
+        self.assertIn("historical station observations", source)
+
     def test_documented_api_operations_are_visible_in_static_html(self):
         source = resolve("/directory/apis/community-1868").read_text(encoding="utf-8")
         self.assertIn("Documented operations", source)

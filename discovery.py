@@ -124,8 +124,8 @@ def hubs(records,topics,regions,ambiguous_titles,questions):
         count=sum(r["kind"]==kind for r in records)
         if kind=="api":
             title="Public API directory"
-            summary=("Browse public APIs by topic and provider. Read authentication notes, request examples "
-                     "and response fields, then open the original documentation.")
+            summary=("Search public APIs by topic and provider. Compare access notes and request examples "
+                     "for applications, data projects and AI agents.")
             intro=section("Choose an API",
                 '<p>Start with the subject you need, then compare what each service returns. '
                 'Record pages link to provider documentation and show reported authentication, '
@@ -134,10 +134,14 @@ def hubs(records,topics,regions,ambiguous_titles,questions):
                 '<p>Supported previews let you try a documented request. Other listings provide '
                 'a source link or access instructions. Confirm current quotas, commercial-use '
                 'terms and availability with the provider before integrating a service.</p>')
+            intro+=section("Find APIs for an AI agent",
+                '<p>Use the '+link("/agents", "read-only MCP server for public data")+
+                ' to search API listings and read source guidance from your agent. The catalog '
+                'returns metadata; it does not run every provider’s API for you.</p>')
         else:
             title="Public dataset search"
-            summary=("Find public datasets by topic, country, format and provider. Check source coverage, "
-                     "reported licenses and access notes before using the data.")
+            summary=("Search public datasets for research, data projects and AI agents. Compare publishers, "
+                     "coverage, formats and reported access conditions.")
             intro=section("Find a dataset you can use",
                 '<p>Choose a subject to compare dataset records and their original sources. '
                 'Check the publisher, geographic and time coverage, reported formats and update '
@@ -147,6 +151,10 @@ def hubs(records,topics,regions,ambiguous_titles,questions):
                 'source license and access instructions, including any registration or download '
                 'requirements. Missing rights or attribution remain marked as not reported. '
                 'Source record dates can differ from observation dates.</p>')
+            intro+=section("Dataset discovery for AI agents",
+                '<p>Connect with the '+link("/agents", "public data MCP server")+
+                ' to find dataset records and source guidance from an AI agent. Results describe '
+                'the source; retrieve and use data according to the provider’s instructions.</p>')
         entries=overview(topics,"topic","topics",kind)
         intro+=f'<p>This collection contains {count:,} featured {name if kind=="api" else "datasets"}. '
         intro+='Use the full index for the complete catalog.</p>'
@@ -174,6 +182,10 @@ def hubs(records,topics,regions,ambiguous_titles,questions):
             desc=f"Explore selected {what} from {examples}." if examples else f"Browse sources for {label}."
             if route=="countries" and datasets:
                 desc+=" Dataset regions refer to the catalog, not necessarily to every observation."
+            if route=="topics" and key=="climate":
+                heading="Climate data APIs and datasets"
+                desc=("Find climate data APIs and datasets for historical weather and environmental research. "
+                      "Compare coverage, source documentation and access requirements.")
             entries = '<nav class="actions" aria-label="Collection">'+search_link(field,label,facets)
             for anchor,name,rows in (("apis","API",apis),("datasets","dataset",datasets)):
                 if rows:
@@ -189,6 +201,17 @@ def hubs(records,topics,regions,ambiguous_titles,questions):
                             for o in q["options"])]
             if relevant:
                 entries += section("Compare sources", links(relevant))
+            if route=="topics" and key=="climate":
+                entries += section("Climate and weather data for the San Francisco Bay Area",
+                    '<p>For a San Francisco or Bay Area project, start with '+
+                    link("/directory/apis/env-climate-data-online", "NOAA Climate Data Online")+
+                    ' for historical station observations. For a forecast instead, compare '+
+                    link("/items/community-0", "Open-Meteo")+
+                    '. Check the location, date range, units, provider access requirements and '
+                    'reuse terms before choosing a source.</p>'
+                    '<p>To search for candidate APIs and datasets from an AI agent, use the '+
+                    link("/agents", "MCP server for public data")+
+                    '. It returns catalog metadata and guidance; obtain measurements from the provider.</p>')
             entries+=section("APIs",record_links(apis,group,ambiguous_titles),"apis")
             entries+=section("Datasets",record_links(datasets,group,ambiguous_titles),"datasets")
             yield path,directory_page(path,heading,desc,entries,parent=(title,parent),collection=True,
@@ -330,7 +353,7 @@ def generate(catalog,license_text,serve):
     yield "catalog/answers.json",as_json({"name":"Common Indices","entries":answers})
     yield "openapi.json",openapi(records)
     yield from machine_guide(items,questions,manifest)
-    groups={"pages":["/","/items",DIRECTORY,SOURCES,"/browse"],**paths}
+    groups={"pages":["/","/items","/agents",DIRECTORY,SOURCES,"/browse"],**paths}
     # Existing guide IDs are permanent. Never create a competing record URL.
     for key, item in items.items():
         if not all(ch.isalnum() or ch in "_:-" for ch in key):
