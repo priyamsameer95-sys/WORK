@@ -189,13 +189,13 @@ def related_for(row, topics):
     return alternatives, DIRECTORY + "/topics/" + topic
 
 
-def public_html(record):
+def public_html(record, *, decision=None):
     path = urlsplit(record["canonicalUrl"]).path
     if not path.startswith("/record/"):
         return None, path
     row = dict(record, path=path, metadataPath=urlsplit(record["metadataUrl"]).path)
     related, topic_url = related_for(row, _related_topics())
-    return record_page(row, related, topic_url), None
+    return record_page(row, related, topic_url, decision=decision), None
 
 
 def browse_page(catalog, kind=None, page=1):

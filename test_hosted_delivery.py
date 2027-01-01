@@ -67,10 +67,18 @@ class PublicDeliveryTests(unittest.TestCase):
         self.assertIn("frame-ancestors 'none'", PUBLIC_PAGE_RULES)
         self.assertNotIn("wasm-unsafe-eval", PUBLIC_PAGE_RULES)
 
-    def test_agent_example_has_no_inline_script(self):
+    def test_agent_example_has_no_inline_executable_script(self):
         page = (ROOT / "agents/index.html").read_text()
-        self.assertEqual(re.findall(r"<script\b[^>]*>", page),
-                         ['<script defer src="/agents/catalog.js">'])
+        tags = re.findall(r"<script\b[^>]*>", page, re.I)
+        self.assertEqual(tags, ['<script type="application/ld+json">',
+                                '<script defer src="/agents/catalog.js">'])
+        schema, executable = re.findall(r"<script\b[^>]*>(.*?)</script>", page, re.S | re.I)
+        self.assertFalse(executable.strip())
+        graph = json.loads(schema)
+        self.assertEqual(graph["@context"], "https://schema.org")
+        self.assertEqual([(node["@type"], node["url"]) for node in graph["@graph"]],
+                         [("WebSite", "https://commonindices.com/"),
+                          ("WebPage", "https://commonindices.com/agents")])
         self.assertIn('run.addEventListener("click"', (ROOT / "agents/catalog.js").read_text())
         if (SITE / "agents/index.html").exists():
             self.assertEqual((SITE / "agents/catalog.js").read_bytes(),

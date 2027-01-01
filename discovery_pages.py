@@ -102,7 +102,8 @@ def breadcrumbs(path, title, parent):
 
 def head(path, title, summary, *, entity=None, parent=None, alternate=None,
          website=False, collection=False, article=False, page_title=None,
-         meta_description=None, language="en", guidance=None):
+         meta_description=None, language="en", guidance=None,
+         robots="index,follow,max-image-preview:large,max-snippet:-1"):
     url = SITE+path
     kind = "CollectionPage" if collection else "WebPage"
     graph = [{"@type":"Organization","@id":SITE+"/#organization","name":BRAND,
@@ -139,7 +140,7 @@ def head(path, title, summary, *, entity=None, parent=None, alternate=None,
     tags = [
         f"<title>{esc(title_tag)}</title>",
         f'<meta name="description" content="{esc(desc)}">',
-        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+        f'<meta name="robots" content="{esc(robots)}">',
         f'<link rel="canonical" href="{esc(url)}">',
         '<link rel="icon" type="image/svg+xml" href="/mark.svg">',
         '<link rel="service-desc" type="application/json" href="/openapi.json">',
@@ -276,10 +277,24 @@ def listing(rows):
         for i,(name,path) in enumerate(rows,1)]}
 
 
-def directory_page(path,title,summary,content, *, parent=None, **opts):
+def directory_page(path,title,summary,content, *, parent=None, decision=None, **opts):
+    if decision:
+        opts["robots"] = decision.robots_meta
     trail = breadcrumbs(path,title,parent)[:-1]
     meta = head(path,title,summary,parent=parent,**opts)
     nav = ' <span aria-hidden="true">/</span> '.join(link(url,name) for name,url in trail)
+    notice = ""
+    if decision:
+        nav += ' <span aria-hidden="true">/</span> <span aria-current="page" dir="auto">'+prose(title)+'</span>'
+        if decision.action == "noindex":
+            notice = ('<aside aria-label="Record status" class="metadata-notice" '
+                      'style="box-sizing:border-box;min-height:44px;padding:10px 14px;background:#fff3cb;color:#322803;'
+                      'font-size:14px;border-left:3px solid #805e00">'
+                      '<strong>Metadata only.</strong> Verify availability and access with the provider.</aside>')
+            if decision.allow_review:
+                notice = notice.removesuffix('</aside>') + (
+                    f' <form method="post" action="/review/enrich{esc(path)}" style="display:inline">'
+                    '<button type="submit">Flag for enrichment</button></form></aside>')
     if 'id="ci-references"' in content:
         # Bibliographic tools should cite this catalog entry. Keep the
         # provider as the creator of the underlying Dataset or WebAPI.
@@ -294,7 +309,7 @@ def directory_page(path,title,summary,content, *, parent=None, **opts):
 <header><a class="brand" href="/"><img src="/mark.svg" width="28" height="30" alt="">{BRAND}</a>
 <nav aria-label="Main"><a href="/directory/guides">API answers</a><a href="/items">Guides</a><a href="/">Search</a></nav></header>
 <main id="content" tabindex="-1">
-<nav aria-label="Breadcrumb">{nav}</nav>
+<nav aria-label="Breadcrumb">{nav}</nav>{notice}
 <h1 dir="auto"{title_lang}>{title_body}</h1><p class="summary" dir="auto">{prose(summary)}</p>
 {content}
 </main>
@@ -487,8 +502,37 @@ def specifications(r):
     return result
 
 
-def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_description=None):
+def _preview_record(record, decision):
+    """Filter outbound references on a copy. Keep search, MCP and JSON unchanged."""
+    from index_policy import safe_provider_url
+    r = dict(record, canonicalUrl=decision.canonical_url, path=decision.canonical_url.removeprefix(SITE),
+             provider=record.get("provider") or "")
+    for key in ("source", "specification", "provenance", "license_url"):
+        if key in r and not safe_provider_url(r[key]):
+            r.pop(key)
+    if catalog_guidance.clean_source(r.get("license")) and not safe_provider_url(r["license"]):
+        r.pop("license")
+    if r.get("specifications"):
+        r["specifications"] = [url for url in r["specifications"] if safe_provider_url(url)]
+    for key in ("providerOperations", "source_references"):
+        if r.get(key):
+            r[key] = [item for item in r[key] if isinstance(item, dict) and safe_provider_url(item.get("url"))]
+    if r.get("documentedOperations") and not safe_provider_url(r["documentedOperations"].get("source")):
+        r.pop("documentedOperations")
+    if r.get("providerNote"):
+        r["providerNote"] = {key: value for key, value in r["providerNote"].items()
+                             if key not in ("source", "versionSource") or safe_provider_url(value)}
+    return r
+
+
+def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_description=None,
+                decision=None):
     dataset = r["kind"]=="dataset"
+    stub = decision and decision.action == "noindex"
+    if decision:
+        r = _preview_record(r, decision)
+        if not r.get("description") and not r["provider"]:
+            r["description"] = "The catalog has no publisher or description for this listing."
     task = reach_notes.NOTES.get(r["id"]) if not dataset else None
     guidance = None if task else dict(catalog_guidance.explain(r),source=catalog_guidance.clean_source(r.get("source")))
     if not r.get("description"):
@@ -504,13 +548,18 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
             meta_description = meta_description or summary
             r = dict(r, description=dataset_summary(r))
     group = ("Datasets",DIRECTORY+"/datasets") if dataset else ("APIs",DIRECTORY+"/apis")
+    if decision and topic_url:
+        group = (r["topic"], topic_url)
     destination=r["interactiveUrl"].removeprefix(SITE)+"&from="+quote(r["path"],safe="")
     label="Edit preview inputs →" if r.get("previewControls") else "Open interactive details →"
     actions = [link(destination,label,"primary")]
     refs=specifications(r)
     if catalog_guidance.clean_source(r.get("source")):
         label=refs.pop(r["source"],"View original source")
-        actions.append(link(r["source"],r.get("source_label") or label,original_source=True))
+        source_label = "Open provider page" if decision else r.get("source_label") or label
+        actions.append(link(r["source"],source_label,original_source=True))
+    elif decision:
+        actions.append('<span class="note">Provider link unavailable.</span>')
     actions.append(link(r["metadataPath"],"JSON metadata"))
     intro = reach_notes.answer_block(task) if task else catalog_guidance.block(guidance)
     # Visitors often arrive directly on a record. Show the next actions before
@@ -565,5 +614,5 @@ def record_page(r, related, topic_url, *, ambiguous_titles=frozenset(), meta_des
     if r["provider"] and r["provider"].casefold() not in title.casefold() and len(title)<70:
         title+=" · "+clip(r["provider"],48)
     return directory_page(r["path"],r["title"],r["description"],content,parent=group,page_title=title,
-                          entity=details_entity(r),alternate=r["metadataPath"],guidance=guidance,
-                          meta_description=meta_description)
+                          entity=None if stub else details_entity(r),alternate=r["metadataPath"],guidance=guidance,
+                          meta_description=meta_description,decision=decision)

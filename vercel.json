@@ -11,7 +11,7 @@
     "api/catalog.py": {
       "excludeFiles": "{dist/**,.vercel/cache/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/{guidance.sqlite*,sitemap.sqlite*,scale-run.json},contributions/**}",
       "maxDuration": 30,
-      "includeFiles": "{catalog_runtime/{catalog.pack,related.json,reviewed.json,index.sqlite,atlas.sqlite,instant.sqlite,atlas-ready.json,semantic/**,rerank/**},atlas_engine/**,*atlas*.py,search_learning.py,source_{citations,health,coverage}_snapshot.json}"
+      "includeFiles": "{catalog_runtime/{catalog.pack,related.json,reviewed.json,index.sqlite,atlas.sqlite,instant.sqlite,atlas-ready.json,semantic/**,rerank/**,index-policy.sqlite},atlas_engine/**,*atlas*.py,search_learning.py,source_{citations,health,coverage}_snapshot.json}"
     },
     "api/auth.mjs": {
       "maxDuration": 20,
@@ -27,6 +27,13 @@
       "maxDuration": 20
     }
   },
+  "redirects": [
+    {
+      "source": "/sources",
+      "destination": "/directory/sources",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
       "source": "/agents/verify",
@@ -91,6 +98,18 @@
     {
       "source": "/api/v2/feedback",
       "destination": "/api/catalog?_route=feedback"
+    },
+    {
+      "source": "/search/all",
+      "destination": "/api/catalog?_route=legacy-all"
+    },
+    {
+      "source": "/search/apis",
+      "destination": "/api/catalog?_route=legacy-apis"
+    },
+    {
+      "source": "/search/datasets",
+      "destination": "/api/catalog?_route=legacy-datasets"
     },
     {
       "source": "/api/v2/search",

@@ -5,12 +5,13 @@ from os import getenv
 from pathlib import Path
 from threading import RLock
 import re
-from urllib.parse import parse_qs, unquote, unquote_plus
+from urllib.parse import parse_qs, quote, unquote, unquote_plus
 
 from catalog_records import browse_page, public_html
 from catalog_pack import open_catalog
 from ci_analytics import instrument
-from discovery_pages import as_json
+from discovery_pages import SITE, as_json
+from index_delivery import lookup as lookup_index_decision, preview_enabled
 from source_citations import apply_correction, load_corrections
 
 PAGE = re.compile(r"/record/(api|dataset)/([^/]+)")
@@ -51,6 +52,10 @@ class LazyCatalog:
 
     def record(self, kind, identity):
         return _reviewed(self._catalog().record(kind, identity))
+
+    def index_decision(self, row):
+        return lookup_index_decision(self.path.with_name("index-policy.sqlite"),
+                                     self._catalog().info["catalogSha256"], row)
 
     def record_at(self, ordinal):
         return _reviewed(self._catalog().record_at(ordinal))
@@ -168,6 +173,7 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
             or path.startswith(("/record/","/browse/","/api/v2/"))):
         return None
     machine = path.startswith("/api/")
+    trailing_record = path.startswith("/record/") and path.endswith("/")
     if len(query)>4096:
         return error(400, "Query string is too long.", machine)
     try:
@@ -224,10 +230,26 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
                     from catalog_guidance import entry
                     return send_json(200,entry(record),"no-store")
                 return send_json(200,record,STALE_CACHE)
-            body, canonical = public_html(record)
+            decision = None
+            if preview_enabled() and record["canonicalUrl"].startswith(SITE + "/record/"):
+                if not callable(getattr(catalog, "index_decision", None)):
+                    raise OSError("Preview requires a release-bound catalog")
+                decision = catalog.index_decision(record)
+                if decision and trailing_record:
+                    # Only redirect a proven alias, keeping attribution on the
+                    # original visit and never deriving the host from headers.
+                    target = decision.canonical_url.removeprefix(SITE)
+                    if query:
+                        target += "?" + quote(query, safe="=&%+")
+                    return 308, {"Location": target, "Cache-Control": "no-store"}, b""
+            body, canonical = public_html(record, decision=decision)
             if canonical:
                 return 308, {"Location":canonical,"Cache-Control":STALE_CACHE}, b""
             body = instrument(body, record["kind"], record["id"], record["title"])
+            if decision:
+                status, headers, body = send_html(200, body, "no-store")
+                headers["X-Robots-Tag"] = decision.robots_header
+                return status, headers, body
             return send_html(200,body,STALE_CACHE)
         if path == "/browse":
             return send_html(200,instrument(browse_page(catalog)),STALE_CACHE)

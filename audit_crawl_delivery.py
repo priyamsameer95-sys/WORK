@@ -15,6 +15,11 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 SITE = "https://commonindices.com"
 PACK = "catalog_runtime/catalog.pack"
+CATALOG_BUNDLE = (
+    "{catalog_runtime/{catalog.pack,related.json,reviewed.json,index.sqlite,atlas.sqlite,"
+    "instant.sqlite,atlas-ready.json,semantic/**,rerank/**,index-policy.sqlite},atlas_engine/**,*atlas*.py,"
+    "search_learning.py,source_{citations,health,coverage}_snapshot.json}"
+)
 ALLOWED = ("Claude-SearchBot", "Claude-User", "ChatGPT-User", "OAI-SearchBot",
            "PerplexityBot", "Perplexity-User", "Googlebot", "Google-Extended")
 BLOCKED = ("GPTBot", "ClaudeBot", "Applebot-Extended", "Meta-ExternalAgent", "CCBot", "Bytespider")
@@ -38,6 +43,11 @@ REWRITES = (
     ("/browse/dataset/1", "/catalog-entry/dataset.html"),
     ("/browse/:kind/:page", "/api/catalog?_route=browse&_kind=:kind&_record=:page"),
     ("/api/v2/records/:kind/:id", "/api/catalog?_route=metadata&_kind=:kind&_record=:id"),
+    ("/api/v2/instant", "/api/catalog?_route=instant"),
+    ("/api/v2/feedback", "/api/catalog?_route=feedback"),
+    ("/search/all", "/api/catalog?_route=legacy-all"),
+    ("/search/apis", "/api/catalog?_route=legacy-apis"),
+    ("/search/datasets", "/api/catalog?_route=legacy-datasets"),
     ("/api/v2/search", "/api/catalog?_route=search"),
 )
 
@@ -89,11 +99,14 @@ def check_cache(headers, url):
 def check_deployment():
     config = json.loads((ROOT / "vercel.json").read_bytes())
     require(config["outputDirectory"] == "dist" and
-            config["functions"]["api/catalog.py"]["includeFiles"] == "{catalog_runtime/{catalog.pack,related.json,reviewed.json},source_health_snapshot.json,source_coverage_snapshot.json}",
+            config["functions"]["api/catalog.py"]["includeFiles"] == CATALOG_BUNDLE,
             "Review the deployment output and catalog bundle")
     expected = [dict(source=src, destination=dst) for src, dst in REWRITES]
     check_edge(config["routes"])
-    require(config["rewrites"][:len(expected)] == expected and not config.get("redirects"),
+    require(config.get("redirects") == [
+        {"source": "/sources", "destination": "/directory/sources", "statusCode": 301}
+    ], "Review changes to the sources alias or additional redirects")
+    require(config["rewrites"][:len(expected)] == expected,
             "Review catalog rewrites, order or conditions")
     for rule in config["rewrites"][len(expected):]:
         if rule == {"source": "/auth/:path*", "destination": "/api/auth?__ci_path=:path*"}:
@@ -131,8 +144,14 @@ def check_build():
     require((ROOT / PACK).is_file() and (DIST / "robots.txt").is_file(),
             "Missing site or private snapshot. Run python3 -B publish.py first.")
     require(not DIST.is_symlink() and not any(
-        path.name == "catalog.pack" or path.is_symlink() for path in DIST.rglob("*")
+        path.name == "catalog.pack" or path.suffix == ".sqlite" or path.is_symlink()
+        for path in DIST.rglob("*")
     ), "Private catalog or symlink found in public build")
+    from test_discovery_output import Document
+    sources = Document((DIST / "discovery/sources.html").read_text(encoding="utf-8"))
+    require(sources.canonicals == [SITE + "/directory/sources"]
+            and "index" in sources.robots and "noindex" not in sources.robots,
+            "Sources redirect target is missing its indexable self-canonical")
 
 
 def rewrite(url):
