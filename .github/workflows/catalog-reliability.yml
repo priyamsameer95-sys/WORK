@@ -36,6 +36,8 @@ jobs:
           node --test contributions/cases/test_live.cjs test_ci_analytics.cjs
       - name: Build the hosted catalog from repository data
         run: python -B publish.py
+      - name: Stage the production startup script using offline catalog topics
+        run: python -B stage_index_checks.py
       - name: Check crawler directives, HTML, metadata, cache and lookup responses offline
         run: python -B audit_crawl_delivery.py
       - name: Exercise the staged UI in Chrome with all requests intercepted

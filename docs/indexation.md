@@ -80,7 +80,9 @@ The local-only enrichment button issues a same-origin POST for an existing previ
 
 ## Before any production change
 
-Run the repository regression workflow on both revisions, including browser checks and the actual production search build. Confirm deployment identity and budget, recheck robots availability and compare HTML, headers, canonical owners and all XML targets. Require ten approved core pages, twenty approved Tier 2 owners, fifteen effective stubs and five genuine HTTP filter pages under the original test. Redirects, held owners and fragment states are separate evidence. If the product has no server filters, record a revised test contract before sign-off.
+Run the repository regression workflow on both revisions, including browser checks and the actual production search build. For the offline test suite only, run `python3 -B stage_index_checks.py` on a disposable non-Atlas build immediately after publishing locally. It uses real local search results and the same startup script as the hosted build. Keep this test fixture separate from the captured release and from any deployment. It tests the existing script policy without changing the approved hashes. It cannot establish Atlas ranking parity.
+
+Confirm deployment identity and budget, recheck robots availability and compare HTML, headers, canonical owners and all XML targets. Require ten approved core pages, twenty approved Tier 2 owners, fifteen effective stubs and five genuine HTTP filter pages under the original test. Redirects, held owners and fragment states are separate evidence. If the product has no server filters, record a revised test contract before sign-off.
 
 After evidence review, start with at most 100 explicitly approved low-risk URLs across both record kinds. Keep every other current sitemap entry and directive unchanged. Check every affected URL and every known clicked owner. Do not switch to the full preview sitemap. Pause on any erroneous noindex, identity drift, increased failures, broken discovery or mismatched sitemap. Confirm a day of stable operation before reviewing a larger cohort.
 
