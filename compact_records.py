@@ -24,11 +24,15 @@ def requested_kind(args, *, allow_all=False):
 
 def http_record(store, identity, query):
     try:
-        fields = dict(parse_qsl(query, strict_parsing=True, keep_blank_values=True,
-                                max_num_fields=1, errors="strict"))
+        pairs = parse_qsl(query, strict_parsing=True, keep_blank_values=True,
+                          max_num_fields=2, errors="strict")
     except ValueError as exc:
         raise SearchError(400, "Use one optional kind parameter.") from exc
-    if fields.keys() - {"kind"}:
+    # Vercel also forwards the named :id capture alongside the _record marker.
+    # It may repeat the path's identity, but must never select another record.
+    fields = dict(pairs)
+    if (len(fields) != len(pairs) or fields.pop("id", identity) != identity
+            or fields.keys() - {"kind"}):
         raise SearchError(400, "Supply an id and optionally kind=api or kind=dataset.")
     return read_record(store, {"id": identity, **fields})
 

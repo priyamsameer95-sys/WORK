@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import unittest
+from urllib.parse import quote
 from unittest.mock import patch
 from types import SimpleNamespace
 
@@ -41,6 +42,15 @@ class CompactLookups(unittest.TestCase):
                         "/api/v1/records/" + ident, "/api/v1/records/" + ident + "?kind=" + kind):
                 self.assertEqual(request(catalog.app, url)[2], raw)
             self.assertEqual(request(catalog.app, rewrite(path))[2], raw)
+            capture = "id=" + quote(prefixed, safe="")
+            for url in (path + "?" + capture,
+                        path + "?_route=compact-record&_record=" + prefixed + "&" + capture,
+                        rewrite(path) + "&" + capture):
+                self.assertEqual(request(catalog.app, url), (200, headers, raw))
+                self.assertEqual(request(catalog.app, url + "&kind=" + kind), (200, headers, raw))
+                self.assertEqual(request(catalog.app, url + "&" + capture)[0], 400)
+                self.assertEqual(request(catalog.app, url.replace(capture, "id=other"))[0], 400)
+                self.assertEqual(request(catalog.app, url + "&extra=1")[0], 400)
             self.assertEqual(request(catalog.app, rewrite(path), method="HEAD"), (200, headers, b""))
             self.assertEqual(request(catalog.app, path, method="POST")[0], 405)
             for alias in ("type", "record_type", "kind"):
