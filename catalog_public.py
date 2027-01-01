@@ -33,7 +33,7 @@ def search_http(store, query_string):
     return search_catalog(store, args.get("q"), args.get("type", "all"), int(limit))
 
 
-def search_catalog(store, query, type="all", limit=DEFAULT_LIMIT):
+def search_catalog(store, query, type="all", limit=DEFAULT_LIMIT, *, agent_evidence=False):
     if (not isinstance(query, str) or not query.strip() or len(query) > 200
             or re.search(r"[\x00-\x1f\x7f\ud800-\udfff]", query)):
         raise SearchError(400, "Use a nonempty search query of up to 200 characters.")
@@ -41,11 +41,11 @@ def search_catalog(store, query, type="all", limit=DEFAULT_LIMIT):
         raise SearchError(400, "Use type=api, dataset or all.")
     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 25:
         raise SearchError(400, "Use an integer limit from 1 to 25.")
-    # Canonicalize whitespace before caching. IDs can be case-sensitive.
-    return deepcopy(_search(store, " ".join(query.split()), type, limit))
+    # Canonicalize whitespace without changing the case of an ID.
+    return deepcopy(_search(store, " ".join(query.split()), type, limit, agent_evidence))
 
 
-def _search(store, query, kind, limit):
+def _search(store, query, kind, limit, agent_evidence=False):
     # v2 projects each selected record into a shorter summary. Capture the full
     # rows as the index resolves them, avoiding another lookup for every result.
     rows = {}
@@ -62,9 +62,19 @@ def _search(store, query, kind, limit):
                   resolve=lambda k, key: remember(store.record(k, key)),
                   resolve_ordinal=lambda n: remember(store.record_at(n)),
                   resolve_identity_ordinal=getattr(store, "ordinal", None))
-    results = [{**compact(rows[item["kind"], item["id"]]),
-                **{field: item[field] for field in ("coverage_match", "observation_freshness", "feedback_token") if field in item}}
-               for item in page["items"]]
+    results = []
+    for item in page["items"]:
+        row = rows[item["kind"], item["id"]]
+        hit = compact(row)
+        fields = ("coverage_match", "observation_freshness", "feedback_token")
+        if agent_evidence:
+            from search_evidence import public_evidence
+            evidence = public_evidence(row)
+            hit.update(evidence, provider=row.get("provider"))
+            hit["source_url"] = evidence.get("source_url")
+            fields += ("matchStatus", "scopeNote", "unconfirmed")
+        hit.update({field: item[field] for field in fields if field in item})
+        results.append(hit)
     return {"query": query, "type": kind, "limit": limit, "count": len(results),
             "total": page["total"], "url": SITE + "/#q=" + quote(query, safe=""),
             "results": results, **{key: page[key] for key in PUBLIC_FIELDS if key in page}}

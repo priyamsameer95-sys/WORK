@@ -26,7 +26,7 @@ BLOCKED = ("GPTBot", "ClaudeBot", "Applebot-Extended", "Meta-ExternalAgent", "CC
 OTHER = ("Bingbot", "Google-Agent", "ExaSearchBot", "Claude-Agent", "chatgpt-operator", "Applebot")
 RECORDS = {"api": "community-1579", "dataset": "aa9c1df20f70bdd8d0845616"}
 LISTINGS = "/(browse|browse/api/1|browse/dataset/1|directory|directory/.*|items|items/.*)"
-STATIC_PAGES = (r"/(agents|agents/|agents/index\.html|browse|browse/api/1|browse/dataset/1|"
+STATIC_PAGES = (r"/(about|about\.html|agents|agents/|agents/index\.html|browse|browse/api/1|browse/dataset/1|"
                 r"directory|directory/.*|items|items/.*|catalog-entry/.*\.html|discovery/.*\.html|guide/.*\.html)")
 REWRITES = (
     ("/agents/verify", "/api/contribute?_ci_route=pilot"),
@@ -34,9 +34,11 @@ REWRITES = (
     ("/agents/verify/style.css", "/api/contribute?_ci_route=pilot-css"),
     ("/agents/verify/state", "/api/contribute?_ci_route=pilot-state"),
     ("/agents", "/agents/index.html"),
+    ("/about", "/about.html"),
     ("/api/mcp", "/api/catalog?_route=mcp"),
     ("/api/v2/privacy", "/api/catalog?_route=privacy"),
     ("/api/v1/search", "/api/catalog?_route=compact"),
+    ("/api/v1/records/:id", "/api/catalog?_route=compact-record&_record=:id"),
     ("/record/:kind/:id", "/api/catalog?_route=page&_kind=:kind&_record=:id"),
     ("/browse", "/catalog-entry/index.html"),
     ("/browse/api/1", "/catalog-entry/api.html"),
@@ -75,7 +77,7 @@ def check_cache(headers, url):
     require(not vary.intersection({"*", "cookie", "authorization", "user-agent"})
             and "set-cookie" not in headers and "www-authenticate" not in headers,
             "Personalized or uncacheable response: " + url)
-    if (url.startswith(("/api/v1/search", "/api/v2/search", "/api/v2/privacy"))
+    if (url.startswith(("/api/v1/records/", "/api/v1/search", "/api/v2/search", "/api/v2/privacy"))
             or (url.startswith("/api/v2/records/") and "include=guidance" in url)):
         require(headers.get("cache-control") == "no-store"
                 and "cdn-cache-control" not in headers
@@ -104,7 +106,8 @@ def check_deployment():
     expected = [dict(source=src, destination=dst) for src, dst in REWRITES]
     check_edge(config["routes"])
     require(config.get("redirects") == [
-        {"source": "/sources", "destination": "/directory/sources", "statusCode": 301}
+        {"source": "/sources", "destination": "/directory/sources", "statusCode": 301},
+        {"source": "/directory", "destination": "/", "statusCode": 307}
     ], "Review changes to the sources alias or additional redirects")
     require(config["rewrites"][:len(expected)] == expected,
             "Review catalog rewrites, order or conditions")

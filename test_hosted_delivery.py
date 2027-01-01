@@ -24,7 +24,7 @@ def headers(path):
 
 class PublicDeliveryTests(unittest.TestCase):
     def test_static_documents_use_their_report_only_policy(self):
-        for path in ["/", "/index.html", "/agents", "/agents/index.html", "/browse",
+        for path in ["/", "/index.html", "/about", "/about.html", "/agents", "/agents/index.html", "/browse",
                      "/browse/api/1", "/browse/dataset/1", "/directory", "/directory/guides",
                      "/items", "/items/example", "/guide/index.html", "/discovery/index.html"]:
             with self.subTest(path=path):
@@ -71,9 +71,13 @@ class PublicDeliveryTests(unittest.TestCase):
         page = (ROOT / "agents/index.html").read_text()
         tags = re.findall(r"<script\b[^>]*>", page, re.I)
         self.assertEqual(tags, ['<script type="application/ld+json">',
+                                '<script defer src="/sector-art.js">',
+                                '<script defer src="/ai_setup.js">',
                                 '<script defer src="/agents/catalog.js">'])
-        schema, executable = re.findall(r"<script\b[^>]*>(.*?)</script>", page, re.S | re.I)
-        self.assertFalse(executable.strip())
+        schema, *executables = re.findall(r"<script\b[^>]*>(.*?)</script>", page, re.S | re.I)
+        self.assertEqual(len(executables), 3)
+        self.assertFalse(any(script.strip() for script in executables))
+        self.assertNotRegex(page, r"(?i)\son[a-z]+\s*=")
         graph = json.loads(schema)
         self.assertEqual(graph["@context"], "https://schema.org")
         self.assertEqual([(node["@type"], node["url"]) for node in graph["@graph"]],
@@ -81,8 +85,10 @@ class PublicDeliveryTests(unittest.TestCase):
                           ("WebPage", "https://commonindices.com/agents")])
         self.assertIn('run.addEventListener("click"', (ROOT / "agents/catalog.js").read_text())
         if (SITE / "agents/index.html").exists():
-            self.assertEqual((SITE / "agents/catalog.js").read_bytes(),
-                             (ROOT / "agents/catalog.js").read_bytes())
+            from ci_analytics import instrument
+            self.assertEqual((SITE / "agents/index.html").read_bytes(), instrument(page.encode()))
+            for asset in ("agents/catalog.js", "ai_setup.js", "sector-art.js", "agents/n8n-fact-checker.json"):
+                self.assertEqual((SITE / asset).read_bytes(), (ROOT / asset).read_bytes(), asset)
 
     def test_native_close_controls(self):
         shell = (ROOT / "index.html").read_text().split('<script id="packed"', 1)[0]

@@ -1,0 +1,14 @@
+/* A search-first results page: keep historic scoped URLs working without a filter toolbar. */
+body.ci-app #results #extraFilters{display:none!important}
+body.ci-app #results .edition-result .rc-by{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+body.ci-app #results .edition-result .ci-result-kind{
+ display:inline-block;padding:2px 6px;border:1px solid #b5bbc3;background:#f3f5f7;
+ color:#0b0d10;font:600 12px/1.3 var(--platform-body,Inter,sans-serif);letter-spacing:.01em;
+}
+body.ci-app #results .ci-result-progress{
+ margin:20px 0 2px;color:#48505b;font:400 13px/1.45 var(--platform-body,Inter,sans-serif);
+}
+body.ci-app #results .more{margin-top:0}
+/* Search restores the saved position itself; prevent the browser re-anchoring
+   a result while asynchronous result decoration is being restored. */
+html:has(body.ci-app #results:not([hidden])){overflow-anchor:none}

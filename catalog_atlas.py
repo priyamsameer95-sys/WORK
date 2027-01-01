@@ -10,6 +10,7 @@ import re
 
 from catalog_guidance import clean_source
 import catalog_search as native
+from search_evidence import public_evidence
 
 
 # Rank a fixed window across page sizes. Counts describe this ranked set,
@@ -29,6 +30,18 @@ def _strings(values):
     return isinstance(values, list) and all(isinstance(value, str) for value in values)
 
 
+def _summary(item, row, hit):
+    item.update(public_evidence(row))
+    for key in ("matchStatus", "scopeNote"):
+        if isinstance(hit.get(key), str):
+            item[key] = hit[key]
+    if _strings(hit.get("unconfirmed")):
+        item["unconfirmed"] = hit["unconfirmed"]
+    if "feedback_token" in hit:
+        item["feedback_token"] = hit["feedback_token"]
+    return item
+
+
 def _item(row, hit, filters, no_key, marker):
     if not row or (row["kind"], row["id"]) != (hit["kind"], hit["id"]):
         raise ValueError("Ranked record is not in the active catalog")
@@ -44,16 +57,7 @@ def _item(row, hit, filters, no_key, marker):
                                       <= int(evidence["coverage_end"][:4]))
         else:
             item["observation_freshness"] = native._coverage_freshness(evidence, datetime.now(timezone.utc).date())
-    for key in ("matchStatus", "scopeNote"):
-        if isinstance(hit.get(key), str):
-            item[key] = hit[key]
-    if _strings(hit.get("unconfirmed")):
-        item["unconfirmed"] = hit["unconfirmed"]
-    if url := clean_source(row.get("source")):
-        item["source_url"] = url
-    if "feedback_token" in hit:
-        item["feedback_token"] = hit["feedback_token"]
-    return item
+    return _summary(item, row, hit)
 
 
 def _guidance(result):
@@ -171,11 +175,11 @@ def search(query_string, read_asset, resolve=None, resolve_ordinal=None, resolve
                     link = "https://commonindices.com" + link
                 if not link.startswith("https://commonindices.com/"):
                     raise ValueError("Unexpected canonical host")
-                row = {k:hit[k] for k in ("id","kind","position","title","provider","feedback_token") if k in hit}
+                row = {k: hit[k] for k in ("id", "kind", "position", "title", "provider") if k in hit}
                 row["url"] = link
-                if sum(a["kind"]==row["kind"] for a in items) < 12:
-                    row.update({k:(hit.get(k) or "")[:360] for k in ("country","topic","access","format","description")})
-                items.append(row)
+                # A filter can promote any hit to the first visible card.
+                row.update({k: (hit.get(k) or "")[:360] for k in ("country", "topic", "access", "format", "description")})
+                items.append(_summary(row, hit, hit))
                 continue
             if hit.get("ordinal") is not None and resolve_ordinal and hit["id"] != q:
                 row = resolve_ordinal(hit["ordinal"])

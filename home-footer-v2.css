@@ -1,0 +1,49 @@
+/* Keep the home footer at the viewport edge without covering content. */
+body.ci-app.start {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body.ci-app.start > main { flex: 1 0 auto; }
+body.ci-app.start > footer.home-footer { flex-shrink: 0; margin-top: auto; }
+
+/* Keep footer navigation calm and centred, with generous tap targets. */
+body.ci-app .home-footer.ci-site-footer {
+  justify-content: center;
+  padding: 4px 0 8px;
+  min-height: 0;
+}
+body.ci-app .home-footer.ci-site-footer nav {
+  color: var(--platform-muted);
+  justify-content: center;
+  gap: 0 24px;
+  font: 500 13px/1.4 var(--platform-body);
+}
+body.ci-app .home-footer.ci-site-footer nav a {
+  color: inherit;
+  font: inherit;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+body.ci-app .home-footer.ci-site-footer nav a:is(:hover,:focus-visible) {
+  color: var(--platform-ink);
+}
+body.ci-app .home-footer.ci-site-footer .ci-external {
+  width: 12px;
+  height: 12px;
+}
+@media (max-width: 639px) {
+  body.ci-app .home-footer.ci-site-footer nav {
+    display: grid;
+    width: min(100%, 340px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: center;
+    align-items: center;
+    gap: 0 8px;
+  }
+  body.ci-app .home-footer.ci-site-footer nav a {
+    justify-self: stretch;
+  }
+}

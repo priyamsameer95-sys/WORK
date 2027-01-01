@@ -57,7 +57,11 @@
   const valid = /^(api|dataset):[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$/;
   const type = key => key.startsWith('api:') ? 'API' : 'Dataset';
   const keyOf = row => row.kind + ':' + row.id;
-  const choice = row => ({key:keyOf(row), title:row.title, country:row.country});
+  // Only expose annotations returned with this exact record. No extra
+  // manifest fetch, provider lookup or guessing from similar titles.
+  const annotated = row => Boolean(row.sourceRole && row.evidenceScope);
+  const titleOf = row => (annotated(row) && row.displayTitle) || row.title;
+  const choice = row => ({key:keyOf(row), title:titleOf(row), country:row.country, annotated:annotated(row)});
   const pairOf = choices => choices.map(x => x.key).sort().join(',');
   let generation = 0;
   async function getJSON(path, signal) {
@@ -161,6 +165,9 @@
     function query() {
       close();
       const text = input.value.trim();
+      if (!text && other().item?.annotated) {
+        return show([], 'Enter another source or topic to compare.');
+      }
       if (!text || slot.item) return show(suggested(other().item?.key));
       if (text.length < 2) return show([], 'Type at least two characters.');
       show([], 'Searching the catalog…');
@@ -190,6 +197,7 @@
     input.onclick = () => { if (list.hidden) { input.select(); query(); } };
     input.onblur = close;
     input.onkeydown = e => {
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Escape') { close(); return; }
       if (e.key === 'Enter' && results.length) {
         e.preventDefault();
@@ -248,7 +256,7 @@
     heading(head, 'At a glance','col');
     for (const row of rows) {
       const th = heading(head,null,'col');
-      th.append(element('span',type(keyOf(row))),link(row.path,row.title));
+      th.append(element('span',type(keyOf(row))),link(row.path,titleOf(row)));
     }
     const body = table.createTBody();
     const firstOperation = row => row.documentedOperations?.operations?.[0];
@@ -258,13 +266,32 @@
       return op && [op.method, op.path].filter(Boolean).join(' ');
     };
     const fields = (row, name) => firstOperation(row)?.[name]?.map(field => Array.isArray(field) ? field[0] : field).filter(Boolean);
+    const showNotes = rows.some(annotated);
+    const notes = r => annotated(r) ? r : {};
+    const access = r => notes(r).accessNote || r.access?.label || r.access;
+    const coverage = r => notes(r).coverageNote || r.coverage;
+    const provider = r => notes(r).originalPublisher || providers.get(keyOf(r)) || r.provider;
+    const check = r => {
+      const scope = notes(r).evidenceScope;
+      return scope && [scope.method, scope.date].filter(Boolean).join(' · ');
+    };
+    const overview = showNotes ? [
+      ['Provider', provider],
+      ['Source', r => [({publisher:'Publisher',copy:'Authorized copy',repository:'Repository',listing:'Listing'})[r.sourceRole],r.sourceHost].filter(Boolean).join(' · ')],
+      ['Access', access], ['Coverage', coverage],
+      ['Reuse', r => notes(r).reuseNote], ['Evidence', check],
+      ['Description', r => r.description], ['Topic', r => r.topic], ['Catalog region', r => r.country],
+    ] : [
+      ['Description',r => r.description], ['Provider',provider], ['Topic',r => r.topic],
+      ['Catalog region',r => r.country], ['Access',access],
+    ];
     for (const [label, read] of [
-      ['Description',r => r.description], ['Provider',r => providers.get(keyOf(r)) || r.provider], ['Topic',r => r.topic],
-      ['Catalog region',r => r.country], ['Access',r => r.access?.label || r.access],
+      ...overview,
       ['Format',r => r.format], ['Example endpoint',endpoint],
       ['Parameters',r => r.parameters || fields(r,'inputs')],
       ['Example fields',r => r.outputs || fields(r,'outputs')], ['License',r => r.license], ['Identifier',r => r.identifier],
-      ['Coverage',r => r.coverage], ['Limitations',r => r.caveat], ['Catalog snapshot',r => r.snapshot]
+      ...(!showNotes ? [['Coverage',coverage]] : []),
+      ['Limitations',r => r.caveat], ['Catalog snapshot',r => r.snapshot]
     ]) {
       const values = rows.map(read).map(v => Array.isArray(v) ? v.filter(x => typeof x === 'string').join(', ') : typeof v === 'string' ? v : '');
       if (!values.some(Boolean)) continue;
@@ -272,7 +299,22 @@
       heading(tr,label,'row');
       values.forEach(value => tr.insertCell().textContent = value || '—');
     }
-    const foot = table.createTFoot().insertRow();
+    const footer = table.createTFoot();
+    if (rows.some(row => row.actionUrl)) {
+      const next = footer.insertRow();
+      heading(next,'Next step','row');
+      for(const row of rows) {
+        const target = row.actionUrl;
+        const local = '/#view=' + (row.kind==='dataset'?'d':'s') + '&id=' + row.position;
+        const known = target === row.source || target === row.specification || target === row.documentation;
+        const safe = typeof target==='string' && ((known && /^https:\/\//.test(target)) ||
+          (target.startsWith(local) && /^(?:&task=[a-zA-Z0-9_-]+|&section=request)?$/.test(target.slice(local.length))));
+        const button = link(safe ? target : row.path, safe ? row.actionLabel : 'View details');
+        if (safe && known) button.rel = 'noopener noreferrer';
+        next.insertCell().append(button);
+      }
+    }
+    const foot = footer.insertRow();
     heading(foot,'References','row');
     for (const row of rows) {
       const cite = link(row.path+'#cite','Citation options →');

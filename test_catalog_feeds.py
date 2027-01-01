@@ -155,6 +155,13 @@ class FeedTests(unittest.TestCase):
             for field in operations["get"].get("parameters",[]):
                 if field["in"]=="path":
                     path=path.replace("{"+field["name"]+"}",str(field["example"]))
+            if path.startswith("/api/v1/records/"):
+                status, _, body = dispatch(catalog, path)
+                self.assertEqual(status, 200)
+                record = json.loads(body)
+                self.assertEqual(record["id"], path.split("/")[-1])
+                self.assertTrue(record["citation"])
+                continue
             if path == "/api/v1/search":
                 operation = operations["get"]
                 args = {field["name"]: field["example"] for field in operation["parameters"]}

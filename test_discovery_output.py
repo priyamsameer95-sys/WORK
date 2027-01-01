@@ -235,6 +235,20 @@ class PublishedDiscovery(unittest.TestCase):
         self.assertIn("San Francisco Bay Area", source)
         self.assertIn("historical station observations", source)
 
+    def test_directory_redirect_and_localized_guides(self):
+        from reach_locales import BASE, LOCALES, localized_path
+        config = json.loads((ROOT / "vercel.json").read_bytes())
+        self.assertNotIn(SITE + "/directory", self.urls)
+        self.assertIn({"source": "/directory", "destination": "/", "statusCode": 307},
+                      config["redirects"])
+        for slug, language in LOCALES.items():
+            page = self.urls[SITE + localized_path(slug)]
+            self.assertIn(BASE + slug, page.anchors)
+            self.assertIn("/agents", page.anchors)
+            self.assertNotIn("/directory", page.anchors)
+            label = {"fr": "Connecter une IA", "pt-BR": "Conectar IA"}[language]
+            self.assertIn(label, resolve(localized_path(slug)).read_text(encoding="utf-8"))
+
     def test_documented_api_operations_are_visible_in_static_html(self):
         source = resolve("/directory/apis/community-1868").read_text(encoding="utf-8")
         self.assertIn("Documented operations", source)
@@ -269,7 +283,9 @@ class PublishedDiscovery(unittest.TestCase):
                        for r in json.loads(resolve("/catalog/pages.json").read_bytes())["records"]}
         agents = Document(resolve("/agents").read_text(encoding="utf-8"))
         self.assertEqual(agents.canonicals, [SITE + "/agents"])
-        pages = {**self.urls, SITE + "/agents": agents}
+        about = Document(resolve("/about").read_text(encoding="utf-8"))
+        self.assertEqual(about.canonicals, [SITE + "/about"])
+        pages = {**self.urls, SITE + "/agents": agents, SITE + "/about": about}
         for url, page in pages.items():
             edges[url] = set()
             for href in page.anchors | page.assets:
@@ -281,8 +297,11 @@ class PublishedDiscovery(unittest.TestCase):
                     self.assertTrue(any(re.fullmatch(rule["source"].replace(":path(", "("), dest.path)
                                         for rule in RULES if rule["destination"].startswith("/api/contribute?")))
                     continue
-                if dest.path == "/api/v1/search" or dest.path.startswith(("/browse/","/api/v2/","/record/")):
-                    self.assertEqual(dispatch(self.catalog,dest.path,dest.query)[0],200,dest.path)
+                if dest.path == "/api/v1/search" or dest.path.startswith((
+                        "/browse/", "/api/v1/records/", "/api/v2/", "/record/")):
+                    response = dispatch(self.catalog, dest.path, dest.query)
+                    self.assertIsNotNone(response, (url, href))
+                    self.assertEqual(response[0], 200, (url, href))
                     continue
                 if dest.path=="/browse":
                     edges[url].add(SITE+"/browse")
@@ -302,7 +321,10 @@ class PublishedDiscovery(unittest.TestCase):
                     edges[url].add(target_url)
         start = SITE + "/"
         self.assertIn(SITE + "/directory/sources", edges[start])
-        self.assertIn(SITE + "/directory", edges[SITE + "/directory/sources"])
+        self.assertIn(SITE + "/about", edges[start])
+        collections = {SITE + path for path in ("/directory/topics", "/directory/countries",
+                       "/directory/apis", "/directory/datasets", "/items", "/directory/guides")}
+        self.assertTrue(collections <= edges[SITE + "/directory/sources"])
         queue, reached = deque([start]), {start}
         while queue:
             new = edges[queue.popleft()] - reached

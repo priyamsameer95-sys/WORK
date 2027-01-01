@@ -91,8 +91,9 @@ class HostedBrowser(unittest.TestCase):
         self.page.goto(f"https://{self.host}/" + fragment, wait_until="domcontentloaded")
 
     def results(self):
-        self.page.wait_for_selector('#results[aria-busy="false"] #datasetResults .rc-next')
-        self.page.wait_for_selector("#apiResults .rc-next")
+        for kind in ("api", "dataset"):
+            self.page.wait_for_selector(
+                f'#results[aria-busy="false"] #mixedResults [data-ci-kind="{kind}"] .rc-next')
         self.assertFalse(self.page.locator('[data-act="retryDatasets"]').count())
         return self.page.evaluate("""() => [
           document.getElementById('counts').textContent,
@@ -105,7 +106,7 @@ class HostedBrowser(unittest.TestCase):
             self.assertNotIn(url, self.files)
         self.assertNotIn("/datasets.js", self.files)
         self.assertNotIn("/api/v2/search", self.files)
-        if self.page.evaluate("scope.literal"):
+        if self.page.evaluate("scope.literal || !scope.top"):
             self.assertNotIn("/api/v2/instant", self.files)
         else:
             self.assertIn("/api/v2/instant", self.files)
@@ -130,11 +131,11 @@ class HostedBrowser(unittest.TestCase):
 
         self.page.route("**/api/v2/instant?*", instant)
         self.page.route("**/api/v2/feedback", feedback)
-        self.open("#q=weather")
-        choice = self.page.locator("#apiResults [data-vote=helpful]")
+        self.open("#q=weather&rank=top")
+        choice = self.page.locator("#mixedResults [data-vote=helpful]")
         choice.wait_for()
         self.assertEqual(seen, ["q=weather"])
-        self.assertNotIn("fixture-only", self.page.locator("#apiResults").inner_html())
+        self.assertNotIn("fixture-only", self.page.locator("#mixedResults").inner_html())
         choice.evaluate("button => button.click()")
         self.assertFalse(submissions)
         choice.click()
@@ -156,7 +157,7 @@ class HostedBrowser(unittest.TestCase):
                 if mode == "persistent":
                     retry = self.page.locator('[data-act="retryDatasets"]')
                     retry.wait_for()
-                    self.page.wait_for_selector("#apiResults .rc-next")
+                    self.page.wait_for_selector('#results [data-ci-kind="api"] .rc-next')
                     self.assertEqual(self.files[self.block], 2)
                     self.assert_small()
                     self.fault = None
@@ -191,6 +192,8 @@ class HostedBrowser(unittest.TestCase):
 
     def test_agent_example_loads_the_public_catalog_under_report_only(self):
         self.page.goto("https://catalog.test/agents", wait_until="domcontentloaded")
+        self.assertEqual(self.page.locator('[data-ai-page] .ci-ai-endpoint').inner_text(),
+                         "https://commonindices.com/api/mcp")
         self.page.get_by_role("button", name="Run example").click()
         self.page.wait_for_function("document.querySelectorAll('#results article').length === 2")
         self.assertEqual(self.page.locator("#results article code").all_text_contents(), ["water-001", "water-004"])
@@ -204,7 +207,7 @@ class HostedBrowser(unittest.TestCase):
         with patch.dict(os.environ, {"VERCEL_ENV": "preview"}):
             response = self.page.goto(f"https://{self.host}/record/dataset/{dataset_id}#cite")
         self.assertIn("content-security-policy", response.headers)
-        self.page.get_by_role("button", name="Copy citation").wait_for()
+        self.page.get_by_role("dialog").get_by_role("button", name="Copy citation").wait_for()
         self.page.wait_for_function("window.speedMetric?.url")
         self.assertEqual(self.page.evaluate("window.observed"), [])
         self.page.evaluate("""() => {
@@ -241,7 +244,7 @@ class HostedBrowser(unittest.TestCase):
         self.open("#q=weather")
         before = self.results()
         self.page.wait_for_function("window.measured?.length > 0")
-        self.page.locator("#apiResults .rc-next").first.click()
+        self.page.locator('#results [data-ci-kind="api"] .rc-next').first.click()
         self.page.wait_for_selector('#detail:not([hidden]) h1')
         self.page.wait_for_function("measured.some(e => e.url.includes('/record/api/'))")
         self.page.go_back()
@@ -306,7 +309,7 @@ class HostedBrowser(unittest.TestCase):
         self.tag_down = True
         self.open("#q=weather")
         before = self.results()
-        self.page.locator("#apiResults .rc-next").first.click()
+        self.page.locator('#results [data-ci-kind="api"] .rc-next').first.click()
         self.page.wait_for_selector('#detail:not([hidden]) h1')
         self.page.wait_for_selector(
             '#detail .source-actions a[href^="/record/api/"], '

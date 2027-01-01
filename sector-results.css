@@ -1,0 +1,17 @@
+/* Keep the source summary first and the small subject mark on the right. */
+body.ci-app #results .edition-result.ci-art-row .edition-result-link {
+  grid-template-columns: minmax(0, 1fr) 62px 18px;
+  gap: 14px;
+}
+body.ci-app #results .ci-art-neutral .ci-art-locator {
+  box-sizing: border-box;
+  padding: 15px 20px;
+  background: #f3f5f7;
+}
+@media (max-width: 639px) {
+  body.ci-app #results .edition-result.ci-art-row .edition-result-link {
+    grid-template-columns: minmax(0, 1fr) 44px 16px;
+    gap: 9px;
+  }
+  body.ci-app #results .ci-art-neutral .ci-art-locator { padding: 11px 13px; }
+}

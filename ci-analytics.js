@@ -1,3 +1,70 @@
+// Local previews send event names only to the preview process. No cookies,
+// identifiers, query text, URLs, referrer or citation content are collected.
+(() => {
+  'use strict';
+  if (!['localhost','127.0.0.1','[::1]'].includes(location.hostname) ||
+      location.protocol!=='http:' || navigator.globalPrivacyControl || navigator.doNotTrack==='1' ||
+      navigator.webdriver || /bot|crawler|spider|headless/i.test(navigator.userAgent||'') ||
+      typeof window.fetch!=='function' || window.ciLocalEvent ||
+      /^\/(admin|requests|auth|api|contribute)(\/|$)/.test(location.pathname)) return;
+  const emit = event => {
+    try {
+      window.fetch('/_local/metrics', {method:'POST',mode:'same-origin',credentials:'omit',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({event}),
+        keepalive:true,referrerPolicy:'no-referrer',redirect:'error'}).catch(()=>{});
+    } catch {}
+  };
+  // Confirmation is explicit. Copying or opening a citation is not verification.
+  window.ciLocalEvent = event => { if(event==='citation_verified')emit(event); };
+  let pending=false, current='';
+  function start() {
+    if(pending)return;
+    pending=true;
+    emit('search_executed');
+  }
+  document.addEventListener('submit',e=>{
+    if(e.isTrusted && e.target.id==='searchForm' && document.getElementById('q')?.value.trim())start();
+  },true);
+  document.getElementById('q')?.addEventListener('input',()=>{pending=false;});
+  document.addEventListener('ci:results',e=>{
+    if(!pending)return;
+    const {state,count}=e.detail||{};
+    if(state==='empty' && count===0)emit('zero_result_hit');
+    pending=false;
+  });
+  function view(kind,id) {
+    if(!['api','dataset'].includes(kind)||!id)return;
+    const key=kind+'-'+id;
+    if(key!==current)emit('detail_viewed');
+    current=key;
+  }
+  document.addEventListener('ci:page',e=>{
+    if(e.detail?.type==='detail')view(e.detail.kind,e.detail.id);
+    else current='';
+  });
+  document.addEventListener('click',e=>{
+    if(!e.isTrusted)return;
+    if(e.target.closest?.('button[data-query]'))start();
+    const a=e.target.closest?.('a[data-ci-action="open_original_source"]');
+    if(a && /^https?:$/.test(a.protocol) && a.origin!==location.origin)emit('publisher_outbound_click');
+  },true);
+  const listing=document.currentScript?.dataset||{};
+  if(listing.kind)view(listing.kind,listing.id);
+  else document.dispatchEvent(new CustomEvent('ci:ready'));
+  const detail=document.getElementById('detail');
+  if(detail) {
+    const intake=()=>{
+      if(detail.hidden){current='';return;}
+      if(!detail.classList.contains('ciIntake')||!detail.querySelector('h1'))return;
+      const link=detail.querySelector('a[data-ci-action="download_metadata"]');
+      const m=/^\/intake\/([\w.:-]+)\.json$/.exec(link?.getAttribute('href'));
+      if(m)view(new URLSearchParams(location.hash.slice(1)).get('view')==='s'?'api':'dataset',m[1]);
+    };
+    new MutationObserver(intake).observe(detail,{childList:true,attributes:true,attributeFilter:['hidden']});
+    intake();
+  }
+})();
+
 // Google Analytics is configured by the Google-provided container. No second
 // config command: it owns the first page_view. History tracking is off in GA4.
 (() => {
@@ -171,6 +238,28 @@
   window.addEventListener('focus',start);
   window.addEventListener('pagehide',flush);
   window.addEventListener('pageshow',start);
+  // Only a real form submission starts a measured attempt. Completing it
+  // consumes that attempt, so back, filters and retries cannot count it twice.
+  let attempt = null;
+  document.getElementById('searchForm')?.addEventListener('submit', event => {
+    // The cold shell replays the original submit once its client is ready.
+    if (attempt!==null || !event.isTrusted || !document.getElementById('q')?.value.trim()) return;
+    attempt = performance.now();
+    send('task_start',{flow_version:'2',entry:'search'});
+  },true);
+  document.getElementById('q')?.addEventListener('input',()=>{attempt=null});
+  document.addEventListener('ci:results',event=>{
+    if(attempt===null) return;
+    const {state,kind,count,filtered,fallback}=event.detail||{};
+    if(!['empty','partial','listed','incomplete','local','error'].includes(state) ||
+       !['all','apis','datasets'].includes(kind) || !Number.isSafeInteger(count) || count<0)return;
+    const duration=performance.now()-attempt;
+    attempt=null;
+    send('task_results',{flow_version:'2',outcome:state,scope:kind,
+      matches:count===0?'none':count===1?'one':count<=5?'two_to_five':'six_plus',
+      latency:duration<500?'under_500':duration<2000?'under_2000':'over_2000',
+      limited:filtered===true,reduced:fallback===true});
+  });
   document.addEventListener('ci:page',e=>show(e.detail));
   document.addEventListener('ci:citation-copied',()=>send('copy_citation'));
   if (path === '/' || path === '/index.html') {
@@ -183,6 +272,8 @@
     const section = path.split('/')[1];
     show({type:listing.kind ? 'record' : section==='directory' && path.startsWith('/directory/guides') ?
       'comparison' : section, ...listing});
+    if(listing.kind && performance.getEntriesByType?.('navigation')?.[0]?.type==='navigate')
+      send('task_start',{flow_version:'2',entry:'direct'});
   }
 
   function cardData(node) {
@@ -196,11 +287,18 @@
     const el = e.target.closest?.('a,button,summary,[data-act]');
     if (!el || el.closest('.credit,#account,#reportPanel,form:not(#searchForm)')) return;
     const data = cardData(el);
+    const row = el.closest('.rc-card');
+    if(row) {
+      const rank = Array.from(document.querySelectorAll('#results .rc-card')).indexOf(row)+1;
+      data.rank_band = rank===1?'first':rank>1&&rank<=3?'two_to_three':rank>3?'later':'unknown';
+      data.flow_version = '2';
+    }
     const href = el.getAttribute('href') || '';
     const external = /^https?:\/\//i.test(href) && el.origin !== location.origin;
     if (external && el.matches('a[data-ci-action="open_original_source"]')) send('open_original_source',data);
-    if (el.matches('[data-act^="open:"]')) send('select_resource',data);
-    else if (el.matches('summary.ci-cite') || /^\/record\/.*#cite$/.test(href)) send('open_citation',data);
+    else if (el.matches('a[data-ci-action="open_interactive"]')) send('open_interactive',data);
+    else if (el.matches('[data-act^="open:"]')) send('select_resource',data);
+    else if (el.matches('summary.ci-cite') || el.matches('[data-cite="1"]') || /^\/record\/.*#cite$/.test(href)) send('open_citation',data);
     else if (href.startsWith('/directory/guides#build=')) send('compare_resource',data);
     else if (el.matches('a[download]')) send('download_click',data);
     else if (/^\/(api\/v[12]\/|metadata\/)/.test(href)) send('open_metadata',data);

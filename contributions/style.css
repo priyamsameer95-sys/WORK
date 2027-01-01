@@ -103,11 +103,11 @@ small{line-height:1.5}
 .operation code{flex:1 1 55%;overflow-wrap:anywhere}
 .operation button{padding:4px 0}
 footer{border-top:1px solid var(--line);line-height:1.9}
-.policy header{max-width:100%;gap:18px;padding-block:0;min-height:76px}
-.policy .brand{padding-block:14px;white-space:nowrap}
-.policy header nav{gap:24px;align-self:stretch;flex-wrap:nowrap}
-.policy header nav a{display:flex;align-items:center;align-self:stretch;color:var(--mute);min-height:46px;text-decoration:none;border-bottom:2px solid transparent;padding-top:2px}
-.policy header nav a[aria-current],.policy header nav a:hover{border-bottom-color:currentColor;color:var(--ink)}
+.policy .ci-account-header{max-width:100%;gap:18px;padding-block:0;min-height:76px}
+.policy .ci-account-header .brand{padding-block:14px;white-space:nowrap}
+.policy .ci-account-header nav{gap:24px;align-self:stretch;flex-wrap:nowrap}
+.policy .ci-account-header nav a{display:flex;align-items:center;align-self:stretch;color:var(--mute);min-height:46px;text-decoration:none;border-bottom:2px solid transparent;padding-top:2px}
+.policy .ci-account-header nav a[aria-current],.policy .ci-account-header nav a:hover{border-bottom-color:currentColor;color:var(--ink)}
 .skip-policy{position:absolute;top:-10rem;left:1rem;background:white;padding:12px}
 .skip-policy:focus{top:1rem}
 .legal{width:min(91%,1070px);display:grid;grid-template-columns:minmax(210px,265px) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);margin:clamp(32px,6vh,72px) auto 80px;line-height:1.7;overflow-wrap:anywhere}
@@ -142,7 +142,7 @@ footer{border-top:1px solid var(--line);line-height:1.9}
 #auth .account-notice{font-size:14px;line-height:1.55;margin:-8px 0 21px}
 @media(max-width:840px){
  .policy .mobile-contact{display:inline-flex;align-items:center;min-height:44px;font:550 14px Inter,system-ui;margin-left:auto}
- .policy header{gap:10px}
+ .policy .ci-account-header{gap:10px}
  .legal{display:block;width:min(89%,680px);margin-top:30px}
  .legal aside{display:none}
  .mobile-index{display:block;border-block:1px solid var(--line);margin:4px 0 22px;padding:0}
@@ -151,9 +151,9 @@ footer{border-top:1px solid var(--line);line-height:1.9}
  .legal .mobile-index a{padding-block:11px}
 }
 @media(max-width:620px){
- .policy header{padding:0 5.5%;gap:0;display:flex;flex-wrap:wrap}
- .policy header nav{width:100%;gap:20px;justify-content:flex-start;flex-wrap:wrap}
- .policy header .brand{font-size:20px;justify-content:flex-start;padding-bottom:4px}
+ .policy .ci-account-header{padding:0 5.5%;gap:0;display:flex;flex-wrap:wrap}
+ .policy .ci-account-header nav{width:100%;gap:20px;justify-content:flex-start;flex-wrap:wrap}
+ .policy .ci-account-header .brand{font-size:20px;justify-content:flex-start;padding-bottom:4px}
  .legal .version{font-size:12px;gap:4px}
  .policy-text section{margin-top:26px;padding-top:22px}
 }

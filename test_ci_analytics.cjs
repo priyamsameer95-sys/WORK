@@ -260,7 +260,9 @@ test('GA4 distinguishes original-source clicks from other links and receives no 
   page.clickLink('https://catalog.example/docs?secret=PRIVATE_DOCS');
   page.clickLink('/metadata/record.json', true);
   page.copiedCitation();
-  assert.equal(page.events('source_click').length, 2);
+  // A designated provider handoff counts once, separately from other links.
+  assert.equal(page.events('source_click').length, 1);
+  assert.equal(page.events('open_metadata').length, 1);
   assert.equal(page.events('open_original_source').length, 1);
   assert.equal(page.events('copy_citation').length, 1);
   assert.equal(page.events('copy_citation')[0].resource_id, api.id);

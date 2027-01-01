@@ -9,20 +9,20 @@
   "outputDirectory": "dist",
   "functions": {
     "api/catalog.py": {
-      "excludeFiles": "{dist/**,.vercel/cache/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/{guidance.sqlite*,sitemap.sqlite*,scale-run.json},contributions/**}",
+      "excludeFiles": "{dist/**,sector-art/**,.vercel/cache/**,artwork/**,fonts/**,source/**,.git/**,node_modules/**,*.csv,*.csv.gz,*.html,*.js,*.json,test_*.py,catalog_runtime/{guidance.sqlite*,sitemap.sqlite*,scale-run.json},contributions/**}",
       "maxDuration": 30,
       "includeFiles": "{catalog_runtime/{catalog.pack,related.json,reviewed.json,index.sqlite,atlas.sqlite,instant.sqlite,atlas-ready.json,semantic/**,rerank/**,index-policy.sqlite},atlas_engine/**,*atlas*.py,search_learning.py,source_{citations,health,coverage}_snapshot.json}"
     },
     "api/auth.mjs": {
       "maxDuration": 20,
-      "excludeFiles": "{dist/**,.vercel/cache/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
+      "excludeFiles": "{dist/**,sector-art/**,.vercel/cache/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
     },
     "api/contribution-botid.mjs": {
       "maxDuration": 15,
-      "excludeFiles": "{dist/**,.vercel/cache/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
+      "excludeFiles": "{dist/**,sector-art/**,.vercel/cache/**,catalog_runtime/**,source/**,artwork/**,fonts/**,*.csv,*.csv.gz}"
     },
     "api/contribute.py": {
-      "excludeFiles": "{dist/**,.vercel/cache/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/{test_*.py,test_*.cjs,cases/test_*,.env*,*.sqlite*}}",
+      "excludeFiles": "{dist/**,sector-art/**,.vercel/cache/**,node_modules/**,catalog_runtime/**,source/**,fonts/**,artwork/**,.git/**,*.csv,*.csv.gz,*.js,*.json,*.html,test_*.py,contributions/{test_*.py,test_*.cjs,cases/test_*,.env*,*.sqlite*}}",
       "includeFiles": "contributions/{auth.js,client.js,style.css,page.html,header.html,form.html,terms.html,notice.html,pilot.html,pilot.js,pilot.css}",
       "maxDuration": 20
     }
@@ -32,6 +32,11 @@
       "source": "/sources",
       "destination": "/directory/sources",
       "statusCode": 301
+    },
+    {
+      "source": "/directory",
+      "destination": "/",
+      "statusCode": 307
     }
   ],
   "rewrites": [
@@ -56,6 +61,10 @@
       "destination": "/agents/index.html"
     },
     {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
       "source": "/api/mcp",
       "destination": "/api/catalog?_route=mcp"
     },
@@ -66,6 +75,10 @@
     {
       "source": "/api/v1/search",
       "destination": "/api/catalog?_route=compact"
+    },
+    {
+      "source": "/api/v1/records/:id",
+      "destination": "/api/catalog?_route=compact-record&_record=:id"
     },
     {
       "source": "/record/:kind/:id",
@@ -132,10 +145,6 @@
       "destination": "/guide/:id.html"
     },
     {
-      "source": "/directory",
-      "destination": "/discovery/index.html"
-    },
-    {
       "source": "/directory/:section",
       "destination": "/discovery/:section.html"
     },
@@ -186,7 +195,7 @@
         },
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-QqVgm4rfPfHrp24ipSNdc49voWcJlyFAkcvuyhqwpw0=' 'sha256-m158suoIOBo07BJPSdnIHN8/rIBfP2xavx12Im+rkYE='; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to ci-browser"
+          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-UqfILiaipB6AzyDWAiMHsR/8tIWktlSIO5LTUZHACgg=' 'sha256-ToxF+g/E8CpBw/etoAwezgJLayb8d21xoFU+a3mfK3Q='; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to ci-browser"
         }
       ]
     },
@@ -195,12 +204,12 @@
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-QqVgm4rfPfHrp24ipSNdc49voWcJlyFAkcvuyhqwpw0=' 'sha256-m158suoIOBo07BJPSdnIHN8/rIBfP2xavx12Im+rkYE='; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to ci-browser"
+          "value": "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com 'sha256-UqfILiaipB6AzyDWAiMHsR/8tIWktlSIO5LTUZHACgg=' 'sha256-ToxF+g/E8CpBw/etoAwezgJLayb8d21xoFU+a3mfK3Q='; script-src-attr 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to ci-browser"
         }
       ]
     },
     {
-      "source": "/(agents|agents/|agents/index\\.html|browse|browse/api/1|browse/dataset/1|directory|directory/.*|items|items/.*|catalog-entry/.*\\.html|discovery/.*\\.html|guide/.*\\.html)",
+      "source": "/(about|about\\.html|agents|agents/|agents/index\\.html|browse|browse/api/1|browse/dataset/1|directory|directory/.*|items|items/.*|catalog-entry/.*\\.html|discovery/.*\\.html|guide/.*\\.html)",
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",

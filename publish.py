@@ -12,6 +12,8 @@ from pathlib import Path
 import serve
 import discovery
 from ci_analytics import instrument
+from platform_edition import render_platform
+from home_edition import publish_home_edition
 from catalog_pack_build import build_pack
 from catalog_records import Catalog, browse_page, part_asset
 from discovery_pages import home
@@ -175,7 +177,8 @@ def compile_site():
     verification = ROOT / "googleb8eb0fb552c3fe7f.html"
     yield verification.name, verification
     yield "ci-analytics.js", ROOT / "ci-analytics.js"
-    for name in ("index.html", "catalog.js", "openapi.json", "quickstart.py"):
+    yield from edition_assets()
+    for name in ("index.html", "catalog.js", "openapi.json", "quickstart.py", "n8n-fact-checker.json"):
         yield "agents/" + name, ROOT / "agents" / name
     for name in ("preview.css", "artwork.css", "datasets.js"):
         yield name, ROOT/name
@@ -202,6 +205,19 @@ def compile_site():
     yield from with_browse_entries(discovery.generate(catalog, attribution, serve))
 
 
+def edition_assets():
+    """Publish only the public presentation files and known topic artwork."""
+    for name in ("platform.css", "ai_setup.css", "ai_setup.js", "sector-results.css",
+                 "results-ux.css", "sector-art.js", "home-hints.js", "home-footer-v2.css",
+                 "record-edition.css", "autocomplete.json", "about.html"):
+        yield name, ROOT / name
+    for prefix, extension, count in (("CI-", "png", 46), ("s", "jpg", 13)):
+        for number in range(1, count + 1):
+            stem = f"{number:02}" if prefix == "CI-" else str(number)
+            name = f"sector-art/{prefix}{stem}.{extension}"
+            yield name, ROOT / name
+
+
 def write_site():
     # Build both outputs before swapping either one into place.
     with TemporaryDirectory(prefix=".ci-build-", dir=ROOT) as temp_dir:
@@ -217,6 +233,7 @@ def write_site():
                 source = shared_fonts(source.read_text())
             if name.endswith(".html") and name != "googleb8eb0fb552c3fe7f.html":
                 source = instrument(source.read_bytes() if isinstance(source, Path) else source)
+                source = render_platform(name, source)
             if isinstance(source, Path):
                 shutil.copyfile(source, target)
             else:
@@ -250,6 +267,7 @@ def write_site():
             restore_assets(fresh)
             from publish_listings import publish_listings
             publish_listings(fresh)
+            publish_home_edition(fresh)
             from verify_agents import verify
             verify(fresh_runtime / "catalog.pack")
             # Vercel persists the build cache only on successful deployments.

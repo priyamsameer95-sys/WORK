@@ -337,6 +337,7 @@ def openapi(records):
     record["responses"]["503"]={"description":"Catalog data temporarily unavailable"}
     # Share one compact search contract with the agent import document.
     agent_spec = json.loads((ROOT / "agents" / "openapi.json").read_bytes())
+    paths["/api/v1/records/{id}"] = agent_spec["paths"]["/api/v1/records/{id}"]
     paths["/api/v1/search"] = agent_spec["paths"]["/api/v1/search"]
     add("/api/v2/search","searchCatalog","Search the complete catalog with facet filters and cursor pagination")
     query=paths["/api/v2/search"]["get"]
@@ -395,6 +396,12 @@ def openapi(records):
                     **{key:fields[key] for key in ("kind","id","position","feedback_token")},
                     "url":{"type":"string","format":"uri"},
                     **{key:{"type":"string"} for key in ("title","provider","description","country","topic","access","format")}}}}}}
+    instant_fields = instant["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["items"]["items"]["properties"]
+    for name in ("verification_tier", "health_status", "auth_type", "obs_start", "obs_end", "spdx",
+                 "source_url", "sourceHost", "sourceRole", "originalPublisher", "originalUrl", "edition",
+                 "displayTitle", "relatedQuery", "actionLabel", "actionUrl", "accessNote", "coverageNote",
+                 "reuseNote", "matchStatus", "scopeNote", "unconfirmed"):
+        instant_fields[name] = fields[name]
     instant["responses"].update({"400":{"description":"Invalid search terms or kind"},
                                  "503":{"description":"Atlas search unavailable"}})
     paths["/api/v2/feedback"] = {"post":{

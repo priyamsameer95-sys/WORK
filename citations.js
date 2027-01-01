@@ -1,5 +1,23 @@
 // Local formatting and export. Bibliographic text is data, never executable markup.
 (() => {
+  document.querySelectorAll('[data-copy-mcp]').forEach(button=>{
+    button.hidden=false;
+    button.addEventListener('click', async ()=>{
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyMcp);
+        button.textContent='MCP call copied';
+        setTimeout(()=>button.textContent='Copy MCP call',1800);
+      } catch {
+        const field=document.createElement('textarea');
+        field.value=button.dataset.copyMcp;
+        field.setAttribute('aria-label','MCP call to copy');
+        field.readOnly=true;
+        button.after(field);
+        field.select();
+        field.onblur=()=>field.remove();
+      }
+    });
+  });
   const payload = document.querySelector('#ci-references');
   const disclosure = document.querySelector('details.ci-ref');
   if (!payload || !disclosure || typeof HTMLDialogElement === 'undefined') return;
@@ -19,18 +37,30 @@
     '<p class="ci-status" role="status"></p>';
   document.body.append(dialog);
   const $ = s => dialog.querySelector(s);
+  const confirm=document.createElement('button');
+  confirm.type='button'; confirm.className='ci-cite';
+  confirm.textContent='I checked this citation against the original';
+  confirm.onclick=()=>{
+    window.ciLocalEvent?.('citation_verified');
+    confirm.disabled=true; confirm.textContent='Citation checked';
+  };
+  if(['localhost','127.0.0.1'].includes(location.hostname))dialog.append(confirm);
   const target = $('#ci-target'), output = $('.ci-output'), status = $('.ci-status');
-  const formats = {apa:['APA','txt','text/plain'],bibtex:['BibTeX','bib','application/x-bibtex'],
+  const formats = {markdown:['Markdown','md','text/markdown'],apa:['APA','txt','text/plain'],bibtex:['BibTeX','bib','application/x-bibtex'],
     ris:['RIS','ris','application/x-research-info-systems'],csl:['CSL JSON','json','application/json']};
   let selected = 'apa';
   const originalLabel = trigger.textContent.trim();
   const onLocal = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   refs.forEach((ref,i) => {
+    const mdText = s=>s.replace(/[\\[\]*_`<>]/g, '\\$&');
+    ref.formats.markdown = mdText(ref.author) + '. [' + mdText(ref.title) + '](<' + ref.url.replace(/>/g,'%3E') + '>)';
     const label = i ? ref.author+' · '+ref.title : 'Common Indices · This '+(ref.kind==='record'?'listing':ref.kind);
     target.add(new Option(label,i));
   });
   function refresh() {
     const ref = refs[target.selectedIndex];
+    confirm.hidden=!target.selectedIndex; confirm.disabled=false;
+    confirm.textContent='I checked this citation against the original';
     for (const btn of dialog.querySelectorAll('[data-format]')) {
       btn.setAttribute('aria-pressed',String(btn.dataset.format===selected));
     }
@@ -62,7 +92,7 @@
   target.addEventListener('change', refresh);
   document.querySelectorAll('[data-cite]').forEach(btn=>{
     btn.hidden=false;
-    btn.addEventListener('click',()=>open(Number(btn.dataset.cite)));
+    btn.addEventListener('click',()=>{selected=btn.dataset.prefer||'apa';open(Number(btn.dataset.cite));});
   });
   $('.ci-close').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{

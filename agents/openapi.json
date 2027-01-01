@@ -8,6 +8,117 @@
   "servers": [{"url": "https://commonindices.com"}],
   "security": [],
   "paths": {
+    "/api/v1/records/{id}": {
+      "get": {
+        "operationId": "getCommonIndicesRecord",
+        "summary": "Read a source and citation by id",
+        "description": "Use the id from search. A prefix api_ or ds_ identifies the kind. Unprefixed ids also work with an optional kind. References describe catalog metadata only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 204
+            },
+            "example": "api_water-001"
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "api",
+                "dataset"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Compact record and suggested citation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "kind",
+                    "name",
+                    "citation",
+                    "url"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "api",
+                        "dataset"
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "citation": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "tier": {
+                      "type": "string"
+                    },
+                    "health": {
+                      "type": "string"
+                    },
+                    "auth": {
+                      "type": "string"
+                    },
+                    "coverageNote": {
+                      "type": "string"
+                    },
+                    "accessNote": {
+                      "type": "string"
+                    },
+                    "reuseNote": {
+                      "type": "string"
+                    },
+                    "source_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Correct the id or kind."
+          },
+          "404": {
+            "description": "Search again or abstain."
+          },
+          "409": {
+            "description": "Specify api or dataset."
+          },
+          "503": {
+            "description": "Retry once later."
+          }
+        }
+      }
+    },
     "/api/v1/search": {
       "get": {
         "operationId": "searchCommonIndicesCompact",
@@ -49,11 +160,22 @@
                     "id":{"type":"string"},
                     "feedback_token":{"type":"string","minLength":1,"maxLength":1024,
                       "description":"Optional opaque token for this listing. Only after explicit opt-in and evaluation, send it as token to POST /api/v2/feedback. Keep it out of URLs and logs."},
+                    "provider":{"type":"string"},
                     "type":{"type":"string","enum":["api","dataset"]},
                     "kind":{"type":"string","enum":["api","dataset"],"description":"Record kind, identical to type."},
                     "title":{"type":"string"},
                     "summary":{"type":"string"},
                     "url":{"type":"string","format":"uri","description":"Canonical Common Indices page."},
+                    "verification_tier":{"enum":["spec_backed","observed","stub"]},
+                    "health_status":{"type":"string"},"auth_type":{"type":"string"},
+                    "spdx":{"type":["string","null"]},"obs_start":{"type":["string","null"]},"obs_end":{"type":["string","null"]},
+                    "sourceHost":{"type":"string"},"sourceRole":{"type":"string","enum":["publisher","copy","listing","repository"]},
+                    "originalPublisher":{"type":"string"},"originalUrl":{"type":"string","format":"uri"},
+                    "edition":{"type":"string"},"displayTitle":{"type":"string"},"relatedQuery":{"type":"string"},
+                    "actionLabel":{"type":"string"},"actionUrl":{"type":"string","format":"uri-reference"},
+                    "accessNote":{"type":"string"},"coverageNote":{"type":"string"},"reuseNote":{"type":"string"},
+                    "matchStatus":{"type":"string","enum":["listing","partial"]},
+                    "scopeNote":{"type":"string"},"unconfirmed":{"type":"array","items":{"type":"string"}},
                     "source_url":{"type":"string","format":"uri","description":"Provider reference or documentation."},
                     "format":{"type":"string"},
                     "protocol":{"type":"string"},
@@ -126,6 +248,14 @@
                     "position":{"type":"integer","minimum":0,"description":"Interactive position in this release. Use kind and id for lookups."},
                     "feedback_token":{"type":"string","minLength":1,"maxLength":1024,
                       "description":"Optional opaque token for this listing. Only after explicit opt-in and evaluation, send it as token to POST /api/v2/feedback. Keep it out of URLs and logs."},
+                    "verification_tier":{"enum":["spec_backed","observed","stub"]},
+                    "health_status":{"type":"string"},"auth_type":{"type":"string"},
+                    "spdx":{"type":["string","null"]},"obs_start":{"type":["string","null"]},"obs_end":{"type":["string","null"]},
+                    "sourceHost":{"type":"string"},"sourceRole":{"type":"string","enum":["publisher","copy","listing","repository"]},
+                    "originalPublisher":{"type":"string"},"originalUrl":{"type":"string","format":"uri"},
+                    "edition":{"type":"string"},"displayTitle":{"type":"string"},"relatedQuery":{"type":"string"},
+                    "actionLabel":{"type":"string"},"actionUrl":{"type":"string","format":"uri-reference"},
+                    "accessNote":{"type":"string"},"coverageNote":{"type":"string"},"reuseNote":{"type":"string"},
                     "source_url":{"type":"string","format":"uri"},
                     "matchStatus":{"type":"string","enum":["listing","partial"]},
                     "scopeNote":{"type":"string"},
@@ -170,6 +300,19 @@
                 "kind":{"type":"string","enum":["api","dataset"]},"id":{"type":"string"},
                 "title":{"type":"string"},"provider":{"type":"string"},
                 "canonicalUrl":{"type":"string","format":"uri"},"source":{"type":["string","null"]},
+                "sourceHost":{"type":"string"},"sourceRole":{"type":"string","enum":["publisher","copy","listing","repository"]},
+                    "originalPublisher":{"type":"string"},"originalUrl":{"type":"string","format":"uri"},
+                    "edition":{"type":"string"},"displayTitle":{"type":"string"},"relatedQuery":{"type":"string"},
+                    "actionLabel":{"type":"string"},"actionUrl":{"type":"string","format":"uri-reference"},
+                    "accessNote":{"type":"string"},"coverageNote":{"type":"string"},"reuseNote":{"type":"string"},
+                "evidenceScope":{"type":"object","description":"Scope of local inspection. A catalog read never contacts the provider."},
+                "preparedRequest":{"type":"object","properties":{
+                  "method":{"type":"string"},"endpoint":{"type":"string","format":"uri"},
+                  "url":{"type":"string","format":"uri","description":"Exact saved GET example when available."},
+                  "scope":{"type":"string","description":"Metadata-only requests do not return underlying records."},
+                  "inputs":{"type":"object"},"required":{"type":"array","items":{"type":"string"}},
+                  "missing":{"type":"array","items":{"type":"string"}},"output":{"type":"object"},
+                  "executed":{"type":"boolean","const":false}}},
                 "source_label":{"type":"string"},
                 "source_note":{"type":"string"},
                 "source_references":{"type":"array","items":{"type":"object","required":["label","url"],

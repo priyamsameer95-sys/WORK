@@ -120,7 +120,7 @@ def runtime_ledger():
 def observe(key, tool, outcome, records):
     """Called only after a real tool response. One locked run can issue one receipt."""
     if not KEY.fullmatch(key) or tool not in (
-            "search_catalog", "get_guidance", "get_api_details", "get_dataset_details"):
+            "search_catalog", "get_guidance", "get_api_details", "get_dataset_details", "get_record_details"):
         return
     ledger = runtime_ledger()
     if not ledger:

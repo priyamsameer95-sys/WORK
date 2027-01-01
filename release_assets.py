@@ -38,9 +38,9 @@ _FACETS = {"terms/02a.json.gz": "f:access:key", "terms/119.json.gz": "f:access:a
 
 
 # Fingerprint of the sitemap index, 105 children, robots and Google verification
-# for the original records, 1,618 approved additions, and the agent landing page.
+# for the original records, 1,618 additions and /agents, excluding the /directory redirect.
 # Hash filenames and raw bytes, including gzip headers.
-DISCOVERY_TREE = "8c908d761297277c7e0d848d87945dc57bae9569d1ea4ae62f97609003f2902c"
+DISCOVERY_TREE = "3bcbca6a3b263cc323d5f36e3565a621d040595de765d373cfbd0b6ecbef9abf"
 
 
 # Only the reviewed crawler rules and exact ledger dates may differ.

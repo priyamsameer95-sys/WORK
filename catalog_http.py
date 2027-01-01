@@ -10,6 +10,8 @@ from urllib.parse import parse_qs, quote, unquote, unquote_plus
 from catalog_records import browse_page, public_html
 from catalog_pack import open_catalog
 from ci_analytics import instrument
+from platform_edition import render_browse
+from record_edition import render_record
 from discovery_pages import SITE, as_json
 from index_delivery import lookup as lookup_index_decision, preview_enabled
 from source_citations import apply_correction, load_corrections
@@ -90,6 +92,10 @@ def original_route(path, query):
             routing[key] = unquote_plus(value)
         else:
             user.append(part)
+    if path.startswith("/api/v1/records/") and routing:
+        identity = path.rstrip("/").rsplit("/", 1)[-1]
+        if routing != {"_route": "compact-record", "_record": identity}:
+            raise ValueError("Mismatched record rewrite")
     if path.rstrip("/") == "/api/catalog":
         action = routing.get("_route")
         kind = routing.get("_kind","")
@@ -98,6 +104,10 @@ def original_route(path, query):
             path = f"/record/{kind}/{identity}"
         elif action == "metadata":
             path = f"/api/v2/records/{kind}/{identity}"
+        elif action == "compact-record":
+            if set(routing) != {"_route", "_record"} or "/" in identity:
+                raise ValueError("Invalid record route")
+            path = f"/api/v1/records/{identity}"
         elif action == "compact":
             path = "/api/v1/search"
         elif action == "instant":
@@ -170,7 +180,7 @@ def error(status, message, machine):
 def dispatch(catalog, path, query="", method="GET", *, client=None):
     """Return an HTTP response or None when the static server owns the path."""
     if not (path.rstrip("/") in ("/api/catalog","/browse","/api/v1/search")
-            or path.startswith(("/record/","/browse/","/api/v2/"))):
+            or path.startswith(("/record/","/browse/","/api/v2/","/api/v1/records/"))):
         return None
     machine = path.startswith("/api/")
     trailing_record = path.startswith("/record/") and path.endswith("/")
@@ -197,6 +207,13 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
                 "platform": "Hosting, clients, browsers and network services may retain request metadata. URL-based REST searches include query terms in the URL. Platform log retention and request body handling have not been independently verified.",
                 "scope": "This describes the catalogue service, not a host assistant or upstream data provider.",
             })
+        if path.startswith("/api/v1/records/"):
+            from catalog_search import SearchError
+            from compact_records import http_record
+            try:
+                return send_json(200, http_record(catalog, path.removeprefix("/api/v1/records/"), query))
+            except SearchError as exc:
+                return error(exc.status, str(exc), True)
         if path == "/api/v1/search":
             from catalog_limits import search_limit
             from catalog_public import search_http
@@ -246,19 +263,20 @@ def dispatch(catalog, path, query="", method="GET", *, client=None):
             if canonical:
                 return 308, {"Location":canonical,"Cache-Control":STALE_CACHE}, b""
             body = instrument(body, record["kind"], record["id"], record["title"])
+            body = render_record(body, record)
             if decision:
                 status, headers, body = send_html(200, body, "no-store")
                 headers["X-Robots-Tag"] = decision.robots_header
                 return status, headers, body
             return send_html(200,body,STALE_CACHE)
         if path == "/browse":
-            return send_html(200,instrument(browse_page(catalog)),STALE_CACHE)
+            return send_html(200,render_browse(instrument(browse_page(catalog))),STALE_CACHE)
         match = BROWSE.fullmatch(path)
         if match:
             kind,page = match.groups()
             body = browse_page(catalog,kind,int(page))
             if body is not None:
-                return send_html(200,instrument(body),STALE_CACHE)
+                return send_html(200,render_browse(instrument(body)),STALE_CACHE)
     except (OSError, ValueError, LookupError):
         print("Catalog asset error")
         return error(503,"The catalog is temporarily unavailable. Try again shortly.",machine)

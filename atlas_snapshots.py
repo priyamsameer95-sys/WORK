@@ -44,7 +44,7 @@ def build(site=ROOT / "dist", path=PATH):
                 for key in ("components","matchedFields","bonus","metadataUrl","identifier"):
                     hit.pop(key, None)
                 hit["evidence"] = {k:v for k,v in hit["evidence"].items()
-                                   if k in ("coverage_start","coverage_end")}
+                                   if k in ("coverage_start","coverage_end","license","protocol")}
             for k in ("query", "diagnostics", "interpretation", "elapsed_ms"):
                 r.pop(k, None)
             packed = zlib.compress(json.dumps(r, ensure_ascii=False, separators=(",",":")).encode(), 3)
@@ -109,4 +109,5 @@ def bootstrap(html, path=PATH):
 #ci-early span{display:block;color:var(--copy);font-size:15px;line-height:1.4;margin-top:4px}
 </style>"""
     html = html.replace("</head>", style+'<script type="application/json" id="ci-public-topics">'+data+'</script></head>')
-    return html.replace(target, (ROOT/"instant_boot.js").read_text()+"\n"+target)
+    from home_edition import instant_source
+    return html.replace(target, instant_source(html)+"\n"+target)

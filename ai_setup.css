@@ -1,0 +1,191 @@
+@font-face{
+ font-family:Connector Mono;
+ src:url(/fonts/jetbrains-mono.woff2) format("woff2");
+ font-weight:100 800;
+ font-display:swap
+}
+body:has(.ci-ai-dialog[open]){overflow:hidden}
+dialog.ci-ai-dialog{
+ box-sizing:border-box;
+ border:0;
+ border-radius:16px;
+ width:min(470px,100% - 32px);
+ max-width:none;
+ max-height:calc(100dvh - 32px);
+ margin:auto;
+ padding:24px;
+ animation:none;
+ scroll-padding:16px;
+ color:#0b0d10;
+ background:#fff;
+ box-shadow:0 6px 36px #0b0d1014;
+ overflow:auto;
+ overscroll-behavior:contain
+}
+dialog.ci-ai-dialog::backdrop{background:rgb(11 13 16 / 22%)}
+.ci-ai-panel{color:#0b0d10;font:400 14px/1.4286 var(--platform-body,Inter,system-ui,sans-serif)}
+.ci-ai-panel :is(p,code){margin:0}
+.ci-ai-panel > p,.ci-ai-instructions > p,.ci-ai-prompt > p,.ci-ai-connect-note > p{
+ font:inherit;
+ color:#2c323b;
+ overflow-wrap:anywhere
+}
+.ci-ai-panel .ci-ai-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin:-8px -8px 5px 0
+}
+.ci-ai-panel .ci-ai-heading :is(h1,h2){
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font:600 24px/1.25 var(--platform-display,"Space Grotesk",system-ui,sans-serif);
+ letter-spacing:-.028em;
+ margin:0;
+ padding:0;
+ color:#0b0d10
+}
+.ci-ai-panel svg{
+ width:18px;
+ height:18px;
+ flex:none
+}
+.ci-ai-panel .ci-ai-heading svg{width:21px;height:21px}
+.ci-ai-panel :is(button,a){
+ border:0;
+ border-radius:0;
+ color:#0b0d10;
+ background:transparent;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ min-height:44px;
+ min-width:44px;
+ font:500 13px/1.385 var(--platform-body,Inter,system-ui,sans-serif);
+ padding:0;
+ text-decoration:none;
+ cursor:pointer;
+ white-space:normal
+}
+.ci-ai-panel :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+.ci-ai-panel :focus-visible{outline:2px solid #0b0d10;outline-offset:2px}
+.ci-ai-panel .ci-ai-actions a{text-decoration:none}
+.ci-ai-panel .ci-ai-actions a:hover{text-decoration:underline}
+.ci-ai-panel .ci-ai-close{width:44px;flex:none;border-radius:50%}
+.ci-ai-panel .ci-ai-close:hover{background:#f3f5f7}
+.ci-ai-panel .ci-ai-methods{
+ display:flex;
+ gap:12px;
+ border-bottom:1px solid #d8dde3;
+ margin:12px 0 16px
+}
+.ci-ai-panel .ci-ai-methods button{
+ min-width:44px;
+ padding-inline:7px;
+ border-bottom:2px solid transparent;
+ color:#48505b
+}
+.ci-ai-panel .ci-ai-methods button[aria-pressed=true]{border-bottom-color:#0b0d10;color:#0b0d10}
+.ci-ai-panel .ci-ai-target{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:0 12px;
+ margin-top:4px
+}
+.ci-ai-panel .ci-ai-target button{color:#48505b}
+.ci-ai-panel .ci-ai-target button[aria-pressed=true]{
+ color:#0b0d10;
+ text-decoration:underline;
+ text-underline-offset:4px
+}
+.ci-ai-panel .ci-ai-endpoint-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.ci-ai-panel .ci-ai-check[hidden]{display:none}
+.ci-ai-panel .ci-ai-check:disabled{color:#48505b;cursor:wait}
+.ci-ai-panel .ci-ai-check-status:not(:empty){
+ margin-top:8px;
+ padding:8px;
+ color:#2c323b;
+ background:#f3f5f7;
+ border-radius:4px;
+ font-size:13px
+}
+.ci-ai-panel .ci-ai-check-status[data-state=success]{background:#ecfdf5;color:#03543f}
+.ci-ai-panel .ci-ai-check-status[data-state=error]{background:#fef2f2;color:#8e1b12}
+.ci-ai-panel .ci-ai-endpoint{
+ display:block;
+ overflow-wrap:anywhere;
+ background:#f3f5f7;
+ border-radius:8px;
+ color:#0b0d10;
+ margin:12px 0;
+ padding:12px;
+ font:400 13px/1.54 "Connector Mono",ui-monospace,monospace;
+ user-select:all
+}
+.ci-ai-panel .ci-ai-primary{
+ padding:8px 16px;
+ background:#0b0d10;
+ color:#fff;
+ border-radius:8px
+}
+.ci-ai-panel .ci-ai-primary:hover{background:#2c323b;color:#fff;text-decoration:none}
+.ci-ai-panel .ci-ai-prompt,.ci-ai-panel .ci-ai-connect-note{
+ margin-top:20px;
+ padding-top:16px;
+ border-top:1px solid #d8dde3
+}
+.ci-ai-panel .ci-ai-task{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:4px 10px;
+ margin-top:8px;
+ color:#48505b;
+ font-size:13px
+}
+.ci-ai-panel .ci-ai-task select{
+ min-height:44px;
+ min-width:44px;
+ max-width:100%;
+ border:1px solid #878d95;
+ border-radius:8px;
+ background:white;
+ color:#0b0d10;
+ font:500 13px/1.4 var(--platform-body,Inter,system-ui,sans-serif);
+ padding:4px 8px
+}
+.ci-ai-panel .ci-ai-prompt-text,.ci-ai-panel .ci-ai-connect-note > p{margin-top:6px}
+.ci-ai-panel .ci-ai-actions{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:4px 8px;
+ margin-top:4px
+}
+.ci-ai-panel.ci-ai-context .ci-ai-prompt{margin-top:8px;padding-top:0;border:0}
+.ci-ai-panel.ci-ai-context .ci-ai-actions{margin-top:12px}
+.ci-ai-panel :is(.ci-ai-copy-status,.ci-ai-prompt-status,.ci-ai-local){
+ color:#48505b;
+ font-size:13px;
+ margin-top:4px
+}
+.ci-ai-panel :is(.ci-ai-copy-status,.ci-ai-prompt-status):empty{display:none}
+.ci-ai-panel .ci-ai-local[hidden]{display:none}
+@media(max-width:639px){
+ dialog.ci-ai-dialog{width:100%;margin:auto auto 0;border-radius:16px 16px 0 0;max-height:calc(100dvh - 12px);padding:20px 16px max(12px,env(safe-area-inset-bottom))}
+ .ci-ai-panel .ci-ai-heading :is(h1,h2){font-size:20px}
+ .ci-ai-panel.ci-ai-context .ci-ai-actions .ci-ai-primary{flex:1 0 auto}
+}
+
+/* Digital-systems sculpture makes the connector part of the same editorial family. */
+.ci-ai-panel .ci-ai-heading{
+ min-height:68px;margin:-8px -8px 12px 0;padding:4px 8px 8px 0;
+ border-bottom:1px solid #D3BDED;
+ background-image:linear-gradient(90deg,#fff 45%,rgba(255,255,255,.38) 82%),url('/sector-art/s12.jpg');
+ background-repeat:no-repeat;background-position:right center;background-size:100% 100%,116px auto;
+}

@@ -78,6 +78,14 @@ The local-only enrichment button issues a same-origin POST for an existing previ
 - The strict generator requires three families, core, featured and apis-verified. Each URL gets one owner. Validate with local 0.9 XSDs. Enforce at most 25,000 URLs and 10,000,000 uncompressed bytes per file. Enable flat numbered shards only after reviewing overflow. A review-only map may lack a family or revision dates. Never submit it.
 - Preserve meaningful lastmod values from a trusted revision ledger. Do not stamp a full rebuild with today’s date. Keep old paths available across master-cache lifetimes and direct submissions. Publish new children ahead of the master and retire obsolete submissions only after successful processing.
 
+## Restoring the published site
+
+The January 1 site was built outside the Git branch. The publisher now rebuilds the home, browse and record views from the catalogue and public presentation files. The public HTML and scripts provided the reference for this reconstruction. They cannot establish that the original local source, every record or the ranking configuration has been recovered.
+
+The current site redirects `/directory` to `/`. Keep that redirect out of the page sitemap. The two examples on `/agents` use `/api/v1/records/api_water-001` and `/api/v1/records/ds_22843f395ee050e846f6f8fb`. Check both IDs through the public route and MCP. Source health reflects stored observations. Looking up a record never contacts the provider.
+
+Run `python -B -m unittest test_home_edition test_platform_edition test_record_edition test_search_evidence test_compact_records` after building. For the hosted preview, verify the home page with its own topic data, check the script policy, follow a search result through to a source, and compare the sitemap and record feeds with the release. This restoration leaves the experimental index policy disabled.
+
 ## Before any production change
 
 Run the repository regression workflow on both revisions, including browser checks and the actual production search build. For the offline test suite only, run `python3 -B stage_index_checks.py` on a disposable non-Atlas build immediately after publishing locally. It uses real local search results and the same startup script as the hosted build. Keep this test fixture separate from the captured release and from any deployment. It tests the existing script policy without changing the approved hashes. It cannot establish Atlas ranking parity.

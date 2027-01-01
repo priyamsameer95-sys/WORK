@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import comparison_pages as compare
 from ci_analytics import instrument
+from record_edition import render_record
 from catalog_records import related_for
 import reach_locales
 import reach_notes
@@ -262,6 +263,11 @@ def comparisons(questions,items, *, resolved=False):
 def machine_guide(items,questions,manifest):
     c=manifest["counts"]
     lines=["# Common Indices","",
+        "## Read-only agent access", "",
+        f"- [Connection instructions]({SITE}/agents) · [OpenAPI]({SITE}/agents/openapi.json) · [MCP endpoint]({SITE}/api/mcp)",
+        "Call search_catalog with query, then get_record_details with the returned id. Use check_source_health for the scope and date of a stored check.",
+        "A specification describes an interface. Verify the observation range, current license and source availability before citing. Abstain when a required condition is unconfirmed.",
+        f"- [Evidence and ranking]({SITE}/about)", "",
         f'> Search {c["apis"]:,} public API listings and {c["datasets"]:,} dataset records by topic, place or provider.',
         "", "## Entry points","",
         f"- [Find answers by task]({SITE}{QUESTIONS})",
@@ -353,7 +359,8 @@ def generate(catalog,license_text,serve):
     yield "catalog/answers.json",as_json({"name":"Common Indices","entries":answers})
     yield "openapi.json",openapi(records)
     yield from machine_guide(items,questions,manifest)
-    groups={"pages":["/","/items","/agents",DIRECTORY,SOURCES,"/browse"],**paths}
+    # The deployed /directory is a temporary redirect to the search homepage.
+    groups={"pages":["/","/items","/agents",SOURCES,"/browse"],**paths}
     # Existing guide IDs are permanent. Never create a competing record URL.
     for key, item in items.items():
         if not all(ch.isalnum() or ch in "_:-" for ch in key):
@@ -363,7 +370,8 @@ def generate(catalog,license_text,serve):
         related, topic_url = related_for(record, topics)
         page = guide(serve.pilot_html(item).decode(), item, record_id=record_id,
                      record=record, related=related, topic_url=topic_url)
-        yield "guide/"+key+".html",instrument(page, item["kind"], record_id, item["title"]).encode()
+        body = instrument(page, item["kind"], record_id, item["title"]).encode()
+        yield "guide/"+key+".html", render_record(body, record, guide=item)
         yield "metadata/"+key+".json",as_json(item)
     yield "metadata/index.json",as_json(catalog)
     doc=serve.guide_directory(catalog,"").decode()
@@ -388,7 +396,8 @@ def generate(catalog,license_text,serve):
             meta_description=f'{r["title"]} — {kind}. {r["description"]}'
         page = record_page(r,related,topic_url,
             ambiguous_titles=ambiguous_titles,meta_description=meta_description)
-        yield page_file(r["path"]),instrument(page, r["kind"], r["id"], r["title"])
+        body = instrument(page, r["kind"], r["id"], r["title"])
+        yield page_file(r["path"]), render_record(body, r)
     new_guides = {QUESTIONS+"/"+q["slug"] for q in pilots}
     for pages in (hubs(records,topics,regions,ambiguous_titles,questions),comparisons(questions,items,resolved=True)):
         for path,body in pages:

@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 from catalog_http import dispatch
 from catalog_search import SearchError
 from catalog_public import get_details, search_catalog
+from compact_records import PREFIX, agent_results, read_record, requested_kind
 
 STATELESS = "2026-07-28"
 VERSION_KEY = "io.modelcontextprotocol/protocolVersion"
@@ -34,11 +35,12 @@ FEEDBACK = "report_search_feedback"
 OUTCOMES = ("helpful", "irrelevant")
 TOOLS = [
     tool("search_catalog",
-         "Search APIs and datasets by query. Pass a result's kind or type and id to get_guidance. "
-         "Optionally restrict type. Use q only for legacy filtered searches.",
+         "Search by query. Supply kind for short results with typed IDs for get_record_details "
+         "(default 5, maximum 15). Use type for the original compact format or q for filtered searches.",
          {"query": QUERY, "type": {"type": "string", "enum": ["all", "api", "dataset"], "default": "all"},
           "limit": {"type": "integer", "minimum": 1, "maximum": 25},
-          "q": QUERY, "kind": KIND, "country": {"type": "string", "maxLength": 100},
+          "q": QUERY, "kind": {"type": "string", "enum": ["api", "dataset", "all"]},
+          "record_type": KIND, "country": {"type": "string", "maxLength": 100},
           "cursor": {"type": "string", "maxLength": 1024}}, []),
     *[tool(name, f"Read {kind} metadata, canonical URL, source and guidance by catalog ID or slug.",
            {"slug_or_id": {"type": "string", "pattern": ID}}, ["slug_or_id"])
@@ -53,9 +55,16 @@ TOOLS[-1]["inputSchema"]["anyOf"] = [
     {"required": ["kind"]}, {"required": ["type"]}, {"required": ["record_type"]}
 ]
 TOOLS[0]["inputSchema"]["oneOf"] = [
-    {"required": ["query"], "properties": {"q": False, "kind": False, "country": False, "cursor": False}},
-    {"required": ["q"], "properties": {"query": False, "type": False}},
+    {"required": ["query"], "properties": {"q": False, "country": False, "cursor": False}},
+    {"required": ["q"], "properties": {"query": False, "type": False, "record_type": False, "kind": KIND}},
 ]
+for operation, description in (
+    ("get_record_details", "Read a source, citation, access and coverage by id. No live requests."),
+    ("check_source_health", "Read the last stored source check. Unknown status does not imply availability."),
+):
+    TOOLS.append(tool(operation, description, {
+        "id": {"type": "string", "maxLength": 204, "description": "Use an id from search, including api_ or ds_."},
+        "kind": KIND, "type": KIND, "record_type": KIND}, ["id"]))
 TOOLS.append(tool(
     FEEDBACK,
     "Optional write. Only with explicit user opt-in, report whether a selected listing helped after evaluating "
@@ -131,9 +140,18 @@ def call_tool(store, name, args):
         if not isinstance(args, dict):
             raise ValueError("Pass a JSON object of named arguments.")
         if name == "search_catalog" and "q" not in args:
-            if "query" not in args or set(args) - {"query", "type", "limit"}:
-                raise ValueError("Pass query and optional type and limit.")
-            payload = search_catalog(store, **args)
+            if "query" not in args or set(args) - {"query", "type", "limit", "kind", "record_type"}:
+                raise ValueError("Pass query and optional kind and limit.")
+            if "kind" in args or "record_type" in args:
+                kind = requested_kind(args, allow_all=True)
+                limit = args.get("limit", 5)
+                if type(limit) is not int or not 1 <= limit <= 15:
+                    raise ValueError("Use a limit from 1 to 15.")
+                payload = agent_results(search_catalog(store, args["query"], kind, limit, agent_evidence=True))
+            else:
+                payload = search_catalog(store, **args)
+        elif name in ("get_record_details", "check_source_health"):
+            payload = read_record(store, args, health_only=name == "check_source_health")
         elif name in DETAILS:
             if set(args) != {"slug_or_id"}:
                 raise ValueError("Pass only slug_or_id.")
@@ -240,6 +258,10 @@ def _result_records(tool, result, linked):
             return "tool_error", []
         kind = row.get("kind", row.get("type"))
         identity = row.get("id")
+        if (isinstance(kind, str) and kind in PREFIX and isinstance(identity, str)
+                and (tool in ("get_record_details", "check_source_health")
+                     or (tool == "search_catalog" and "name" in row and "title" not in row))):
+            identity = identity.removeprefix(PREFIX[kind])
         if (kind not in ("api", "dataset") or kind != row.get("type", kind)
                 or kind != DETAILS.get(tool, kind) or not isinstance(identity, str)
                 or not re.fullmatch(ID, identity)):

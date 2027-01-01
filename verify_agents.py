@@ -44,7 +44,8 @@ def verify_requests():
     assert post("notifications/initialized", rid=None, expected=202) is None
     post("ping", origin="https://invalid.example", expected=403)
     tools = post("tools/list")["result"]["tools"]
-    reads = {"search_catalog", "get_guidance", "get_api_details", "get_dataset_details"}
+    reads = {"search_catalog", "get_guidance", "get_api_details", "get_dataset_details",
+             "get_record_details", "check_source_health"}
     assert {row["name"] for row in tools} == reads | {"report_search_feedback"}
     for row in tools:
         assert row["annotations"]["readOnlyHint"] is (row["name"] in reads)
