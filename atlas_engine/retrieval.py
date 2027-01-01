@@ -282,6 +282,10 @@ def card(row, score, reasons):
         score=round(score, 6),
         reasons=reasons,
     )
+    # Instant search needs to know whether the record has an editable request.
+    # Only the record page needs the actual definitions and defaults.
+    if row["kind"] == "api" and row.get("previewControls"):
+        result["hasPreviewControls"] = True
     return result
 
 

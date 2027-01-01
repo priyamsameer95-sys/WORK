@@ -13,6 +13,17 @@ from test_catalog_search import build, record
 
 
 class SearchEvidence(unittest.TestCase):
+    def test_instant_action_matches_full_record_without_copying_input_defaults(self):
+        from atlas_engine.retrieval import card
+        row = record("api", "weather", "Weather", 202, source="https://api.meteo.lt/",
+                     access="No API key required", previewControls=[{"default": "private test value"}])
+        hit = card(row, 1, [])
+        self.assertNotIn("private test value", json.dumps(hit))
+        for payload in (row, hit):
+            self.assertEqual(public_evidence(payload)["actionUrl"], "/#view=s&id=202&section=request")
+        row.pop("previewControls")
+        self.assertEqual(public_evidence(card(row, 1, []))["actionUrl"], row["source"])
+
     def test_reviewed_sample_and_health_are_independent_of_observation_dates(self):
         row = record("api", "water-001", "Groundwater", 0, provider="Central Ground Water Board",
                      source="https://nwdp.nwic.gov.in/dataset/gwl", access="No API key required",

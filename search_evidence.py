@@ -117,7 +117,7 @@ def _actions(row, host, result, license_name):
         label = "View access requirements"
     elif api and local and result["auth_type"] == "metadata_only" and result["verification_tier"] == "spec_backed":
         label, target = "Inspect metadata request", local + "&section=request"
-    elif api and local and row.get("previewControls"):
+    elif api and local and (row.get("previewControls") or row.get("hasPreviewControls") is True):
         label, target = "Edit preview inputs", local + "&section=request"
     result.update(actionLabel=label, actionUrl=target)
 
