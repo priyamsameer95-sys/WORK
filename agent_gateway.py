@@ -149,7 +149,7 @@ def call_tool(store, name, args):
                     raise ValueError("Use a limit from 1 to 15.")
                 payload = agent_results(search_catalog(store, args["query"], kind, limit, agent_evidence=True))
             else:
-                payload = search_catalog(store, **args)
+                payload = search_catalog(store, **args, agent_evidence=True)
         elif name in ("get_record_details", "check_source_health"):
             payload = read_record(store, args, health_only=name == "check_source_health")
         elif name in DETAILS:

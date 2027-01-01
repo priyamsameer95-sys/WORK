@@ -30,7 +30,7 @@ def search_http(store, query_string):
     limit = args.get("limit", str(DEFAULT_LIMIT))
     if not re.fullmatch(r"[1-9][0-9]?", limit):
         raise SearchError(400, "Use an integer limit from 1 to 25.")
-    return search_catalog(store, args.get("q"), args.get("type", "all"), int(limit))
+    return search_catalog(store, args.get("q"), args.get("type", "all"), int(limit), agent_evidence=True)
 
 
 def search_catalog(store, query, type="all", limit=DEFAULT_LIMIT, *, agent_evidence=False):

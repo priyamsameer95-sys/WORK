@@ -19,6 +19,22 @@ def record(**changes):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_reviewed_groundwater_guidance_restores_action_and_sample(self):
+        endpoint = "https://nwdp.nwic.gov.in/api/3/action/datastore_search"
+        row = record(source="https://nwdp.nwic.gov.in/dataset/gwl", position=414,
+                     endpoint=endpoint, exampleUrl=endpoint + "?resource_id=sample-id")
+        guidance = entry(row)
+        self.assertEqual(guidance["actionUrl"], "/#view=s&id=414&task=well")
+        self.assertIn("Five complete years have not been verified", guidance["coverageNote"])
+        self.assertEqual(guidance["preparedRequest"]["endpoint"], endpoint)
+        self.assertEqual(guidance["preparedRequest"]["inputs"],
+                         {"resource_id": "sample-id", "limit": "1", "q": "Rajasthan"})
+        self.assertIn("Station", guidance["preparedRequest"]["output"]["exampleFields"])
+        for bad in ("https://evil.example/api/3/action/datastore_search?resource_id=sample-id",
+                    endpoint + "?token=secret&resource_id=sample-id", endpoint + "?limit=1"):
+            self.assertNotIn("preparedRequest", entry({**row, "exampleUrl": bad}))
+        self.assertNotIn("preparedRequest", entry({**row, "id": "other"}))
+
     def test_bulk_guidance_preserves_legacy_bytes_and_live_adds_evidence(self):
         row = record(id="fixture", canonicalUrl=SITE + "/items/fixture")
         expected = {"kind": "api", "id": "fixture", "title": "Groundwater",

@@ -1,7 +1,7 @@
 """The same evidence and guidance for catalog HTML, JSON and compressed bulk files."""
 from html import escape
 import re
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 import reach_notes
 
@@ -92,6 +92,23 @@ def entry(row, *, include_evidence=True):
                     "last_verified_at", "source_status", "check_scope"):
             if key in values:
                 result[key] = values[key]
+        # Restore the public evidence and reviewed action links used by the
+        # agent playground without making a provider request.
+        from search_evidence import public_evidence
+        result.update(public_evidence(row))
+        endpoint = clean_source(row.get("endpoint"))
+        example = clean_source(row.get("exampleUrl"))
+        if (row["kind"] == "api" and row["id"] == "water-001"
+                and endpoint == "https://nwdp.nwic.gov.in/api/3/action/datastore_search"
+                and example.startswith(endpoint + "?")):
+            inputs = dict(parse_qsl(urlsplit(example).query))
+            if inputs.get("resource_id"):
+                result["preparedRequest"] = {
+                    "method": "GET", "endpoint": endpoint,
+                    "inputs": {"resource_id": inputs["resource_id"], "limit": "1", "q": "Rajasthan"},
+                    "output": {"exampleFields": ["Station", "District", "State", "Data Acquisition Time",
+                                                  "Groundwater Level Quarterly Manual (meter)"]},
+                }
     if task:
         result["reference"]=task[8]
     for key in ("license","identifier"):
