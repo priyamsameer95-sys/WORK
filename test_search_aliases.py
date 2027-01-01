@@ -38,6 +38,24 @@ class SearchAliases(unittest.TestCase):
                     self.assertEqual(request(app, target, method="HEAD"), response)
                     self.assertEqual(request(app, target, cookie="session=demo"), response)
 
+    def test_public_path_with_platform_rewrite_marker(self):
+        for tab in ("all", "apis", "datasets"):
+            path = "/search/" + tab
+            marker = "_route=legacy-" + tab
+            for q in ("", "q=rainfall", "q=sea%20level"):
+                control = request(app, path + ("?" + q if q else ""))
+                self.assertEqual(control[0], 302)
+                for fields in ((marker, q), (q, marker)):
+                    target = path + "?" + "&".join(filter(None, fields))
+                    self.assertEqual(request(app, target), control)
+                    self.assertEqual(request(app, target, method="HEAD"), control)
+            for extra in ("_route=legacy-other", marker + "&" + marker,
+                          marker + "&q=one&q=two", marker + "&token=private",
+                          "_route=legacy-" + ("all" if tab != "all" else "apis")):
+                code, headers, _ = request(app, path + "?" + extra)
+                self.assertEqual(code, 400)
+                self.assertNotIn("location", headers)
+
     def test_search_term_cannot_control_the_redirect_or_add_parameters(self):
         for term in ("//other.example", "मौसम & ملح", "A+B #x?&tab=explore", "💧" * 200):
             url = rewrite("/search/apis?" + urlencode({"q": term}))

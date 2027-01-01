@@ -30,7 +30,10 @@ def _search_redirect(tab, rewritten, query, method, start_response):
             raise ValueError
         fields = parse_qs(query, strict_parsing=True, keep_blank_values=True,
                           errors="strict", max_num_fields=2)
-        if rewritten and fields.pop("_route", None) != ["legacy-" + tab]:
+        # Vercel can retain the public PATH_INFO while appending the rewrite
+        # marker. In that form the marker must match the path exactly.
+        marker = fields.pop("_route", None)
+        if (rewritten or marker is not None) and marker != ["legacy-" + tab]:
             raise ValueError
         terms = fields.pop("q", [""])
         if fields or len(terms) != 1 or re.search(r"[\x00-\x1f\x7f-\x9f]", terms[0]):
